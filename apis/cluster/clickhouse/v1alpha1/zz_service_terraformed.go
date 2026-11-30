@@ -119,6 +119,7 @@ func (tr *Service) LateInitialize(attrs []byte) (bool, error) {
 	}
 	opts := []resource.GenericLateInitializerOption{resource.WithZeroValueJSONOmitEmptyFilter(resource.CNameWildcard)}
 	opts = append(opts, resource.WithNameFilter("BackupConfiguration"))
+	opts = append(opts, resource.WithNameFilter("IdleTimeoutMinutes"))
 	opts = append(opts, resource.WithNameFilter("Password"))
 	opts = append(opts, resource.WithNameFilter("WarehouseID"))
 

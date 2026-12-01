@@ -167,7 +167,9 @@ func Configure(p *config.Provider) {
 			},
 		}
 		r.LateInitializer = config.LateInitializer{
-			IgnoredFields: []string{"warehouse_id", "backup_configuration", "password"},
+			// idle_timeout_minutes: the refresh can still see idle scaling on after the spec turned it off.
+			// A copied timeout then fails every plan ("must be null if idle_scaling is disabled").
+			IgnoredFields: []string{"warehouse_id", "backup_configuration", "password", "idle_timeout_minutes"},
 		}
 		r.InitializerFns = append(r.InitializerFns,
 			common.PasswordGenerator(

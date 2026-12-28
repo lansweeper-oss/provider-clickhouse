@@ -66,15 +66,14 @@ spec:
               forProvider:
                 properties:
                   allowedOrigins:
-                    description: |-
-                      Origins allowed by the endpoint CORS policy. Omit this field to restrict access to backend servers.
+                    description: Origins allowed by the endpoint CORS policy. Omit
+                      this field to restrict access to backend servers.
                     items:
                       type: string
                     type: array
                     x-kubernetes-list-type: set
                   apiKeyIds:
-                    description: |-
-                      API key IDs allowed to call the endpoint.
+                    description: API key IDs allowed to call the endpoint.
                     items:
                       type: string
                     type: array
@@ -164,30 +163,26 @@ spec:
                         type: object
                     type: object
                   database:
-                    description: |-
-                      Database used by the Query API endpoint.
+                    description: Database used by the Query API endpoint.
                     type: string
                   name:
-                    description: |-
-                      Name of the Query API endpoint.
+                    description: Name of the Query API endpoint.
                     type: string
                   parameters:
                     additionalProperties:
                       type: string
-                    description: |-
-                      Default query parameters.
+                    description: Default query parameters.
                     type: object
                     x-kubernetes-map-type: granular
                   roles:
-                    description: |-
-                      Database roles used to run the query.
+                    description: Database roles used to run the query.
                     items:
                       type: string
                     type: array
                     x-kubernetes-list-type: set
                   serviceId:
-                    description: |-
-                      ID of the ClickHouse Cloud service that runs the query.
+                    description: ID of the ClickHouse Cloud service that runs the
+                      query.
                     type: string
                   serviceIdRef:
                     description: Reference to a Service in clickhouse to populate
@@ -272,8 +267,7 @@ spec:
                         type: object
                     type: object
                   sql:
-                    description: |-
-                      SQL executed by the endpoint.
+                    description: SQL executed by the endpoint.
                     type: string
                 type: object
               initProvider:
@@ -290,15 +284,14 @@ spec:
                   autoscaler.
                 properties:
                   allowedOrigins:
-                    description: |-
-                      Origins allowed by the endpoint CORS policy. Omit this field to restrict access to backend servers.
+                    description: Origins allowed by the endpoint CORS policy. Omit
+                      this field to restrict access to backend servers.
                     items:
                       type: string
                     type: array
                     x-kubernetes-list-type: set
                   apiKeyIds:
-                    description: |-
-                      API key IDs allowed to call the endpoint.
+                    description: API key IDs allowed to call the endpoint.
                     items:
                       type: string
                     type: array
@@ -388,30 +381,26 @@ spec:
                         type: object
                     type: object
                   database:
-                    description: |-
-                      Database used by the Query API endpoint.
+                    description: Database used by the Query API endpoint.
                     type: string
                   name:
-                    description: |-
-                      Name of the Query API endpoint.
+                    description: Name of the Query API endpoint.
                     type: string
                   parameters:
                     additionalProperties:
                       type: string
-                    description: |-
-                      Default query parameters.
+                    description: Default query parameters.
                     type: object
                     x-kubernetes-map-type: granular
                   roles:
-                    description: |-
-                      Database roles used to run the query.
+                    description: Database roles used to run the query.
                     items:
                       type: string
                     type: array
                     x-kubernetes-list-type: set
                   serviceId:
-                    description: |-
-                      ID of the ClickHouse Cloud service that runs the query.
+                    description: ID of the ClickHouse Cloud service that runs the
+                      query.
                     type: string
                   serviceIdRef:
                     description: Reference to a Service in clickhouse to populate
@@ -496,8 +485,7 @@ spec:
                         type: object
                     type: object
                   sql:
-                    description: |-
-                      SQL executed by the endpoint.
+                    description: SQL executed by the endpoint.
                     type: string
                 type: object
               managementPolicies:
@@ -581,55 +569,48 @@ spec:
               atProvider:
                 properties:
                   allowedOrigins:
-                    description: |-
-                      Origins allowed by the endpoint CORS policy. Omit this field to restrict access to backend servers.
+                    description: Origins allowed by the endpoint CORS policy. Omit
+                      this field to restrict access to backend servers.
                     items:
                       type: string
                     type: array
                     x-kubernetes-list-type: set
                   apiKeyIds:
-                    description: |-
-                      API key IDs allowed to call the endpoint.
+                    description: API key IDs allowed to call the endpoint.
                     items:
                       type: string
                     type: array
                     x-kubernetes-list-type: set
                   database:
-                    description: |-
-                      Database used by the Query API endpoint.
+                    description: Database used by the Query API endpoint.
                     type: string
                   id:
                     description: Unique ID of the Query API endpoint.
                     type: string
                   name:
-                    description: |-
-                      Name of the Query API endpoint.
+                    description: Name of the Query API endpoint.
                     type: string
                   parameters:
                     additionalProperties:
                       type: string
-                    description: |-
-                      Default query parameters.
+                    description: Default query parameters.
                     type: object
                     x-kubernetes-map-type: granular
                   roles:
-                    description: |-
-                      Database roles used to run the query.
+                    description: Database roles used to run the query.
                     items:
                       type: string
                     type: array
                     x-kubernetes-list-type: set
                   serviceId:
-                    description: |-
-                      ID of the ClickHouse Cloud service that runs the query.
+                    description: ID of the ClickHouse Cloud service that runs the
+                      query.
                     type: string
                   sql:
-                    description: |-
-                      SQL executed by the endpoint.
+                    description: SQL executed by the endpoint.
                     type: string
                   url:
-                    description: |-
-                      Public URL used to execute the endpoint.
+                    description: Public URL used to execute the endpoint.
                     type: string
                 type: object
               conditions:

@@ -15,7 +15,6 @@ import (
 
 type APIEndpointInitParameters struct {
 
-	// (Set of String) API key IDs allowed to call the endpoint.
 	// API key IDs allowed to call the endpoint.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/iam/v1alpha1.APIKey
 	// +listType=set
@@ -29,34 +28,27 @@ type APIEndpointInitParameters struct {
 	// +kubebuilder:validation:Optional
 	APIKeyIdsSelector *v2.Selector `json:"apiKeyIdsSelector,omitempty" tf:"-"`
 
-	// (Set of String) Origins allowed by the endpoint CORS policy. Omit this field to restrict access to backend servers.
 	// Origins allowed by the endpoint CORS policy. Omit this field to restrict access to backend servers.
 	// +listType=set
 	AllowedOrigins []*string `json:"allowedOrigins,omitempty" tf:"allowed_origins,omitempty"`
 
-	// (String) Database used by the Query API endpoint.
 	// Database used by the Query API endpoint.
 	Database *string `json:"database,omitempty" tf:"database,omitempty"`
 
-	// (String) Name of the Query API endpoint.
 	// Name of the Query API endpoint.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Map of String) Default query parameters.
 	// Default query parameters.
 	// +mapType=granular
 	Parameters map[string]*string `json:"parameters,omitempty" tf:"parameters,omitempty"`
 
-	// (Set of String) Database roles used to run the query.
 	// Database roles used to run the query.
 	// +listType=set
 	Roles []*string `json:"roles,omitempty" tf:"roles,omitempty"`
 
-	// (String) SQL executed by the endpoint.
 	// SQL executed by the endpoint.
 	SQL *string `json:"sql,omitempty" tf:"sql,omitempty"`
 
-	// (String) ID of the ClickHouse Cloud service that runs the query.
 	// ID of the ClickHouse Cloud service that runs the query.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickhouse/v1alpha1.Service
 	ServiceID *string `json:"serviceId,omitempty" tf:"service_id,omitempty"`
@@ -72,53 +64,43 @@ type APIEndpointInitParameters struct {
 
 type APIEndpointObservation struct {
 
-	// (Set of String) API key IDs allowed to call the endpoint.
 	// API key IDs allowed to call the endpoint.
 	// +listType=set
 	APIKeyIds []*string `json:"apiKeyIds,omitempty" tf:"api_key_ids,omitempty"`
 
-	// (Set of String) Origins allowed by the endpoint CORS policy. Omit this field to restrict access to backend servers.
 	// Origins allowed by the endpoint CORS policy. Omit this field to restrict access to backend servers.
 	// +listType=set
 	AllowedOrigins []*string `json:"allowedOrigins,omitempty" tf:"allowed_origins,omitempty"`
 
-	// (String) Database used by the Query API endpoint.
 	// Database used by the Query API endpoint.
 	Database *string `json:"database,omitempty" tf:"database,omitempty"`
 
-	// (String) Unique ID of the Query API endpoint.
+	// Unique ID of the Query API endpoint.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (String) Name of the Query API endpoint.
 	// Name of the Query API endpoint.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Map of String) Default query parameters.
 	// Default query parameters.
 	// +mapType=granular
 	Parameters map[string]*string `json:"parameters,omitempty" tf:"parameters,omitempty"`
 
-	// (Set of String) Database roles used to run the query.
 	// Database roles used to run the query.
 	// +listType=set
 	Roles []*string `json:"roles,omitempty" tf:"roles,omitempty"`
 
-	// (String) SQL executed by the endpoint.
 	// SQL executed by the endpoint.
 	SQL *string `json:"sql,omitempty" tf:"sql,omitempty"`
 
-	// (String) ID of the ClickHouse Cloud service that runs the query.
 	// ID of the ClickHouse Cloud service that runs the query.
 	ServiceID *string `json:"serviceId,omitempty" tf:"service_id,omitempty"`
 
-	// (String) Public URL used to execute the endpoint.
 	// Public URL used to execute the endpoint.
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 }
 
 type APIEndpointParameters struct {
 
-	// (Set of String) API key IDs allowed to call the endpoint.
 	// API key IDs allowed to call the endpoint.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/iam/v1alpha1.APIKey
 	// +kubebuilder:validation:Optional
@@ -133,40 +115,33 @@ type APIEndpointParameters struct {
 	// +kubebuilder:validation:Optional
 	APIKeyIdsSelector *v2.Selector `json:"apiKeyIdsSelector,omitempty" tf:"-"`
 
-	// (Set of String) Origins allowed by the endpoint CORS policy. Omit this field to restrict access to backend servers.
 	// Origins allowed by the endpoint CORS policy. Omit this field to restrict access to backend servers.
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	AllowedOrigins []*string `json:"allowedOrigins,omitempty" tf:"allowed_origins,omitempty"`
 
-	// (String) Database used by the Query API endpoint.
 	// Database used by the Query API endpoint.
 	// +kubebuilder:validation:Optional
 	Database *string `json:"database,omitempty" tf:"database,omitempty"`
 
-	// (String) Name of the Query API endpoint.
 	// Name of the Query API endpoint.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Map of String) Default query parameters.
 	// Default query parameters.
 	// +kubebuilder:validation:Optional
 	// +mapType=granular
 	Parameters map[string]*string `json:"parameters,omitempty" tf:"parameters,omitempty"`
 
-	// (Set of String) Database roles used to run the query.
 	// Database roles used to run the query.
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	Roles []*string `json:"roles,omitempty" tf:"roles,omitempty"`
 
-	// (String) SQL executed by the endpoint.
 	// SQL executed by the endpoint.
 	// +kubebuilder:validation:Optional
 	SQL *string `json:"sql,omitempty" tf:"sql,omitempty"`
 
-	// (String) ID of the ClickHouse Cloud service that runs the query.
 	// ID of the ClickHouse Cloud service that runs the query.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickhouse/v1alpha1.Service
 	// +kubebuilder:validation:Optional

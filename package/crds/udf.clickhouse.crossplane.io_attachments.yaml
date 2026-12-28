@@ -80,11 +80,11 @@ spec:
               forProvider:
                 properties:
                   functionName:
-                    description: |-
-                      Name of the UDF.
+                    description: Name of the UDF.
                     type: string
                   version:
                     description: |-
+                      to a fixed number.
                       Version to attach.
                     type: number
                 type: object
@@ -102,11 +102,11 @@ spec:
                   autoscaler.
                 properties:
                   functionName:
-                    description: |-
-                      Name of the UDF.
+                    description: Name of the UDF.
                     type: string
                   version:
                     description: |-
+                      to a fixed number.
                       Version to attach.
                     type: number
                 type: object
@@ -211,17 +211,16 @@ spec:
               atProvider:
                 properties:
                   functionName:
-                    description: |-
-                      Name of the UDF.
+                    description: Name of the UDF.
                     type: string
                   id:
                     type: string
                   status:
-                    description: |-
-                      Current attachment lifecycle state.
+                    description: Current attachment lifecycle state.
                     type: string
                   version:
                     description: |-
+                      to a fixed number.
                       Version to attach.
                     type: number
                 type: object

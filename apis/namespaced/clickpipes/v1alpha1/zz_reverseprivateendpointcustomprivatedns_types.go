@@ -15,7 +15,6 @@ import (
 
 type MappingInitParameters struct {
 
-	// (String) Custom private DNS name managed by ClickHouse Cloud.
 	// Custom private DNS name managed by ClickHouse Cloud.
 	PrivateDNSName *string `json:"privateDnsName,omitempty" tf:"private_dns_name,omitempty"`
 
@@ -26,7 +25,6 @@ type MappingInitParameters struct {
 
 type MappingObservation struct {
 
-	// (String) Custom private DNS name managed by ClickHouse Cloud.
 	// Custom private DNS name managed by ClickHouse Cloud.
 	PrivateDNSName *string `json:"privateDnsName,omitempty" tf:"private_dns_name,omitempty"`
 
@@ -37,7 +35,6 @@ type MappingObservation struct {
 
 type MappingParameters struct {
 
-	// (String) Custom private DNS name managed by ClickHouse Cloud.
 	// Custom private DNS name managed by ClickHouse Cloud.
 	// +kubebuilder:validation:Optional
 	PrivateDNSName *string `json:"privateDnsName" tf:"private_dns_name,omitempty"`
@@ -50,10 +47,9 @@ type MappingParameters struct {
 
 type ReversePrivateEndpointCustomPrivateDNSInitParameters struct {
 
-	// (Attributes List) Full replacement list of custom private DNS mappings. Use an empty list to clear mappings. (see below for nested schema)
+	// Full replacement list of custom private DNS mappings. Use an empty list to clear mappings.
 	Mapping []MappingInitParameters `json:"mapping,omitempty" tf:"mapping,omitempty"`
 
-	// (String) The ID of the ClickPipes reverse private endpoint to manage custom private DNS mappings for.
 	// The ID of the ClickPipes reverse private endpoint to manage custom private DNS mappings for.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickpipes/v1alpha1.ReversePrivateEndpoint
 	ReversePrivateEndpointID *string `json:"reversePrivateEndpointId,omitempty" tf:"reverse_private_endpoint_id,omitempty"`
@@ -66,7 +62,6 @@ type ReversePrivateEndpointCustomPrivateDNSInitParameters struct {
 	// +kubebuilder:validation:Optional
 	ReversePrivateEndpointIDSelector *v2.NamespacedSelector `json:"reversePrivateEndpointIdSelector,omitempty" tf:"-"`
 
-	// (String) The ID of the ClickHouse service that owns the reverse private endpoint.
 	// The ID of the ClickHouse service that owns the reverse private endpoint.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickhouse/v1alpha1.Service
 	ServiceID *string `json:"serviceId,omitempty" tf:"service_id,omitempty"`
@@ -82,28 +77,25 @@ type ReversePrivateEndpointCustomPrivateDNSInitParameters struct {
 
 type ReversePrivateEndpointCustomPrivateDNSObservation struct {
 
-	// (String) Resource identifier in service_id:reverse_private_endpoint_id format.
+	// Resource identifier in service_id:reverse_private_endpoint_id format.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (Attributes List) Full replacement list of custom private DNS mappings. Use an empty list to clear mappings. (see below for nested schema)
+	// Full replacement list of custom private DNS mappings. Use an empty list to clear mappings.
 	Mapping []MappingObservation `json:"mapping,omitempty" tf:"mapping,omitempty"`
 
-	// (String) The ID of the ClickPipes reverse private endpoint to manage custom private DNS mappings for.
 	// The ID of the ClickPipes reverse private endpoint to manage custom private DNS mappings for.
 	ReversePrivateEndpointID *string `json:"reversePrivateEndpointId,omitempty" tf:"reverse_private_endpoint_id,omitempty"`
 
-	// (String) The ID of the ClickHouse service that owns the reverse private endpoint.
 	// The ID of the ClickHouse service that owns the reverse private endpoint.
 	ServiceID *string `json:"serviceId,omitempty" tf:"service_id,omitempty"`
 }
 
 type ReversePrivateEndpointCustomPrivateDNSParameters struct {
 
-	// (Attributes List) Full replacement list of custom private DNS mappings. Use an empty list to clear mappings. (see below for nested schema)
+	// Full replacement list of custom private DNS mappings. Use an empty list to clear mappings.
 	// +kubebuilder:validation:Optional
 	Mapping []MappingParameters `json:"mapping,omitempty" tf:"mapping,omitempty"`
 
-	// (String) The ID of the ClickPipes reverse private endpoint to manage custom private DNS mappings for.
 	// The ID of the ClickPipes reverse private endpoint to manage custom private DNS mappings for.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickpipes/v1alpha1.ReversePrivateEndpoint
 	// +kubebuilder:validation:Optional
@@ -117,7 +109,6 @@ type ReversePrivateEndpointCustomPrivateDNSParameters struct {
 	// +kubebuilder:validation:Optional
 	ReversePrivateEndpointIDSelector *v2.NamespacedSelector `json:"reversePrivateEndpointIdSelector,omitempty" tf:"-"`
 
-	// (String) The ID of the ClickHouse service that owns the reverse private endpoint.
 	// The ID of the ClickHouse service that owns the reverse private endpoint.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickhouse/v1alpha1.Service
 	// +kubebuilder:validation:Optional

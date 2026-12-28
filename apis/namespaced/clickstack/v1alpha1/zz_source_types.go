@@ -15,47 +15,41 @@ import (
 
 type AggregatedColumnsInitParameters struct {
 
-	// (String) Aggregation function (e.g. count, sum, avg).
 	// Aggregation function (e.g. count, sum, avg).
 	AggFn *string `json:"aggFn,omitempty" tf:"agg_fn,omitempty"`
 
-	// (String) Materialized view column name.
 	// Materialized view column name.
 	MvColumn *string `json:"mvColumn,omitempty" tf:"mv_column,omitempty"`
 
-	// (String) Source column name .
+	// Source column name .
 	// Source column name (required unless agg_fn is `count`).
 	SourceColumn *string `json:"sourceColumn,omitempty" tf:"source_column,omitempty"`
 }
 
 type AggregatedColumnsObservation struct {
 
-	// (String) Aggregation function (e.g. count, sum, avg).
 	// Aggregation function (e.g. count, sum, avg).
 	AggFn *string `json:"aggFn,omitempty" tf:"agg_fn,omitempty"`
 
-	// (String) Materialized view column name.
 	// Materialized view column name.
 	MvColumn *string `json:"mvColumn,omitempty" tf:"mv_column,omitempty"`
 
-	// (String) Source column name .
+	// Source column name .
 	// Source column name (required unless agg_fn is `count`).
 	SourceColumn *string `json:"sourceColumn,omitempty" tf:"source_column,omitempty"`
 }
 
 type AggregatedColumnsParameters struct {
 
-	// (String) Aggregation function (e.g. count, sum, avg).
 	// Aggregation function (e.g. count, sum, avg).
 	// +kubebuilder:validation:Optional
 	AggFn *string `json:"aggFn" tf:"agg_fn,omitempty"`
 
-	// (String) Materialized view column name.
 	// Materialized view column name.
 	// +kubebuilder:validation:Optional
 	MvColumn *string `json:"mvColumn" tf:"mv_column,omitempty"`
 
-	// (String) Source column name .
+	// Source column name .
 	// Source column name (required unless agg_fn is `count`).
 	// +kubebuilder:validation:Optional
 	SourceColumn *string `json:"sourceColumn,omitempty" tf:"source_column,omitempty"`
@@ -63,60 +57,51 @@ type AggregatedColumnsParameters struct {
 
 type ColumnsInitParameters struct {
 
-	// (Boolean) Whether an "all values" selection is offered for this column instead of requiring explicit values. Defaults to false.
 	// Whether an "all values" selection is offered for this column instead of requiring explicit values. Defaults to false.
 	AllowAll *bool `json:"allowAll,omitempty" tf:"allow_all,omitempty"`
 
-	// (String) Optional display label for the filter in the UI.
 	// Optional display label for the filter in the UI.
 	Label *string `json:"label,omitempty" tf:"label,omitempty"`
 
-	// (String) Display name for the source.
+	// Display name for the source.
 	// Column of the source table that selected filter values are matched against.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// values table (database_name.table_name) to produce this filter's options. Defaults to reading name from that table as a plain column.
 	// SQL expression evaluated against the filter-values table (`database_name`.`table_name`) to produce this filter's options. Defaults to reading `name` from that table as a plain column.
 	ValueExpression *string `json:"valueExpression,omitempty" tf:"value_expression,omitempty"`
 }
 
 type ColumnsObservation struct {
 
-	// (Boolean) Whether an "all values" selection is offered for this column instead of requiring explicit values. Defaults to false.
 	// Whether an "all values" selection is offered for this column instead of requiring explicit values. Defaults to false.
 	AllowAll *bool `json:"allowAll,omitempty" tf:"allow_all,omitempty"`
 
-	// (String) Optional display label for the filter in the UI.
 	// Optional display label for the filter in the UI.
 	Label *string `json:"label,omitempty" tf:"label,omitempty"`
 
-	// (String) Display name for the source.
+	// Display name for the source.
 	// Column of the source table that selected filter values are matched against.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// values table (database_name.table_name) to produce this filter's options. Defaults to reading name from that table as a plain column.
 	// SQL expression evaluated against the filter-values table (`database_name`.`table_name`) to produce this filter's options. Defaults to reading `name` from that table as a plain column.
 	ValueExpression *string `json:"valueExpression,omitempty" tf:"value_expression,omitempty"`
 }
 
 type ColumnsParameters struct {
 
-	// (Boolean) Whether an "all values" selection is offered for this column instead of requiring explicit values. Defaults to false.
 	// Whether an "all values" selection is offered for this column instead of requiring explicit values. Defaults to false.
 	// +kubebuilder:validation:Optional
 	AllowAll *bool `json:"allowAll,omitempty" tf:"allow_all,omitempty"`
 
-	// (String) Optional display label for the filter in the UI.
 	// Optional display label for the filter in the UI.
 	// +kubebuilder:validation:Optional
 	Label *string `json:"label,omitempty" tf:"label,omitempty"`
 
-	// (String) Display name for the source.
+	// Display name for the source.
 	// Column of the source table that selected filter values are matched against.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name" tf:"name,omitempty"`
 
-	// values table (database_name.table_name) to produce this filter's options. Defaults to reading name from that table as a plain column.
 	// SQL expression evaluated against the filter-values table (`database_name`.`table_name`) to produce this filter's options. Defaults to reading `name` from that table as a plain column.
 	// +kubebuilder:validation:Optional
 	ValueExpression *string `json:"valueExpression,omitempty" tf:"value_expression,omitempty"`
@@ -124,44 +109,44 @@ type ColumnsParameters struct {
 
 type FilterSettingsInitParameters struct {
 
-	// (Attributes List) Columns that must be filtered on every query against this source. (see below for nested schema)
+	// Columns that must be filtered on every query against this source.
 	Columns []ColumnsInitParameters `json:"columns,omitempty" tf:"columns,omitempty"`
 
-	// endpoint connection, but must still be non-empty.
+	// ClickHouse database name. Unused for promql on a Prometheus-endpoint connection, but must still be non-empty.
 	// Database of the dictionary table backing the filter values.
 	DatabaseName *string `json:"databaseName,omitempty" tf:"database_name,omitempty"`
 
-	// endpoint connection, but must still be non-empty (e.g. default).
+	// ClickHouse table name. Required for all kinds except metric (which locates tables via metric_tables). For promql, the TimeSeries table; unused on a Prometheus-endpoint connection, but must still be non-empty (e.g. default).
 	// Dictionary table backing the filter values.
 	TableName *string `json:"tableName,omitempty" tf:"table_name,omitempty"`
 }
 
 type FilterSettingsObservation struct {
 
-	// (Attributes List) Columns that must be filtered on every query against this source. (see below for nested schema)
+	// Columns that must be filtered on every query against this source.
 	Columns []ColumnsObservation `json:"columns,omitempty" tf:"columns,omitempty"`
 
-	// endpoint connection, but must still be non-empty.
+	// ClickHouse database name. Unused for promql on a Prometheus-endpoint connection, but must still be non-empty.
 	// Database of the dictionary table backing the filter values.
 	DatabaseName *string `json:"databaseName,omitempty" tf:"database_name,omitempty"`
 
-	// endpoint connection, but must still be non-empty (e.g. default).
+	// ClickHouse table name. Required for all kinds except metric (which locates tables via metric_tables). For promql, the TimeSeries table; unused on a Prometheus-endpoint connection, but must still be non-empty (e.g. default).
 	// Dictionary table backing the filter values.
 	TableName *string `json:"tableName,omitempty" tf:"table_name,omitempty"`
 }
 
 type FilterSettingsParameters struct {
 
-	// (Attributes List) Columns that must be filtered on every query against this source. (see below for nested schema)
+	// Columns that must be filtered on every query against this source.
 	// +kubebuilder:validation:Optional
 	Columns []ColumnsParameters `json:"columns" tf:"columns,omitempty"`
 
-	// endpoint connection, but must still be non-empty.
+	// ClickHouse database name. Unused for promql on a Prometheus-endpoint connection, but must still be non-empty.
 	// Database of the dictionary table backing the filter values.
 	// +kubebuilder:validation:Optional
 	DatabaseName *string `json:"databaseName" tf:"database_name,omitempty"`
 
-	// endpoint connection, but must still be non-empty (e.g. default).
+	// ClickHouse table name. Required for all kinds except metric (which locates tables via metric_tables). For promql, the TimeSeries table; unused on a Prometheus-endpoint connection, but must still be non-empty (e.g. default).
 	// Dictionary table backing the filter values.
 	// +kubebuilder:validation:Optional
 	TableName *string `json:"tableName" tf:"table_name,omitempty"`
@@ -169,34 +154,28 @@ type FilterSettingsParameters struct {
 
 type FromInitParameters struct {
 
-	// endpoint connection, but must still be non-empty.
 	// ClickHouse database name. Unused for `promql` on a Prometheus-endpoint connection, but must still be non-empty.
 	DatabaseName *string `json:"databaseName,omitempty" tf:"database_name,omitempty"`
 
-	// endpoint connection, but must still be non-empty (e.g. default).
 	// ClickHouse table name. Required for all kinds except `metric` (which locates tables via `metric_tables`). For `promql`, the TimeSeries table; unused on a Prometheus-endpoint connection, but must still be non-empty (e.g. `default`).
 	TableName *string `json:"tableName,omitempty" tf:"table_name,omitempty"`
 }
 
 type FromObservation struct {
 
-	// endpoint connection, but must still be non-empty.
 	// ClickHouse database name. Unused for `promql` on a Prometheus-endpoint connection, but must still be non-empty.
 	DatabaseName *string `json:"databaseName,omitempty" tf:"database_name,omitempty"`
 
-	// endpoint connection, but must still be non-empty (e.g. default).
 	// ClickHouse table name. Required for all kinds except `metric` (which locates tables via `metric_tables`). For `promql`, the TimeSeries table; unused on a Prometheus-endpoint connection, but must still be non-empty (e.g. `default`).
 	TableName *string `json:"tableName,omitempty" tf:"table_name,omitempty"`
 }
 
 type FromParameters struct {
 
-	// endpoint connection, but must still be non-empty.
 	// ClickHouse database name. Unused for `promql` on a Prometheus-endpoint connection, but must still be non-empty.
 	// +kubebuilder:validation:Optional
 	DatabaseName *string `json:"databaseName" tf:"database_name,omitempty"`
 
-	// endpoint connection, but must still be non-empty (e.g. default).
 	// ClickHouse table name. Required for all kinds except `metric` (which locates tables via `metric_tables`). For `promql`, the TimeSeries table; unused on a Prometheus-endpoint connection, but must still be non-empty (e.g. `default`).
 	// +kubebuilder:validation:Optional
 	TableName *string `json:"tableName,omitempty" tf:"table_name,omitempty"`
@@ -204,47 +183,38 @@ type FromParameters struct {
 
 type HighlightedRowAttributeExpressionsInitParameters struct {
 
-	// (String) Optional alias for the attribute.
 	// Optional alias for the attribute.
 	Alias *string `json:"alias,omitempty" tf:"alias,omitempty"`
 
-	// (String) Optional Lucene version of the SQL expression.
 	// Optional Lucene version of the SQL expression.
 	LuceneExpression *string `json:"luceneExpression,omitempty" tf:"lucene_expression,omitempty"`
 
-	// (String) SQL expression for the attribute.
 	// SQL expression for the attribute.
 	SQLExpression *string `json:"sqlExpression,omitempty" tf:"sql_expression,omitempty"`
 }
 
 type HighlightedRowAttributeExpressionsObservation struct {
 
-	// (String) Optional alias for the attribute.
 	// Optional alias for the attribute.
 	Alias *string `json:"alias,omitempty" tf:"alias,omitempty"`
 
-	// (String) Optional Lucene version of the SQL expression.
 	// Optional Lucene version of the SQL expression.
 	LuceneExpression *string `json:"luceneExpression,omitempty" tf:"lucene_expression,omitempty"`
 
-	// (String) SQL expression for the attribute.
 	// SQL expression for the attribute.
 	SQLExpression *string `json:"sqlExpression,omitempty" tf:"sql_expression,omitempty"`
 }
 
 type HighlightedRowAttributeExpressionsParameters struct {
 
-	// (String) Optional alias for the attribute.
 	// Optional alias for the attribute.
 	// +kubebuilder:validation:Optional
 	Alias *string `json:"alias,omitempty" tf:"alias,omitempty"`
 
-	// (String) Optional Lucene version of the SQL expression.
 	// Optional Lucene version of the SQL expression.
 	// +kubebuilder:validation:Optional
 	LuceneExpression *string `json:"luceneExpression,omitempty" tf:"lucene_expression,omitempty"`
 
-	// (String) SQL expression for the attribute.
 	// SQL expression for the attribute.
 	// +kubebuilder:validation:Optional
 	SQLExpression *string `json:"sqlExpression" tf:"sql_expression,omitempty"`
@@ -252,47 +222,38 @@ type HighlightedRowAttributeExpressionsParameters struct {
 
 type HighlightedTraceAttributeExpressionsInitParameters struct {
 
-	// (String) Optional alias for the attribute.
 	// Optional alias for the attribute.
 	Alias *string `json:"alias,omitempty" tf:"alias,omitempty"`
 
-	// (String) Optional Lucene version of the SQL expression.
 	// Optional Lucene version of the SQL expression.
 	LuceneExpression *string `json:"luceneExpression,omitempty" tf:"lucene_expression,omitempty"`
 
-	// (String) SQL expression for the attribute.
 	// SQL expression for the attribute.
 	SQLExpression *string `json:"sqlExpression,omitempty" tf:"sql_expression,omitempty"`
 }
 
 type HighlightedTraceAttributeExpressionsObservation struct {
 
-	// (String) Optional alias for the attribute.
 	// Optional alias for the attribute.
 	Alias *string `json:"alias,omitempty" tf:"alias,omitempty"`
 
-	// (String) Optional Lucene version of the SQL expression.
 	// Optional Lucene version of the SQL expression.
 	LuceneExpression *string `json:"luceneExpression,omitempty" tf:"lucene_expression,omitempty"`
 
-	// (String) SQL expression for the attribute.
 	// SQL expression for the attribute.
 	SQLExpression *string `json:"sqlExpression,omitempty" tf:"sql_expression,omitempty"`
 }
 
 type HighlightedTraceAttributeExpressionsParameters struct {
 
-	// (String) Optional alias for the attribute.
 	// Optional alias for the attribute.
 	// +kubebuilder:validation:Optional
 	Alias *string `json:"alias,omitempty" tf:"alias,omitempty"`
 
-	// (String) Optional Lucene version of the SQL expression.
 	// Optional Lucene version of the SQL expression.
 	// +kubebuilder:validation:Optional
 	LuceneExpression *string `json:"luceneExpression,omitempty" tf:"lucene_expression,omitempty"`
 
-	// (String) SQL expression for the attribute.
 	// SQL expression for the attribute.
 	// +kubebuilder:validation:Optional
 	SQLExpression *string `json:"sqlExpression" tf:"sql_expression,omitempty"`
@@ -300,96 +261,84 @@ type HighlightedTraceAttributeExpressionsParameters struct {
 
 type MaterializedViewsInitParameters struct {
 
-	// aggregated by the materialized view. (see below for nested schema)
+	// Columns pre-aggregated by the materialized view.
 	AggregatedColumns []AggregatedColumnsInitParameters `json:"aggregatedColumns,omitempty" tf:"aggregated_columns,omitempty"`
 
-	// endpoint connection, but must still be non-empty.
+	// ClickHouse database name. Unused for promql on a Prometheus-endpoint connection, but must still be non-empty.
 	// Materialized view database name.
 	DatabaseName *string `json:"databaseName,omitempty" tf:"database_name,omitempty"`
 
-	// aggregated columns usable for filtering and grouping.
 	// Non-aggregated columns usable for filtering and grouping.
 	DimensionColumns *string `json:"dimensionColumns,omitempty" tf:"dimension_columns,omitempty"`
 
-	// (String) Earliest date/time (RFC3339) for which the view contains data.
 	// Earliest date/time (RFC3339) for which the view contains data.
 	MinDate *string `json:"minDate,omitempty" tf:"min_date,omitempty"`
 
-	// (String) Timestamp granularity in short form (e.g. 5m, 15s, 1h, 1d).
 	// Timestamp granularity in short form (e.g. `5m`, `15s`, `1h`, `1d`).
 	MinGranularity *string `json:"minGranularity,omitempty" tf:"min_granularity,omitempty"`
 
-	// endpoint connection, but must still be non-empty (e.g. default).
+	// ClickHouse table name. Required for all kinds except metric (which locates tables via metric_tables). For promql, the TimeSeries table; unused on a Prometheus-endpoint connection, but must still be non-empty (e.g. default).
 	// Materialized view table name.
 	TableName *string `json:"tableName,omitempty" tf:"table_name,omitempty"`
 
-	// (String) Timestamp column name.
 	// Timestamp column name.
 	TimestampColumn *string `json:"timestampColumn,omitempty" tf:"timestamp_column,omitempty"`
 }
 
 type MaterializedViewsObservation struct {
 
-	// aggregated by the materialized view. (see below for nested schema)
+	// Columns pre-aggregated by the materialized view.
 	AggregatedColumns []AggregatedColumnsObservation `json:"aggregatedColumns,omitempty" tf:"aggregated_columns,omitempty"`
 
-	// endpoint connection, but must still be non-empty.
+	// ClickHouse database name. Unused for promql on a Prometheus-endpoint connection, but must still be non-empty.
 	// Materialized view database name.
 	DatabaseName *string `json:"databaseName,omitempty" tf:"database_name,omitempty"`
 
-	// aggregated columns usable for filtering and grouping.
 	// Non-aggregated columns usable for filtering and grouping.
 	DimensionColumns *string `json:"dimensionColumns,omitempty" tf:"dimension_columns,omitempty"`
 
-	// (String) Earliest date/time (RFC3339) for which the view contains data.
 	// Earliest date/time (RFC3339) for which the view contains data.
 	MinDate *string `json:"minDate,omitempty" tf:"min_date,omitempty"`
 
-	// (String) Timestamp granularity in short form (e.g. 5m, 15s, 1h, 1d).
 	// Timestamp granularity in short form (e.g. `5m`, `15s`, `1h`, `1d`).
 	MinGranularity *string `json:"minGranularity,omitempty" tf:"min_granularity,omitempty"`
 
-	// endpoint connection, but must still be non-empty (e.g. default).
+	// ClickHouse table name. Required for all kinds except metric (which locates tables via metric_tables). For promql, the TimeSeries table; unused on a Prometheus-endpoint connection, but must still be non-empty (e.g. default).
 	// Materialized view table name.
 	TableName *string `json:"tableName,omitempty" tf:"table_name,omitempty"`
 
-	// (String) Timestamp column name.
 	// Timestamp column name.
 	TimestampColumn *string `json:"timestampColumn,omitempty" tf:"timestamp_column,omitempty"`
 }
 
 type MaterializedViewsParameters struct {
 
-	// aggregated by the materialized view. (see below for nested schema)
+	// Columns pre-aggregated by the materialized view.
 	// +kubebuilder:validation:Optional
 	AggregatedColumns []AggregatedColumnsParameters `json:"aggregatedColumns" tf:"aggregated_columns,omitempty"`
 
-	// endpoint connection, but must still be non-empty.
+	// ClickHouse database name. Unused for promql on a Prometheus-endpoint connection, but must still be non-empty.
 	// Materialized view database name.
 	// +kubebuilder:validation:Optional
 	DatabaseName *string `json:"databaseName" tf:"database_name,omitempty"`
 
-	// aggregated columns usable for filtering and grouping.
 	// Non-aggregated columns usable for filtering and grouping.
 	// +kubebuilder:validation:Optional
 	DimensionColumns *string `json:"dimensionColumns" tf:"dimension_columns,omitempty"`
 
-	// (String) Earliest date/time (RFC3339) for which the view contains data.
 	// Earliest date/time (RFC3339) for which the view contains data.
 	// +kubebuilder:validation:Optional
 	MinDate *string `json:"minDate,omitempty" tf:"min_date,omitempty"`
 
-	// (String) Timestamp granularity in short form (e.g. 5m, 15s, 1h, 1d).
 	// Timestamp granularity in short form (e.g. `5m`, `15s`, `1h`, `1d`).
 	// +kubebuilder:validation:Optional
 	MinGranularity *string `json:"minGranularity" tf:"min_granularity,omitempty"`
 
-	// endpoint connection, but must still be non-empty (e.g. default).
+	// ClickHouse table name. Required for all kinds except metric (which locates tables via metric_tables). For promql, the TimeSeries table; unused on a Prometheus-endpoint connection, but must still be non-empty (e.g. default).
 	// Materialized view table name.
 	// +kubebuilder:validation:Optional
 	TableName *string `json:"tableName" tf:"table_name,omitempty"`
 
-	// (String) Timestamp column name.
 	// Timestamp column name.
 	// +kubebuilder:validation:Optional
 	TimestampColumn *string `json:"timestampColumn" tf:"timestamp_column,omitempty"`
@@ -397,47 +346,38 @@ type MaterializedViewsParameters struct {
 
 type MetadataMaterializedViewsInitParameters struct {
 
-	// (String) Granularity of the rollup tables in short form (e.g. 15m).
 	// Granularity of the rollup tables in short form (e.g. `15m`).
 	Granularity *string `json:"granularity,omitempty" tf:"granularity,omitempty"`
 
-	// (String) Table name for the key rollup (field discovery).
 	// Table name for the key rollup (field discovery).
 	KeyRollupTable *string `json:"keyRollupTable,omitempty" tf:"key_rollup_table,omitempty"`
 
-	// value rollup (value autocomplete).
 	// Table name for the key-value rollup (value autocomplete).
 	KvRollupTable *string `json:"kvRollupTable,omitempty" tf:"kv_rollup_table,omitempty"`
 }
 
 type MetadataMaterializedViewsObservation struct {
 
-	// (String) Granularity of the rollup tables in short form (e.g. 15m).
 	// Granularity of the rollup tables in short form (e.g. `15m`).
 	Granularity *string `json:"granularity,omitempty" tf:"granularity,omitempty"`
 
-	// (String) Table name for the key rollup (field discovery).
 	// Table name for the key rollup (field discovery).
 	KeyRollupTable *string `json:"keyRollupTable,omitempty" tf:"key_rollup_table,omitempty"`
 
-	// value rollup (value autocomplete).
 	// Table name for the key-value rollup (value autocomplete).
 	KvRollupTable *string `json:"kvRollupTable,omitempty" tf:"kv_rollup_table,omitempty"`
 }
 
 type MetadataMaterializedViewsParameters struct {
 
-	// (String) Granularity of the rollup tables in short form (e.g. 15m).
 	// Granularity of the rollup tables in short form (e.g. `15m`).
 	// +kubebuilder:validation:Optional
 	Granularity *string `json:"granularity" tf:"granularity,omitempty"`
 
-	// (String) Table name for the key rollup (field discovery).
 	// Table name for the key rollup (field discovery).
 	// +kubebuilder:validation:Optional
 	KeyRollupTable *string `json:"keyRollupTable" tf:"key_rollup_table,omitempty"`
 
-	// value rollup (value autocomplete).
 	// Table name for the key-value rollup (value autocomplete).
 	// +kubebuilder:validation:Optional
 	KvRollupTable *string `json:"kvRollupTable" tf:"kv_rollup_table,omitempty"`
@@ -445,73 +385,58 @@ type MetadataMaterializedViewsParameters struct {
 
 type MetricTablesInitParameters struct {
 
-	// (String) Table containing exponential histogram metrics data.
 	// Table containing exponential histogram metrics data.
 	ExponentialHistogram *string `json:"exponentialHistogram,omitempty" tf:"exponential_histogram,omitempty"`
 
-	// (String) Table containing gauge metrics data.
 	// Table containing gauge metrics data.
 	Gauge *string `json:"gauge,omitempty" tf:"gauge,omitempty"`
 
-	// (String) Table containing histogram metrics data.
 	// Table containing histogram metrics data.
 	Histogram *string `json:"histogram,omitempty" tf:"histogram,omitempty"`
 
-	// (String) Table containing sum metrics data.
 	// Table containing sum metrics data.
 	Sum *string `json:"sum,omitempty" tf:"sum,omitempty"`
 
-	// (String) Table containing summary metrics data.
 	// Table containing summary metrics data.
 	Summary *string `json:"summary,omitempty" tf:"summary,omitempty"`
 }
 
 type MetricTablesObservation struct {
 
-	// (String) Table containing exponential histogram metrics data.
 	// Table containing exponential histogram metrics data.
 	ExponentialHistogram *string `json:"exponentialHistogram,omitempty" tf:"exponential_histogram,omitempty"`
 
-	// (String) Table containing gauge metrics data.
 	// Table containing gauge metrics data.
 	Gauge *string `json:"gauge,omitempty" tf:"gauge,omitempty"`
 
-	// (String) Table containing histogram metrics data.
 	// Table containing histogram metrics data.
 	Histogram *string `json:"histogram,omitempty" tf:"histogram,omitempty"`
 
-	// (String) Table containing sum metrics data.
 	// Table containing sum metrics data.
 	Sum *string `json:"sum,omitempty" tf:"sum,omitempty"`
 
-	// (String) Table containing summary metrics data.
 	// Table containing summary metrics data.
 	Summary *string `json:"summary,omitempty" tf:"summary,omitempty"`
 }
 
 type MetricTablesParameters struct {
 
-	// (String) Table containing exponential histogram metrics data.
 	// Table containing exponential histogram metrics data.
 	// +kubebuilder:validation:Optional
 	ExponentialHistogram *string `json:"exponentialHistogram,omitempty" tf:"exponential_histogram,omitempty"`
 
-	// (String) Table containing gauge metrics data.
 	// Table containing gauge metrics data.
 	// +kubebuilder:validation:Optional
 	Gauge *string `json:"gauge,omitempty" tf:"gauge,omitempty"`
 
-	// (String) Table containing histogram metrics data.
 	// Table containing histogram metrics data.
 	// +kubebuilder:validation:Optional
 	Histogram *string `json:"histogram,omitempty" tf:"histogram,omitempty"`
 
-	// (String) Table containing sum metrics data.
 	// Table containing sum metrics data.
 	// +kubebuilder:validation:Optional
 	Sum *string `json:"sum,omitempty" tf:"sum,omitempty"`
 
-	// (String) Table containing summary metrics data.
 	// Table containing summary metrics data.
 	// +kubebuilder:validation:Optional
 	Summary *string `json:"summary,omitempty" tf:"summary,omitempty"`
@@ -519,34 +444,28 @@ type MetricTablesParameters struct {
 
 type QuerySettingsInitParameters struct {
 
-	// (String) ClickHouse setting name.
 	// ClickHouse setting name.
 	Setting *string `json:"setting,omitempty" tf:"setting,omitempty"`
 
-	// (String) Setting value.
 	// Setting value.
 	Value *string `json:"value,omitempty" tf:"value,omitempty"`
 }
 
 type QuerySettingsObservation struct {
 
-	// (String) ClickHouse setting name.
 	// ClickHouse setting name.
 	Setting *string `json:"setting,omitempty" tf:"setting,omitempty"`
 
-	// (String) Setting value.
 	// Setting value.
 	Value *string `json:"value,omitempty" tf:"value,omitempty"`
 }
 
 type QuerySettingsParameters struct {
 
-	// (String) ClickHouse setting name.
 	// ClickHouse setting name.
 	// +kubebuilder:validation:Optional
 	Setting *string `json:"setting" tf:"setting,omitempty"`
 
-	// (String) Setting value.
 	// Setting value.
 	// +kubebuilder:validation:Optional
 	Value *string `json:"value" tf:"value,omitempty"`
@@ -554,11 +473,9 @@ type QuerySettingsParameters struct {
 
 type SourceInitParameters struct {
 
-	// (String) Expression to extract the log message body (log).
 	// Expression to extract the log message body (log).
 	BodyExpression *string `json:"bodyExpression,omitempty" tf:"body_expression,omitempty"`
 
-	// endpoint connection (is_prometheus_endpoint = true).
 	// ID of the ClickHouse connection used by this source. For `promql`, this can also be a Prometheus-endpoint connection (`is_prometheus_endpoint = true`).
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickstack/v1alpha1.Connection
 	ConnectionID *string `json:"connectionId,omitempty" tf:"connection_id,omitempty"`
@@ -571,55 +488,45 @@ type SourceInitParameters struct {
 	// +kubebuilder:validation:Optional
 	ConnectionIDSelector *v2.NamespacedSelector `json:"connectionIdSelector,omitempty" tf:"-"`
 
-	// (String) Default columns selected in search results. Required for log and trace.
 	// Default columns selected in search results. Required for `log` and `trace`.
 	DefaultTableSelectExpression *string `json:"defaultTableSelectExpression,omitempty" tf:"default_table_select_expression,omitempty"`
 
-	// (Boolean) When true, the source is hidden from source selectors in the UI. Defaults to false.
 	// When true, the source is hidden from source selectors in the UI. Defaults to false.
 	Disabled *bool `json:"disabled,omitempty" tf:"disabled,omitempty"`
 
-	// (String) DateTime column used to display and order search results.
 	// DateTime column used to display and order search results.
 	DisplayedTimestampValueExpression *string `json:"displayedTimestampValueExpression,omitempty" tf:"displayed_timestamp_value_expression,omitempty"`
 
-	// (String) Expression to extract span duration. Required for trace.
 	// Expression to extract span duration. Required for `trace`.
 	DurationExpression *string `json:"durationExpression,omitempty" tf:"duration_expression,omitempty"`
 
-	// (Number) Number of decimal digits in the duration value (3=ms, 6=us, 9=ns). Defaults to 3. Applies to trace.
 	// Number of decimal digits in the duration value (3=ms, 6=us, 9=ns). Defaults to 3. Applies to `trace`.
 	DurationPrecision *float64 `json:"durationPrecision,omitempty" tf:"duration_precision,omitempty"`
 
-	// level attributes.
 	// Expression to extract event-level attributes.
 	EventAttributesExpression *string `json:"eventAttributesExpression,omitempty" tf:"event_attributes_expression,omitempty"`
 
-	// (Attributes) Required source filters: values for the listed columns must be supplied on every query against this source, with candidate values sourced from a dictionary table. (see below for nested schema)
+	// Required source filters: values for the listed columns must be supplied on every query against this source, with candidate values sourced from a dictionary table.
 	FilterSettings *FilterSettingsInitParameters `json:"filterSettings,omitempty" tf:"filter_settings,omitempty"`
 
-	// (Attributes) Database and table location of the source data. (see below for nested schema)
+	// Database and table location of the source data.
 	From *FromInitParameters `json:"from,omitempty" tf:"from,omitempty"`
 
-	// (Attributes List) Attributes displayed in the row side panel for the selected row. (see below for nested schema)
+	// Attributes displayed in the row side panel for the selected row.
 	HighlightedRowAttributeExpressions []HighlightedRowAttributeExpressionsInitParameters `json:"highlightedRowAttributeExpressions,omitempty" tf:"highlighted_row_attribute_expressions,omitempty"`
 
-	// (Attributes List) Attributes displayed in the trace view for the selected trace. (see below for nested schema)
+	// Attributes displayed in the trace view for the selected trace.
 	HighlightedTraceAttributeExpressions []HighlightedTraceAttributeExpressionsInitParameters `json:"highlightedTraceAttributeExpressions,omitempty" tf:"highlighted_trace_attribute_expressions,omitempty"`
 
-	// text search when no property is specified in a Lucene search.
 	// Column used for full-text search when no property is specified in a Lucene search.
 	ImplicitColumnExpression *string `json:"implicitColumnExpression,omitempty" tf:"implicit_column_expression,omitempty"`
 
-	// (String) Source kind: one of log, trace, metric, session, promql.
 	// Source kind: one of `log`, `trace`, `metric`, `session`, `promql`.
 	Kind *string `json:"kind,omitempty" tf:"kind,omitempty"`
 
-	// matching column sets: columns supported across all target tables.
 	// For distributed tables with non-matching column sets: columns supported across all target tables.
 	KnownColumnsListExpression *string `json:"knownColumnsListExpression,omitempty" tf:"known_columns_list_expression,omitempty"`
 
-	// (String) Correlated log source ID.
 	// Correlated log source ID.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickstack/v1alpha1.Source
 	LogSourceID *string `json:"logSourceId,omitempty" tf:"log_source_id,omitempty"`
@@ -632,13 +539,12 @@ type SourceInitParameters struct {
 	// +kubebuilder:validation:Optional
 	LogSourceIDSelector *v2.NamespacedSelector `json:"logSourceIdSelector,omitempty" tf:"-"`
 
-	// (Attributes List) Materialized views for query optimization (log, trace). (see below for nested schema)
+	// Materialized views for query optimization (log, trace).
 	MaterializedViews []MaterializedViewsInitParameters `json:"materializedViews,omitempty" tf:"materialized_views,omitempty"`
 
-	// (Attributes) Materialized views for fast field discovery and value autocomplete (log, trace). (see below for nested schema)
+	// Materialized views for fast field discovery and value autocomplete (log, trace).
 	MetadataMaterializedViews *MetadataMaterializedViewsInitParameters `json:"metadataMaterializedViews,omitempty" tf:"metadata_materialized_views,omitempty"`
 
-	// (String) Correlated metric source ID.
 	// Correlated metric source ID.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickstack/v1alpha1.Source
 	MetricSourceID *string `json:"metricSourceId,omitempty" tf:"metric_source_id,omitempty"`
@@ -651,45 +557,36 @@ type SourceInitParameters struct {
 	// +kubebuilder:validation:Optional
 	MetricSourceIDSelector *v2.NamespacedSelector `json:"metricSourceIdSelector,omitempty" tf:"-"`
 
-	// (Attributes) Mapping of metric data types to table names (metric). At least one must be set. (see below for nested schema)
+	// Mapping of metric data types to table names (metric). At least one must be set.
 	MetricTables *MetricTablesInitParameters `json:"metricTables,omitempty" tf:"metric_tables,omitempty"`
 
-	// (String) Floor for "auto" chart granularity, so short time ranges don't pick buckets smaller than the scrape interval. Long form such as 1 minute or 30 second, not 1m (unlike materialized_views.min_granularity). Granularities set explicitly on a tile are never overridden. PromQL sources also use it as the scrape interval for $__rate_interval. Applies to metric and promql only.
 	// Floor for "auto" chart granularity, so short time ranges don't pick buckets smaller than the scrape interval. Long form such as `1 minute` or `30 second`, not `1m` (unlike `materialized_views.min_granularity`). Granularities set explicitly on a tile are never overridden. PromQL sources also use it as the scrape interval for `$__rate_interval`. Applies to `metric` and `promql` only.
 	MinAutoGranularity *string `json:"minAutoGranularity,omitempty" tf:"min_auto_granularity,omitempty"`
 
-	// (String) Display name for the source.
 	// Display name for the source.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) Expression used to order rows.
 	// Expression used to order rows.
 	OrderByExpression *string `json:"orderByExpression,omitempty" tf:"order_by_expression,omitempty"`
 
-	// (String) Expression to extract the parent span ID. Required for trace.
 	// Expression to extract the parent span ID. Required for `trace`.
 	ParentSpanIDExpression *string `json:"parentSpanIdExpression,omitempty" tf:"parent_span_id_expression,omitempty"`
 
-	// (Attributes List) Optional ClickHouse query settings applied when querying this source. (see below for nested schema)
+	// Optional ClickHouse query settings applied when querying this source.
 	QuerySettings []QuerySettingsInitParameters `json:"querySettings,omitempty" tf:"query_settings,omitempty"`
 
-	// level attributes. Required for metric.
 	// Expression to extract resource-level attributes. Required for `metric`.
 	ResourceAttributesExpression *string `json:"resourceAttributesExpression,omitempty" tf:"resource_attributes_expression,omitempty"`
 
-	// (String) Expression to extract the trace sample rate.
 	// Expression to extract the trace sample rate.
 	SampleRateExpression *string `json:"sampleRateExpression,omitempty" tf:"sample_rate_expression,omitempty"`
 
-	// (String) Optional grouping label used to organize sources in the source selector.
 	// Optional grouping label used to organize sources in the source selector.
 	Section *string `json:"section,omitempty" tf:"section,omitempty"`
 
-	// (String) Expression to extract the service name.
 	// Expression to extract the service name.
 	ServiceNameExpression *string `json:"serviceNameExpression,omitempty" tf:"service_name_expression,omitempty"`
 
-	// (String) Correlated session source ID (trace).
 	// Correlated session source ID (trace).
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickstack/v1alpha1.Source
 	SessionSourceID *string `json:"sessionSourceId,omitempty" tf:"session_source_id,omitempty"`
@@ -702,35 +599,27 @@ type SourceInitParameters struct {
 	// +kubebuilder:validation:Optional
 	SessionSourceIDSelector *v2.NamespacedSelector `json:"sessionSourceIdSelector,omitempty" tf:"-"`
 
-	// (String) Expression to extract the severity/log level text (log).
 	// Expression to extract the severity/log level text (log).
 	SeverityTextExpression *string `json:"severityTextExpression,omitempty" tf:"severity_text_expression,omitempty"`
 
-	// (String) Expression to extract span events.
 	// Expression to extract span events.
 	SpanEventsValueExpression *string `json:"spanEventsValueExpression,omitempty" tf:"span_events_value_expression,omitempty"`
 
-	// (String) Expression to extract the span ID.
 	// Expression to extract the span ID.
 	SpanIDExpression *string `json:"spanIdExpression,omitempty" tf:"span_id_expression,omitempty"`
 
-	// (String) Expression to extract the span kind. Required for trace.
 	// Expression to extract the span kind. Required for `trace`.
 	SpanKindExpression *string `json:"spanKindExpression,omitempty" tf:"span_kind_expression,omitempty"`
 
-	// (String) Expression to extract the span name. Required for trace.
 	// Expression to extract the span name. Required for `trace`.
 	SpanNameExpression *string `json:"spanNameExpression,omitempty" tf:"span_name_expression,omitempty"`
 
-	// (String) Expression to extract the span status code.
 	// Expression to extract the span status code.
 	StatusCodeExpression *string `json:"statusCodeExpression,omitempty" tf:"status_code_expression,omitempty"`
 
-	// (String) Expression to extract the span status message.
 	// Expression to extract the span status message.
 	StatusMessageExpression *string `json:"statusMessageExpression,omitempty" tf:"status_message_expression,omitempty"`
 
-	// hdx-team header. Defaults to the API key's team. Only honored by multi-team (EE) deployments. Changing this forces the source to be replaced.
 	// Team ID to manage this source under, sent as the `x-hdx-team` header. Defaults to the API key's team. Only honored by multi-team (EE) deployments. Changing this forces the source to be replaced.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickstack/v1alpha1.Team
 	Team *string `json:"team,omitempty" tf:"team,omitempty"`
@@ -743,15 +632,12 @@ type SourceInitParameters struct {
 	// +kubebuilder:validation:Optional
 	TeamSelector *v2.NamespacedSelector `json:"teamSelector,omitempty" tf:"-"`
 
-	// (String) DateTime column or expression that is part of the table's primary key. Required by the API but unused for promql, where any value works (e.g. timestamp).
 	// DateTime column or expression that is part of the table's primary key. Required by the API but unused for `promql`, where any value works (e.g. `timestamp`).
 	TimestampValueExpression *string `json:"timestampValueExpression,omitempty" tf:"timestamp_value_expression,omitempty"`
 
-	// (String) Expression to extract the trace ID.
 	// Expression to extract the trace ID.
 	TraceIDExpression *string `json:"traceIdExpression,omitempty" tf:"trace_id_expression,omitempty"`
 
-	// (String) Correlated trace source ID. Required for session.
 	// Correlated trace source ID. Required for `session`.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickstack/v1alpha1.Source
 	TraceSourceID *string `json:"traceSourceId,omitempty" tf:"trace_source_id,omitempty"`
@@ -764,185 +650,148 @@ type SourceInitParameters struct {
 	// +kubebuilder:validation:Optional
 	TraceSourceIDSelector *v2.NamespacedSelector `json:"traceSourceIdSelector,omitempty" tf:"-"`
 
-	// (String) Whether to use ClickHouse text indices for the implicit column: auto, enabled, or disabled.
 	// Whether to use ClickHouse text indices for the implicit column: `auto`, `enabled`, or `disabled`.
 	UseTextIndexForImplicitColumn *string `json:"useTextIndexForImplicitColumn,omitempty" tf:"use_text_index_for_implicit_column,omitempty"`
 }
 
 type SourceObservation struct {
 
-	// (String) Expression to extract the log message body (log).
 	// Expression to extract the log message body (log).
 	BodyExpression *string `json:"bodyExpression,omitempty" tf:"body_expression,omitempty"`
 
-	// endpoint connection (is_prometheus_endpoint = true).
 	// ID of the ClickHouse connection used by this source. For `promql`, this can also be a Prometheus-endpoint connection (`is_prometheus_endpoint = true`).
 	ConnectionID *string `json:"connectionId,omitempty" tf:"connection_id,omitempty"`
 
-	// (String) Default columns selected in search results. Required for log and trace.
 	// Default columns selected in search results. Required for `log` and `trace`.
 	DefaultTableSelectExpression *string `json:"defaultTableSelectExpression,omitempty" tf:"default_table_select_expression,omitempty"`
 
-	// (Boolean) When true, the source is hidden from source selectors in the UI. Defaults to false.
 	// When true, the source is hidden from source selectors in the UI. Defaults to false.
 	Disabled *bool `json:"disabled,omitempty" tf:"disabled,omitempty"`
 
-	// (String) DateTime column used to display and order search results.
 	// DateTime column used to display and order search results.
 	DisplayedTimestampValueExpression *string `json:"displayedTimestampValueExpression,omitempty" tf:"displayed_timestamp_value_expression,omitempty"`
 
-	// (String) Expression to extract span duration. Required for trace.
 	// Expression to extract span duration. Required for `trace`.
 	DurationExpression *string `json:"durationExpression,omitempty" tf:"duration_expression,omitempty"`
 
-	// (Number) Number of decimal digits in the duration value (3=ms, 6=us, 9=ns). Defaults to 3. Applies to trace.
 	// Number of decimal digits in the duration value (3=ms, 6=us, 9=ns). Defaults to 3. Applies to `trace`.
 	DurationPrecision *float64 `json:"durationPrecision,omitempty" tf:"duration_precision,omitempty"`
 
-	// level attributes.
 	// Expression to extract event-level attributes.
 	EventAttributesExpression *string `json:"eventAttributesExpression,omitempty" tf:"event_attributes_expression,omitempty"`
 
-	// (Attributes) Required source filters: values for the listed columns must be supplied on every query against this source, with candidate values sourced from a dictionary table. (see below for nested schema)
+	// Required source filters: values for the listed columns must be supplied on every query against this source, with candidate values sourced from a dictionary table.
 	FilterSettings *FilterSettingsObservation `json:"filterSettings,omitempty" tf:"filter_settings,omitempty"`
 
-	// (Attributes) Database and table location of the source data. (see below for nested schema)
+	// Database and table location of the source data.
 	From *FromObservation `json:"from,omitempty" tf:"from,omitempty"`
 
-	// (Attributes List) Attributes displayed in the row side panel for the selected row. (see below for nested schema)
+	// Attributes displayed in the row side panel for the selected row.
 	HighlightedRowAttributeExpressions []HighlightedRowAttributeExpressionsObservation `json:"highlightedRowAttributeExpressions,omitempty" tf:"highlighted_row_attribute_expressions,omitempty"`
 
-	// (Attributes List) Attributes displayed in the trace view for the selected trace. (see below for nested schema)
+	// Attributes displayed in the trace view for the selected trace.
 	HighlightedTraceAttributeExpressions []HighlightedTraceAttributeExpressionsObservation `json:"highlightedTraceAttributeExpressions,omitempty" tf:"highlighted_trace_attribute_expressions,omitempty"`
 
-	// (String) Identifier of the source.
+	// Identifier of the source.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// text search when no property is specified in a Lucene search.
 	// Column used for full-text search when no property is specified in a Lucene search.
 	ImplicitColumnExpression *string `json:"implicitColumnExpression,omitempty" tf:"implicit_column_expression,omitempty"`
 
-	// (String) Source kind: one of log, trace, metric, session, promql.
 	// Source kind: one of `log`, `trace`, `metric`, `session`, `promql`.
 	Kind *string `json:"kind,omitempty" tf:"kind,omitempty"`
 
-	// matching column sets: columns supported across all target tables.
 	// For distributed tables with non-matching column sets: columns supported across all target tables.
 	KnownColumnsListExpression *string `json:"knownColumnsListExpression,omitempty" tf:"known_columns_list_expression,omitempty"`
 
-	// (String) Correlated log source ID.
 	// Correlated log source ID.
 	LogSourceID *string `json:"logSourceId,omitempty" tf:"log_source_id,omitempty"`
 
-	// (Attributes List) Materialized views for query optimization (log, trace). (see below for nested schema)
+	// Materialized views for query optimization (log, trace).
 	MaterializedViews []MaterializedViewsObservation `json:"materializedViews,omitempty" tf:"materialized_views,omitempty"`
 
-	// (Attributes) Materialized views for fast field discovery and value autocomplete (log, trace). (see below for nested schema)
+	// Materialized views for fast field discovery and value autocomplete (log, trace).
 	MetadataMaterializedViews *MetadataMaterializedViewsObservation `json:"metadataMaterializedViews,omitempty" tf:"metadata_materialized_views,omitempty"`
 
-	// (String) Correlated metric source ID.
 	// Correlated metric source ID.
 	MetricSourceID *string `json:"metricSourceId,omitempty" tf:"metric_source_id,omitempty"`
 
-	// (Attributes) Mapping of metric data types to table names (metric). At least one must be set. (see below for nested schema)
+	// Mapping of metric data types to table names (metric). At least one must be set.
 	MetricTables *MetricTablesObservation `json:"metricTables,omitempty" tf:"metric_tables,omitempty"`
 
-	// (String) Floor for "auto" chart granularity, so short time ranges don't pick buckets smaller than the scrape interval. Long form such as 1 minute or 30 second, not 1m (unlike materialized_views.min_granularity). Granularities set explicitly on a tile are never overridden. PromQL sources also use it as the scrape interval for $__rate_interval. Applies to metric and promql only.
 	// Floor for "auto" chart granularity, so short time ranges don't pick buckets smaller than the scrape interval. Long form such as `1 minute` or `30 second`, not `1m` (unlike `materialized_views.min_granularity`). Granularities set explicitly on a tile are never overridden. PromQL sources also use it as the scrape interval for `$__rate_interval`. Applies to `metric` and `promql` only.
 	MinAutoGranularity *string `json:"minAutoGranularity,omitempty" tf:"min_auto_granularity,omitempty"`
 
-	// (String) Display name for the source.
 	// Display name for the source.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) Expression used to order rows.
 	// Expression used to order rows.
 	OrderByExpression *string `json:"orderByExpression,omitempty" tf:"order_by_expression,omitempty"`
 
-	// (String) Expression to extract the parent span ID. Required for trace.
 	// Expression to extract the parent span ID. Required for `trace`.
 	ParentSpanIDExpression *string `json:"parentSpanIdExpression,omitempty" tf:"parent_span_id_expression,omitempty"`
 
-	// (Attributes List) Optional ClickHouse query settings applied when querying this source. (see below for nested schema)
+	// Optional ClickHouse query settings applied when querying this source.
 	QuerySettings []QuerySettingsObservation `json:"querySettings,omitempty" tf:"query_settings,omitempty"`
 
-	// level attributes. Required for metric.
 	// Expression to extract resource-level attributes. Required for `metric`.
 	ResourceAttributesExpression *string `json:"resourceAttributesExpression,omitempty" tf:"resource_attributes_expression,omitempty"`
 
-	// (String) Expression to extract the trace sample rate.
 	// Expression to extract the trace sample rate.
 	SampleRateExpression *string `json:"sampleRateExpression,omitempty" tf:"sample_rate_expression,omitempty"`
 
-	// (String) Optional grouping label used to organize sources in the source selector.
 	// Optional grouping label used to organize sources in the source selector.
 	Section *string `json:"section,omitempty" tf:"section,omitempty"`
 
-	// (String) Expression to extract the service name.
 	// Expression to extract the service name.
 	ServiceNameExpression *string `json:"serviceNameExpression,omitempty" tf:"service_name_expression,omitempty"`
 
-	// (String) Correlated session source ID (trace).
 	// Correlated session source ID (trace).
 	SessionSourceID *string `json:"sessionSourceId,omitempty" tf:"session_source_id,omitempty"`
 
-	// (String) Expression to extract the severity/log level text (log).
 	// Expression to extract the severity/log level text (log).
 	SeverityTextExpression *string `json:"severityTextExpression,omitempty" tf:"severity_text_expression,omitempty"`
 
-	// (String) Expression to extract span events.
 	// Expression to extract span events.
 	SpanEventsValueExpression *string `json:"spanEventsValueExpression,omitempty" tf:"span_events_value_expression,omitempty"`
 
-	// (String) Expression to extract the span ID.
 	// Expression to extract the span ID.
 	SpanIDExpression *string `json:"spanIdExpression,omitempty" tf:"span_id_expression,omitempty"`
 
-	// (String) Expression to extract the span kind. Required for trace.
 	// Expression to extract the span kind. Required for `trace`.
 	SpanKindExpression *string `json:"spanKindExpression,omitempty" tf:"span_kind_expression,omitempty"`
 
-	// (String) Expression to extract the span name. Required for trace.
 	// Expression to extract the span name. Required for `trace`.
 	SpanNameExpression *string `json:"spanNameExpression,omitempty" tf:"span_name_expression,omitempty"`
 
-	// (String) Expression to extract the span status code.
 	// Expression to extract the span status code.
 	StatusCodeExpression *string `json:"statusCodeExpression,omitempty" tf:"status_code_expression,omitempty"`
 
-	// (String) Expression to extract the span status message.
 	// Expression to extract the span status message.
 	StatusMessageExpression *string `json:"statusMessageExpression,omitempty" tf:"status_message_expression,omitempty"`
 
-	// hdx-team header. Defaults to the API key's team. Only honored by multi-team (EE) deployments. Changing this forces the source to be replaced.
 	// Team ID to manage this source under, sent as the `x-hdx-team` header. Defaults to the API key's team. Only honored by multi-team (EE) deployments. Changing this forces the source to be replaced.
 	Team *string `json:"team,omitempty" tf:"team,omitempty"`
 
-	// (String) DateTime column or expression that is part of the table's primary key. Required by the API but unused for promql, where any value works (e.g. timestamp).
 	// DateTime column or expression that is part of the table's primary key. Required by the API but unused for `promql`, where any value works (e.g. `timestamp`).
 	TimestampValueExpression *string `json:"timestampValueExpression,omitempty" tf:"timestamp_value_expression,omitempty"`
 
-	// (String) Expression to extract the trace ID.
 	// Expression to extract the trace ID.
 	TraceIDExpression *string `json:"traceIdExpression,omitempty" tf:"trace_id_expression,omitempty"`
 
-	// (String) Correlated trace source ID. Required for session.
 	// Correlated trace source ID. Required for `session`.
 	TraceSourceID *string `json:"traceSourceId,omitempty" tf:"trace_source_id,omitempty"`
 
-	// (String) Whether to use ClickHouse text indices for the implicit column: auto, enabled, or disabled.
 	// Whether to use ClickHouse text indices for the implicit column: `auto`, `enabled`, or `disabled`.
 	UseTextIndexForImplicitColumn *string `json:"useTextIndexForImplicitColumn,omitempty" tf:"use_text_index_for_implicit_column,omitempty"`
 }
 
 type SourceParameters struct {
 
-	// (String) Expression to extract the log message body (log).
 	// Expression to extract the log message body (log).
 	// +kubebuilder:validation:Optional
 	BodyExpression *string `json:"bodyExpression,omitempty" tf:"body_expression,omitempty"`
 
-	// endpoint connection (is_prometheus_endpoint = true).
 	// ID of the ClickHouse connection used by this source. For `promql`, this can also be a Prometheus-endpoint connection (`is_prometheus_endpoint = true`).
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickstack/v1alpha1.Connection
 	// +kubebuilder:validation:Optional
@@ -956,68 +805,58 @@ type SourceParameters struct {
 	// +kubebuilder:validation:Optional
 	ConnectionIDSelector *v2.NamespacedSelector `json:"connectionIdSelector,omitempty" tf:"-"`
 
-	// (String) Default columns selected in search results. Required for log and trace.
 	// Default columns selected in search results. Required for `log` and `trace`.
 	// +kubebuilder:validation:Optional
 	DefaultTableSelectExpression *string `json:"defaultTableSelectExpression,omitempty" tf:"default_table_select_expression,omitempty"`
 
-	// (Boolean) When true, the source is hidden from source selectors in the UI. Defaults to false.
 	// When true, the source is hidden from source selectors in the UI. Defaults to false.
 	// +kubebuilder:validation:Optional
 	Disabled *bool `json:"disabled,omitempty" tf:"disabled,omitempty"`
 
-	// (String) DateTime column used to display and order search results.
 	// DateTime column used to display and order search results.
 	// +kubebuilder:validation:Optional
 	DisplayedTimestampValueExpression *string `json:"displayedTimestampValueExpression,omitempty" tf:"displayed_timestamp_value_expression,omitempty"`
 
-	// (String) Expression to extract span duration. Required for trace.
 	// Expression to extract span duration. Required for `trace`.
 	// +kubebuilder:validation:Optional
 	DurationExpression *string `json:"durationExpression,omitempty" tf:"duration_expression,omitempty"`
 
-	// (Number) Number of decimal digits in the duration value (3=ms, 6=us, 9=ns). Defaults to 3. Applies to trace.
 	// Number of decimal digits in the duration value (3=ms, 6=us, 9=ns). Defaults to 3. Applies to `trace`.
 	// +kubebuilder:validation:Optional
 	DurationPrecision *float64 `json:"durationPrecision,omitempty" tf:"duration_precision,omitempty"`
 
-	// level attributes.
 	// Expression to extract event-level attributes.
 	// +kubebuilder:validation:Optional
 	EventAttributesExpression *string `json:"eventAttributesExpression,omitempty" tf:"event_attributes_expression,omitempty"`
 
-	// (Attributes) Required source filters: values for the listed columns must be supplied on every query against this source, with candidate values sourced from a dictionary table. (see below for nested schema)
+	// Required source filters: values for the listed columns must be supplied on every query against this source, with candidate values sourced from a dictionary table.
 	// +kubebuilder:validation:Optional
 	FilterSettings *FilterSettingsParameters `json:"filterSettings,omitempty" tf:"filter_settings,omitempty"`
 
-	// (Attributes) Database and table location of the source data. (see below for nested schema)
+	// Database and table location of the source data.
 	// +kubebuilder:validation:Optional
 	From *FromParameters `json:"from,omitempty" tf:"from,omitempty"`
 
-	// (Attributes List) Attributes displayed in the row side panel for the selected row. (see below for nested schema)
+	// Attributes displayed in the row side panel for the selected row.
 	// +kubebuilder:validation:Optional
 	HighlightedRowAttributeExpressions []HighlightedRowAttributeExpressionsParameters `json:"highlightedRowAttributeExpressions,omitempty" tf:"highlighted_row_attribute_expressions,omitempty"`
 
-	// (Attributes List) Attributes displayed in the trace view for the selected trace. (see below for nested schema)
+	// Attributes displayed in the trace view for the selected trace.
 	// +kubebuilder:validation:Optional
 	HighlightedTraceAttributeExpressions []HighlightedTraceAttributeExpressionsParameters `json:"highlightedTraceAttributeExpressions,omitempty" tf:"highlighted_trace_attribute_expressions,omitempty"`
 
-	// text search when no property is specified in a Lucene search.
 	// Column used for full-text search when no property is specified in a Lucene search.
 	// +kubebuilder:validation:Optional
 	ImplicitColumnExpression *string `json:"implicitColumnExpression,omitempty" tf:"implicit_column_expression,omitempty"`
 
-	// (String) Source kind: one of log, trace, metric, session, promql.
 	// Source kind: one of `log`, `trace`, `metric`, `session`, `promql`.
 	// +kubebuilder:validation:Optional
 	Kind *string `json:"kind,omitempty" tf:"kind,omitempty"`
 
-	// matching column sets: columns supported across all target tables.
 	// For distributed tables with non-matching column sets: columns supported across all target tables.
 	// +kubebuilder:validation:Optional
 	KnownColumnsListExpression *string `json:"knownColumnsListExpression,omitempty" tf:"known_columns_list_expression,omitempty"`
 
-	// (String) Correlated log source ID.
 	// Correlated log source ID.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickstack/v1alpha1.Source
 	// +kubebuilder:validation:Optional
@@ -1031,15 +870,14 @@ type SourceParameters struct {
 	// +kubebuilder:validation:Optional
 	LogSourceIDSelector *v2.NamespacedSelector `json:"logSourceIdSelector,omitempty" tf:"-"`
 
-	// (Attributes List) Materialized views for query optimization (log, trace). (see below for nested schema)
+	// Materialized views for query optimization (log, trace).
 	// +kubebuilder:validation:Optional
 	MaterializedViews []MaterializedViewsParameters `json:"materializedViews,omitempty" tf:"materialized_views,omitempty"`
 
-	// (Attributes) Materialized views for fast field discovery and value autocomplete (log, trace). (see below for nested schema)
+	// Materialized views for fast field discovery and value autocomplete (log, trace).
 	// +kubebuilder:validation:Optional
 	MetadataMaterializedViews *MetadataMaterializedViewsParameters `json:"metadataMaterializedViews,omitempty" tf:"metadata_materialized_views,omitempty"`
 
-	// (String) Correlated metric source ID.
 	// Correlated metric source ID.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickstack/v1alpha1.Source
 	// +kubebuilder:validation:Optional
@@ -1053,55 +891,46 @@ type SourceParameters struct {
 	// +kubebuilder:validation:Optional
 	MetricSourceIDSelector *v2.NamespacedSelector `json:"metricSourceIdSelector,omitempty" tf:"-"`
 
-	// (Attributes) Mapping of metric data types to table names (metric). At least one must be set. (see below for nested schema)
+	// Mapping of metric data types to table names (metric). At least one must be set.
 	// +kubebuilder:validation:Optional
 	MetricTables *MetricTablesParameters `json:"metricTables,omitempty" tf:"metric_tables,omitempty"`
 
-	// (String) Floor for "auto" chart granularity, so short time ranges don't pick buckets smaller than the scrape interval. Long form such as 1 minute or 30 second, not 1m (unlike materialized_views.min_granularity). Granularities set explicitly on a tile are never overridden. PromQL sources also use it as the scrape interval for $__rate_interval. Applies to metric and promql only.
 	// Floor for "auto" chart granularity, so short time ranges don't pick buckets smaller than the scrape interval. Long form such as `1 minute` or `30 second`, not `1m` (unlike `materialized_views.min_granularity`). Granularities set explicitly on a tile are never overridden. PromQL sources also use it as the scrape interval for `$__rate_interval`. Applies to `metric` and `promql` only.
 	// +kubebuilder:validation:Optional
 	MinAutoGranularity *string `json:"minAutoGranularity,omitempty" tf:"min_auto_granularity,omitempty"`
 
-	// (String) Display name for the source.
 	// Display name for the source.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) Expression used to order rows.
 	// Expression used to order rows.
 	// +kubebuilder:validation:Optional
 	OrderByExpression *string `json:"orderByExpression,omitempty" tf:"order_by_expression,omitempty"`
 
-	// (String) Expression to extract the parent span ID. Required for trace.
 	// Expression to extract the parent span ID. Required for `trace`.
 	// +kubebuilder:validation:Optional
 	ParentSpanIDExpression *string `json:"parentSpanIdExpression,omitempty" tf:"parent_span_id_expression,omitempty"`
 
-	// (Attributes List) Optional ClickHouse query settings applied when querying this source. (see below for nested schema)
+	// Optional ClickHouse query settings applied when querying this source.
 	// +kubebuilder:validation:Optional
 	QuerySettings []QuerySettingsParameters `json:"querySettings,omitempty" tf:"query_settings,omitempty"`
 
-	// level attributes. Required for metric.
 	// Expression to extract resource-level attributes. Required for `metric`.
 	// +kubebuilder:validation:Optional
 	ResourceAttributesExpression *string `json:"resourceAttributesExpression,omitempty" tf:"resource_attributes_expression,omitempty"`
 
-	// (String) Expression to extract the trace sample rate.
 	// Expression to extract the trace sample rate.
 	// +kubebuilder:validation:Optional
 	SampleRateExpression *string `json:"sampleRateExpression,omitempty" tf:"sample_rate_expression,omitempty"`
 
-	// (String) Optional grouping label used to organize sources in the source selector.
 	// Optional grouping label used to organize sources in the source selector.
 	// +kubebuilder:validation:Optional
 	Section *string `json:"section,omitempty" tf:"section,omitempty"`
 
-	// (String) Expression to extract the service name.
 	// Expression to extract the service name.
 	// +kubebuilder:validation:Optional
 	ServiceNameExpression *string `json:"serviceNameExpression,omitempty" tf:"service_name_expression,omitempty"`
 
-	// (String) Correlated session source ID (trace).
 	// Correlated session source ID (trace).
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickstack/v1alpha1.Source
 	// +kubebuilder:validation:Optional
@@ -1115,42 +944,34 @@ type SourceParameters struct {
 	// +kubebuilder:validation:Optional
 	SessionSourceIDSelector *v2.NamespacedSelector `json:"sessionSourceIdSelector,omitempty" tf:"-"`
 
-	// (String) Expression to extract the severity/log level text (log).
 	// Expression to extract the severity/log level text (log).
 	// +kubebuilder:validation:Optional
 	SeverityTextExpression *string `json:"severityTextExpression,omitempty" tf:"severity_text_expression,omitempty"`
 
-	// (String) Expression to extract span events.
 	// Expression to extract span events.
 	// +kubebuilder:validation:Optional
 	SpanEventsValueExpression *string `json:"spanEventsValueExpression,omitempty" tf:"span_events_value_expression,omitempty"`
 
-	// (String) Expression to extract the span ID.
 	// Expression to extract the span ID.
 	// +kubebuilder:validation:Optional
 	SpanIDExpression *string `json:"spanIdExpression,omitempty" tf:"span_id_expression,omitempty"`
 
-	// (String) Expression to extract the span kind. Required for trace.
 	// Expression to extract the span kind. Required for `trace`.
 	// +kubebuilder:validation:Optional
 	SpanKindExpression *string `json:"spanKindExpression,omitempty" tf:"span_kind_expression,omitempty"`
 
-	// (String) Expression to extract the span name. Required for trace.
 	// Expression to extract the span name. Required for `trace`.
 	// +kubebuilder:validation:Optional
 	SpanNameExpression *string `json:"spanNameExpression,omitempty" tf:"span_name_expression,omitempty"`
 
-	// (String) Expression to extract the span status code.
 	// Expression to extract the span status code.
 	// +kubebuilder:validation:Optional
 	StatusCodeExpression *string `json:"statusCodeExpression,omitempty" tf:"status_code_expression,omitempty"`
 
-	// (String) Expression to extract the span status message.
 	// Expression to extract the span status message.
 	// +kubebuilder:validation:Optional
 	StatusMessageExpression *string `json:"statusMessageExpression,omitempty" tf:"status_message_expression,omitempty"`
 
-	// hdx-team header. Defaults to the API key's team. Only honored by multi-team (EE) deployments. Changing this forces the source to be replaced.
 	// Team ID to manage this source under, sent as the `x-hdx-team` header. Defaults to the API key's team. Only honored by multi-team (EE) deployments. Changing this forces the source to be replaced.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickstack/v1alpha1.Team
 	// +kubebuilder:validation:Optional
@@ -1164,17 +985,14 @@ type SourceParameters struct {
 	// +kubebuilder:validation:Optional
 	TeamSelector *v2.NamespacedSelector `json:"teamSelector,omitempty" tf:"-"`
 
-	// (String) DateTime column or expression that is part of the table's primary key. Required by the API but unused for promql, where any value works (e.g. timestamp).
 	// DateTime column or expression that is part of the table's primary key. Required by the API but unused for `promql`, where any value works (e.g. `timestamp`).
 	// +kubebuilder:validation:Optional
 	TimestampValueExpression *string `json:"timestampValueExpression,omitempty" tf:"timestamp_value_expression,omitempty"`
 
-	// (String) Expression to extract the trace ID.
 	// Expression to extract the trace ID.
 	// +kubebuilder:validation:Optional
 	TraceIDExpression *string `json:"traceIdExpression,omitempty" tf:"trace_id_expression,omitempty"`
 
-	// (String) Correlated trace source ID. Required for session.
 	// Correlated trace source ID. Required for `session`.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickstack/v1alpha1.Source
 	// +kubebuilder:validation:Optional
@@ -1188,7 +1006,6 @@ type SourceParameters struct {
 	// +kubebuilder:validation:Optional
 	TraceSourceIDSelector *v2.NamespacedSelector `json:"traceSourceIdSelector,omitempty" tf:"-"`
 
-	// (String) Whether to use ClickHouse text indices for the implicit column: auto, enabled, or disabled.
 	// Whether to use ClickHouse text indices for the implicit column: `auto`, `enabled`, or `disabled`.
 	// +kubebuilder:validation:Optional
 	UseTextIndexForImplicitColumn *string `json:"useTextIndexForImplicitColumn,omitempty" tf:"use_text_index_for_implicit_column,omitempty"`

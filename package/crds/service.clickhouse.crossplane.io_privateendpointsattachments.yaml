@@ -82,8 +82,7 @@ spec:
               forProvider:
                 properties:
                   privateEndpointIds:
-                    description: |-
-                      List of private endpoint IDs
+                    description: List of private endpoint IDs
                     items:
                       type: string
                     type: array
@@ -102,8 +101,7 @@ spec:
                   autoscaler.
                 properties:
                   privateEndpointIds:
-                    description: |-
-                      List of private endpoint IDs
+                    description: List of private endpoint IDs
                     items:
                       type: string
                     type: array
@@ -203,8 +201,7 @@ spec:
                   id:
                     type: string
                   privateEndpointIds:
-                    description: |-
-                      List of private endpoint IDs
+                    description: List of private endpoint IDs
                     items:
                       type: string
                     type: array

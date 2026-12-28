@@ -15,86 +15,68 @@ import (
 
 type PermissionsInitParameters struct {
 
-	// (String) Action: one of create, read, update, delete, manage.
 	// Action: one of `create`, `read`, `update`, `delete`, `manage`.
 	Action *string `json:"action,omitempty" tf:"action,omitempty"`
 
-	// encoded conditions object constraining the permission.
 	// Optional JSON-encoded conditions object constraining the permission.
 	Conditions *string `json:"conditions,omitempty" tf:"conditions,omitempty"`
 
-	// (List of String) Optional list of fields the permission is restricted to.
 	// Optional list of fields the permission is restricted to.
 	Fields []*string `json:"fields,omitempty" tf:"fields,omitempty"`
 
-	// (String) Integration the permission applies to: mongodb (API) or clickhouse (data RBAC). Defaults to mongodb.
 	// Integration the permission applies to: `mongodb` (API) or `clickhouse` (data RBAC). Defaults to `mongodb`.
 	Integration *string `json:"integration,omitempty" tf:"integration,omitempty"`
 
-	// (Boolean) When true, the rule denies rather than allows the action. Defaults to false.
 	// When true, the rule denies rather than allows the action. Defaults to false.
 	Inverted *bool `json:"inverted,omitempty" tf:"inverted,omitempty"`
 
-	// (String) Subject (resource): e.g. Alert, Connection, Dashboard, SavedSearch, Source, Team, User, Webhook, Role, Notebook, or all.
 	// Subject (resource): e.g. `Alert`, `Connection`, `Dashboard`, `SavedSearch`, `Source`, `Team`, `User`, `Webhook`, `Role`, `Notebook`, or `all`.
 	Subject *string `json:"subject,omitempty" tf:"subject,omitempty"`
 }
 
 type PermissionsObservation struct {
 
-	// (String) Action: one of create, read, update, delete, manage.
 	// Action: one of `create`, `read`, `update`, `delete`, `manage`.
 	Action *string `json:"action,omitempty" tf:"action,omitempty"`
 
-	// encoded conditions object constraining the permission.
 	// Optional JSON-encoded conditions object constraining the permission.
 	Conditions *string `json:"conditions,omitempty" tf:"conditions,omitempty"`
 
-	// (List of String) Optional list of fields the permission is restricted to.
 	// Optional list of fields the permission is restricted to.
 	Fields []*string `json:"fields,omitempty" tf:"fields,omitempty"`
 
-	// (String) Integration the permission applies to: mongodb (API) or clickhouse (data RBAC). Defaults to mongodb.
 	// Integration the permission applies to: `mongodb` (API) or `clickhouse` (data RBAC). Defaults to `mongodb`.
 	Integration *string `json:"integration,omitempty" tf:"integration,omitempty"`
 
-	// (Boolean) When true, the rule denies rather than allows the action. Defaults to false.
 	// When true, the rule denies rather than allows the action. Defaults to false.
 	Inverted *bool `json:"inverted,omitempty" tf:"inverted,omitempty"`
 
-	// (String) Subject (resource): e.g. Alert, Connection, Dashboard, SavedSearch, Source, Team, User, Webhook, Role, Notebook, or all.
 	// Subject (resource): e.g. `Alert`, `Connection`, `Dashboard`, `SavedSearch`, `Source`, `Team`, `User`, `Webhook`, `Role`, `Notebook`, or `all`.
 	Subject *string `json:"subject,omitempty" tf:"subject,omitempty"`
 }
 
 type PermissionsParameters struct {
 
-	// (String) Action: one of create, read, update, delete, manage.
 	// Action: one of `create`, `read`, `update`, `delete`, `manage`.
 	// +kubebuilder:validation:Optional
 	Action *string `json:"action" tf:"action,omitempty"`
 
-	// encoded conditions object constraining the permission.
 	// Optional JSON-encoded conditions object constraining the permission.
 	// +kubebuilder:validation:Optional
 	Conditions *string `json:"conditions,omitempty" tf:"conditions,omitempty"`
 
-	// (List of String) Optional list of fields the permission is restricted to.
 	// Optional list of fields the permission is restricted to.
 	// +kubebuilder:validation:Optional
 	Fields []*string `json:"fields,omitempty" tf:"fields,omitempty"`
 
-	// (String) Integration the permission applies to: mongodb (API) or clickhouse (data RBAC). Defaults to mongodb.
 	// Integration the permission applies to: `mongodb` (API) or `clickhouse` (data RBAC). Defaults to `mongodb`.
 	// +kubebuilder:validation:Optional
 	Integration *string `json:"integration,omitempty" tf:"integration,omitempty"`
 
-	// (Boolean) When true, the rule denies rather than allows the action. Defaults to false.
 	// When true, the rule denies rather than allows the action. Defaults to false.
 	// +kubebuilder:validation:Optional
 	Inverted *bool `json:"inverted,omitempty" tf:"inverted,omitempty"`
 
-	// (String) Subject (resource): e.g. Alert, Connection, Dashboard, SavedSearch, Source, Team, User, Webhook, Role, Notebook, or all.
 	// Subject (resource): e.g. `Alert`, `Connection`, `Dashboard`, `SavedSearch`, `Source`, `Team`, `User`, `Webhook`, `Role`, `Notebook`, or `all`.
 	// +kubebuilder:validation:Optional
 	Subject *string `json:"subject" tf:"subject,omitempty"`
@@ -102,18 +84,15 @@ type PermissionsParameters struct {
 
 type RoleInitParameters struct {
 
-	// readable description of the role.
 	// Human-readable description of the role.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (String) Name of the role. Must not match a predefined role name.
 	// Name of the role. Must not match a predefined role name.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Attributes Set) Set of CASL permission rules granted by the role. (see below for nested schema)
+	// Set of CASL permission rules granted by the role.
 	Permissions []PermissionsInitParameters `json:"permissions,omitempty" tf:"permissions,omitempty"`
 
-	// hdx-team header. Defaults to the API key's team. Changing this forces the role to be replaced.
 	// Team ID to manage this role under, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the role to be replaced.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickstack/v1alpha1.Team
 	Team *string `json:"team,omitempty" tf:"team,omitempty"`
@@ -129,42 +108,36 @@ type RoleInitParameters struct {
 
 type RoleObservation struct {
 
-	// readable description of the role.
 	// Human-readable description of the role.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (String) Identifier of the role.
+	// Identifier of the role.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (String) Name of the role. Must not match a predefined role name.
 	// Name of the role. Must not match a predefined role name.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Attributes Set) Set of CASL permission rules granted by the role. (see below for nested schema)
+	// Set of CASL permission rules granted by the role.
 	Permissions []PermissionsObservation `json:"permissions,omitempty" tf:"permissions,omitempty"`
 
-	// hdx-team header. Defaults to the API key's team. Changing this forces the role to be replaced.
 	// Team ID to manage this role under, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the role to be replaced.
 	Team *string `json:"team,omitempty" tf:"team,omitempty"`
 }
 
 type RoleParameters struct {
 
-	// readable description of the role.
 	// Human-readable description of the role.
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (String) Name of the role. Must not match a predefined role name.
 	// Name of the role. Must not match a predefined role name.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Attributes Set) Set of CASL permission rules granted by the role. (see below for nested schema)
+	// Set of CASL permission rules granted by the role.
 	// +kubebuilder:validation:Optional
 	Permissions []PermissionsParameters `json:"permissions,omitempty" tf:"permissions,omitempty"`
 
-	// hdx-team header. Defaults to the API key's team. Changing this forces the role to be replaced.
 	// Team ID to manage this role under, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the role to be replaced.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickstack/v1alpha1.Team
 	// +kubebuilder:validation:Optional

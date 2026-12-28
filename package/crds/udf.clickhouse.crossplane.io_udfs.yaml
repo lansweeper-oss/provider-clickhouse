@@ -90,7 +90,6 @@ spec:
                 properties:
                   arguments:
                     description: Arguments passed to the UDF command.
-                      (see below for nested schema)
                     items:
                       properties:
                         index:
@@ -99,11 +98,12 @@ spec:
                             for being able to merge items of the parent object list.
                           type: string
                         name:
-                          description: |-
-                            Name of the argument. Required for Native and JSONEachRow formats.
+                          description: Name of the argument. Required for Native and
+                            JSONEachRow formats.
                           type: string
                         type:
                           description: |-
+                            Executable UDF type.
                             ClickHouse data type of the argument.
                           type: string
                       type: object
@@ -112,64 +112,53 @@ spec:
                     - index
                     x-kubernetes-list-type: map
                   commandReadTimeout:
-                    description: |-
-                      Command stdout read timeout in milliseconds.
+                    description: Command stdout read timeout in milliseconds.
                     type: number
                   commandWriteTimeout:
-                    description: |-
-                      Command stdin write timeout in milliseconds.
+                    description: Command stdin write timeout in milliseconds.
                     type: number
                   failOnBuildError:
-                    description: |-
-                      When true (the default), a failed build fails the apply. The failed version stays in state. Changing this setting does not create a new UDF version.
+                    description: When true (the default), a failed build fails the
+                      apply. The failed version stays in state. Changing this setting
+                      does not create a new UDF version.
                     type: boolean
                   format:
-                    description: |-
-                      Input and output format used by the UDF command.
+                    description: Input and output format used by the UDF command.
                     type: string
                   functionName:
-                    description: |-
-                      Name of the UDF. Unique within the organization.
+                    description: Name of the UDF. Unique within the organization.
                     type: string
                   maxCommandExecutionTime:
-                    description: |-
-                      Maximum command execution time in seconds for executable_pool UDFs.
+                    description: Maximum command execution time in seconds for executable_pool
+                      UDFs.
                     type: number
                   poolSize:
-                    description: |-
-                      Command pool size for executable_pool UDFs.
+                    description: Command pool size for executable_pool UDFs.
                     type: number
                   returnName:
-                    description: |-
-                      Name of the returned value, or null when unnamed.
+                    description: Name of the returned value, or null when unnamed.
                     type: string
                   returnType:
-                    description: |-
-                      ClickHouse data type of the returned value.
+                    description: ClickHouse data type of the returned value.
                     type: string
                   runtime:
-                    description: |-
-                      Runtime used to execute the UDF command.
+                    description: Runtime used to execute the UDF command.
                     type: string
                   sandboxType:
-                    description: |-
-                      Sandbox isolation level.
+                    description: Sandbox isolation level.
                     type: string
                   sendChunkHeader:
-                    description: |-
-                      Whether ClickHouse sends a row-count chunk header.
+                    description: Whether ClickHouse sends a row-count chunk header.
                     type: boolean
                   sourceArchiveHash:
-                    description: |-
-                      Base64-encoded SHA-256 of the ZIP archive. A change publishes a new UDF version.
+                    description: Base64-encoded SHA-256 of the ZIP archive. A change
+                      publishes a new UDF version.
                     type: string
                   sourceArchivePath:
-                    description: |-
-                      Local path to the ZIP archive uploaded by the provider.
+                    description: Local path to the ZIP archive uploaded by the provider.
                     type: string
                   type:
-                    description: |-
-                      Executable UDF type.
+                    description: Executable UDF type.
                     type: string
                 type: object
               initProvider:
@@ -187,7 +176,6 @@ spec:
                 properties:
                   arguments:
                     description: Arguments passed to the UDF command.
-                      (see below for nested schema)
                     items:
                       properties:
                         index:
@@ -196,11 +184,12 @@ spec:
                             for being able to merge items of the parent object list.
                           type: string
                         name:
-                          description: |-
-                            Name of the argument. Required for Native and JSONEachRow formats.
+                          description: Name of the argument. Required for Native and
+                            JSONEachRow formats.
                           type: string
                         type:
                           description: |-
+                            Executable UDF type.
                             ClickHouse data type of the argument.
                           type: string
                       type: object
@@ -209,64 +198,53 @@ spec:
                     - index
                     x-kubernetes-list-type: map
                   commandReadTimeout:
-                    description: |-
-                      Command stdout read timeout in milliseconds.
+                    description: Command stdout read timeout in milliseconds.
                     type: number
                   commandWriteTimeout:
-                    description: |-
-                      Command stdin write timeout in milliseconds.
+                    description: Command stdin write timeout in milliseconds.
                     type: number
                   failOnBuildError:
-                    description: |-
-                      When true (the default), a failed build fails the apply. The failed version stays in state. Changing this setting does not create a new UDF version.
+                    description: When true (the default), a failed build fails the
+                      apply. The failed version stays in state. Changing this setting
+                      does not create a new UDF version.
                     type: boolean
                   format:
-                    description: |-
-                      Input and output format used by the UDF command.
+                    description: Input and output format used by the UDF command.
                     type: string
                   functionName:
-                    description: |-
-                      Name of the UDF. Unique within the organization.
+                    description: Name of the UDF. Unique within the organization.
                     type: string
                   maxCommandExecutionTime:
-                    description: |-
-                      Maximum command execution time in seconds for executable_pool UDFs.
+                    description: Maximum command execution time in seconds for executable_pool
+                      UDFs.
                     type: number
                   poolSize:
-                    description: |-
-                      Command pool size for executable_pool UDFs.
+                    description: Command pool size for executable_pool UDFs.
                     type: number
                   returnName:
-                    description: |-
-                      Name of the returned value, or null when unnamed.
+                    description: Name of the returned value, or null when unnamed.
                     type: string
                   returnType:
-                    description: |-
-                      ClickHouse data type of the returned value.
+                    description: ClickHouse data type of the returned value.
                     type: string
                   runtime:
-                    description: |-
-                      Runtime used to execute the UDF command.
+                    description: Runtime used to execute the UDF command.
                     type: string
                   sandboxType:
-                    description: |-
-                      Sandbox isolation level.
+                    description: Sandbox isolation level.
                     type: string
                   sendChunkHeader:
-                    description: |-
-                      Whether ClickHouse sends a row-count chunk header.
+                    description: Whether ClickHouse sends a row-count chunk header.
                     type: boolean
                   sourceArchiveHash:
-                    description: |-
-                      Base64-encoded SHA-256 of the ZIP archive. A change publishes a new UDF version.
+                    description: Base64-encoded SHA-256 of the ZIP archive. A change
+                      publishes a new UDF version.
                     type: string
                   sourceArchivePath:
-                    description: |-
-                      Local path to the ZIP archive uploaded by the provider.
+                    description: Local path to the ZIP archive uploaded by the provider.
                     type: string
                   type:
-                    description: |-
-                      Executable UDF type.
+                    description: Executable UDF type.
                     type: string
                 type: object
               managementPolicies:
@@ -391,7 +369,6 @@ spec:
                 properties:
                   arguments:
                     description: Arguments passed to the UDF command.
-                      (see below for nested schema)
                     items:
                       properties:
                         index:
@@ -399,96 +376,81 @@ spec:
                             for being able to merge items of the parent object list.
                           type: string
                         name:
-                          description: |-
-                            Name of the argument. Required for Native and JSONEachRow formats.
+                          description: Name of the argument. Required for Native and
+                            JSONEachRow formats.
                           type: string
                         type:
                           description: |-
+                            Executable UDF type.
                             ClickHouse data type of the argument.
                           type: string
                       type: object
                     type: array
                   commandReadTimeout:
-                    description: |-
-                      Command stdout read timeout in milliseconds.
+                    description: Command stdout read timeout in milliseconds.
                     type: number
                   commandWriteTimeout:
-                    description: |-
-                      Command stdin write timeout in milliseconds.
+                    description: Command stdin write timeout in milliseconds.
                     type: number
                   createdAt:
-                    description: |-
-                      Creation timestamp.
+                    description: Creation timestamp.
                     type: string
                   error:
-                    description: |-
-                      Build error, or null when no build error is present.
+                    description: Build error, or null when no build error is present.
                     type: string
                   failOnBuildError:
-                    description: |-
-                      When true (the default), a failed build fails the apply. The failed version stays in state. Changing this setting does not create a new UDF version.
+                    description: When true (the default), a failed build fails the
+                      apply. The failed version stays in state. Changing this setting
+                      does not create a new UDF version.
                     type: boolean
                   format:
-                    description: |-
-                      Input and output format used by the UDF command.
+                    description: Input and output format used by the UDF command.
                     type: string
                   functionName:
-                    description: |-
-                      Name of the UDF. Unique within the organization.
+                    description: Name of the UDF. Unique within the organization.
                     type: string
                   id:
                     type: string
                   maxCommandExecutionTime:
-                    description: |-
-                      Maximum command execution time in seconds for executable_pool UDFs.
+                    description: Maximum command execution time in seconds for executable_pool
+                      UDFs.
                     type: number
                   poolSize:
-                    description: |-
-                      Command pool size for executable_pool UDFs.
+                    description: Command pool size for executable_pool UDFs.
                     type: number
                   returnName:
-                    description: |-
-                      Name of the returned value, or null when unnamed.
+                    description: Name of the returned value, or null when unnamed.
                     type: string
                   returnType:
-                    description: |-
-                      ClickHouse data type of the returned value.
+                    description: ClickHouse data type of the returned value.
                     type: string
                   runtime:
-                    description: |-
-                      Runtime used to execute the UDF command.
+                    description: Runtime used to execute the UDF command.
                     type: string
                   sandboxType:
-                    description: |-
-                      Sandbox isolation level.
+                    description: Sandbox isolation level.
                     type: string
                   sendChunkHeader:
-                    description: |-
-                      Whether ClickHouse sends a row-count chunk header.
+                    description: Whether ClickHouse sends a row-count chunk header.
                     type: boolean
                   sourceArchiveHash:
-                    description: |-
-                      Base64-encoded SHA-256 of the ZIP archive. A change publishes a new UDF version.
+                    description: Base64-encoded SHA-256 of the ZIP archive. A change
+                      publishes a new UDF version.
                     type: string
                   sourceArchivePath:
-                    description: |-
-                      Local path to the ZIP archive uploaded by the provider.
+                    description: Local path to the ZIP archive uploaded by the provider.
                     type: string
                   status:
-                    description: |-
-                      Build state of this UDF version.
+                    description: Build state of this UDF version.
                     type: string
                   type:
-                    description: |-
-                      Executable UDF type.
+                    description: Executable UDF type.
                     type: string
                   updatedAt:
-                    description: |-
-                      Last-update timestamp.
+                    description: Last-update timestamp.
                     type: string
                   version:
-                    description: |-
-                      Version number of the UDF.
+                    description: Version number of the UDF.
                     type: number
                 type: object
               conditions:

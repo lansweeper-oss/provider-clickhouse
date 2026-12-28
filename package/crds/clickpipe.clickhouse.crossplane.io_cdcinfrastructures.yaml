@@ -83,12 +83,12 @@ spec:
               forProvider:
                 properties:
                   replicaCpuMillicores:
-                    description: |-
-                      CPU in millicores for DB ClickPipes. Must be a multiple of 1000, between 1000 and 24000.
+                    description: CPU in millicores for DB ClickPipes. Must be a multiple
+                      of 1000, between 1000 and 24000.
                     type: number
                   replicaMemoryGb:
-                    description: |-
-                      Memory in GiB for DB ClickPipes. Must be a multiple of 4, between 4 and 96. Must be 4× the CPU core count.
+                    description: Memory in GiB for DB ClickPipes. Must be a multiple
+                      of 4, between 4 and 96. Must be 4× the CPU core count.
                     type: number
                 type: object
               initProvider:
@@ -105,12 +105,12 @@ spec:
                   autoscaler.
                 properties:
                   replicaCpuMillicores:
-                    description: |-
-                      CPU in millicores for DB ClickPipes. Must be a multiple of 1000, between 1000 and 24000.
+                    description: CPU in millicores for DB ClickPipes. Must be a multiple
+                      of 1000, between 1000 and 24000.
                     type: number
                   replicaMemoryGb:
-                    description: |-
-                      Memory in GiB for DB ClickPipes. Must be a multiple of 4, between 4 and 96. Must be 4× the CPU core count.
+                    description: Memory in GiB for DB ClickPipes. Must be a multiple
+                      of 4, between 4 and 96. Must be 4× the CPU core count.
                     type: number
                 type: object
               managementPolicies:
@@ -216,12 +216,12 @@ spec:
                   id:
                     type: string
                   replicaCpuMillicores:
-                    description: |-
-                      CPU in millicores for DB ClickPipes. Must be a multiple of 1000, between 1000 and 24000.
+                    description: CPU in millicores for DB ClickPipes. Must be a multiple
+                      of 1000, between 1000 and 24000.
                     type: number
                   replicaMemoryGb:
-                    description: |-
-                      Memory in GiB for DB ClickPipes. Must be a multiple of 4, between 4 and 96. Must be 4× the CPU core count.
+                    description: Memory in GiB for DB ClickPipes. Must be a multiple
+                      of 4, between 4 and 96. Must be 4× the CPU core count.
                     type: number
                 type: object
               conditions:

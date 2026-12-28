@@ -15,7 +15,6 @@ import (
 
 type ClickhouseSettingsInitParameters struct {
 
-	// (Map of String) ClickHouse settings keyed by name, with values as strings. Only these settings are managed: removing one resets it to the platform default.
 	// ClickHouse settings keyed by name, with values as strings. Only these settings are managed: removing one resets it to the platform default.
 	// +mapType=granular
 	Settings map[string]*string `json:"settings,omitempty" tf:"settings,omitempty"`
@@ -23,10 +22,9 @@ type ClickhouseSettingsInitParameters struct {
 
 type ClickhouseSettingsObservation struct {
 
-	// (String) Resource identifier. Equal to service_id (one settings resource per service).
+	// Resource identifier. Equal to service_id (one settings resource per service).
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (Map of String) ClickHouse settings keyed by name, with values as strings. Only these settings are managed: removing one resets it to the platform default.
 	// ClickHouse settings keyed by name, with values as strings. Only these settings are managed: removing one resets it to the platform default.
 	// +mapType=granular
 	Settings map[string]*string `json:"settings,omitempty" tf:"settings,omitempty"`
@@ -34,7 +32,6 @@ type ClickhouseSettingsObservation struct {
 
 type ClickhouseSettingsParameters struct {
 
-	// (Map of String) ClickHouse settings keyed by name, with values as strings. Only these settings are managed: removing one resets it to the platform default.
 	// ClickHouse settings keyed by name, with values as strings. Only these settings are managed: removing one resets it to the platform default.
 	// +kubebuilder:validation:Optional
 	// +mapType=granular

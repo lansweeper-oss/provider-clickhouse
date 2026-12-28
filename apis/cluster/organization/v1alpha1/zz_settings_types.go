@@ -15,24 +15,21 @@ import (
 
 type SettingsInitParameters struct {
 
-	// (Boolean) Whether core dumps collection is enabled for services in the organization. Defaults to the organization's current setting if not specified.
 	// Whether core dumps collection is enabled for services in the organization. Defaults to the organization's current setting if not specified.
 	CoreDumpsEnabled *bool `json:"coreDumpsEnabled,omitempty" tf:"core_dumps_enabled,omitempty"`
 }
 
 type SettingsObservation struct {
 
-	// (Boolean) Whether core dumps collection is enabled for services in the organization. Defaults to the organization's current setting if not specified.
 	// Whether core dumps collection is enabled for services in the organization. Defaults to the organization's current setting if not specified.
 	CoreDumpsEnabled *bool `json:"coreDumpsEnabled,omitempty" tf:"core_dumps_enabled,omitempty"`
 
-	// (String) ID of the organization. This is set automatically from the provider configuration.
+	// ID of the organization. This is set automatically from the provider configuration.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 }
 
 type SettingsParameters struct {
 
-	// (Boolean) Whether core dumps collection is enabled for services in the organization. Defaults to the organization's current setting if not specified.
 	// Whether core dumps collection is enabled for services in the organization. Defaults to the organization's current setting if not specified.
 	// +kubebuilder:validation:Optional
 	CoreDumpsEnabled *bool `json:"coreDumpsEnabled,omitempty" tf:"core_dumps_enabled,omitempty"`

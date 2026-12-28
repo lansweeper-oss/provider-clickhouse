@@ -90,24 +90,22 @@ spec:
               forProvider:
                 properties:
                   description:
-                    description: |-
-                      Description of the reverse private endpoint
+                    description: Description of the reverse private endpoint
                     type: string
                   gcpServiceAttachment:
-                    description: |-
-                      GCP PSC service attachment URI, required for GCP_PSC_SERVICE_ATTACHMENT type. Format: projects/{project}/regions/{region}/serviceAttachments/{name}
+                    description: 'GCP PSC service attachment URI, required for GCP_PSC_SERVICE_ATTACHMENT
+                      type. Format: projects/{project}/regions/{region}/serviceAttachments/{name}'
                     type: string
                   mskAuthentication:
-                    description: |-
-                      MSK cluster authentication type (SASL_IAM or SASL_SCRAM), required for MSK_MULTI_VPC type
+                    description: MSK cluster authentication type (SASL_IAM or SASL_SCRAM),
+                      required for MSK_MULTI_VPC type
                     type: string
                   mskClusterArn:
-                    description: |-
-                      MSK cluster ARN, required for MSK_MULTI_VPC type
+                    description: MSK cluster ARN, required for MSK_MULTI_VPC type
                     type: string
                   serviceId:
-                    description: |-
-                      The ID of the ClickHouse service to associate with this reverse private endpoint
+                    description: The ID of the ClickHouse service to associate with
+                      this reverse private endpoint
                     type: string
                   serviceIdRef:
                     description: Reference to a Service in clickhouse to populate
@@ -186,20 +184,20 @@ spec:
                         type: object
                     type: object
                   type:
-                    description: |-
-                      Type of the reverse private endpoint (VPC_ENDPOINT_SERVICE, VPC_RESOURCE, MSK_MULTI_VPC, or GCP_PSC_SERVICE_ATTACHMENT)
+                    description: Type of the reverse private endpoint (VPC_ENDPOINT_SERVICE,
+                      VPC_RESOURCE, MSK_MULTI_VPC, or GCP_PSC_SERVICE_ATTACHMENT)
                     type: string
                   vpcEndpointServiceName:
-                    description: |-
-                      VPC endpoint service name, required for VPC_ENDPOINT_SERVICE type
+                    description: VPC endpoint service name, required for VPC_ENDPOINT_SERVICE
+                      type
                     type: string
                   vpcResourceConfigurationId:
-                    description: |-
-                      VPC resource configuration ID, required for VPC_RESOURCE type
+                    description: VPC resource configuration ID, required for VPC_RESOURCE
+                      type
                     type: string
                   vpcResourceShareArn:
-                    description: |-
-                      VPC resource share ARN, required for VPC_RESOURCE type
+                    description: VPC resource share ARN, required for VPC_RESOURCE
+                      type
                     type: string
                 type: object
               initProvider:
@@ -216,24 +214,22 @@ spec:
                   autoscaler.
                 properties:
                   description:
-                    description: |-
-                      Description of the reverse private endpoint
+                    description: Description of the reverse private endpoint
                     type: string
                   gcpServiceAttachment:
-                    description: |-
-                      GCP PSC service attachment URI, required for GCP_PSC_SERVICE_ATTACHMENT type. Format: projects/{project}/regions/{region}/serviceAttachments/{name}
+                    description: 'GCP PSC service attachment URI, required for GCP_PSC_SERVICE_ATTACHMENT
+                      type. Format: projects/{project}/regions/{region}/serviceAttachments/{name}'
                     type: string
                   mskAuthentication:
-                    description: |-
-                      MSK cluster authentication type (SASL_IAM or SASL_SCRAM), required for MSK_MULTI_VPC type
+                    description: MSK cluster authentication type (SASL_IAM or SASL_SCRAM),
+                      required for MSK_MULTI_VPC type
                     type: string
                   mskClusterArn:
-                    description: |-
-                      MSK cluster ARN, required for MSK_MULTI_VPC type
+                    description: MSK cluster ARN, required for MSK_MULTI_VPC type
                     type: string
                   serviceId:
-                    description: |-
-                      The ID of the ClickHouse service to associate with this reverse private endpoint
+                    description: The ID of the ClickHouse service to associate with
+                      this reverse private endpoint
                     type: string
                   serviceIdRef:
                     description: Reference to a Service in clickhouse to populate
@@ -312,20 +308,20 @@ spec:
                         type: object
                     type: object
                   type:
-                    description: |-
-                      Type of the reverse private endpoint (VPC_ENDPOINT_SERVICE, VPC_RESOURCE, MSK_MULTI_VPC, or GCP_PSC_SERVICE_ATTACHMENT)
+                    description: Type of the reverse private endpoint (VPC_ENDPOINT_SERVICE,
+                      VPC_RESOURCE, MSK_MULTI_VPC, or GCP_PSC_SERVICE_ATTACHMENT)
                     type: string
                   vpcEndpointServiceName:
-                    description: |-
-                      VPC endpoint service name, required for VPC_ENDPOINT_SERVICE type
+                    description: VPC endpoint service name, required for VPC_ENDPOINT_SERVICE
+                      type
                     type: string
                   vpcResourceConfigurationId:
-                    description: |-
-                      VPC resource configuration ID, required for VPC_RESOURCE type
+                    description: VPC resource configuration ID, required for VPC_RESOURCE
+                      type
                     type: string
                   vpcResourceShareArn:
-                    description: |-
-                      VPC resource share ARN, required for VPC_RESOURCE type
+                    description: VPC resource share ARN, required for VPC_RESOURCE
+                      type
                     type: string
                 type: object
               managementPolicies:
@@ -430,101 +426,96 @@ spec:
               atProvider:
                 properties:
                   description:
-                    description: |-
-                      Description of the reverse private endpoint
+                    description: Description of the reverse private endpoint
                     type: string
                   dnsNames:
-                    description: |-
-                      Reverse private endpoint internal DNS names
+                    description: Reverse private endpoint internal DNS names
                     items:
                       type: string
                     type: array
                   dnsTargets:
-                    description: region VPC_ENDPOINT_SERVICE endpoints report one
-                      AVAILABILITY_ZONE target per zonal endpoint DNS name. Other
-                      endpoint types, including cross-region VPC_ENDPOINT_SERVICE
-                      endpoints, report no targets. (see below for nested schema)
+                    description: DNS targets reported by the reverse private endpoint.
+                      Custom private DNS mappings can reference a target by id using
+                      target_id. VPC_RESOURCE endpoints report one RESOURCE_CONFIGURATION
+                      target per VPC resource configuration association. Same-region
+                      VPC_ENDPOINT_SERVICE endpoints report one AVAILABILITY_ZONE
+                      target per zonal endpoint DNS name. Other endpoint types, including
+                      cross-region VPC_ENDPOINT_SERVICE endpoints, report no targets.
                     items:
                       properties:
                         id:
                           description: |-
+                            Unique identifier for the reverse private endpoint
                             Target ID. For `RESOURCE_CONFIGURATION`, the resource configuration ID (`rcfg-...`); for a GROUP, the CHILD resource configuration ID. For `AVAILABILITY_ZONE`, the AWS availability zone ID, for example `use1-az1`.
                           type: string
                         internalDnsName:
-                          description: |-
-                            Internal DNS name of the target.
+                          description: Internal DNS name of the target.
                           type: string
                         kind:
-                          description: |-
-                            Target kind: `RESOURCE_CONFIGURATION` or `AVAILABILITY_ZONE`. New kinds may be added.
+                          description: 'Target kind: `RESOURCE_CONFIGURATION` or `AVAILABILITY_ZONE`.
+                            New kinds may be added.'
                           type: string
                       type: object
                     type: array
                   endpointId:
-                    description: |-
-                      Reverse private endpoint endpoint ID
+                    description: Reverse private endpoint endpoint ID
                     type: string
                   gcpServiceAttachment:
-                    description: |-
-                      GCP PSC service attachment URI, required for GCP_PSC_SERVICE_ATTACHMENT type. Format: projects/{project}/regions/{region}/serviceAttachments/{name}
+                    description: 'GCP PSC service attachment URI, required for GCP_PSC_SERVICE_ATTACHMENT
+                      type. Format: projects/{project}/regions/{region}/serviceAttachments/{name}'
                     type: string
                   id:
-                    description: Unique identifier for the reverse private
-                      endpoint
+                    description: Unique identifier for the reverse private endpoint
                     type: string
                   mskAuthentication:
-                    description: |-
-                      MSK cluster authentication type (SASL_IAM or SASL_SCRAM), required for MSK_MULTI_VPC type
+                    description: MSK cluster authentication type (SASL_IAM or SASL_SCRAM),
+                      required for MSK_MULTI_VPC type
                     type: string
                   mskClusterArn:
-                    description: |-
-                      MSK cluster ARN, required for MSK_MULTI_VPC type
+                    description: MSK cluster ARN, required for MSK_MULTI_VPC type
                     type: string
                   privateDnsMappings:
-                    description: Private DNS names and the internal
-                      DNS names they resolve to, as reported by the reverse private
-                      endpoint. (see below for nested schema)
+                    description: Private DNS names and the internal DNS names they
+                      resolve to, as reported by the reverse private endpoint.
                     items:
                       properties:
                         internalDnsName:
                           description: |-
+                            Internal DNS name of the target.
                             Internal DNS name the private DNS name resolves to.
                           type: string
                         privateDnsName:
-                          description: |-
-                            Private DNS name.
+                          description: Private DNS name.
                           type: string
                       type: object
                     type: array
                   privateDnsNames:
-                    description: |-
-                      Reverse private endpoint private DNS names
+                    description: Reverse private endpoint private DNS names
                     items:
                       type: string
                     type: array
                   serviceId:
-                    description: |-
-                      The ID of the ClickHouse service to associate with this reverse private endpoint
+                    description: The ID of the ClickHouse service to associate with
+                      this reverse private endpoint
                     type: string
                   status:
-                    description: |-
-                      Status of the reverse private endpoint
+                    description: Status of the reverse private endpoint
                     type: string
                   type:
-                    description: |-
-                      Type of the reverse private endpoint (VPC_ENDPOINT_SERVICE, VPC_RESOURCE, MSK_MULTI_VPC, or GCP_PSC_SERVICE_ATTACHMENT)
+                    description: Type of the reverse private endpoint (VPC_ENDPOINT_SERVICE,
+                      VPC_RESOURCE, MSK_MULTI_VPC, or GCP_PSC_SERVICE_ATTACHMENT)
                     type: string
                   vpcEndpointServiceName:
-                    description: |-
-                      VPC endpoint service name, required for VPC_ENDPOINT_SERVICE type
+                    description: VPC endpoint service name, required for VPC_ENDPOINT_SERVICE
+                      type
                     type: string
                   vpcResourceConfigurationId:
-                    description: |-
-                      VPC resource configuration ID, required for VPC_RESOURCE type
+                    description: VPC resource configuration ID, required for VPC_RESOURCE
+                      type
                     type: string
                   vpcResourceShareArn:
-                    description: |-
-                      VPC resource share ARN, required for VPC_RESOURCE type
+                    description: VPC resource share ARN, required for VPC_RESOURCE
+                      type
                     type: string
                 type: object
               conditions:

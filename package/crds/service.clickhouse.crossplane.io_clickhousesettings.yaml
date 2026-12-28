@@ -95,8 +95,9 @@ spec:
                   settings:
                     additionalProperties:
                       type: string
-                    description: |-
-                      ClickHouse settings keyed by name, with values as strings. Only these settings are managed: removing one resets it to the platform default.
+                    description: 'ClickHouse settings keyed by name, with values as
+                      strings. Only these settings are managed: removing one resets
+                      it to the platform default.'
                     type: object
                     x-kubernetes-map-type: granular
                 type: object
@@ -116,8 +117,9 @@ spec:
                   settings:
                     additionalProperties:
                       type: string
-                    description: |-
-                      ClickHouse settings keyed by name, with values as strings. Only these settings are managed: removing one resets it to the platform default.
+                    description: 'ClickHouse settings keyed by name, with values as
+                      strings. Only these settings are managed: removing one resets
+                      it to the platform default.'
                     type: object
                     x-kubernetes-map-type: granular
                 type: object
@@ -218,14 +220,15 @@ spec:
               atProvider:
                 properties:
                   id:
-                    description: Resource identifier. Equal to service_id
-                      (one settings resource per service).
+                    description: Resource identifier. Equal to service_id (one settings
+                      resource per service).
                     type: string
                   settings:
                     additionalProperties:
                       type: string
-                    description: |-
-                      ClickHouse settings keyed by name, with values as strings. Only these settings are managed: removing one resets it to the platform default.
+                    description: 'ClickHouse settings keyed by name, with values as
+                      strings. Only these settings are managed: removing one resets
+                      it to the platform default.'
                     type: object
                     x-kubernetes-map-type: granular
                 type: object

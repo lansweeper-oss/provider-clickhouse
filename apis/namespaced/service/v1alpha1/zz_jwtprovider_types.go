@@ -15,11 +15,9 @@ import (
 
 type JwtProviderInitParameters struct {
 
-	// (String) Expected aud claim of the tokens.
 	// Expected `aud` claim of the tokens.
 	Audience *string `json:"audience,omitempty" tf:"audience,omitempty"`
 
-	// (String) Expected iss claim of the tokens.
 	// Expected `iss` claim of the tokens.
 	Issuer *string `json:"issuer,omitempty" tf:"issuer,omitempty"`
 
@@ -31,11 +29,9 @@ type JwtProviderInitParameters struct {
 	// Name of the JWT provider, unique within the service. Lowercase letters, digits and hyphens, at most 59 characters. Cannot be `cloud`, `clickhouse`, `ch`, `internal`, `system` or `default`, or start with one of these followed by a hyphen.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) Name of the token claim that lists the ClickHouse roles to grant the user. Cannot be a registered JWT claim (iss, sub, aud, exp, nbf, iat, jti). If omitted, users only get the permissions of the default user.
 	// Name of the token claim that lists the ClickHouse roles to grant the user. Cannot be a registered JWT claim (`iss`, `sub`, `aud`, `exp`, `nbf`, `iat`, `jti`). If omitted, users only get the permissions of the `default` user.
 	RolesClaim *string `json:"rolesClaim,omitempty" tf:"roles_claim,omitempty"`
 
-	// (String) ID of the ClickHouse Cloud service the JWT provider is configured on.
 	// ID of the ClickHouse Cloud service the JWT provider is configured on.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickhouse/v1alpha1.Service
 	ServiceID *string `json:"serviceId,omitempty" tf:"service_id,omitempty"`
@@ -51,13 +47,11 @@ type JwtProviderInitParameters struct {
 
 type JwtProviderObservation struct {
 
-	// (String) Expected aud claim of the tokens.
 	// Expected `aud` claim of the tokens.
 	Audience *string `json:"audience,omitempty" tf:"audience,omitempty"`
 
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (String) Expected iss claim of the tokens.
 	// Expected `iss` claim of the tokens.
 	Issuer *string `json:"issuer,omitempty" tf:"issuer,omitempty"`
 
@@ -69,23 +63,19 @@ type JwtProviderObservation struct {
 	// Name of the JWT provider, unique within the service. Lowercase letters, digits and hyphens, at most 59 characters. Cannot be `cloud`, `clickhouse`, `ch`, `internal`, `system` or `default`, or start with one of these followed by a hyphen.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) Name of the token claim that lists the ClickHouse roles to grant the user. Cannot be a registered JWT claim (iss, sub, aud, exp, nbf, iat, jti). If omitted, users only get the permissions of the default user.
 	// Name of the token claim that lists the ClickHouse roles to grant the user. Cannot be a registered JWT claim (`iss`, `sub`, `aud`, `exp`, `nbf`, `iat`, `jti`). If omitted, users only get the permissions of the `default` user.
 	RolesClaim *string `json:"rolesClaim,omitempty" tf:"roles_claim,omitempty"`
 
-	// (String) ID of the ClickHouse Cloud service the JWT provider is configured on.
 	// ID of the ClickHouse Cloud service the JWT provider is configured on.
 	ServiceID *string `json:"serviceId,omitempty" tf:"service_id,omitempty"`
 }
 
 type JwtProviderParameters struct {
 
-	// (String) Expected aud claim of the tokens.
 	// Expected `aud` claim of the tokens.
 	// +kubebuilder:validation:Optional
 	Audience *string `json:"audience,omitempty" tf:"audience,omitempty"`
 
-	// (String) Expected iss claim of the tokens.
 	// Expected `iss` claim of the tokens.
 	// +kubebuilder:validation:Optional
 	Issuer *string `json:"issuer,omitempty" tf:"issuer,omitempty"`
@@ -100,12 +90,10 @@ type JwtProviderParameters struct {
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) Name of the token claim that lists the ClickHouse roles to grant the user. Cannot be a registered JWT claim (iss, sub, aud, exp, nbf, iat, jti). If omitted, users only get the permissions of the default user.
 	// Name of the token claim that lists the ClickHouse roles to grant the user. Cannot be a registered JWT claim (`iss`, `sub`, `aud`, `exp`, `nbf`, `iat`, `jti`). If omitted, users only get the permissions of the `default` user.
 	// +kubebuilder:validation:Optional
 	RolesClaim *string `json:"rolesClaim,omitempty" tf:"roles_claim,omitempty"`
 
-	// (String) ID of the ClickHouse Cloud service the JWT provider is configured on.
 	// ID of the ClickHouse Cloud service the JWT provider is configured on.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickhouse/v1alpha1.Service
 	// +kubebuilder:validation:Optional

@@ -66,31 +66,26 @@ spec:
               forProvider:
                 properties:
                   expireAt:
-                    description: |-
-                      Timestamp (RFC3339) when the key expires. Omit for a key that never expires.
+                    description: Timestamp (RFC3339) when the key expires. Omit for
+                      a key that never expires.
                     type: string
                   ipAccess:
-                    description: List of IP addresses/CIDRs allowed
-                      to use this key. (see below for nested schema)
+                    description: List of IP addresses/CIDRs allowed to use this key.
                     items:
                       properties:
                         description:
-                          description: |-
-                            Optional description of the entry.
+                          description: Optional description of the entry.
                           type: string
                         source:
-                          description: |-
-                            IP address or CIDR.
+                          description: IP address or CIDR.
                           type: string
                       type: object
                     type: array
                   name:
-                    description: |-
-                      Name of the API key.
+                    description: Name of the API key.
                     type: string
                   state:
-                    description: |-
-                      State of the key: 'enabled' or 'disabled'.
+                    description: 'State of the key: ''enabled'' or ''disabled''.'
                     type: string
                 type: object
               initProvider:
@@ -107,31 +102,26 @@ spec:
                   autoscaler.
                 properties:
                   expireAt:
-                    description: |-
-                      Timestamp (RFC3339) when the key expires. Omit for a key that never expires.
+                    description: Timestamp (RFC3339) when the key expires. Omit for
+                      a key that never expires.
                     type: string
                   ipAccess:
-                    description: List of IP addresses/CIDRs allowed
-                      to use this key. (see below for nested schema)
+                    description: List of IP addresses/CIDRs allowed to use this key.
                     items:
                       properties:
                         description:
-                          description: |-
-                            Optional description of the entry.
+                          description: Optional description of the entry.
                           type: string
                         source:
-                          description: |-
-                            IP address or CIDR.
+                          description: IP address or CIDR.
                           type: string
                       type: object
                     type: array
                   name:
-                    description: |-
-                      Name of the API key.
+                    description: Name of the API key.
                     type: string
                   state:
-                    description: |-
-                      State of the key: 'enabled' or 'disabled'.
+                    description: 'State of the key: ''enabled'' or ''disabled''.'
                     type: string
                 type: object
               managementPolicies:
@@ -203,38 +193,32 @@ spec:
               atProvider:
                 properties:
                   expireAt:
-                    description: |-
-                      Timestamp (RFC3339) when the key expires. Omit for a key that never expires.
+                    description: Timestamp (RFC3339) when the key expires. Omit for
+                      a key that never expires.
                     type: string
                   id:
                     description: Unique identifier (UUID) of the API key.
                     type: string
                   ipAccess:
-                    description: List of IP addresses/CIDRs allowed
-                      to use this key. (see below for nested schema)
+                    description: List of IP addresses/CIDRs allowed to use this key.
                     items:
                       properties:
                         description:
-                          description: |-
-                            Optional description of the entry.
+                          description: Optional description of the entry.
                           type: string
                         source:
-                          description: |-
-                            IP address or CIDR.
+                          description: IP address or CIDR.
                           type: string
                       type: object
                     type: array
                   keySuffix:
-                    description: |-
-                      Last characters of the key, for identification.
+                    description: Last characters of the key, for identification.
                     type: string
                   name:
-                    description: |-
-                      Name of the API key.
+                    description: Name of the API key.
                     type: string
                   state:
-                    description: |-
-                      State of the key: 'enabled' or 'disabled'.
+                    description: 'State of the key: ''enabled'' or ''disabled''.'
                     type: string
                 type: object
               conditions:

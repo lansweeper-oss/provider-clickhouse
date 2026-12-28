@@ -15,27 +15,21 @@ import (
 
 type ConnectionInitParameters struct {
 
-	// compatible API URL instead, e.g. http://prometheus:9090; put any Basic auth credentials in the URL (https://user:pass@prometheus.example.com). This attribute is not sensitive, so credentials in it appear in plan output unless host comes from a sensitive variable.
 	// ClickHouse HTTP endpoint URL, e.g. `https://clickhouse.example.com:8443`. When `is_prometheus_endpoint` is true, the Prometheus-compatible API URL instead, e.g. `http://prometheus:9090`; put any Basic auth credentials in the URL (`https://user:pass@prometheus.example.com`). This attribute is not sensitive, so credentials in it appear in plan output unless `host` comes from a sensitive variable.
 	Host *string `json:"host,omitempty" tf:"host,omitempty"`
 
-	// specific ClickHouse settings. Must only contain alphanumeric characters and underscores.
 	// Prefix for HyperDX-specific ClickHouse settings. Must only contain alphanumeric characters and underscores.
 	HyperdxSettingPrefix *string `json:"hyperdxSettingPrefix,omitempty" tf:"hyperdx_setting_prefix,omitempty"`
 
-	// compatible API endpoint (e.g. Prometheus or Thanos) and PromQL sources on this connection proxy their queries to it. Such a connection serves only promql sources. Defaults to false, where host is a ClickHouse HTTP endpoint.
 	// When true, `host` is a Prometheus-compatible API endpoint (e.g. Prometheus or Thanos) and PromQL sources on this connection proxy their queries to it. Such a connection serves only `promql` sources. Defaults to false, where `host` is a ClickHouse HTTP endpoint.
 	IsPrometheusEndpoint *bool `json:"isPrometheusEndpoint,omitempty" tf:"is_prometheus_endpoint,omitempty"`
 
-	// (String) Display name for the connection.
 	// Display name for the connection.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// sends the configured password. Ignored when is_prometheus_endpoint is true.
 	// ClickHouse password. The API never returns the password, so drift in this attribute cannot be detected. After import, the next apply re-sends the configured password. Ignored when `is_prometheus_endpoint` is true.
 	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
-	// hdx-team header. Defaults to the API key's team. Only honored by multi-team (EE) deployments, which validate the API key's membership in the team; single-team (OSS) deployments ignore it. Changing this forces the connection to be replaced, since a connection ID is scoped to a single team.
 	// Team ID to manage this connection under, sent as the `x-hdx-team` header. Defaults to the API key's team. Only honored by multi-team (EE) deployments, which validate the API key's membership in the team; single-team (OSS) deployments ignore it. Changing this forces the connection to be replaced, since a connection ID is scoped to a single team.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickstack/v1alpha1.Team
 	Team *string `json:"team,omitempty" tf:"team,omitempty"`
@@ -48,69 +42,56 @@ type ConnectionInitParameters struct {
 	// +kubebuilder:validation:Optional
 	TeamSelector *v2.Selector `json:"teamSelector,omitempty" tf:"-"`
 
-	// (String) ClickHouse username. Ignored when is_prometheus_endpoint is true; set it to "".
 	// ClickHouse username. Ignored when `is_prometheus_endpoint` is true; set it to `""`.
 	Username *string `json:"username,omitempty" tf:"username,omitempty"`
 }
 
 type ConnectionObservation struct {
 
-	// compatible API URL instead, e.g. http://prometheus:9090; put any Basic auth credentials in the URL (https://user:pass@prometheus.example.com). This attribute is not sensitive, so credentials in it appear in plan output unless host comes from a sensitive variable.
 	// ClickHouse HTTP endpoint URL, e.g. `https://clickhouse.example.com:8443`. When `is_prometheus_endpoint` is true, the Prometheus-compatible API URL instead, e.g. `http://prometheus:9090`; put any Basic auth credentials in the URL (`https://user:pass@prometheus.example.com`). This attribute is not sensitive, so credentials in it appear in plan output unless `host` comes from a sensitive variable.
 	Host *string `json:"host,omitempty" tf:"host,omitempty"`
 
-	// specific ClickHouse settings. Must only contain alphanumeric characters and underscores.
 	// Prefix for HyperDX-specific ClickHouse settings. Must only contain alphanumeric characters and underscores.
 	HyperdxSettingPrefix *string `json:"hyperdxSettingPrefix,omitempty" tf:"hyperdx_setting_prefix,omitempty"`
 
-	// (String) Identifier of the connection.
+	// Identifier of the connection.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// compatible API endpoint (e.g. Prometheus or Thanos) and PromQL sources on this connection proxy their queries to it. Such a connection serves only promql sources. Defaults to false, where host is a ClickHouse HTTP endpoint.
 	// When true, `host` is a Prometheus-compatible API endpoint (e.g. Prometheus or Thanos) and PromQL sources on this connection proxy their queries to it. Such a connection serves only `promql` sources. Defaults to false, where `host` is a ClickHouse HTTP endpoint.
 	IsPrometheusEndpoint *bool `json:"isPrometheusEndpoint,omitempty" tf:"is_prometheus_endpoint,omitempty"`
 
-	// (String) Display name for the connection.
 	// Display name for the connection.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// hdx-team header. Defaults to the API key's team. Only honored by multi-team (EE) deployments, which validate the API key's membership in the team; single-team (OSS) deployments ignore it. Changing this forces the connection to be replaced, since a connection ID is scoped to a single team.
 	// Team ID to manage this connection under, sent as the `x-hdx-team` header. Defaults to the API key's team. Only honored by multi-team (EE) deployments, which validate the API key's membership in the team; single-team (OSS) deployments ignore it. Changing this forces the connection to be replaced, since a connection ID is scoped to a single team.
 	Team *string `json:"team,omitempty" tf:"team,omitempty"`
 
-	// (String) ClickHouse username. Ignored when is_prometheus_endpoint is true; set it to "".
 	// ClickHouse username. Ignored when `is_prometheus_endpoint` is true; set it to `""`.
 	Username *string `json:"username,omitempty" tf:"username,omitempty"`
 }
 
 type ConnectionParameters struct {
 
-	// compatible API URL instead, e.g. http://prometheus:9090; put any Basic auth credentials in the URL (https://user:pass@prometheus.example.com). This attribute is not sensitive, so credentials in it appear in plan output unless host comes from a sensitive variable.
 	// ClickHouse HTTP endpoint URL, e.g. `https://clickhouse.example.com:8443`. When `is_prometheus_endpoint` is true, the Prometheus-compatible API URL instead, e.g. `http://prometheus:9090`; put any Basic auth credentials in the URL (`https://user:pass@prometheus.example.com`). This attribute is not sensitive, so credentials in it appear in plan output unless `host` comes from a sensitive variable.
 	// +kubebuilder:validation:Optional
 	Host *string `json:"host,omitempty" tf:"host,omitempty"`
 
-	// specific ClickHouse settings. Must only contain alphanumeric characters and underscores.
 	// Prefix for HyperDX-specific ClickHouse settings. Must only contain alphanumeric characters and underscores.
 	// +kubebuilder:validation:Optional
 	HyperdxSettingPrefix *string `json:"hyperdxSettingPrefix,omitempty" tf:"hyperdx_setting_prefix,omitempty"`
 
-	// compatible API endpoint (e.g. Prometheus or Thanos) and PromQL sources on this connection proxy their queries to it. Such a connection serves only promql sources. Defaults to false, where host is a ClickHouse HTTP endpoint.
 	// When true, `host` is a Prometheus-compatible API endpoint (e.g. Prometheus or Thanos) and PromQL sources on this connection proxy their queries to it. Such a connection serves only `promql` sources. Defaults to false, where `host` is a ClickHouse HTTP endpoint.
 	// +kubebuilder:validation:Optional
 	IsPrometheusEndpoint *bool `json:"isPrometheusEndpoint,omitempty" tf:"is_prometheus_endpoint,omitempty"`
 
-	// (String) Display name for the connection.
 	// Display name for the connection.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// sends the configured password. Ignored when is_prometheus_endpoint is true.
 	// ClickHouse password. The API never returns the password, so drift in this attribute cannot be detected. After import, the next apply re-sends the configured password. Ignored when `is_prometheus_endpoint` is true.
 	// +kubebuilder:validation:Optional
 	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
-	// hdx-team header. Defaults to the API key's team. Only honored by multi-team (EE) deployments, which validate the API key's membership in the team; single-team (OSS) deployments ignore it. Changing this forces the connection to be replaced, since a connection ID is scoped to a single team.
 	// Team ID to manage this connection under, sent as the `x-hdx-team` header. Defaults to the API key's team. Only honored by multi-team (EE) deployments, which validate the API key's membership in the team; single-team (OSS) deployments ignore it. Changing this forces the connection to be replaced, since a connection ID is scoped to a single team.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickstack/v1alpha1.Team
 	// +kubebuilder:validation:Optional
@@ -124,7 +105,6 @@ type ConnectionParameters struct {
 	// +kubebuilder:validation:Optional
 	TeamSelector *v2.Selector `json:"teamSelector,omitempty" tf:"-"`
 
-	// (String) ClickHouse username. Ignored when is_prometheus_endpoint is true; set it to "".
 	// ClickHouse username. Ignored when `is_prometheus_endpoint` is true; set it to `""`.
 	// +kubebuilder:validation:Optional
 	Username *string `json:"username,omitempty" tf:"username,omitempty"`

@@ -15,11 +15,9 @@ import (
 
 type DashboardInitParameters struct {
 
-	// (String) The dashboard body as a JSON string, in the v2 API format. Use jsonencode(...) or file(...).
 	// The dashboard body as a JSON string, in the v2 API format. Use `jsonencode(...)` or `file(...)`.
 	DashboardJSON *string `json:"dashboardJson,omitempty" tf:"dashboard_json,omitempty"`
 
-	// hdx-team). Changing this forces replacement.
 	// Team ID to manage this dashboard under (`x-hdx-team`). Changing this forces replacement.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickstack/v1alpha1.Team
 	Team *string `json:"team,omitempty" tf:"team,omitempty"`
@@ -35,27 +33,22 @@ type DashboardInitParameters struct {
 
 type DashboardObservation struct {
 
-	// (String) The dashboard body as a JSON string, in the v2 API format. Use jsonencode(...) or file(...).
 	// The dashboard body as a JSON string, in the v2 API format. Use `jsonencode(...)` or `file(...)`.
 	DashboardJSON *string `json:"dashboardJson,omitempty" tf:"dashboard_json,omitempty"`
 
-	// (String) Identifier of the dashboard.
+	// Identifier of the dashboard.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// canonical dashboard body returned by the API (defaults applied, server-assigned tile IDs).
 	// Server-canonical dashboard body returned by the API (defaults applied, server-assigned tile IDs).
 	NormalizedJSON *string `json:"normalizedJson,omitempty" tf:"normalized_json,omitempty"`
 
-	// (Set of String) All tags on the resource: its own tags plus the provider's clickstack_default_tags.
 	// All tags on the resource: its own tags plus the provider's `clickstack_default_tags`.
 	// +listType=set
 	TagsAll []*string `json:"tagsAll,omitempty" tf:"tags_all,omitempty"`
 
-	// hdx-team). Changing this forces replacement.
 	// Team ID to manage this dashboard under (`x-hdx-team`). Changing this forces replacement.
 	Team *string `json:"team,omitempty" tf:"team,omitempty"`
 
-	// assigned tile ids keyed by tile name, for tiles whose name is non-empty and unique within the dashboard. Reference these from clickhouse_clickstack_alert (source = "tile"): tile_id = clickhouse_clickstack_dashboard.x.tile_ids["<tile name>"]. Tile ids cannot be chosen in dashboard_json; the server assigns them and keeps them across updates for tiles that keep their unique name. Position only decides which id a blank- or duplicate-named tile gets, and only among those tiles: a named tile's id is never taken by position. A tile that keeps its unique name keeps its id at plan time; a new or renamed tile's id is known only after apply, and a name that disappears leaves the map, so an alert still referencing it fails at plan time with an invalid index.
 	// Server-assigned tile ids keyed by tile name, for tiles whose name is non-empty and unique within the dashboard. Reference these from `clickhouse_clickstack_alert` (`source = "tile"`): `tile_id = clickhouse_clickstack_dashboard.x.tile_ids["<tile name>"]`. Tile ids cannot be chosen in `dashboard_json`; the server assigns them and keeps them across updates for tiles that keep their unique name. Position only decides which id a blank- or duplicate-named tile gets, and only among those tiles: a named tile's id is never taken by position. A tile that keeps its unique name keeps its id at plan time; a new or renamed tile's id is known only after apply, and a name that disappears leaves the map, so an alert still referencing it fails at plan time with an invalid index.
 	// +mapType=granular
 	TileIds map[string]*string `json:"tileIds,omitempty" tf:"tile_ids,omitempty"`
@@ -63,12 +56,10 @@ type DashboardObservation struct {
 
 type DashboardParameters struct {
 
-	// (String) The dashboard body as a JSON string, in the v2 API format. Use jsonencode(...) or file(...).
 	// The dashboard body as a JSON string, in the v2 API format. Use `jsonencode(...)` or `file(...)`.
 	// +kubebuilder:validation:Optional
 	DashboardJSON *string `json:"dashboardJson,omitempty" tf:"dashboard_json,omitempty"`
 
-	// hdx-team). Changing this forces replacement.
 	// Team ID to manage this dashboard under (`x-hdx-team`). Changing this forces replacement.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickstack/v1alpha1.Team
 	// +kubebuilder:validation:Optional

@@ -95,97 +95,89 @@ spec:
               forProvider:
                 properties:
                   accountId:
-                    description: |-
-                      Customer cloud account to deploy into: AWS account ID, GCP project ID or Azure subscription ID.
+                    description: 'Customer cloud account to deploy into: AWS account
+                      ID, GCP project ID or Azure subscription ID.'
                     type: string
                   availabilityZoneSuffixes:
-                    description: |-
-                      Availability zone suffixes (e.g. ['a', 'b', 'c']) for the ClickHouse-managed VPC. Write-only; the resolved zones are returned by the data source as 'vpc_availability_zone_list'.
+                    description: Availability zone suffixes (e.g. ['a', 'b', 'c'])
+                      for the ClickHouse-managed VPC. Write-only; the resolved zones
+                      are returned by the data source as 'vpc_availability_zone_list'.
                     items:
                       type: string
                     type: array
                   displayName:
-                    description: |-
-                      Human readable name of the infrastructure. Defaults to a server-generated name.
+                    description: Human readable name of the infrastructure. Defaults
+                      to a server-generated name.
                     type: string
                   enablePrivateLink:
-                    description: |-
-                      Enable private link connectivity (AWS PrivateLink, GCP Private Service Connect or Azure Private Link).
+                    description: Enable private link connectivity (AWS PrivateLink,
+                      GCP Private Service Connect or Azure Private Link).
                     type: boolean
                   enablePrivateLoadBalancer:
-                    description: |-
-                      Enable the internal (VPC-private) load balancer.
+                    description: Enable the internal (VPC-private) load balancer.
                     type: boolean
                   enablePublicLoadBalancer:
-                    description: |-
-                      Enable the internet-facing load balancer.
+                    description: Enable the internet-facing load balancer.
                     type: boolean
                   externalId:
                     description: |-
-                      VPC attributes (vpc_id, private_subnet_ids, gcp_pod_cidr_range_names, gcp_shared_vpc_host_project_id) are returned by the API and restored during import; configuring a different value plans a replacement.
+                      , tenant_id, service_principal_client_id, availability_zone_suffixes, public_subnet_ids) are not returned by the API. Changing a previously recorded value still requires replacement. The BYO-VPC attributes (vpc_id, private_subnet_ids, gcp_pod_cidr_range_names, gcp_shared_vpc_host_project_id) are returned by the API and restored during import; configuring a different value plans a replacement.
                       AWS only: ExternalID of the onboarding IAM role trust policy. Write-only; not returned by the API.
                     type: string
                   gcpPodCidrRangeNames:
-                    description: |-
-                      VPC: names of the secondary ranges used for pod IPs.
-                      GCP BYO-VPC: names of the secondary ranges used for pod IPs.
+                    description: 'GCP BYO-VPC: names of the secondary ranges used
+                      for pod IPs.'
                     items:
                       type: string
                     type: array
                   gcpPscSubnetId:
-                    description: |-
-                      GCP only: subnet for the Private Service Connect NAT. Only accepted together with 'enable_private_link = true'.
+                    description: 'GCP only: subnet for the Private Service Connect
+                      NAT. Only accepted together with ''enable_private_link = true''.'
                     type: string
                   gcpSharedVpcHostProjectId:
-                    description: |-
-                      VPC: host project ID when the customer-managed VPC is a shared VPC.
-                      GCP BYO-VPC: host project ID when the customer-managed VPC is a shared VPC.
+                    description: 'GCP BYO-VPC: host project ID when the customer-managed
+                      VPC is a shared VPC.'
                     type: string
                   privateSubnetIds:
-                    description: |-
-                      VPC: private subnet IDs to deploy into.
-                      BYO-VPC: private subnet IDs to deploy into.
+                    description: 'BYO-VPC: private subnet IDs to deploy into.'
                     items:
                       type: string
                     type: array
                   publicSubnetIds:
-                    description: |-
-                      VPC: public subnet IDs for internet-facing load balancers. Write-only; not returned by the API.
-                      BYO-VPC: public subnet IDs for internet-facing load balancers. Write-only; not returned by the API.
+                    description: 'BYO-VPC: public subnet IDs for internet-facing load
+                      balancers. Write-only; not returned by the API.'
                     items:
                       type: string
                     type: array
                   regionId:
-                    description: |-
-                      BYOC region to deploy into (e.g. 'us-east-1').
+                    description: BYOC region to deploy into (e.g. 'us-east-1').
                     type: string
                   servicePrincipalClientId:
-                    description: |-
-                      Azure only: client ID of the onboarding service principal. Write-only; not returned by the API.
+                    description: 'Azure only: client ID of the onboarding service
+                      principal. Write-only; not returned by the API.'
                     type: string
                   skipPreflightValidation:
-                    description: |-
-                      Skip the preflight cloud permission validation before creating. Defaults to false.
+                    description: Skip the preflight cloud permission validation before
+                      creating. Defaults to false.
                     type: boolean
                   tags:
                     additionalProperties:
                       type: string
-                    description: |-
-                      Tags to apply to the cloud resources of the infrastructure (max 50). Updates replace the full tag set.
+                    description: Tags to apply to the cloud resources of the infrastructure
+                      (max 50). Updates replace the full tag set.
                     type: object
                     x-kubernetes-map-type: granular
                   tenantId:
-                    description: |-
-                      Azure only: Entra tenant ID of the subscription. Write-only; not returned by the API.
+                    description: 'Azure only: Entra tenant ID of the subscription.
+                      Write-only; not returned by the API.'
                     type: string
                   vpcCidrRange:
-                    description: |-
-                      CIDR range for the ClickHouse-managed VPC. Mutually exclusive with the BYO-VPC attributes.
+                    description: CIDR range for the ClickHouse-managed VPC. Mutually
+                      exclusive with the BYO-VPC attributes.
                     type: string
                   vpcId:
-                    description: |-
-                      VPC: ID of the customer-managed VPC to deploy into instead of a ClickHouse-managed one.
-                      BYO-VPC: ID of the customer-managed VPC to deploy into instead of a ClickHouse-managed one.
+                    description: 'BYO-VPC: ID of the customer-managed VPC to deploy
+                      into instead of a ClickHouse-managed one.'
                     type: string
                 type: object
               initProvider:
@@ -202,97 +194,89 @@ spec:
                   autoscaler.
                 properties:
                   accountId:
-                    description: |-
-                      Customer cloud account to deploy into: AWS account ID, GCP project ID or Azure subscription ID.
+                    description: 'Customer cloud account to deploy into: AWS account
+                      ID, GCP project ID or Azure subscription ID.'
                     type: string
                   availabilityZoneSuffixes:
-                    description: |-
-                      Availability zone suffixes (e.g. ['a', 'b', 'c']) for the ClickHouse-managed VPC. Write-only; the resolved zones are returned by the data source as 'vpc_availability_zone_list'.
+                    description: Availability zone suffixes (e.g. ['a', 'b', 'c'])
+                      for the ClickHouse-managed VPC. Write-only; the resolved zones
+                      are returned by the data source as 'vpc_availability_zone_list'.
                     items:
                       type: string
                     type: array
                   displayName:
-                    description: |-
-                      Human readable name of the infrastructure. Defaults to a server-generated name.
+                    description: Human readable name of the infrastructure. Defaults
+                      to a server-generated name.
                     type: string
                   enablePrivateLink:
-                    description: |-
-                      Enable private link connectivity (AWS PrivateLink, GCP Private Service Connect or Azure Private Link).
+                    description: Enable private link connectivity (AWS PrivateLink,
+                      GCP Private Service Connect or Azure Private Link).
                     type: boolean
                   enablePrivateLoadBalancer:
-                    description: |-
-                      Enable the internal (VPC-private) load balancer.
+                    description: Enable the internal (VPC-private) load balancer.
                     type: boolean
                   enablePublicLoadBalancer:
-                    description: |-
-                      Enable the internet-facing load balancer.
+                    description: Enable the internet-facing load balancer.
                     type: boolean
                   externalId:
                     description: |-
-                      VPC attributes (vpc_id, private_subnet_ids, gcp_pod_cidr_range_names, gcp_shared_vpc_host_project_id) are returned by the API and restored during import; configuring a different value plans a replacement.
+                      , tenant_id, service_principal_client_id, availability_zone_suffixes, public_subnet_ids) are not returned by the API. Changing a previously recorded value still requires replacement. The BYO-VPC attributes (vpc_id, private_subnet_ids, gcp_pod_cidr_range_names, gcp_shared_vpc_host_project_id) are returned by the API and restored during import; configuring a different value plans a replacement.
                       AWS only: ExternalID of the onboarding IAM role trust policy. Write-only; not returned by the API.
                     type: string
                   gcpPodCidrRangeNames:
-                    description: |-
-                      VPC: names of the secondary ranges used for pod IPs.
-                      GCP BYO-VPC: names of the secondary ranges used for pod IPs.
+                    description: 'GCP BYO-VPC: names of the secondary ranges used
+                      for pod IPs.'
                     items:
                       type: string
                     type: array
                   gcpPscSubnetId:
-                    description: |-
-                      GCP only: subnet for the Private Service Connect NAT. Only accepted together with 'enable_private_link = true'.
+                    description: 'GCP only: subnet for the Private Service Connect
+                      NAT. Only accepted together with ''enable_private_link = true''.'
                     type: string
                   gcpSharedVpcHostProjectId:
-                    description: |-
-                      VPC: host project ID when the customer-managed VPC is a shared VPC.
-                      GCP BYO-VPC: host project ID when the customer-managed VPC is a shared VPC.
+                    description: 'GCP BYO-VPC: host project ID when the customer-managed
+                      VPC is a shared VPC.'
                     type: string
                   privateSubnetIds:
-                    description: |-
-                      VPC: private subnet IDs to deploy into.
-                      BYO-VPC: private subnet IDs to deploy into.
+                    description: 'BYO-VPC: private subnet IDs to deploy into.'
                     items:
                       type: string
                     type: array
                   publicSubnetIds:
-                    description: |-
-                      VPC: public subnet IDs for internet-facing load balancers. Write-only; not returned by the API.
-                      BYO-VPC: public subnet IDs for internet-facing load balancers. Write-only; not returned by the API.
+                    description: 'BYO-VPC: public subnet IDs for internet-facing load
+                      balancers. Write-only; not returned by the API.'
                     items:
                       type: string
                     type: array
                   regionId:
-                    description: |-
-                      BYOC region to deploy into (e.g. 'us-east-1').
+                    description: BYOC region to deploy into (e.g. 'us-east-1').
                     type: string
                   servicePrincipalClientId:
-                    description: |-
-                      Azure only: client ID of the onboarding service principal. Write-only; not returned by the API.
+                    description: 'Azure only: client ID of the onboarding service
+                      principal. Write-only; not returned by the API.'
                     type: string
                   skipPreflightValidation:
-                    description: |-
-                      Skip the preflight cloud permission validation before creating. Defaults to false.
+                    description: Skip the preflight cloud permission validation before
+                      creating. Defaults to false.
                     type: boolean
                   tags:
                     additionalProperties:
                       type: string
-                    description: |-
-                      Tags to apply to the cloud resources of the infrastructure (max 50). Updates replace the full tag set.
+                    description: Tags to apply to the cloud resources of the infrastructure
+                      (max 50). Updates replace the full tag set.
                     type: object
                     x-kubernetes-map-type: granular
                   tenantId:
-                    description: |-
-                      Azure only: Entra tenant ID of the subscription. Write-only; not returned by the API.
+                    description: 'Azure only: Entra tenant ID of the subscription.
+                      Write-only; not returned by the API.'
                     type: string
                   vpcCidrRange:
-                    description: |-
-                      CIDR range for the ClickHouse-managed VPC. Mutually exclusive with the BYO-VPC attributes.
+                    description: CIDR range for the ClickHouse-managed VPC. Mutually
+                      exclusive with the BYO-VPC attributes.
                     type: string
                   vpcId:
-                    description: |-
-                      VPC: ID of the customer-managed VPC to deploy into instead of a ClickHouse-managed one.
-                      BYO-VPC: ID of the customer-managed VPC to deploy into instead of a ClickHouse-managed one.
+                    description: 'BYO-VPC: ID of the customer-managed VPC to deploy
+                      into instead of a ClickHouse-managed one.'
                     type: string
                 type: object
               managementPolicies:
@@ -396,112 +380,104 @@ spec:
               atProvider:
                 properties:
                   accountId:
-                    description: |-
-                      Customer cloud account to deploy into: AWS account ID, GCP project ID or Azure subscription ID.
+                    description: 'Customer cloud account to deploy into: AWS account
+                      ID, GCP project ID or Azure subscription ID.'
                     type: string
                   availabilityZoneSuffixes:
-                    description: |-
-                      Availability zone suffixes (e.g. ['a', 'b', 'c']) for the ClickHouse-managed VPC. Write-only; the resolved zones are returned by the data source as 'vpc_availability_zone_list'.
+                    description: Availability zone suffixes (e.g. ['a', 'b', 'c'])
+                      for the ClickHouse-managed VPC. Write-only; the resolved zones
+                      are returned by the data source as 'vpc_availability_zone_list'.
                     items:
                       type: string
                     type: array
                   cloudProvider:
-                    description: |-
-                      Cloud provider the infrastructure runs in ('aws', 'gcp' or 'azure'), derived from 'region_id'.
+                    description: Cloud provider the infrastructure runs in ('aws',
+                      'gcp' or 'azure'), derived from 'region_id'.
                     type: string
                   displayName:
-                    description: |-
-                      Human readable name of the infrastructure. Defaults to a server-generated name.
+                    description: Human readable name of the infrastructure. Defaults
+                      to a server-generated name.
                     type: string
                   enablePrivateLink:
-                    description: |-
-                      Enable private link connectivity (AWS PrivateLink, GCP Private Service Connect or Azure Private Link).
+                    description: Enable private link connectivity (AWS PrivateLink,
+                      GCP Private Service Connect or Azure Private Link).
                     type: boolean
                   enablePrivateLoadBalancer:
-                    description: |-
-                      Enable the internal (VPC-private) load balancer.
+                    description: Enable the internal (VPC-private) load balancer.
                     type: boolean
                   enablePublicLoadBalancer:
-                    description: |-
-                      Enable the internet-facing load balancer.
+                    description: Enable the internet-facing load balancer.
                     type: boolean
                   externalId:
                     description: |-
-                      VPC attributes (vpc_id, private_subnet_ids, gcp_pod_cidr_range_names, gcp_shared_vpc_host_project_id) are returned by the API and restored during import; configuring a different value plans a replacement.
+                      , tenant_id, service_principal_client_id, availability_zone_suffixes, public_subnet_ids) are not returned by the API. Changing a previously recorded value still requires replacement. The BYO-VPC attributes (vpc_id, private_subnet_ids, gcp_pod_cidr_range_names, gcp_shared_vpc_host_project_id) are returned by the API and restored during import; configuring a different value plans a replacement.
                       AWS only: ExternalID of the onboarding IAM role trust policy. Write-only; not returned by the API.
                     type: string
                   gcpPodCidrRangeNames:
-                    description: |-
-                      VPC: names of the secondary ranges used for pod IPs.
-                      GCP BYO-VPC: names of the secondary ranges used for pod IPs.
+                    description: 'GCP BYO-VPC: names of the secondary ranges used
+                      for pod IPs.'
                     items:
                       type: string
                     type: array
                   gcpPscSubnetId:
-                    description: |-
-                      GCP only: subnet for the Private Service Connect NAT. Only accepted together with 'enable_private_link = true'.
+                    description: 'GCP only: subnet for the Private Service Connect
+                      NAT. Only accepted together with ''enable_private_link = true''.'
                     type: string
                   gcpSharedVpcHostProjectId:
-                    description: |-
-                      VPC: host project ID when the customer-managed VPC is a shared VPC.
-                      GCP BYO-VPC: host project ID when the customer-managed VPC is a shared VPC.
+                    description: 'GCP BYO-VPC: host project ID when the customer-managed
+                      VPC is a shared VPC.'
                     type: string
                   id:
                     description: Unique ID of the BYOC infrastructure.
                     type: string
                   isByoVpc:
-                    description: |-
-                      Whether the infrastructure runs inside a customer-managed VPC.
+                    description: Whether the infrastructure runs inside a customer-managed
+                      VPC.
                     type: boolean
                   privateSubnetIds:
-                    description: |-
-                      VPC: private subnet IDs to deploy into.
-                      BYO-VPC: private subnet IDs to deploy into.
+                    description: 'BYO-VPC: private subnet IDs to deploy into.'
                     items:
                       type: string
                     type: array
                   publicSubnetIds:
-                    description: |-
-                      VPC: public subnet IDs for internet-facing load balancers. Write-only; not returned by the API.
-                      BYO-VPC: public subnet IDs for internet-facing load balancers. Write-only; not returned by the API.
+                    description: 'BYO-VPC: public subnet IDs for internet-facing load
+                      balancers. Write-only; not returned by the API.'
                     items:
                       type: string
                     type: array
                   regionId:
-                    description: |-
-                      BYOC region to deploy into (e.g. 'us-east-1').
+                    description: BYOC region to deploy into (e.g. 'us-east-1').
                     type: string
                   servicePrincipalClientId:
-                    description: |-
-                      Azure only: client ID of the onboarding service principal. Write-only; not returned by the API.
+                    description: 'Azure only: client ID of the onboarding service
+                      principal. Write-only; not returned by the API.'
                     type: string
                   skipPreflightValidation:
-                    description: |-
-                      Skip the preflight cloud permission validation before creating. Defaults to false.
+                    description: Skip the preflight cloud permission validation before
+                      creating. Defaults to false.
                     type: boolean
                   state:
-                    description: |-
-                      Provisioning state of the infrastructure (e.g. 'infra-provisioning', 'infra-ready').
+                    description: Provisioning state of the infrastructure (e.g. 'infra-provisioning',
+                      'infra-ready').
                     type: string
                   tags:
                     additionalProperties:
                       type: string
-                    description: |-
-                      Tags to apply to the cloud resources of the infrastructure (max 50). Updates replace the full tag set.
+                    description: Tags to apply to the cloud resources of the infrastructure
+                      (max 50). Updates replace the full tag set.
                     type: object
                     x-kubernetes-map-type: granular
                   tenantId:
-                    description: |-
-                      Azure only: Entra tenant ID of the subscription. Write-only; not returned by the API.
+                    description: 'Azure only: Entra tenant ID of the subscription.
+                      Write-only; not returned by the API.'
                     type: string
                   vpcCidrRange:
-                    description: |-
-                      CIDR range for the ClickHouse-managed VPC. Mutually exclusive with the BYO-VPC attributes.
+                    description: CIDR range for the ClickHouse-managed VPC. Mutually
+                      exclusive with the BYO-VPC attributes.
                     type: string
                   vpcId:
-                    description: |-
-                      VPC: ID of the customer-managed VPC to deploy into instead of a ClickHouse-managed one.
-                      BYO-VPC: ID of the customer-managed VPC to deploy into instead of a ClickHouse-managed one.
+                    description: 'BYO-VPC: ID of the customer-managed VPC to deploy
+                      into instead of a ClickHouse-managed one.'
                     type: string
                 type: object
               conditions:

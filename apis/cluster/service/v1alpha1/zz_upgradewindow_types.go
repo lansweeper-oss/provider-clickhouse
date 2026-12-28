@@ -26,11 +26,10 @@ type UpgradeWindowInitParameters struct {
 
 type UpgradeWindowObservation struct {
 
-	// controlled; currently always 6.
 	// Length of the upgrade window in hours. Server-controlled; currently always 6.
 	Duration *float64 `json:"duration,omitempty" tf:"duration,omitempty"`
 
-	// (String) Resource identifier. Equal to service_id (one window per service).
+	// Resource identifier. Equal to service_id (one window per service).
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// : one of 0, 6, 12, 18

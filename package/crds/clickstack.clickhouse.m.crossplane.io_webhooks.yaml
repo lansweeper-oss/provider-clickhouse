@@ -61,8 +61,8 @@ spec:
               forProvider:
                 properties:
                   bodySecretRef:
-                    description: |-
-                      Request body template for `generic` and `incidentio` services. Not allowed for the `slack` service.
+                    description: Request body template for `generic` and `incidentio`
+                      services. Not allowed for the `slack` service.
                     properties:
                       key:
                         type: string
@@ -74,12 +74,16 @@ spec:
                     - name
                     type: object
                   description:
-                    description: |-
-                      Optional description of the webhook.
+                    description: Optional description of the webhook.
                     type: string
                   headersSecretRef:
-                    description: |-
-                      Write-only HTTP headers sent with the webhook request (e.g. an `Authorization` token). Never stored in state or returned by the API. Not allowed for the `slack` service. Bump `headers_version` to re-send after a change. The server keeps the last-sent headers when this field is omitted, EXCEPT when `url` or `service` changes — that clears any omitted secret, so re-supply headers (and bump `headers_version`) whenever you change the destination.
+                    description: Write-only HTTP headers sent with the webhook request
+                      (e.g. an `Authorization` token). Never stored in state or returned
+                      by the API. Not allowed for the `slack` service. Bump `headers_version`
+                      to re-send after a change. The server keeps the last-sent headers
+                      when this field is omitted, EXCEPT when `url` or `service` changes
+                      — that clears any omitted secret, so re-supply headers (and
+                      bump `headers_version`) whenever you change the destination.
                     properties:
                       name:
                         description: Name of the secret.
@@ -88,16 +92,22 @@ spec:
                     - name
                     type: object
                   headersVersion:
-                    description: |-
-                      Arbitrary value that, when changed, forces the write-only `headers` to be re-sent to the API. Note: this re-sends the CURRENT `headers` value; it does NOT clear the secret. Omitting `headers` leaves the last-sent value in place server-side — clearing a secret is not supported through this resource; recreate the webhook to remove it.
+                    description: 'Arbitrary value that, when changed, forces the write-only
+                      `headers` to be re-sent to the API. Note: this re-sends the
+                      CURRENT `headers` value; it does NOT clear the secret. Omitting
+                      `headers` leaves the last-sent value in place server-side —
+                      clearing a secret is not supported through this resource; recreate
+                      the webhook to remove it.'
                     type: string
                   name:
-                    description: |-
-                      Display name for the webhook. Must be unique per service within a team.
+                    description: Display name for the webhook. Must be unique per
+                      service within a team.
                     type: string
                   queryParamsSecretRef:
-                    description: |-
-                      Write-only URL query parameters sent with the webhook request. Never stored in state or returned by the API. Not allowed for the `slack` service. Bump `query_params_version` to re-send after a change.
+                    description: Write-only URL query parameters sent with the webhook
+                      request. Never stored in state or returned by the API. Not allowed
+                      for the `slack` service. Bump `query_params_version` to re-send
+                      after a change.
                     properties:
                       name:
                         description: Name of the secret.
@@ -106,16 +116,21 @@ spec:
                     - name
                     type: object
                   queryParamsVersion:
-                    description: |-
-                      Arbitrary value that, when changed, forces the write-only `query_params` to be re-sent to the API. As with `headers_version`, it re-sends the current value and cannot clear the secret; recreate the webhook to remove it.
+                    description: Arbitrary value that, when changed, forces the write-only
+                      `query_params` to be re-sent to the API. As with `headers_version`,
+                      it re-sends the current value and cannot clear the secret; recreate
+                      the webhook to remove it.
                     type: string
                   service:
-                    description: |-
-                      Webhook service: one of `slack`, `generic`, `incidentio`, `slack_api`, or `pagerduty_api`. `slack_api` and `pagerduty_api` webhooks hold credentials the API cannot set, so create them in the ClickStack UI and import them.
+                    description: 'Webhook service: one of `slack`, `generic`, `incidentio`,
+                      `slack_api`, or `pagerduty_api`. `slack_api` and `pagerduty_api`
+                      webhooks hold credentials the API cannot set, so create them
+                      in the ClickStack UI and import them.'
                     type: string
                   team:
-                    description: |-
-                      Team ID to manage this webhook under, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the webhook to be replaced.
+                    description: Team ID to manage this webhook under, sent as the
+                      `x-hdx-team` header. Defaults to the API key's team. Changing
+                      this forces the webhook to be replaced.
                     type: string
                   teamRef:
                     description: Reference to a Team in clickstack to populate team.
@@ -198,8 +213,9 @@ spec:
                         type: object
                     type: object
                   urlSecretRef:
-                    description: |-
-                      Destination URL the ClickStack server calls. Marked sensitive because Slack incoming-webhook URLs embed a channel token. Private-IP/SSRF validation is enforced server-side.
+                    description: Destination URL the ClickStack server calls. Marked
+                      sensitive because Slack incoming-webhook URLs embed a channel
+                      token. Private-IP/SSRF validation is enforced server-side.
                     properties:
                       key:
                         type: string
@@ -225,8 +241,8 @@ spec:
                   autoscaler.
                 properties:
                   bodySecretRef:
-                    description: |-
-                      Request body template for `generic` and `incidentio` services. Not allowed for the `slack` service.
+                    description: Request body template for `generic` and `incidentio`
+                      services. Not allowed for the `slack` service.
                     properties:
                       key:
                         type: string
@@ -238,36 +254,44 @@ spec:
                     - name
                     type: object
                   description:
-                    description: |-
-                      Optional description of the webhook.
+                    description: Optional description of the webhook.
                     type: string
                   headersSecretRef:
                     additionalProperties:
                       type: string
                     type: object
                   headersVersion:
-                    description: |-
-                      Arbitrary value that, when changed, forces the write-only `headers` to be re-sent to the API. Note: this re-sends the CURRENT `headers` value; it does NOT clear the secret. Omitting `headers` leaves the last-sent value in place server-side — clearing a secret is not supported through this resource; recreate the webhook to remove it.
+                    description: 'Arbitrary value that, when changed, forces the write-only
+                      `headers` to be re-sent to the API. Note: this re-sends the
+                      CURRENT `headers` value; it does NOT clear the secret. Omitting
+                      `headers` leaves the last-sent value in place server-side —
+                      clearing a secret is not supported through this resource; recreate
+                      the webhook to remove it.'
                     type: string
                   name:
-                    description: |-
-                      Display name for the webhook. Must be unique per service within a team.
+                    description: Display name for the webhook. Must be unique per
+                      service within a team.
                     type: string
                   queryParamsSecretRef:
                     additionalProperties:
                       type: string
                     type: object
                   queryParamsVersion:
-                    description: |-
-                      Arbitrary value that, when changed, forces the write-only `query_params` to be re-sent to the API. As with `headers_version`, it re-sends the current value and cannot clear the secret; recreate the webhook to remove it.
+                    description: Arbitrary value that, when changed, forces the write-only
+                      `query_params` to be re-sent to the API. As with `headers_version`,
+                      it re-sends the current value and cannot clear the secret; recreate
+                      the webhook to remove it.
                     type: string
                   service:
-                    description: |-
-                      Webhook service: one of `slack`, `generic`, `incidentio`, `slack_api`, or `pagerduty_api`. `slack_api` and `pagerduty_api` webhooks hold credentials the API cannot set, so create them in the ClickStack UI and import them.
+                    description: 'Webhook service: one of `slack`, `generic`, `incidentio`,
+                      `slack_api`, or `pagerduty_api`. `slack_api` and `pagerduty_api`
+                      webhooks hold credentials the API cannot set, so create them
+                      in the ClickStack UI and import them.'
                     type: string
                   team:
-                    description: |-
-                      Team ID to manage this webhook under, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the webhook to be replaced.
+                    description: Team ID to manage this webhook under, sent as the
+                      `x-hdx-team` header. Defaults to the API key's team. Changing
+                      this forces the webhook to be replaced.
                     type: string
                   teamRef:
                     description: Reference to a Team in clickstack to populate team.
@@ -350,8 +374,9 @@ spec:
                         type: object
                     type: object
                   urlSecretRef:
-                    description: |-
-                      Destination URL the ClickStack server calls. Marked sensitive because Slack incoming-webhook URLs embed a channel token. Private-IP/SSRF validation is enforced server-side.
+                    description: Destination URL the ClickStack server calls. Marked
+                      sensitive because Slack incoming-webhook URLs embed a channel
+                      token. Private-IP/SSRF validation is enforced server-side.
                     properties:
                       key:
                         type: string
@@ -441,31 +466,39 @@ spec:
               atProvider:
                 properties:
                   description:
-                    description: |-
-                      Optional description of the webhook.
+                    description: Optional description of the webhook.
                     type: string
                   headersVersion:
-                    description: |-
-                      Arbitrary value that, when changed, forces the write-only `headers` to be re-sent to the API. Note: this re-sends the CURRENT `headers` value; it does NOT clear the secret. Omitting `headers` leaves the last-sent value in place server-side — clearing a secret is not supported through this resource; recreate the webhook to remove it.
+                    description: 'Arbitrary value that, when changed, forces the write-only
+                      `headers` to be re-sent to the API. Note: this re-sends the
+                      CURRENT `headers` value; it does NOT clear the secret. Omitting
+                      `headers` leaves the last-sent value in place server-side —
+                      clearing a secret is not supported through this resource; recreate
+                      the webhook to remove it.'
                     type: string
                   id:
                     description: Identifier of the webhook.
                     type: string
                   name:
-                    description: |-
-                      Display name for the webhook. Must be unique per service within a team.
+                    description: Display name for the webhook. Must be unique per
+                      service within a team.
                     type: string
                   queryParamsVersion:
-                    description: |-
-                      Arbitrary value that, when changed, forces the write-only `query_params` to be re-sent to the API. As with `headers_version`, it re-sends the current value and cannot clear the secret; recreate the webhook to remove it.
+                    description: Arbitrary value that, when changed, forces the write-only
+                      `query_params` to be re-sent to the API. As with `headers_version`,
+                      it re-sends the current value and cannot clear the secret; recreate
+                      the webhook to remove it.
                     type: string
                   service:
-                    description: |-
-                      Webhook service: one of `slack`, `generic`, `incidentio`, `slack_api`, or `pagerduty_api`. `slack_api` and `pagerduty_api` webhooks hold credentials the API cannot set, so create them in the ClickStack UI and import them.
+                    description: 'Webhook service: one of `slack`, `generic`, `incidentio`,
+                      `slack_api`, or `pagerduty_api`. `slack_api` and `pagerduty_api`
+                      webhooks hold credentials the API cannot set, so create them
+                      in the ClickStack UI and import them.'
                     type: string
                   team:
-                    description: |-
-                      Team ID to manage this webhook under, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the webhook to be replaced.
+                    description: Team ID to manage this webhook under, sent as the
+                      `x-hdx-team` header. Defaults to the API key's team. Changing
+                      this forces the webhook to be replaced.
                     type: string
                 type: object
               conditions:

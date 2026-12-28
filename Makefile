@@ -149,14 +149,6 @@ $(TERRAFORM_PROVIDER_SCHEMA): $(TERRAFORM)
 	@TF_CLI_CONFIG_FILE=$(abspath $(TERRAFORM_PROVIDER_CLI_CONFIG)) $(TERRAFORM) -chdir=$(TERRAFORM_WORKDIR) providers schema -json=true > $(TERRAFORM_PROVIDER_SCHEMA) 2>> $(TERRAFORM_WORKDIR)/terraform-logs.txt
 	@$(OK) generating provider schema for $(TERRAFORM_PROVIDER_SOURCE) $(TERRAFORM_PROVIDER_VERSION)
 
-pull-docs: $(PROVIDER_VERSION_STAMP)
-	@if [ ! -d "$(WORK_DIR)/$(TERRAFORM_PROVIDER_SOURCE)" ]; then \
-  		mkdir -p "$(WORK_DIR)/$(TERRAFORM_PROVIDER_SOURCE)" && \
-		git clone -c advice.detachedHead=false --depth 1 --filter=blob:none --branch "v$(TERRAFORM_PROVIDER_VERSION)" --sparse "$(TERRAFORM_PROVIDER_REPO)" "$(WORK_DIR)/$(TERRAFORM_PROVIDER_SOURCE)"; \
-	fi
-	@git -C "$(WORK_DIR)/$(TERRAFORM_PROVIDER_SOURCE)" sparse-checkout set "$(TERRAFORM_DOCS_PATH)"
-	@python3 scripts/clean_descriptions.py docs "$(WORK_DIR)/$(TERRAFORM_PROVIDER_SOURCE)/$(TERRAFORM_DOCS_PATH)"
-
 $(TERRAFORM_PROVIDER_SCHEMA:.json=.generated.lst): $(TERRAFORM_PROVIDER_SCHEMA)
 	@$(INFO) generating resource list from provider schema
 	@python3 -c "import json,sys; d=json.load(open(sys.argv[1])); p=next(iter(d['provider_schemas'])); print(json.dumps(list(d['provider_schemas'][p]['resource_schemas'].keys())))" $(TERRAFORM_PROVIDER_SCHEMA) > config/generated.lst
@@ -179,13 +171,13 @@ provider-source: $(PROVIDER_VERSION_STAMP)
 		rm -rf "$(PROVIDER_SOURCE_DIR)/.git"; \
 		$(INFO) creating pkg/ shims for internal/ packages; \
 		mkdir -p "$(PROVIDER_SOURCE_DIR)/pkg/provider" "$(PROVIDER_SOURCE_DIR)/pkg/registry"; \
-		printf 'package provider\n\nimport (\n\tinternalprovider "github.com/ClickHouse/terraform-provider-clickhouse/internal/provider"\n\t"github.com/ClickHouse/terraform-provider-clickhouse/internal/service"\n\t"github.com/hashicorp/terraform-plugin-framework/provider"\n)\n\nfunc NewBuilder(packages []service.ServicePackage) func() provider.Provider {\n\treturn internalprovider.NewBuilder(packages)\n}\n' > "$(PROVIDER_SOURCE_DIR)/pkg/provider/provider.go"; \
-		printf 'package registry\n\nimport (\n\t"github.com/ClickHouse/terraform-provider-clickhouse/internal/service"\n\t"github.com/ClickHouse/terraform-provider-clickhouse/internal/service/registry"\n)\n\nfunc ServicePackages() []service.ServicePackage {\n\treturn registry.ServicePackages()\n}\n' > "$(PROVIDER_SOURCE_DIR)/pkg/registry/registry.go"; \
+		cp hack/provider-shims/provider.go.txt "$(PROVIDER_SOURCE_DIR)/pkg/provider/provider.go"; \
+		cp hack/provider-shims/registry.go.txt "$(PROVIDER_SOURCE_DIR)/pkg/registry/registry.go"; \
 		$(OK) extracting ClickHouse provider source v$(TERRAFORM_PROVIDER_VERSION); \
 	fi
 
-generate.init: $(TERRAFORM_PROVIDER_SCHEMA) pull-docs provider-source
-generate.done: copy-examples clean-descriptions
+generate.init: $(TERRAFORM_PROVIDER_SCHEMA) provider-source
+generate.done: copy-examples
 
 go.modules.download: provider-source
 
@@ -193,12 +185,7 @@ clean: provider-source-clean
 provider-source-clean:
 	rm -rf "$(PROVIDER_SOURCE_DIR)"
 
-clean-descriptions:
-	@$(INFO) cleaning generated field descriptions
-	@python3 scripts/clean_descriptions.py crds package/crds/
-	@$(OK) cleaning generated field descriptions
-
-.PHONY: $(TERRAFORM_PROVIDER_SCHEMA) pull-docs check-terraform-version clean-descriptions provider-source provider-source-clean
+.PHONY: $(TERRAFORM_PROVIDER_SCHEMA) check-terraform-version provider-source provider-source-clean
 # ====================================================================================
 # Targets
 

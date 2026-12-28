@@ -79,16 +79,19 @@ spec:
               forProvider:
                 properties:
                   email:
-                    description: |-
-                      Email address of the member. Changing this forces the member to be replaced.
+                    description: Email address of the member. Changing this forces
+                      the member to be replaced.
                     type: string
                   name:
-                    description: |-
-                      Display name used when creating a pending invitation. Changing this forces the member to be replaced.
+                    description: Display name used when creating a pending invitation.
+                      Changing this forces the member to be replaced.
                     type: string
                   roleId:
-                    description: |-
-                      ID of the role to assign to the member. Use the `clickstack_role` resource or data source to obtain it. Omit on OSS deployments, which have no RBAC and ignore the role. When omitted, the role assigned by the server (e.g. the team's default role on RBAC deployments) is tracked in state.
+                    description: ID of the role to assign to the member. Use the `clickstack_role`
+                      resource or data source to obtain it. Omit on OSS deployments,
+                      which have no RBAC and ignore the role. When omitted, the role
+                      assigned by the server (e.g. the team's default role on RBAC
+                      deployments) is tracked in state.
                     type: string
                   roleIdRef:
                     description: Reference to a Role in clickstack to populate roleId.
@@ -165,8 +168,9 @@ spec:
                         type: object
                     type: object
                   team:
-                    description: |-
-                      Team ID to manage this member under, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the member to be replaced.
+                    description: Team ID to manage this member under, sent as the
+                      `x-hdx-team` header. Defaults to the API key's team. Changing
+                      this forces the member to be replaced.
                     type: string
                   teamRef:
                     description: Reference to a Team in clickstack to populate team.
@@ -257,16 +261,19 @@ spec:
                   autoscaler.
                 properties:
                   email:
-                    description: |-
-                      Email address of the member. Changing this forces the member to be replaced.
+                    description: Email address of the member. Changing this forces
+                      the member to be replaced.
                     type: string
                   name:
-                    description: |-
-                      Display name used when creating a pending invitation. Changing this forces the member to be replaced.
+                    description: Display name used when creating a pending invitation.
+                      Changing this forces the member to be replaced.
                     type: string
                   roleId:
-                    description: |-
-                      ID of the role to assign to the member. Use the `clickstack_role` resource or data source to obtain it. Omit on OSS deployments, which have no RBAC and ignore the role. When omitted, the role assigned by the server (e.g. the team's default role on RBAC deployments) is tracked in state.
+                    description: ID of the role to assign to the member. Use the `clickstack_role`
+                      resource or data source to obtain it. Omit on OSS deployments,
+                      which have no RBAC and ignore the role. When omitted, the role
+                      assigned by the server (e.g. the team's default role on RBAC
+                      deployments) is tracked in state.
                     type: string
                   roleIdRef:
                     description: Reference to a Role in clickstack to populate roleId.
@@ -343,8 +350,9 @@ spec:
                         type: object
                     type: object
                   team:
-                    description: |-
-                      Team ID to manage this member under, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the member to be replaced.
+                    description: Team ID to manage this member under, sent as the
+                      `x-hdx-team` header. Defaults to the API key's team. Changing
+                      this forces the member to be replaced.
                     type: string
                   teamRef:
                     description: Reference to a Team in clickstack to populate team.
@@ -518,29 +526,33 @@ spec:
               atProvider:
                 properties:
                   email:
-                    description: |-
-                      Email address of the member. Changing this forces the member to be replaced.
+                    description: Email address of the member. Changing this forces
+                      the member to be replaced.
                     type: string
                   id:
-                    description: Identifier of the member. For an active
-                      member this is their user ID; for a pending invitation this
-                      is the invitation ID.
+                    description: Identifier of the member. For an active member this
+                      is their user ID; for a pending invitation this is the invitation
+                      ID.
                     type: string
                   name:
-                    description: |-
-                      Display name used when creating a pending invitation. Changing this forces the member to be replaced.
+                    description: Display name used when creating a pending invitation.
+                      Changing this forces the member to be replaced.
                     type: string
                   roleId:
-                    description: |-
-                      ID of the role to assign to the member. Use the `clickstack_role` resource or data source to obtain it. Omit on OSS deployments, which have no RBAC and ignore the role. When omitted, the role assigned by the server (e.g. the team's default role on RBAC deployments) is tracked in state.
+                    description: ID of the role to assign to the member. Use the `clickstack_role`
+                      resource or data source to obtain it. Omit on OSS deployments,
+                      which have no RBAC and ignore the role. When omitted, the role
+                      assigned by the server (e.g. the team's default role on RBAC
+                      deployments) is tracked in state.
                     type: string
                   status:
-                    description: |-
-                      Membership status: `active` (account assigned the role) or `pending` (invitation outstanding).
+                    description: 'Membership status: `active` (account assigned the
+                      role) or `pending` (invitation outstanding).'
                     type: string
                   team:
-                    description: |-
-                      Team ID to manage this member under, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the member to be replaced.
+                    description: Team ID to manage this member under, sent as the
+                      `x-hdx-team` header. Defaults to the API key's team. Changing
+                      this forces the member to be replaced.
                     type: string
                 type: object
               conditions:

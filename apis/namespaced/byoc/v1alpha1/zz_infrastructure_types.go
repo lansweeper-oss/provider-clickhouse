@@ -15,273 +15,216 @@ import (
 
 type InfrastructureInitParameters struct {
 
-	// (String) Customer cloud account to deploy into: AWS account ID, GCP project ID or Azure subscription ID.
 	// Customer cloud account to deploy into: AWS account ID, GCP project ID or Azure subscription ID.
 	AccountID *string `json:"accountId,omitempty" tf:"account_id,omitempty"`
 
-	// managed VPC. Write-only; the resolved zones are returned by the data source as 'vpc_availability_zone_list'.
 	// Availability zone suffixes (e.g. ['a', 'b', 'c']) for the ClickHouse-managed VPC. Write-only; the resolved zones are returned by the data source as 'vpc_availability_zone_list'.
 	AvailabilityZoneSuffixes []*string `json:"availabilityZoneSuffixes,omitempty" tf:"availability_zone_suffixes,omitempty"`
 
-	// generated name.
 	// Human readable name of the infrastructure. Defaults to a server-generated name.
 	DisplayName *string `json:"displayName,omitempty" tf:"display_name,omitempty"`
 
-	// (Boolean) Enable private link connectivity (AWS PrivateLink, GCP Private Service Connect or Azure Private Link).
 	// Enable private link connectivity (AWS PrivateLink, GCP Private Service Connect or Azure Private Link).
 	EnablePrivateLink *bool `json:"enablePrivateLink,omitempty" tf:"enable_private_link,omitempty"`
 
-	// private) load balancer.
 	// Enable the internal (VPC-private) load balancer.
 	EnablePrivateLoadBalancer *bool `json:"enablePrivateLoadBalancer,omitempty" tf:"enable_private_load_balancer,omitempty"`
 
-	// facing load balancer.
 	// Enable the internet-facing load balancer.
 	EnablePublicLoadBalancer *bool `json:"enablePublicLoadBalancer,omitempty" tf:"enable_public_load_balancer,omitempty"`
 
-	// VPC attributes (vpc_id, private_subnet_ids, gcp_pod_cidr_range_names, gcp_shared_vpc_host_project_id) are returned by the API and restored during import; configuring a different value plans a replacement.
+	// , tenant_id, service_principal_client_id, availability_zone_suffixes, public_subnet_ids) are not returned by the API. Changing a previously recorded value still requires replacement. The BYO-VPC attributes (vpc_id, private_subnet_ids, gcp_pod_cidr_range_names, gcp_shared_vpc_host_project_id) are returned by the API and restored during import; configuring a different value plans a replacement.
 	// AWS only: ExternalID of the onboarding IAM role trust policy. Write-only; not returned by the API.
 	ExternalID *string `json:"externalId,omitempty" tf:"external_id,omitempty"`
 
-	// VPC: names of the secondary ranges used for pod IPs.
 	// GCP BYO-VPC: names of the secondary ranges used for pod IPs.
 	GCPPodCidrRangeNames []*string `json:"gcpPodCidrRangeNames,omitempty" tf:"gcp_pod_cidr_range_names,omitempty"`
 
-	// (String) GCP only: subnet for the Private Service Connect NAT. Only accepted together with 'enable_private_link = true'.
 	// GCP only: subnet for the Private Service Connect NAT. Only accepted together with 'enable_private_link = true'.
 	GCPPscSubnetID *string `json:"gcpPscSubnetId,omitempty" tf:"gcp_psc_subnet_id,omitempty"`
 
-	// VPC: host project ID when the customer-managed VPC is a shared VPC.
 	// GCP BYO-VPC: host project ID when the customer-managed VPC is a shared VPC.
 	GCPSharedVPCHostProjectID *string `json:"gcpSharedVpcHostProjectId,omitempty" tf:"gcp_shared_vpc_host_project_id,omitempty"`
 
-	// VPC: private subnet IDs to deploy into.
 	// BYO-VPC: private subnet IDs to deploy into.
 	PrivateSubnetIds []*string `json:"privateSubnetIds,omitempty" tf:"private_subnet_ids,omitempty"`
 
-	// VPC: public subnet IDs for internet-facing load balancers. Write-only; not returned by the API.
 	// BYO-VPC: public subnet IDs for internet-facing load balancers. Write-only; not returned by the API.
 	PublicSubnetIds []*string `json:"publicSubnetIds,omitempty" tf:"public_subnet_ids,omitempty"`
 
-	// east-1').
 	// BYOC region to deploy into (e.g. 'us-east-1').
 	RegionID *string `json:"regionId,omitempty" tf:"region_id,omitempty"`
 
-	// only; not returned by the API.
 	// Azure only: client ID of the onboarding service principal. Write-only; not returned by the API.
 	ServicePrincipalClientID *string `json:"servicePrincipalClientId,omitempty" tf:"service_principal_client_id,omitempty"`
 
-	// (Boolean) Skip the preflight cloud permission validation before creating. Defaults to false.
 	// Skip the preflight cloud permission validation before creating. Defaults to false.
 	SkipPreflightValidation *bool `json:"skipPreflightValidation,omitempty" tf:"skip_preflight_validation,omitempty"`
 
-	// (Map of String) Tags to apply to the cloud resources of the infrastructure (max 50). Updates replace the full tag set.
 	// Tags to apply to the cloud resources of the infrastructure (max 50). Updates replace the full tag set.
 	// +mapType=granular
 	Tags map[string]*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// only; not returned by the API.
 	// Azure only: Entra tenant ID of the subscription. Write-only; not returned by the API.
 	TenantID *string `json:"tenantId,omitempty" tf:"tenant_id,omitempty"`
 
-	// managed VPC. Mutually exclusive with the BYO-VPC attributes.
 	// CIDR range for the ClickHouse-managed VPC. Mutually exclusive with the BYO-VPC attributes.
 	VPCCidrRange *string `json:"vpcCidrRange,omitempty" tf:"vpc_cidr_range,omitempty"`
 
-	// VPC: ID of the customer-managed VPC to deploy into instead of a ClickHouse-managed one.
 	// BYO-VPC: ID of the customer-managed VPC to deploy into instead of a ClickHouse-managed one.
 	VPCID *string `json:"vpcId,omitempty" tf:"vpc_id,omitempty"`
 }
 
 type InfrastructureObservation struct {
 
-	// (String) Customer cloud account to deploy into: AWS account ID, GCP project ID or Azure subscription ID.
 	// Customer cloud account to deploy into: AWS account ID, GCP project ID or Azure subscription ID.
 	AccountID *string `json:"accountId,omitempty" tf:"account_id,omitempty"`
 
-	// managed VPC. Write-only; the resolved zones are returned by the data source as 'vpc_availability_zone_list'.
 	// Availability zone suffixes (e.g. ['a', 'b', 'c']) for the ClickHouse-managed VPC. Write-only; the resolved zones are returned by the data source as 'vpc_availability_zone_list'.
 	AvailabilityZoneSuffixes []*string `json:"availabilityZoneSuffixes,omitempty" tf:"availability_zone_suffixes,omitempty"`
 
-	// (String) Cloud provider the infrastructure runs in ('aws', 'gcp' or 'azure'), derived from 'region_id'.
 	// Cloud provider the infrastructure runs in ('aws', 'gcp' or 'azure'), derived from 'region_id'.
 	CloudProvider *string `json:"cloudProvider,omitempty" tf:"cloud_provider,omitempty"`
 
-	// generated name.
 	// Human readable name of the infrastructure. Defaults to a server-generated name.
 	DisplayName *string `json:"displayName,omitempty" tf:"display_name,omitempty"`
 
-	// (Boolean) Enable private link connectivity (AWS PrivateLink, GCP Private Service Connect or Azure Private Link).
 	// Enable private link connectivity (AWS PrivateLink, GCP Private Service Connect or Azure Private Link).
 	EnablePrivateLink *bool `json:"enablePrivateLink,omitempty" tf:"enable_private_link,omitempty"`
 
-	// private) load balancer.
 	// Enable the internal (VPC-private) load balancer.
 	EnablePrivateLoadBalancer *bool `json:"enablePrivateLoadBalancer,omitempty" tf:"enable_private_load_balancer,omitempty"`
 
-	// facing load balancer.
 	// Enable the internet-facing load balancer.
 	EnablePublicLoadBalancer *bool `json:"enablePublicLoadBalancer,omitempty" tf:"enable_public_load_balancer,omitempty"`
 
-	// VPC attributes (vpc_id, private_subnet_ids, gcp_pod_cidr_range_names, gcp_shared_vpc_host_project_id) are returned by the API and restored during import; configuring a different value plans a replacement.
+	// , tenant_id, service_principal_client_id, availability_zone_suffixes, public_subnet_ids) are not returned by the API. Changing a previously recorded value still requires replacement. The BYO-VPC attributes (vpc_id, private_subnet_ids, gcp_pod_cidr_range_names, gcp_shared_vpc_host_project_id) are returned by the API and restored during import; configuring a different value plans a replacement.
 	// AWS only: ExternalID of the onboarding IAM role trust policy. Write-only; not returned by the API.
 	ExternalID *string `json:"externalId,omitempty" tf:"external_id,omitempty"`
 
-	// VPC: names of the secondary ranges used for pod IPs.
 	// GCP BYO-VPC: names of the secondary ranges used for pod IPs.
 	GCPPodCidrRangeNames []*string `json:"gcpPodCidrRangeNames,omitempty" tf:"gcp_pod_cidr_range_names,omitempty"`
 
-	// (String) GCP only: subnet for the Private Service Connect NAT. Only accepted together with 'enable_private_link = true'.
 	// GCP only: subnet for the Private Service Connect NAT. Only accepted together with 'enable_private_link = true'.
 	GCPPscSubnetID *string `json:"gcpPscSubnetId,omitempty" tf:"gcp_psc_subnet_id,omitempty"`
 
-	// VPC: host project ID when the customer-managed VPC is a shared VPC.
 	// GCP BYO-VPC: host project ID when the customer-managed VPC is a shared VPC.
 	GCPSharedVPCHostProjectID *string `json:"gcpSharedVpcHostProjectId,omitempty" tf:"gcp_shared_vpc_host_project_id,omitempty"`
 
-	// (String) Unique ID of the BYOC infrastructure.
+	// Unique ID of the BYOC infrastructure.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// managed VPC.
 	// Whether the infrastructure runs inside a customer-managed VPC.
 	IsByoVPC *bool `json:"isByoVpc,omitempty" tf:"is_byo_vpc,omitempty"`
 
-	// VPC: private subnet IDs to deploy into.
 	// BYO-VPC: private subnet IDs to deploy into.
 	PrivateSubnetIds []*string `json:"privateSubnetIds,omitempty" tf:"private_subnet_ids,omitempty"`
 
-	// VPC: public subnet IDs for internet-facing load balancers. Write-only; not returned by the API.
 	// BYO-VPC: public subnet IDs for internet-facing load balancers. Write-only; not returned by the API.
 	PublicSubnetIds []*string `json:"publicSubnetIds,omitempty" tf:"public_subnet_ids,omitempty"`
 
-	// east-1').
 	// BYOC region to deploy into (e.g. 'us-east-1').
 	RegionID *string `json:"regionId,omitempty" tf:"region_id,omitempty"`
 
-	// only; not returned by the API.
 	// Azure only: client ID of the onboarding service principal. Write-only; not returned by the API.
 	ServicePrincipalClientID *string `json:"servicePrincipalClientId,omitempty" tf:"service_principal_client_id,omitempty"`
 
-	// (Boolean) Skip the preflight cloud permission validation before creating. Defaults to false.
 	// Skip the preflight cloud permission validation before creating. Defaults to false.
 	SkipPreflightValidation *bool `json:"skipPreflightValidation,omitempty" tf:"skip_preflight_validation,omitempty"`
 
-	// provisioning', 'infra-ready').
 	// Provisioning state of the infrastructure (e.g. 'infra-provisioning', 'infra-ready').
 	State *string `json:"state,omitempty" tf:"state,omitempty"`
 
-	// (Map of String) Tags to apply to the cloud resources of the infrastructure (max 50). Updates replace the full tag set.
 	// Tags to apply to the cloud resources of the infrastructure (max 50). Updates replace the full tag set.
 	// +mapType=granular
 	Tags map[string]*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// only; not returned by the API.
 	// Azure only: Entra tenant ID of the subscription. Write-only; not returned by the API.
 	TenantID *string `json:"tenantId,omitempty" tf:"tenant_id,omitempty"`
 
-	// managed VPC. Mutually exclusive with the BYO-VPC attributes.
 	// CIDR range for the ClickHouse-managed VPC. Mutually exclusive with the BYO-VPC attributes.
 	VPCCidrRange *string `json:"vpcCidrRange,omitempty" tf:"vpc_cidr_range,omitempty"`
 
-	// VPC: ID of the customer-managed VPC to deploy into instead of a ClickHouse-managed one.
 	// BYO-VPC: ID of the customer-managed VPC to deploy into instead of a ClickHouse-managed one.
 	VPCID *string `json:"vpcId,omitempty" tf:"vpc_id,omitempty"`
 }
 
 type InfrastructureParameters struct {
 
-	// (String) Customer cloud account to deploy into: AWS account ID, GCP project ID or Azure subscription ID.
 	// Customer cloud account to deploy into: AWS account ID, GCP project ID or Azure subscription ID.
 	// +kubebuilder:validation:Optional
 	AccountID *string `json:"accountId,omitempty" tf:"account_id,omitempty"`
 
-	// managed VPC. Write-only; the resolved zones are returned by the data source as 'vpc_availability_zone_list'.
 	// Availability zone suffixes (e.g. ['a', 'b', 'c']) for the ClickHouse-managed VPC. Write-only; the resolved zones are returned by the data source as 'vpc_availability_zone_list'.
 	// +kubebuilder:validation:Optional
 	AvailabilityZoneSuffixes []*string `json:"availabilityZoneSuffixes,omitempty" tf:"availability_zone_suffixes,omitempty"`
 
-	// generated name.
 	// Human readable name of the infrastructure. Defaults to a server-generated name.
 	// +kubebuilder:validation:Optional
 	DisplayName *string `json:"displayName,omitempty" tf:"display_name,omitempty"`
 
-	// (Boolean) Enable private link connectivity (AWS PrivateLink, GCP Private Service Connect or Azure Private Link).
 	// Enable private link connectivity (AWS PrivateLink, GCP Private Service Connect or Azure Private Link).
 	// +kubebuilder:validation:Optional
 	EnablePrivateLink *bool `json:"enablePrivateLink,omitempty" tf:"enable_private_link,omitempty"`
 
-	// private) load balancer.
 	// Enable the internal (VPC-private) load balancer.
 	// +kubebuilder:validation:Optional
 	EnablePrivateLoadBalancer *bool `json:"enablePrivateLoadBalancer,omitempty" tf:"enable_private_load_balancer,omitempty"`
 
-	// facing load balancer.
 	// Enable the internet-facing load balancer.
 	// +kubebuilder:validation:Optional
 	EnablePublicLoadBalancer *bool `json:"enablePublicLoadBalancer,omitempty" tf:"enable_public_load_balancer,omitempty"`
 
-	// VPC attributes (vpc_id, private_subnet_ids, gcp_pod_cidr_range_names, gcp_shared_vpc_host_project_id) are returned by the API and restored during import; configuring a different value plans a replacement.
+	// , tenant_id, service_principal_client_id, availability_zone_suffixes, public_subnet_ids) are not returned by the API. Changing a previously recorded value still requires replacement. The BYO-VPC attributes (vpc_id, private_subnet_ids, gcp_pod_cidr_range_names, gcp_shared_vpc_host_project_id) are returned by the API and restored during import; configuring a different value plans a replacement.
 	// AWS only: ExternalID of the onboarding IAM role trust policy. Write-only; not returned by the API.
 	// +kubebuilder:validation:Optional
 	ExternalID *string `json:"externalId,omitempty" tf:"external_id,omitempty"`
 
-	// VPC: names of the secondary ranges used for pod IPs.
 	// GCP BYO-VPC: names of the secondary ranges used for pod IPs.
 	// +kubebuilder:validation:Optional
 	GCPPodCidrRangeNames []*string `json:"gcpPodCidrRangeNames,omitempty" tf:"gcp_pod_cidr_range_names,omitempty"`
 
-	// (String) GCP only: subnet for the Private Service Connect NAT. Only accepted together with 'enable_private_link = true'.
 	// GCP only: subnet for the Private Service Connect NAT. Only accepted together with 'enable_private_link = true'.
 	// +kubebuilder:validation:Optional
 	GCPPscSubnetID *string `json:"gcpPscSubnetId,omitempty" tf:"gcp_psc_subnet_id,omitempty"`
 
-	// VPC: host project ID when the customer-managed VPC is a shared VPC.
 	// GCP BYO-VPC: host project ID when the customer-managed VPC is a shared VPC.
 	// +kubebuilder:validation:Optional
 	GCPSharedVPCHostProjectID *string `json:"gcpSharedVpcHostProjectId,omitempty" tf:"gcp_shared_vpc_host_project_id,omitempty"`
 
-	// VPC: private subnet IDs to deploy into.
 	// BYO-VPC: private subnet IDs to deploy into.
 	// +kubebuilder:validation:Optional
 	PrivateSubnetIds []*string `json:"privateSubnetIds,omitempty" tf:"private_subnet_ids,omitempty"`
 
-	// VPC: public subnet IDs for internet-facing load balancers. Write-only; not returned by the API.
 	// BYO-VPC: public subnet IDs for internet-facing load balancers. Write-only; not returned by the API.
 	// +kubebuilder:validation:Optional
 	PublicSubnetIds []*string `json:"publicSubnetIds,omitempty" tf:"public_subnet_ids,omitempty"`
 
-	// east-1').
 	// BYOC region to deploy into (e.g. 'us-east-1').
 	// +kubebuilder:validation:Optional
 	RegionID *string `json:"regionId,omitempty" tf:"region_id,omitempty"`
 
-	// only; not returned by the API.
 	// Azure only: client ID of the onboarding service principal. Write-only; not returned by the API.
 	// +kubebuilder:validation:Optional
 	ServicePrincipalClientID *string `json:"servicePrincipalClientId,omitempty" tf:"service_principal_client_id,omitempty"`
 
-	// (Boolean) Skip the preflight cloud permission validation before creating. Defaults to false.
 	// Skip the preflight cloud permission validation before creating. Defaults to false.
 	// +kubebuilder:validation:Optional
 	SkipPreflightValidation *bool `json:"skipPreflightValidation,omitempty" tf:"skip_preflight_validation,omitempty"`
 
-	// (Map of String) Tags to apply to the cloud resources of the infrastructure (max 50). Updates replace the full tag set.
 	// Tags to apply to the cloud resources of the infrastructure (max 50). Updates replace the full tag set.
 	// +kubebuilder:validation:Optional
 	// +mapType=granular
 	Tags map[string]*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// only; not returned by the API.
 	// Azure only: Entra tenant ID of the subscription. Write-only; not returned by the API.
 	// +kubebuilder:validation:Optional
 	TenantID *string `json:"tenantId,omitempty" tf:"tenant_id,omitempty"`
 
-	// managed VPC. Mutually exclusive with the BYO-VPC attributes.
 	// CIDR range for the ClickHouse-managed VPC. Mutually exclusive with the BYO-VPC attributes.
 	// +kubebuilder:validation:Optional
 	VPCCidrRange *string `json:"vpcCidrRange,omitempty" tf:"vpc_cidr_range,omitempty"`
 
-	// VPC: ID of the customer-managed VPC to deploy into instead of a ClickHouse-managed one.
 	// BYO-VPC: ID of the customer-managed VPC to deploy into instead of a ClickHouse-managed one.
 	// +kubebuilder:validation:Optional
 	VPCID *string `json:"vpcId,omitempty" tf:"vpc_id,omitempty"`

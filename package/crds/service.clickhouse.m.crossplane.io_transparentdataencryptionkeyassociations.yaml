@@ -64,8 +64,9 @@ spec:
               forProvider:
                 properties:
                   keyId:
-                    description: |-
-                      ID of the Encryption key to use for data encryption. Must be an ARN for AWS services or a Key Resource Path for GCP services.
+                    description: ID of the Encryption key to use for data encryption.
+                      Must be an ARN for AWS services or a Key Resource Path for GCP
+                      services.
                     type: string
                 type: object
               initProvider:
@@ -82,8 +83,9 @@ spec:
                   autoscaler.
                 properties:
                   keyId:
-                    description: |-
-                      ID of the Encryption key to use for data encryption. Must be an ARN for AWS services or a Key Resource Path for GCP services.
+                    description: ID of the Encryption key to use for data encryption.
+                      Must be an ARN for AWS services or a Key Resource Path for GCP
+                      services.
                     type: string
                 type: object
               managementPolicies:
@@ -158,8 +160,9 @@ spec:
                   id:
                     type: string
                   keyId:
-                    description: |-
-                      ID of the Encryption key to use for data encryption. Must be an ARN for AWS services or a Key Resource Path for GCP services.
+                    description: ID of the Encryption key to use for data encryption.
+                      Must be an ARN for AWS services or a Key Resource Path for GCP
+                      services.
                     type: string
                 type: object
               conditions:

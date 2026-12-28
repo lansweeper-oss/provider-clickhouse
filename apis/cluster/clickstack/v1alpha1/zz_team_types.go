@@ -15,7 +15,6 @@ import (
 
 type TeamInitParameters struct {
 
-	// (String) ID of the role assigned to new users who join the team.
 	// ID of the role assigned to new users who join the team.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickstack/v1alpha1.Role
 	DefaultUserRoleID *string `json:"defaultUserRoleId,omitempty" tf:"default_user_role_id,omitempty"`
@@ -28,28 +27,24 @@ type TeamInitParameters struct {
 	// +kubebuilder:validation:Optional
 	DefaultUserRoleIDSelector *v2.Selector `json:"defaultUserRoleIdSelector,omitempty" tf:"-"`
 
-	// hdx-team header. Defaults to the API key's team. Changing this forces the resource to be replaced.
 	// Team ID to manage, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the resource to be replaced.
 	Team *string `json:"team,omitempty" tf:"team,omitempty"`
 }
 
 type TeamObservation struct {
 
-	// (String) ID of the role assigned to new users who join the team.
 	// ID of the role assigned to new users who join the team.
 	DefaultUserRoleID *string `json:"defaultUserRoleId,omitempty" tf:"default_user_role_id,omitempty"`
 
-	// (String) Identifier of the team.
+	// Identifier of the team.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// hdx-team header. Defaults to the API key's team. Changing this forces the resource to be replaced.
 	// Team ID to manage, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the resource to be replaced.
 	Team *string `json:"team,omitempty" tf:"team,omitempty"`
 }
 
 type TeamParameters struct {
 
-	// (String) ID of the role assigned to new users who join the team.
 	// ID of the role assigned to new users who join the team.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickstack/v1alpha1.Role
 	// +kubebuilder:validation:Optional
@@ -63,7 +58,6 @@ type TeamParameters struct {
 	// +kubebuilder:validation:Optional
 	DefaultUserRoleIDSelector *v2.Selector `json:"defaultUserRoleIdSelector,omitempty" tf:"-"`
 
-	// hdx-team header. Defaults to the API key's team. Changing this forces the resource to be replaced.
 	// Team ID to manage, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the resource to be replaced.
 	// +kubebuilder:validation:Optional
 	Team *string `json:"team,omitempty" tf:"team,omitempty"`

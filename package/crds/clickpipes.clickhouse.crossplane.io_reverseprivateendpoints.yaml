@@ -440,8 +440,12 @@ spec:
                       type: string
                     type: array
                   dnsTargets:
-                    description: region VPC_ENDPOINT_SERVICE endpoints report one
-                      AVAILABILITY_ZONE target per zonal endpoint DNS name. Other
+                    description: DNS targets reported by the reverse
+                      private endpoint. Custom private DNS mappings can reference
+                      a target by id using target_id. VPC_RESOURCE endpoints report
+                      one RESOURCE_CONFIGURATION target per VPC resource configuration
+                      association. Same-region VPC_ENDPOINT_SERVICE endpoints report
+                      one AVAILABILITY_ZONE target per zonal endpoint DNS name. Other
                       endpoint types, including cross-region VPC_ENDPOINT_SERVICE
                       endpoints, report no targets. (see below for nested schema)
                     items:

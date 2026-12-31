@@ -75,6 +75,10 @@ type UdfInitParameters struct {
 	// Command stdin write timeout in milliseconds.
 	CommandWriteTimeout *float64 `json:"commandWriteTimeout,omitempty" tf:"command_write_timeout,omitempty"`
 
+	// (Boolean) Whether ClickHouse may reuse cached query results for this UDF. Set it only when the UDF always returns the same result for the same arguments.
+	// Whether ClickHouse may reuse cached query results for this UDF. Set it only when the UDF always returns the same result for the same arguments.
+	Deterministic *bool `json:"deterministic,omitempty" tf:"deterministic,omitempty"`
+
 	// (Boolean) When true (the default), a failed build fails the apply. The failed version stays in state. Changing this setting does not create a new UDF version.
 	// When true (the default), a failed build fails the apply. The failed version stays in state. Changing this setting does not create a new UDF version.
 	FailOnBuildError *bool `json:"failOnBuildError,omitempty" tf:"fail_on_build_error,omitempty"`
@@ -90,6 +94,10 @@ type UdfInitParameters struct {
 	// (Number) Maximum command execution time in seconds for executable_pool UDFs.
 	// Maximum command execution time in seconds for executable_pool UDFs.
 	MaxCommandExecutionTime *float64 `json:"maxCommandExecutionTime,omitempty" tf:"max_command_execution_time,omitempty"`
+
+	// (Number) Maximum memory in MiB for each UDF sandbox process, from 1 to 1048576. When unset, the sandbox default applies.
+	// Maximum memory in MiB for each UDF sandbox process, from 1 to 1048576. When unset, the sandbox default applies.
+	MemoryLimitMib *float64 `json:"memoryLimitMib,omitempty" tf:"memory_limit_mib,omitempty"`
 
 	// (Number) Command pool size for executable_pool UDFs.
 	// Command pool size for executable_pool UDFs.
@@ -111,11 +119,11 @@ type UdfInitParameters struct {
 	// Sandbox isolation level.
 	SandboxType *string `json:"sandboxType,omitempty" tf:"sandbox_type,omitempty"`
 
-	// count chunk header.
+	// (Boolean) Whether ClickHouse sends a row-count chunk header.
 	// Whether ClickHouse sends a row-count chunk header.
 	SendChunkHeader *bool `json:"sendChunkHeader,omitempty" tf:"send_chunk_header,omitempty"`
 
-	// encoded SHA-256 of the ZIP archive. A change publishes a new UDF version.
+	// (String) Base64-encoded SHA-256 of the ZIP archive. A change publishes a new UDF version.
 	// Base64-encoded SHA-256 of the ZIP archive. A change publishes a new UDF version.
 	SourceArchiveHash *string `json:"sourceArchiveHash,omitempty" tf:"source_archive_hash,omitempty"`
 
@@ -145,6 +153,10 @@ type UdfObservation struct {
 	// Creation timestamp.
 	CreatedAt *string `json:"createdAt,omitempty" tf:"created_at,omitempty"`
 
+	// (Boolean) Whether ClickHouse may reuse cached query results for this UDF. Set it only when the UDF always returns the same result for the same arguments.
+	// Whether ClickHouse may reuse cached query results for this UDF. Set it only when the UDF always returns the same result for the same arguments.
+	Deterministic *bool `json:"deterministic,omitempty" tf:"deterministic,omitempty"`
+
 	// (String) Build error, or null when no build error is present.
 	// Build error, or null when no build error is present.
 	Error *string `json:"error,omitempty" tf:"error,omitempty"`
@@ -167,6 +179,10 @@ type UdfObservation struct {
 	// Maximum command execution time in seconds for executable_pool UDFs.
 	MaxCommandExecutionTime *float64 `json:"maxCommandExecutionTime,omitempty" tf:"max_command_execution_time,omitempty"`
 
+	// (Number) Maximum memory in MiB for each UDF sandbox process, from 1 to 1048576. When unset, the sandbox default applies.
+	// Maximum memory in MiB for each UDF sandbox process, from 1 to 1048576. When unset, the sandbox default applies.
+	MemoryLimitMib *float64 `json:"memoryLimitMib,omitempty" tf:"memory_limit_mib,omitempty"`
+
 	// (Number) Command pool size for executable_pool UDFs.
 	// Command pool size for executable_pool UDFs.
 	PoolSize *float64 `json:"poolSize,omitempty" tf:"pool_size,omitempty"`
@@ -187,11 +203,11 @@ type UdfObservation struct {
 	// Sandbox isolation level.
 	SandboxType *string `json:"sandboxType,omitempty" tf:"sandbox_type,omitempty"`
 
-	// count chunk header.
+	// (Boolean) Whether ClickHouse sends a row-count chunk header.
 	// Whether ClickHouse sends a row-count chunk header.
 	SendChunkHeader *bool `json:"sendChunkHeader,omitempty" tf:"send_chunk_header,omitempty"`
 
-	// encoded SHA-256 of the ZIP archive. A change publishes a new UDF version.
+	// (String) Base64-encoded SHA-256 of the ZIP archive. A change publishes a new UDF version.
 	// Base64-encoded SHA-256 of the ZIP archive. A change publishes a new UDF version.
 	SourceArchiveHash *string `json:"sourceArchiveHash,omitempty" tf:"source_archive_hash,omitempty"`
 
@@ -207,7 +223,7 @@ type UdfObservation struct {
 	// Executable UDF type.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
-	// update timestamp.
+	// (String) Last-update timestamp.
 	// Last-update timestamp.
 	UpdatedAt *string `json:"updatedAt,omitempty" tf:"updated_at,omitempty"`
 
@@ -234,6 +250,11 @@ type UdfParameters struct {
 	// +kubebuilder:validation:Optional
 	CommandWriteTimeout *float64 `json:"commandWriteTimeout,omitempty" tf:"command_write_timeout,omitempty"`
 
+	// (Boolean) Whether ClickHouse may reuse cached query results for this UDF. Set it only when the UDF always returns the same result for the same arguments.
+	// Whether ClickHouse may reuse cached query results for this UDF. Set it only when the UDF always returns the same result for the same arguments.
+	// +kubebuilder:validation:Optional
+	Deterministic *bool `json:"deterministic,omitempty" tf:"deterministic,omitempty"`
+
 	// (Boolean) When true (the default), a failed build fails the apply. The failed version stays in state. Changing this setting does not create a new UDF version.
 	// When true (the default), a failed build fails the apply. The failed version stays in state. Changing this setting does not create a new UDF version.
 	// +kubebuilder:validation:Optional
@@ -253,6 +274,11 @@ type UdfParameters struct {
 	// Maximum command execution time in seconds for executable_pool UDFs.
 	// +kubebuilder:validation:Optional
 	MaxCommandExecutionTime *float64 `json:"maxCommandExecutionTime,omitempty" tf:"max_command_execution_time,omitempty"`
+
+	// (Number) Maximum memory in MiB for each UDF sandbox process, from 1 to 1048576. When unset, the sandbox default applies.
+	// Maximum memory in MiB for each UDF sandbox process, from 1 to 1048576. When unset, the sandbox default applies.
+	// +kubebuilder:validation:Optional
+	MemoryLimitMib *float64 `json:"memoryLimitMib,omitempty" tf:"memory_limit_mib,omitempty"`
 
 	// (Number) Command pool size for executable_pool UDFs.
 	// Command pool size for executable_pool UDFs.
@@ -279,12 +305,12 @@ type UdfParameters struct {
 	// +kubebuilder:validation:Optional
 	SandboxType *string `json:"sandboxType,omitempty" tf:"sandbox_type,omitempty"`
 
-	// count chunk header.
+	// (Boolean) Whether ClickHouse sends a row-count chunk header.
 	// Whether ClickHouse sends a row-count chunk header.
 	// +kubebuilder:validation:Optional
 	SendChunkHeader *bool `json:"sendChunkHeader,omitempty" tf:"send_chunk_header,omitempty"`
 
-	// encoded SHA-256 of the ZIP archive. A change publishes a new UDF version.
+	// (String) Base64-encoded SHA-256 of the ZIP archive. A change publishes a new UDF version.
 	// Base64-encoded SHA-256 of the ZIP archive. A change publishes a new UDF version.
 	// +kubebuilder:validation:Optional
 	SourceArchiveHash *string `json:"sourceArchiveHash,omitempty" tf:"source_archive_hash,omitempty"`

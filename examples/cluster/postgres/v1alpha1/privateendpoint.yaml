@@ -1,0 +1,45 @@
+apiVersion: postgres.clickhouse.crossplane.io/v1alpha1
+kind: PrivateEndpoint
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgres/v1alpha1/privateendpoint
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    postgresIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: postgres.clickhouse.crossplane.io/v1alpha1
+kind: PrivateEndpointAttachment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgres/v1alpha1/privateendpoint
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    allowedVpcEndpoints:
+      ${(aws_vpc_endpoint.postgres.id)}:
+        description: Application VPC
+    postgresIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: postgres.clickhouse.crossplane.io/v1alpha1
+kind: Service
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgres/v1alpha1/privateendpoint
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider: {}

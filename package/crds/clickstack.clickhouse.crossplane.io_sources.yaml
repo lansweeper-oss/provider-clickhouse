@@ -377,8 +377,8 @@ spec:
                     items:
                       properties:
                         aggregatedColumns:
-                          description: aggregated by the materialized view. (see below
-                            for nested schema)
+                          description: Columns pre-aggregated by
+                            the materialized view. (see below for nested schema)
                           items:
                             properties:
                               aggFn:
@@ -576,6 +576,10 @@ spec:
                   resourceAttributesExpression:
                     description: |-
                       Expression to extract resource-level attributes. Required for `metric`.
+                    type: string
+                  rowKeyExpression:
+                    description: |-
+                      Comma-separated expressions that uniquely identify a row, used by the row side panel to look up the selected row (log, trace). When set, the lookup selects and filters on only these expressions instead of keys detected from table metadata. Useful when the queried table hides its keys, e.g. a `Distributed` table over a `Merge` table.
                     type: string
                   sampleRateExpression:
                     description: |-
@@ -1171,8 +1175,8 @@ spec:
                     items:
                       properties:
                         aggregatedColumns:
-                          description: aggregated by the materialized view. (see below
-                            for nested schema)
+                          description: Columns pre-aggregated by
+                            the materialized view. (see below for nested schema)
                           items:
                             properties:
                               aggFn:
@@ -1370,6 +1374,10 @@ spec:
                   resourceAttributesExpression:
                     description: |-
                       Expression to extract resource-level attributes. Required for `metric`.
+                    type: string
+                  rowKeyExpression:
+                    description: |-
+                      Comma-separated expressions that uniquely identify a row, used by the row side panel to look up the selected row (log, trace). When set, the lookup selects and filters on only these expressions instead of keys detected from table metadata. Useful when the queried table hides its keys, e.g. a `Distributed` table over a `Merge` table.
                     type: string
                   sampleRateExpression:
                     description: |-
@@ -1913,8 +1921,8 @@ spec:
                     items:
                       properties:
                         aggregatedColumns:
-                          description: aggregated by the materialized view. (see below
-                            for nested schema)
+                          description: Columns pre-aggregated by
+                            the materialized view. (see below for nested schema)
                           items:
                             properties:
                               aggFn:
@@ -2038,6 +2046,10 @@ spec:
                   resourceAttributesExpression:
                     description: |-
                       Expression to extract resource-level attributes. Required for `metric`.
+                    type: string
+                  rowKeyExpression:
+                    description: |-
+                      Comma-separated expressions that uniquely identify a row, used by the row side panel to look up the selected row (log, trace). When set, the lookup selects and filters on only these expressions instead of keys detected from table metadata. Useful when the queried table hides its keys, e.g. a `Distributed` table over a `Merge` table.
                     type: string
                   sampleRateExpression:
                     description: |-

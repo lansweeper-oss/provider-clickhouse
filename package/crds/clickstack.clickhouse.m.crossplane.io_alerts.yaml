@@ -408,17 +408,14 @@ spec:
                     type: string
                   message:
                     description: |-
-                      4096 characters).
                       Optional notification message template (1-4096 characters).
                     type: string
                   name:
                     description: |-
-                      512 characters).
                       Optional alert name (1-512 characters).
                     type: string
                   note:
                     description: |-
-                      4096 characters).
                       Optional markdown note (1-4096 characters).
                     type: string
                   numConsecutiveWindows:
@@ -513,7 +510,6 @@ spec:
                     type: object
                   scheduleOffsetMinutes:
                     description: |-
-                      1439, and less than the interval). Mutually exclusive with schedule_start_at; setting one clears the other.
                       Offset window boundaries by this many minutes (0-1439, and less than the interval). Mutually exclusive with `schedule_start_at`; setting one clears the other.
                     type: number
                   scheduleStartAt:
@@ -976,17 +972,14 @@ spec:
                     type: string
                   message:
                     description: |-
-                      4096 characters).
                       Optional notification message template (1-4096 characters).
                     type: string
                   name:
                     description: |-
-                      512 characters).
                       Optional alert name (1-512 characters).
                     type: string
                   note:
                     description: |-
-                      4096 characters).
                       Optional markdown note (1-4096 characters).
                     type: string
                   numConsecutiveWindows:
@@ -1081,7 +1074,6 @@ spec:
                     type: object
                   scheduleOffsetMinutes:
                     description: |-
-                      1439, and less than the interval). Mutually exclusive with schedule_start_at; setting one clears the other.
                       Offset window boundaries by this many minutes (0-1439, and less than the interval). Mutually exclusive with `schedule_start_at`; setting one clears the other.
                     type: number
                   scheduleStartAt:
@@ -1364,17 +1356,14 @@ spec:
                     type: string
                   message:
                     description: |-
-                      4096 characters).
                       Optional notification message template (1-4096 characters).
                     type: string
                   name:
                     description: |-
-                      512 characters).
                       Optional alert name (1-512 characters).
                     type: string
                   note:
                     description: |-
-                      4096 characters).
                       Optional markdown note (1-4096 characters).
                     type: string
                   numConsecutiveWindows:
@@ -1387,7 +1376,6 @@ spec:
                     type: string
                   scheduleOffsetMinutes:
                     description: |-
-                      1439, and less than the interval). Mutually exclusive with schedule_start_at; setting one clears the other.
                       Offset window boundaries by this many minutes (0-1439, and less than the interval). Mutually exclusive with `schedule_start_at`; setting one clears the other.
                     type: number
                   scheduleStartAt:

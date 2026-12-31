@@ -328,6 +328,11 @@ func (in *UdfInitParameters) DeepCopyInto(out *UdfInitParameters) {
 		*out = new(float64)
 		**out = **in
 	}
+	if in.Deterministic != nil {
+		in, out := &in.Deterministic, &out.Deterministic
+		*out = new(bool)
+		**out = **in
+	}
 	if in.FailOnBuildError != nil {
 		in, out := &in.FailOnBuildError, &out.FailOnBuildError
 		*out = new(bool)
@@ -345,6 +350,11 @@ func (in *UdfInitParameters) DeepCopyInto(out *UdfInitParameters) {
 	}
 	if in.MaxCommandExecutionTime != nil {
 		in, out := &in.MaxCommandExecutionTime, &out.MaxCommandExecutionTime
+		*out = new(float64)
+		**out = **in
+	}
+	if in.MemoryLimitMib != nil {
+		in, out := &in.MemoryLimitMib, &out.MemoryLimitMib
 		*out = new(float64)
 		**out = **in
 	}
@@ -462,6 +472,11 @@ func (in *UdfObservation) DeepCopyInto(out *UdfObservation) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.Deterministic != nil {
+		in, out := &in.Deterministic, &out.Deterministic
+		*out = new(bool)
+		**out = **in
+	}
 	if in.Error != nil {
 		in, out := &in.Error, &out.Error
 		*out = new(string)
@@ -489,6 +504,11 @@ func (in *UdfObservation) DeepCopyInto(out *UdfObservation) {
 	}
 	if in.MaxCommandExecutionTime != nil {
 		in, out := &in.MaxCommandExecutionTime, &out.MaxCommandExecutionTime
+		*out = new(float64)
+		**out = **in
+	}
+	if in.MemoryLimitMib != nil {
+		in, out := &in.MemoryLimitMib, &out.MemoryLimitMib
 		*out = new(float64)
 		**out = **in
 	}
@@ -584,6 +604,11 @@ func (in *UdfParameters) DeepCopyInto(out *UdfParameters) {
 		*out = new(float64)
 		**out = **in
 	}
+	if in.Deterministic != nil {
+		in, out := &in.Deterministic, &out.Deterministic
+		*out = new(bool)
+		**out = **in
+	}
 	if in.FailOnBuildError != nil {
 		in, out := &in.FailOnBuildError, &out.FailOnBuildError
 		*out = new(bool)
@@ -601,6 +626,11 @@ func (in *UdfParameters) DeepCopyInto(out *UdfParameters) {
 	}
 	if in.MaxCommandExecutionTime != nil {
 		in, out := &in.MaxCommandExecutionTime, &out.MaxCommandExecutionTime
+		*out = new(float64)
+		**out = **in
+	}
+	if in.MemoryLimitMib != nil {
+		in, out := &in.MemoryLimitMib, &out.MemoryLimitMib
 		*out = new(float64)
 		**out = **in
 	}

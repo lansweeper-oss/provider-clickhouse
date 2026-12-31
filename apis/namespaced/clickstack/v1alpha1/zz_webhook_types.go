@@ -25,7 +25,7 @@ type WebhookInitParameters struct {
 
 	Headers map[string]*string `json:"headersSecretRef,omitempty" tf:"-"`
 
-	// only headers to be re-sent to the API. Note: this re-sends the CURRENT headers value; it does NOT clear the secret. Omitting headers leaves the last-sent value in place server-side — clearing a secret is not supported through this resource; recreate the webhook to remove it.
+	// (String) Arbitrary value that, when changed, forces the write-only headers to be re-sent to the API. Note: this re-sends the CURRENT headers value; it does NOT clear the secret. Omitting headers leaves the last-sent value in place server-side — clearing a secret is not supported through this resource; recreate the webhook to remove it.
 	// Arbitrary value that, when changed, forces the write-only `headers` to be re-sent to the API. Note: this re-sends the CURRENT `headers` value; it does NOT clear the secret. Omitting `headers` leaves the last-sent value in place server-side — clearing a secret is not supported through this resource; recreate the webhook to remove it.
 	HeadersVersion *string `json:"headersVersion,omitempty" tf:"headers_version,omitempty"`
 
@@ -35,7 +35,7 @@ type WebhookInitParameters struct {
 
 	QueryParams map[string]*string `json:"queryParamsSecretRef,omitempty" tf:"-"`
 
-	// only query_params to be re-sent to the API. As with headers_version, it re-sends the current value and cannot clear the secret; recreate the webhook to remove it.
+	// (String) Arbitrary value that, when changed, forces the write-only query_params to be re-sent to the API. As with headers_version, it re-sends the current value and cannot clear the secret; recreate the webhook to remove it.
 	// Arbitrary value that, when changed, forces the write-only `query_params` to be re-sent to the API. As with `headers_version`, it re-sends the current value and cannot clear the secret; recreate the webhook to remove it.
 	QueryParamsVersion *string `json:"queryParamsVersion,omitempty" tf:"query_params_version,omitempty"`
 
@@ -43,7 +43,7 @@ type WebhookInitParameters struct {
 	// Webhook service: one of `slack`, `generic`, `incidentio`, `slack_api`, or `pagerduty_api`. `slack_api` and `pagerduty_api` webhooks hold credentials the API cannot set, so create them in the ClickStack UI and import them.
 	Service *string `json:"service,omitempty" tf:"service,omitempty"`
 
-	// hdx-team header. Defaults to the API key's team. Changing this forces the webhook to be replaced.
+	// (String) Team ID to manage this webhook under, sent as the x-hdx-team header. Defaults to the API key's team. Changing this forces the webhook to be replaced.
 	// Team ID to manage this webhook under, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the webhook to be replaced.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickstack/v1alpha1.Team
 	Team *string `json:"team,omitempty" tf:"team,omitempty"`
@@ -56,7 +56,7 @@ type WebhookInitParameters struct {
 	// +kubebuilder:validation:Optional
 	TeamSelector *v2.NamespacedSelector `json:"teamSelector,omitempty" tf:"-"`
 
-	// webhook URLs embed a channel token. Private-IP/SSRF validation is enforced server-side.
+	// (String, Sensitive) Destination URL the ClickStack server calls. Marked sensitive because Slack incoming-webhook URLs embed a channel token. Private-IP/SSRF validation is enforced server-side.
 	// Destination URL the ClickStack server calls. Marked sensitive because Slack incoming-webhook URLs embed a channel token. Private-IP/SSRF validation is enforced server-side.
 	URLSecretRef v2.LocalSecretKeySelector `json:"urlSecretRef" tf:"-"`
 }
@@ -67,7 +67,7 @@ type WebhookObservation struct {
 	// Optional description of the webhook.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// only headers to be re-sent to the API. Note: this re-sends the CURRENT headers value; it does NOT clear the secret. Omitting headers leaves the last-sent value in place server-side — clearing a secret is not supported through this resource; recreate the webhook to remove it.
+	// (String) Arbitrary value that, when changed, forces the write-only headers to be re-sent to the API. Note: this re-sends the CURRENT headers value; it does NOT clear the secret. Omitting headers leaves the last-sent value in place server-side — clearing a secret is not supported through this resource; recreate the webhook to remove it.
 	// Arbitrary value that, when changed, forces the write-only `headers` to be re-sent to the API. Note: this re-sends the CURRENT `headers` value; it does NOT clear the secret. Omitting `headers` leaves the last-sent value in place server-side — clearing a secret is not supported through this resource; recreate the webhook to remove it.
 	HeadersVersion *string `json:"headersVersion,omitempty" tf:"headers_version,omitempty"`
 
@@ -78,7 +78,7 @@ type WebhookObservation struct {
 	// Display name for the webhook. Must be unique per service within a team.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// only query_params to be re-sent to the API. As with headers_version, it re-sends the current value and cannot clear the secret; recreate the webhook to remove it.
+	// (String) Arbitrary value that, when changed, forces the write-only query_params to be re-sent to the API. As with headers_version, it re-sends the current value and cannot clear the secret; recreate the webhook to remove it.
 	// Arbitrary value that, when changed, forces the write-only `query_params` to be re-sent to the API. As with `headers_version`, it re-sends the current value and cannot clear the secret; recreate the webhook to remove it.
 	QueryParamsVersion *string `json:"queryParamsVersion,omitempty" tf:"query_params_version,omitempty"`
 
@@ -86,7 +86,7 @@ type WebhookObservation struct {
 	// Webhook service: one of `slack`, `generic`, `incidentio`, `slack_api`, or `pagerduty_api`. `slack_api` and `pagerduty_api` webhooks hold credentials the API cannot set, so create them in the ClickStack UI and import them.
 	Service *string `json:"service,omitempty" tf:"service,omitempty"`
 
-	// hdx-team header. Defaults to the API key's team. Changing this forces the webhook to be replaced.
+	// (String) Team ID to manage this webhook under, sent as the x-hdx-team header. Defaults to the API key's team. Changing this forces the webhook to be replaced.
 	// Team ID to manage this webhook under, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the webhook to be replaced.
 	Team *string `json:"team,omitempty" tf:"team,omitempty"`
 }
@@ -103,12 +103,12 @@ type WebhookParameters struct {
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// only) Write-only HTTP headers sent with the webhook request (e.g. an Authorization token). Never stored in state or returned by the API. Not allowed for the slack service. Bump headers_version to re-send after a change. The server keeps the last-sent headers when this field is omitted, EXCEPT when url or service changes — that clears any omitted secret, so re-supply headers (and bump headers_version) whenever you change the destination.
+	// (Map of String, Sensitive, Write-only) Write-only HTTP headers sent with the webhook request (e.g. an Authorization token). Never stored in state or returned by the API. Not allowed for the slack service. Bump headers_version to re-send after a change. The server keeps the last-sent headers when this field is omitted, EXCEPT when url or service changes — that clears any omitted secret, so re-supply headers (and bump headers_version) whenever you change the destination.
 	// Write-only HTTP headers sent with the webhook request (e.g. an `Authorization` token). Never stored in state or returned by the API. Not allowed for the `slack` service. Bump `headers_version` to re-send after a change. The server keeps the last-sent headers when this field is omitted, EXCEPT when `url` or `service` changes — that clears any omitted secret, so re-supply headers (and bump `headers_version`) whenever you change the destination.
 	// +kubebuilder:validation:Optional
 	HeadersSecretRef *v2.LocalSecretReference `json:"headersSecretRef,omitempty" tf:"-"`
 
-	// only headers to be re-sent to the API. Note: this re-sends the CURRENT headers value; it does NOT clear the secret. Omitting headers leaves the last-sent value in place server-side — clearing a secret is not supported through this resource; recreate the webhook to remove it.
+	// (String) Arbitrary value that, when changed, forces the write-only headers to be re-sent to the API. Note: this re-sends the CURRENT headers value; it does NOT clear the secret. Omitting headers leaves the last-sent value in place server-side — clearing a secret is not supported through this resource; recreate the webhook to remove it.
 	// Arbitrary value that, when changed, forces the write-only `headers` to be re-sent to the API. Note: this re-sends the CURRENT `headers` value; it does NOT clear the secret. Omitting `headers` leaves the last-sent value in place server-side — clearing a secret is not supported through this resource; recreate the webhook to remove it.
 	// +kubebuilder:validation:Optional
 	HeadersVersion *string `json:"headersVersion,omitempty" tf:"headers_version,omitempty"`
@@ -118,12 +118,12 @@ type WebhookParameters struct {
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// only) Write-only URL query parameters sent with the webhook request. Never stored in state or returned by the API. Not allowed for the slack service. Bump query_params_version to re-send after a change.
+	// (Map of String, Sensitive, Write-only) Write-only URL query parameters sent with the webhook request. Never stored in state or returned by the API. Not allowed for the slack service. Bump query_params_version to re-send after a change.
 	// Write-only URL query parameters sent with the webhook request. Never stored in state or returned by the API. Not allowed for the `slack` service. Bump `query_params_version` to re-send after a change.
 	// +kubebuilder:validation:Optional
 	QueryParamsSecretRef *v2.LocalSecretReference `json:"queryParamsSecretRef,omitempty" tf:"-"`
 
-	// only query_params to be re-sent to the API. As with headers_version, it re-sends the current value and cannot clear the secret; recreate the webhook to remove it.
+	// (String) Arbitrary value that, when changed, forces the write-only query_params to be re-sent to the API. As with headers_version, it re-sends the current value and cannot clear the secret; recreate the webhook to remove it.
 	// Arbitrary value that, when changed, forces the write-only `query_params` to be re-sent to the API. As with `headers_version`, it re-sends the current value and cannot clear the secret; recreate the webhook to remove it.
 	// +kubebuilder:validation:Optional
 	QueryParamsVersion *string `json:"queryParamsVersion,omitempty" tf:"query_params_version,omitempty"`
@@ -133,7 +133,7 @@ type WebhookParameters struct {
 	// +kubebuilder:validation:Optional
 	Service *string `json:"service,omitempty" tf:"service,omitempty"`
 
-	// hdx-team header. Defaults to the API key's team. Changing this forces the webhook to be replaced.
+	// (String) Team ID to manage this webhook under, sent as the x-hdx-team header. Defaults to the API key's team. Changing this forces the webhook to be replaced.
 	// Team ID to manage this webhook under, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the webhook to be replaced.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickstack/v1alpha1.Team
 	// +kubebuilder:validation:Optional
@@ -147,7 +147,7 @@ type WebhookParameters struct {
 	// +kubebuilder:validation:Optional
 	TeamSelector *v2.NamespacedSelector `json:"teamSelector,omitempty" tf:"-"`
 
-	// webhook URLs embed a channel token. Private-IP/SSRF validation is enforced server-side.
+	// (String, Sensitive) Destination URL the ClickStack server calls. Marked sensitive because Slack incoming-webhook URLs embed a channel token. Private-IP/SSRF validation is enforced server-side.
 	// Destination URL the ClickStack server calls. Marked sensitive because Slack incoming-webhook URLs embed a channel token. Private-IP/SSRF validation is enforced server-side.
 	// +kubebuilder:validation:Optional
 	URLSecretRef v2.LocalSecretKeySelector `json:"urlSecretRef" tf:"-"`

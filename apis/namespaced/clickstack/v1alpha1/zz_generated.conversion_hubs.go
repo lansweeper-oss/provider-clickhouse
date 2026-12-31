@@ -10,6 +10,9 @@ package v1alpha1
 func (tr *Alert) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *App) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Connection) Hub() {}
 
 // Hub marks this type as a conversion hub.

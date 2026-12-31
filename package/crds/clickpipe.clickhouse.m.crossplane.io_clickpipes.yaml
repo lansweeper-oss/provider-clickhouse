@@ -42,7 +42,23 @@ spec:
           limitations: ClickPipe does not support table updates for managed tables.
           If you need to update the table schema, you will have to do that externally.Changing
           the source type of an existing ClickPipe will force replacement (destroy
-          and recreate).'
+          and recreate). Table resync (Postgres, MySQL and MongoDB CDC pipes): Changing
+          a table mapping''s resync_version, e.g. incrementing it, resyncs that table:
+          it is copied again from the source with the mapping''s current settings,
+          then replaces its current destination table. Replication of the other tables
+          is paused until the resync completes; track its progress in the ClickHouse
+          Cloud console.Changing any other attribute of an existing mapping, except
+          target_table, requires changing its resync_version in the same apply. target_table
+          cannot be changed: remove the mapping and add a new one.A resync cannot
+          be planned while the pipe stays stopped: the API resumes the pipe to resync
+          the table, and it cannot be stopped again until the resync completes. Set
+          stopped = false in the same apply, or resync after resuming the pipe. Removing
+          it resyncs nothing either.MongoDB structured ingestion: a resynced collection
+          keeps its current columns, unless structured_ingestion.reinfer_columns_on_resync
+          is true, which infers them again. A resync that changes structured_ingestion.excluded_columns
+          requires columns or reinfer_columns_on_resync, as the current columns no
+          longer match. reinfer_columns_on_resync can be changed without a resync.
+          A resync of the whole pipe always keeps the current columns.'
         properties:
           apiVersion:
             description: |-
@@ -106,9 +122,13 @@ spec:
                           The name of the ClickHouse table. Required for all sources except Postgres CDC (where tables are created from table_mappings).
                         type: string
                       tableDefinition:
-                        description: table via table_mappings (each mapping's target_table,
-                          table_engine, sorting_keys, etc.), so configuring this is
-                          rejected at plan time. (see below for nested schema)
+                        description: '(Attributes) Definition of the destination table.
+                          Required for ClickPipes managed tables. Not supported for
+                          database/CDC pipes (Postgres, MySQL, BigQuery, MongoDB):
+                          for those sources destination tables are defined per-table
+                          via table_mappings (each mapping''s target_table, table_engine,
+                          sorting_keys, etc.), so configuring this is rejected at
+                          plan time. (see below for nested schema)'
                         properties:
                           engine:
                             description: The engine of the ClickHouse
@@ -431,7 +451,6 @@ spec:
                             type: string
                           consumerGroup:
                             description: |-
-                              <ID> will be used.
                               Consumer group of the Kafka source. If not provided `clickpipes-<ID>` will be used.
                             type: string
                           credentials:
@@ -571,7 +590,6 @@ spec:
                                 type: string
                               timestamp:
                                 description: |-
-                                  01-01T00:00)
                                   The timestamp for the Kafka offset. Use with `from_timestamp` offset strategy. (format `2021-01-01T00:00`)
                                 type: string
                             type: object
@@ -680,10 +698,11 @@ spec:
                                 type: object
                             type: object
                           schemaRegistry:
-                            description: 'compatible registry (url, authentication,
-                              credentials) or an AWS Glue schema registry (type =
-                              "glue" with a glue block). Immutable: any change forces
-                              pipe replacement. (see below for nested schema)'
+                            description: '(Attributes) The schema registry for the
+                              Kafka source: a Confluent-compatible registry (url,
+                              authentication, credentials) or an AWS Glue schema registry
+                              (type = "glue" with a glue block). Immutable: any change
+                              forces pipe replacement. (see below for nested schema)'
                             properties:
                               authentication:
                                 description: |-
@@ -929,10 +948,11 @@ spec:
                               The AWS region of the Kinesis stream.
                             type: string
                           schemaRegistry:
-                            description: 'compatible registry (url, authentication,
-                              credentials) or an AWS Glue schema registry (type =
-                              "glue" with a glue block). Immutable: any change forces
-                              pipe replacement. (see below for nested schema)'
+                            description: '(Attributes) The schema registry for the
+                              Kafka source: a Confluent-compatible registry (url,
+                              authentication, credentials) or an AWS Glue schema registry
+                              (type = "glue" with a glue block). Immutable: any change
+                              forces pipe replacement. (see below for nested schema)'
                             properties:
                               glueRegion:
                                 description: |-
@@ -957,8 +977,7 @@ spec:
                             type: string
                           timestamp:
                             description: |-
-                              01-01T00:00)
-                              The timestamp for the Kinesis source. Use with `AT_TIMESTAMP` iterator type. (format `2021-01-01T00:00`)
+                              The UTC date and time to start reading the Kinesis stream from. Use with `AT_TIMESTAMP` iterator type. (format `2021-01-01T00:00`, or `2021-01-01T00:00:30` to include seconds)
                             type: string
                           useEnhancedFanOut:
                             description: |-
@@ -1162,6 +1181,10 @@ spec:
                                   description: |-
                                     Persist the full document as it was right before it was deleted, instead of just its `_id`, when MongoDB delete events are ingested. Requires `changeStreamPreAndPostImages` to be enabled on the source collection. Has no effect on `snapshot` only pipes.
                                   type: boolean
+                                resyncVersion:
+                                  description: |-
+                                    Change this value to resync the collection. See *Table resync* above.
+                                  type: number
                                 sourceCollection:
                                   description: |-
                                     MongoDB source collection name.
@@ -1171,16 +1194,17 @@ spec:
                                     MongoDB source database name.
                                   type: string
                                 structuredIngestion:
-                                  description: '(Attributes) Replicate the collection
+                                  description: Replicate the collection
                                     into typed ClickHouse columns instead of a single
                                     JSON document column. Setting this block enables
                                     structured ingestion. When columns is omitted,
                                     they are inferred from a sample of the collection
                                     documents, however inference is not available
-                                    for pipes using ssh_key_resource_id. Cannot be
-                                    changed on an existing table mapping: remove the
-                                    mapping and add it again instead. (see below for
-                                    nested schema)'
+                                    for pipes using ssh_key_resource_id. A resync,
+                                    of the collection with resync_version or of the
+                                    whole pipe, keeps the current columns, unless
+                                    reinfer_columns_on_resync is true when resync_version
+                                    changes. (see below for nested schema)
                                   properties:
                                     columns:
                                       description: The list of columns
@@ -1215,6 +1239,10 @@ spec:
                                       description: |-
                                         ClickHouse `PARTITION BY` expression applied to the destination table when ClickPipes creates it, e.g. `toYYYYMM(created_at)`.
                                       type: string
+                                    reinferColumnsOnResync:
+                                      description: |-
+                                        When `true`, changing `resync_version` infers the columns of the collection again from a sample of the collection documents, instead of keeping the current ones. It has no effect otherwise: the columns of an added collection are inferred whenever `columns` is omitted, and a resync of the whole pipe always keeps them. Cannot be set together with `columns`.
+                                      type: boolean
                                     sortingKeys:
                                       description: |-
                                         Ordered list of column names to use as the sorting (`ORDER BY`) key. Each must be `_id` or one of the collection columns, and not excluded. Defaults to the `_id` document key.
@@ -1370,6 +1398,10 @@ spec:
                                 description: |-
                                   Enable compression for the MySQL replication connection.
                                 type: boolean
+                              useJsonNativeFormat:
+                                description: |-
+                                  Store `JSON` columns as native ClickHouse `JSON` instead of `String`. Non-object values (scalars, arrays, JSON `null`) are wrapped as `{"_value": ...}`. Can only be set at creation time. Changing it on an existing pipe forces replacement: the pipe is deleted and recreated with a full initial load, and existing destination tables are not dropped. Defaults to `false`.
+                                type: boolean
                             type: object
                           skipCertVerification:
                             description: |-
@@ -1476,12 +1508,16 @@ spec:
                                   x-kubernetes-list-type: set
                                 partitionByExpr:
                                   description: |-
-                                    ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it. Cannot be changed on an existing table mapping.
+                                    ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it.
                                   type: string
                                 partitionKey:
                                   description: |-
                                     Custom partitioning column used for parallel snapshotting. Must be an indexed column of integer, date, datetime, or timestamp type.
                                   type: string
+                                resyncVersion:
+                                  description: |-
+                                    Change this value to resync the table. See *Table resync* above.
+                                  type: number
                                 sortingKeys:
                                   description: |-
                                     Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
@@ -1557,7 +1593,7 @@ spec:
                             type: object
                           authentication:
                             description: |-
-                              CONNECTION_STRING is for Azure Blob Storage. IAM_ROLE and IAM_USER are for AWS S3. IAM_USER, SERVICE_ACCOUNT, and the Private Preview SERVICE_ACCOUNT_WORKLOAD_IDENTITY are for GCS. If not provided, no authentication is used.
+                              CONNECTION_STRING is for Azure Blob Storage. IAM_ROLE is for AWS S3 only. IAM_USER is for AWS S3, GCS, DigitalOcean Spaces, Cloudflare R2 and OVH Object Storage. SERVICE_ACCOUNT and the Private Preview SERVICE_ACCOUNT_WORKLOAD_IDENTITY are for GCS only. If not provided, no authentication is used.
                             type: string
                           azureContainerName:
                             description: |-
@@ -1565,7 +1601,7 @@ spec:
                             type: string
                           compression:
                             description: |-
-                              Compression algorithm used for the files.. (`none`, `auto`, `gzip`, `brotli`, `br`, `xz`, `LZMA`, `zstd`)
+                              Compression algorithm used for the files.. (`none`, `auto`, `gzip`, `gz`, `brotli`, `br`, `xz`, `LZMA`, `zstd`)
                             type: string
                           connectionStringSecretRef:
                             description: |-
@@ -1582,11 +1618,11 @@ spec:
                             type: object
                           delimiter:
                             description: |-
-                              The delimiter for the S3 source. Default is `,`.
+                              The field delimiter. Applies to the `CSV` and `CSVWithNames` formats only and is ignored for other formats. Default is `,`.
                             type: string
                           format:
                             description: |-
-                              The format of the S3 objects. (`JSONEachRow`, `CSV`, `CSVWithNames`, `Parquet`, `Avro`)
+                              The format of the S3 objects. (`JSONEachRow`, `JSONAsObject`, `CSV`, `CSVWithNames`, `TabSeparated`, `TabSeparatedWithNames`, `Parquet`, `Avro`)
                             type: string
                           iamRole:
                             description: |-
@@ -1617,22 +1653,25 @@ spec:
                             - key
                             - name
                             type: object
+                          skipFirstLines:
+                            description: |-
+                              The number of lines to skip at the start of each file, from 0 to 100. Only supported with the `TabSeparated` and `TabSeparatedWithNames` formats. Changing it forces replacement.
+                            type: number
                           skipInitialLoad:
                             description: |-
                               If set to true, skips the initial load and only ingests files delivered by queue notifications. Only applicable when `queue_url` is provided.
                             type: boolean
                           startAfter:
                             description: |-
-                              06-01/). Cannot be provided when skip_initial_load is true.
                               Skip all files up to and including this object key during the initial load (e.g. `events/2026-06-01/`). Cannot be provided when `skip_initial_load` is true.
                             type: string
                           type:
                             description: |-
-                              The type of the S3-compatible source (`s3`, `gcs`, `azureblobstorage`). Default is `s3`.
+                              The type of the S3-compatible source (`s3`, `gcs`, `dospaces`, `azureblobstorage`, `cloudflarer2`, `ovhobjectstorage`). Default is `s3`.
                             type: string
                           url:
                             description: |-
-                              The URL of the S3/GCS bucket. Required for S3 and GCS types. Not used for Azure Blob Storage (use path and azure_container_name instead). You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations
+                              The URL of the bucket. Required for every type except Azure Blob Storage, which uses `path` and `azure_container_name` instead. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations
                             type: string
                         type: object
                       postgres:
@@ -1768,6 +1807,10 @@ spec:
                                 description: |-
                                   Interval in seconds to sync data from Postgres.
                                 type: number
+                              useJsonNativeFormat:
+                                description: |-
+                                  Store `json` and `jsonb` columns as native ClickHouse `JSON` instead of `String`. Non-object values (scalars, arrays, JSON `null`) are wrapped as `{"_value": ...}`; `json[]` and `jsonb[]` become `Array(JSON)`. Can only be set at creation time. Changing it on an existing pipe forces replacement: the pipe is deleted and recreated with a full initial load, and existing destination tables are not dropped. Defaults to `false`.
+                                type: boolean
                             type: object
                           skipCertVerification:
                             description: |-
@@ -1874,12 +1917,16 @@ spec:
                                   x-kubernetes-list-type: set
                                 partitionByExpr:
                                   description: |-
-                                    ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it. Cannot be changed on an existing table mapping: remove the mapping in one apply, then re-add it with the new value in a subsequent apply (re-adding re-snapshots the table).
+                                    ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it.
                                   type: string
                                 partitionKey:
                                   description: |-
                                     Custom partitioning column used for parallel snapshotting. Only beneficial for PostgreSQL 13 (no benefit for PG14+, which supports indexed ctid scans). Must be an indexed column of type: `smallint`, `integer`, `bigint`, `timestamp without time zone`, or `timestamp with time zone`. Unrelated to ClickHouse partitioning.
                                   type: string
+                                resyncVersion:
+                                  description: |-
+                                    Change this value to resync the table. See *Table resync* above.
+                                  type: number
                                 sortingKeys:
                                   description: |-
                                     Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
@@ -1933,6 +1980,10 @@ spec:
                             description: |-
                               Whether to enable ordered message delivery. Immutable — changing it requires destroy+create because ordered delivery is a property of the subscription at creation time.
                             type: boolean
+                          exactlyOnce:
+                            description: |-
+                              Enable exactly-once delivery. Guarantees every Pub/Sub message is inserted exactly once across restarts and redeliveries. Cannot be combined with `enable_ordering`. Immutable — changing it requires destroy+create. In private preview: contact support to enable this feature for your organization.
+                            type: boolean
                           filter:
                             description: |-
                               Optional Pub/Sub subscription filter expression (CEL). Max 256 characters. Immutable — changing it requires destroy+create because the underlying subscription filter cannot be edited in place.
@@ -1947,7 +1998,6 @@ spec:
                             type: string
                           seekTimestamp:
                             description: |-
-                              04-10T12:00:00Z). Required when seek_type = "timestamp"; must be omitted otherwise.
                               RFC 3339 timestamp (e.g. `2026-04-10T12:00:00Z`). Required when `seek_type = "timestamp"`; must be omitted otherwise.
                             type: string
                           seekType:
@@ -1955,9 +2005,9 @@ spec:
                               The starting position for consuming the subscription. (`latest`, `earliest`, `timestamp`)
                             type: string
                           serviceAccountKey:
-                            description: encoded GCP service account JSON key for
-                              GCS authentication. Required when authentication is
-                              SERVICE_ACCOUNT.
+                            description: Base64-encoded GCP service
+                              account JSON key for GCS authentication. Required when
+                              authentication is SERVICE_ACCOUNT.
                             properties:
                               serviceAccountFileSecretRef:
                                 description: |-
@@ -2041,9 +2091,13 @@ spec:
                           The name of the ClickHouse table. Required for all sources except Postgres CDC (where tables are created from table_mappings).
                         type: string
                       tableDefinition:
-                        description: table via table_mappings (each mapping's target_table,
-                          table_engine, sorting_keys, etc.), so configuring this is
-                          rejected at plan time. (see below for nested schema)
+                        description: '(Attributes) Definition of the destination table.
+                          Required for ClickPipes managed tables. Not supported for
+                          database/CDC pipes (Postgres, MySQL, BigQuery, MongoDB):
+                          for those sources destination tables are defined per-table
+                          via table_mappings (each mapping''s target_table, table_engine,
+                          sorting_keys, etc.), so configuring this is rejected at
+                          plan time. (see below for nested schema)'
                         properties:
                           engine:
                             description: The engine of the ClickHouse
@@ -2368,7 +2422,6 @@ spec:
                             type: string
                           consumerGroup:
                             description: |-
-                              <ID> will be used.
                               Consumer group of the Kafka source. If not provided `clickpipes-<ID>` will be used.
                             type: string
                           credentials:
@@ -2508,7 +2561,6 @@ spec:
                                 type: string
                               timestamp:
                                 description: |-
-                                  01-01T00:00)
                                   The timestamp for the Kafka offset. Use with `from_timestamp` offset strategy. (format `2021-01-01T00:00`)
                                 type: string
                             type: object
@@ -2617,10 +2669,11 @@ spec:
                                 type: object
                             type: object
                           schemaRegistry:
-                            description: 'compatible registry (url, authentication,
-                              credentials) or an AWS Glue schema registry (type =
-                              "glue" with a glue block). Immutable: any change forces
-                              pipe replacement. (see below for nested schema)'
+                            description: '(Attributes) The schema registry for the
+                              Kafka source: a Confluent-compatible registry (url,
+                              authentication, credentials) or an AWS Glue schema registry
+                              (type = "glue" with a glue block). Immutable: any change
+                              forces pipe replacement. (see below for nested schema)'
                             properties:
                               authentication:
                                 description: |-
@@ -2871,10 +2924,11 @@ spec:
                               The AWS region of the Kinesis stream.
                             type: string
                           schemaRegistry:
-                            description: 'compatible registry (url, authentication,
-                              credentials) or an AWS Glue schema registry (type =
-                              "glue" with a glue block). Immutable: any change forces
-                              pipe replacement. (see below for nested schema)'
+                            description: '(Attributes) The schema registry for the
+                              Kafka source: a Confluent-compatible registry (url,
+                              authentication, credentials) or an AWS Glue schema registry
+                              (type = "glue" with a glue block). Immutable: any change
+                              forces pipe replacement. (see below for nested schema)'
                             properties:
                               glueRegion:
                                 description: |-
@@ -2899,8 +2953,7 @@ spec:
                             type: string
                           timestamp:
                             description: |-
-                              01-01T00:00)
-                              The timestamp for the Kinesis source. Use with `AT_TIMESTAMP` iterator type. (format `2021-01-01T00:00`)
+                              The UTC date and time to start reading the Kinesis stream from. Use with `AT_TIMESTAMP` iterator type. (format `2021-01-01T00:00`, or `2021-01-01T00:00:30` to include seconds)
                             type: string
                           useEnhancedFanOut:
                             description: |-
@@ -3104,6 +3157,10 @@ spec:
                                   description: |-
                                     Persist the full document as it was right before it was deleted, instead of just its `_id`, when MongoDB delete events are ingested. Requires `changeStreamPreAndPostImages` to be enabled on the source collection. Has no effect on `snapshot` only pipes.
                                   type: boolean
+                                resyncVersion:
+                                  description: |-
+                                    Change this value to resync the collection. See *Table resync* above.
+                                  type: number
                                 sourceCollection:
                                   description: |-
                                     MongoDB source collection name.
@@ -3113,16 +3170,17 @@ spec:
                                     MongoDB source database name.
                                   type: string
                                 structuredIngestion:
-                                  description: '(Attributes) Replicate the collection
+                                  description: Replicate the collection
                                     into typed ClickHouse columns instead of a single
                                     JSON document column. Setting this block enables
                                     structured ingestion. When columns is omitted,
                                     they are inferred from a sample of the collection
                                     documents, however inference is not available
-                                    for pipes using ssh_key_resource_id. Cannot be
-                                    changed on an existing table mapping: remove the
-                                    mapping and add it again instead. (see below for
-                                    nested schema)'
+                                    for pipes using ssh_key_resource_id. A resync,
+                                    of the collection with resync_version or of the
+                                    whole pipe, keeps the current columns, unless
+                                    reinfer_columns_on_resync is true when resync_version
+                                    changes. (see below for nested schema)
                                   properties:
                                     columns:
                                       description: The list of columns
@@ -3157,6 +3215,10 @@ spec:
                                       description: |-
                                         ClickHouse `PARTITION BY` expression applied to the destination table when ClickPipes creates it, e.g. `toYYYYMM(created_at)`.
                                       type: string
+                                    reinferColumnsOnResync:
+                                      description: |-
+                                        When `true`, changing `resync_version` infers the columns of the collection again from a sample of the collection documents, instead of keeping the current ones. It has no effect otherwise: the columns of an added collection are inferred whenever `columns` is omitted, and a resync of the whole pipe always keeps them. Cannot be set together with `columns`.
+                                      type: boolean
                                     sortingKeys:
                                       description: |-
                                         Ordered list of column names to use as the sorting (`ORDER BY`) key. Each must be `_id` or one of the collection columns, and not excluded. Defaults to the `_id` document key.
@@ -3314,6 +3376,10 @@ spec:
                                 description: |-
                                   Enable compression for the MySQL replication connection.
                                 type: boolean
+                              useJsonNativeFormat:
+                                description: |-
+                                  Store `JSON` columns as native ClickHouse `JSON` instead of `String`. Non-object values (scalars, arrays, JSON `null`) are wrapped as `{"_value": ...}`. Can only be set at creation time. Changing it on an existing pipe forces replacement: the pipe is deleted and recreated with a full initial load, and existing destination tables are not dropped. Defaults to `false`.
+                                type: boolean
                             type: object
                           skipCertVerification:
                             description: |-
@@ -3420,12 +3486,16 @@ spec:
                                   x-kubernetes-list-type: set
                                 partitionByExpr:
                                   description: |-
-                                    ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it. Cannot be changed on an existing table mapping.
+                                    ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it.
                                   type: string
                                 partitionKey:
                                   description: |-
                                     Custom partitioning column used for parallel snapshotting. Must be an indexed column of integer, date, datetime, or timestamp type.
                                   type: string
+                                resyncVersion:
+                                  description: |-
+                                    Change this value to resync the table. See *Table resync* above.
+                                  type: number
                                 sortingKeys:
                                   description: |-
                                     Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
@@ -3501,7 +3571,7 @@ spec:
                             type: object
                           authentication:
                             description: |-
-                              CONNECTION_STRING is for Azure Blob Storage. IAM_ROLE and IAM_USER are for AWS S3. IAM_USER, SERVICE_ACCOUNT, and the Private Preview SERVICE_ACCOUNT_WORKLOAD_IDENTITY are for GCS. If not provided, no authentication is used.
+                              CONNECTION_STRING is for Azure Blob Storage. IAM_ROLE is for AWS S3 only. IAM_USER is for AWS S3, GCS, DigitalOcean Spaces, Cloudflare R2 and OVH Object Storage. SERVICE_ACCOUNT and the Private Preview SERVICE_ACCOUNT_WORKLOAD_IDENTITY are for GCS only. If not provided, no authentication is used.
                             type: string
                           azureContainerName:
                             description: |-
@@ -3509,7 +3579,7 @@ spec:
                             type: string
                           compression:
                             description: |-
-                              Compression algorithm used for the files.. (`none`, `auto`, `gzip`, `brotli`, `br`, `xz`, `LZMA`, `zstd`)
+                              Compression algorithm used for the files.. (`none`, `auto`, `gzip`, `gz`, `brotli`, `br`, `xz`, `LZMA`, `zstd`)
                             type: string
                           connectionStringSecretRef:
                             description: |-
@@ -3526,11 +3596,11 @@ spec:
                             type: object
                           delimiter:
                             description: |-
-                              The delimiter for the S3 source. Default is `,`.
+                              The field delimiter. Applies to the `CSV` and `CSVWithNames` formats only and is ignored for other formats. Default is `,`.
                             type: string
                           format:
                             description: |-
-                              The format of the S3 objects. (`JSONEachRow`, `CSV`, `CSVWithNames`, `Parquet`, `Avro`)
+                              The format of the S3 objects. (`JSONEachRow`, `JSONAsObject`, `CSV`, `CSVWithNames`, `TabSeparated`, `TabSeparatedWithNames`, `Parquet`, `Avro`)
                             type: string
                           iamRole:
                             description: |-
@@ -3561,22 +3631,25 @@ spec:
                             - key
                             - name
                             type: object
+                          skipFirstLines:
+                            description: |-
+                              The number of lines to skip at the start of each file, from 0 to 100. Only supported with the `TabSeparated` and `TabSeparatedWithNames` formats. Changing it forces replacement.
+                            type: number
                           skipInitialLoad:
                             description: |-
                               If set to true, skips the initial load and only ingests files delivered by queue notifications. Only applicable when `queue_url` is provided.
                             type: boolean
                           startAfter:
                             description: |-
-                              06-01/). Cannot be provided when skip_initial_load is true.
                               Skip all files up to and including this object key during the initial load (e.g. `events/2026-06-01/`). Cannot be provided when `skip_initial_load` is true.
                             type: string
                           type:
                             description: |-
-                              The type of the S3-compatible source (`s3`, `gcs`, `azureblobstorage`). Default is `s3`.
+                              The type of the S3-compatible source (`s3`, `gcs`, `dospaces`, `azureblobstorage`, `cloudflarer2`, `ovhobjectstorage`). Default is `s3`.
                             type: string
                           url:
                             description: |-
-                              The URL of the S3/GCS bucket. Required for S3 and GCS types. Not used for Azure Blob Storage (use path and azure_container_name instead). You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations
+                              The URL of the bucket. Required for every type except Azure Blob Storage, which uses `path` and `azure_container_name` instead. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations
                             type: string
                         type: object
                       postgres:
@@ -3714,6 +3787,10 @@ spec:
                                 description: |-
                                   Interval in seconds to sync data from Postgres.
                                 type: number
+                              useJsonNativeFormat:
+                                description: |-
+                                  Store `json` and `jsonb` columns as native ClickHouse `JSON` instead of `String`. Non-object values (scalars, arrays, JSON `null`) are wrapped as `{"_value": ...}`; `json[]` and `jsonb[]` become `Array(JSON)`. Can only be set at creation time. Changing it on an existing pipe forces replacement: the pipe is deleted and recreated with a full initial load, and existing destination tables are not dropped. Defaults to `false`.
+                                type: boolean
                             type: object
                           skipCertVerification:
                             description: |-
@@ -3820,12 +3897,16 @@ spec:
                                   x-kubernetes-list-type: set
                                 partitionByExpr:
                                   description: |-
-                                    ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it. Cannot be changed on an existing table mapping: remove the mapping in one apply, then re-add it with the new value in a subsequent apply (re-adding re-snapshots the table).
+                                    ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it.
                                   type: string
                                 partitionKey:
                                   description: |-
                                     Custom partitioning column used for parallel snapshotting. Only beneficial for PostgreSQL 13 (no benefit for PG14+, which supports indexed ctid scans). Must be an indexed column of type: `smallint`, `integer`, `bigint`, `timestamp without time zone`, or `timestamp with time zone`. Unrelated to ClickHouse partitioning.
                                   type: string
+                                resyncVersion:
+                                  description: |-
+                                    Change this value to resync the table. See *Table resync* above.
+                                  type: number
                                 sortingKeys:
                                   description: |-
                                     Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
@@ -3879,6 +3960,10 @@ spec:
                             description: |-
                               Whether to enable ordered message delivery. Immutable — changing it requires destroy+create because ordered delivery is a property of the subscription at creation time.
                             type: boolean
+                          exactlyOnce:
+                            description: |-
+                              Enable exactly-once delivery. Guarantees every Pub/Sub message is inserted exactly once across restarts and redeliveries. Cannot be combined with `enable_ordering`. Immutable — changing it requires destroy+create. In private preview: contact support to enable this feature for your organization.
+                            type: boolean
                           filter:
                             description: |-
                               Optional Pub/Sub subscription filter expression (CEL). Max 256 characters. Immutable — changing it requires destroy+create because the underlying subscription filter cannot be edited in place.
@@ -3893,7 +3978,6 @@ spec:
                             type: string
                           seekTimestamp:
                             description: |-
-                              04-10T12:00:00Z). Required when seek_type = "timestamp"; must be omitted otherwise.
                               RFC 3339 timestamp (e.g. `2026-04-10T12:00:00Z`). Required when `seek_type = "timestamp"`; must be omitted otherwise.
                             type: string
                           seekType:
@@ -3901,9 +3985,9 @@ spec:
                               The starting position for consuming the subscription. (`latest`, `earliest`, `timestamp`)
                             type: string
                           serviceAccountKey:
-                            description: encoded GCP service account JSON key for
-                              GCS authentication. Required when authentication is
-                              SERVICE_ACCOUNT.
+                            description: Base64-encoded GCP service
+                              account JSON key for GCS authentication. Required when
+                              authentication is SERVICE_ACCOUNT.
                             properties:
                               serviceAccountFileSecretRef:
                                 description: |-
@@ -4052,9 +4136,13 @@ spec:
                           The name of the ClickHouse table. Required for all sources except Postgres CDC (where tables are created from table_mappings).
                         type: string
                       tableDefinition:
-                        description: table via table_mappings (each mapping's target_table,
-                          table_engine, sorting_keys, etc.), so configuring this is
-                          rejected at plan time. (see below for nested schema)
+                        description: '(Attributes) Definition of the destination table.
+                          Required for ClickPipes managed tables. Not supported for
+                          database/CDC pipes (Postgres, MySQL, BigQuery, MongoDB):
+                          for those sources destination tables are defined per-table
+                          via table_mappings (each mapping''s target_table, table_engine,
+                          sorting_keys, etc.), so configuring this is rejected at
+                          plan time. (see below for nested schema)'
                         properties:
                           engine:
                             description: The engine of the ClickHouse
@@ -4299,7 +4387,6 @@ spec:
                             type: string
                           consumerGroup:
                             description: |-
-                              <ID> will be used.
                               Consumer group of the Kafka source. If not provided `clickpipes-<ID>` will be used.
                             type: string
                           credentials:
@@ -4335,7 +4422,6 @@ spec:
                                 type: string
                               timestamp:
                                 description: |-
-                                  01-01T00:00)
                                   The timestamp for the Kafka offset. Use with `from_timestamp` offset strategy. (format `2021-01-01T00:00`)
                                 type: string
                             type: object
@@ -4346,10 +4432,11 @@ spec:
                               type: string
                             type: array
                           schemaRegistry:
-                            description: 'compatible registry (url, authentication,
-                              credentials) or an AWS Glue schema registry (type =
-                              "glue" with a glue block). Immutable: any change forces
-                              pipe replacement. (see below for nested schema)'
+                            description: '(Attributes) The schema registry for the
+                              Kafka source: a Confluent-compatible registry (url,
+                              authentication, credentials) or an AWS Glue schema registry
+                              (type = "glue" with a glue block). Immutable: any change
+                              forces pipe replacement. (see below for nested schema)'
                             properties:
                               authentication:
                                 description: |-
@@ -4474,10 +4561,11 @@ spec:
                               The AWS region of the Kinesis stream.
                             type: string
                           schemaRegistry:
-                            description: 'compatible registry (url, authentication,
-                              credentials) or an AWS Glue schema registry (type =
-                              "glue" with a glue block). Immutable: any change forces
-                              pipe replacement. (see below for nested schema)'
+                            description: '(Attributes) The schema registry for the
+                              Kafka source: a Confluent-compatible registry (url,
+                              authentication, credentials) or an AWS Glue schema registry
+                              (type = "glue" with a glue block). Immutable: any change
+                              forces pipe replacement. (see below for nested schema)'
                             properties:
                               glueRegion:
                                 description: |-
@@ -4502,8 +4590,7 @@ spec:
                             type: string
                           timestamp:
                             description: |-
-                              01-01T00:00)
-                              The timestamp for the Kinesis source. Use with `AT_TIMESTAMP` iterator type. (format `2021-01-01T00:00`)
+                              The UTC date and time to start reading the Kinesis stream from. Use with `AT_TIMESTAMP` iterator type. (format `2021-01-01T00:00`, or `2021-01-01T00:00:30` to include seconds)
                             type: string
                           useEnhancedFanOut:
                             description: |-
@@ -4599,6 +4686,10 @@ spec:
                                   description: |-
                                     Persist the full document as it was right before it was deleted, instead of just its `_id`, when MongoDB delete events are ingested. Requires `changeStreamPreAndPostImages` to be enabled on the source collection. Has no effect on `snapshot` only pipes.
                                   type: boolean
+                                resyncVersion:
+                                  description: |-
+                                    Change this value to resync the collection. See *Table resync* above.
+                                  type: number
                                 sourceCollection:
                                   description: |-
                                     MongoDB source collection name.
@@ -4608,16 +4699,17 @@ spec:
                                     MongoDB source database name.
                                   type: string
                                 structuredIngestion:
-                                  description: '(Attributes) Replicate the collection
+                                  description: Replicate the collection
                                     into typed ClickHouse columns instead of a single
                                     JSON document column. Setting this block enables
                                     structured ingestion. When columns is omitted,
                                     they are inferred from a sample of the collection
                                     documents, however inference is not available
-                                    for pipes using ssh_key_resource_id. Cannot be
-                                    changed on an existing table mapping: remove the
-                                    mapping and add it again instead. (see below for
-                                    nested schema)'
+                                    for pipes using ssh_key_resource_id. A resync,
+                                    of the collection with resync_version or of the
+                                    whole pipe, keeps the current columns, unless
+                                    reinfer_columns_on_resync is true when resync_version
+                                    changes. (see below for nested schema)
                                   properties:
                                     columns:
                                       description: The list of columns
@@ -4652,6 +4744,10 @@ spec:
                                       description: |-
                                         ClickHouse `PARTITION BY` expression applied to the destination table when ClickPipes creates it, e.g. `toYYYYMM(created_at)`.
                                       type: string
+                                    reinferColumnsOnResync:
+                                      description: |-
+                                        When `true`, changing `resync_version` infers the columns of the collection again from a sample of the collection documents, instead of keeping the current ones. It has no effect otherwise: the columns of an added collection are inferred whenever `columns` is omitted, and a resync of the whole pipe always keeps them. Cannot be set together with `columns`.
+                                      type: boolean
                                     sortingKeys:
                                       description: |-
                                         Ordered list of column names to use as the sorting (`ORDER BY`) key. Each must be `_id` or one of the collection columns, and not excluded. Defaults to the `_id` document key.
@@ -4768,6 +4864,10 @@ spec:
                                 description: |-
                                   Enable compression for the MySQL replication connection.
                                 type: boolean
+                              useJsonNativeFormat:
+                                description: |-
+                                  Store `JSON` columns as native ClickHouse `JSON` instead of `String`. Non-object values (scalars, arrays, JSON `null`) are wrapped as `{"_value": ...}`. Can only be set at creation time. Changing it on an existing pipe forces replacement: the pipe is deleted and recreated with a full initial load, and existing destination tables are not dropped. Defaults to `false`.
+                                type: boolean
                             type: object
                           skipCertVerification:
                             description: |-
@@ -4792,12 +4892,16 @@ spec:
                                   x-kubernetes-list-type: set
                                 partitionByExpr:
                                   description: |-
-                                    ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it. Cannot be changed on an existing table mapping.
+                                    ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it.
                                   type: string
                                 partitionKey:
                                   description: |-
                                     Custom partitioning column used for parallel snapshotting. Must be an indexed column of integer, date, datetime, or timestamp type.
                                   type: string
+                                resyncVersion:
+                                  description: |-
+                                    Change this value to resync the table. See *Table resync* above.
+                                  type: number
                                 sortingKeys:
                                   description: |-
                                     Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
@@ -4873,7 +4977,7 @@ spec:
                             type: object
                           authentication:
                             description: |-
-                              CONNECTION_STRING is for Azure Blob Storage. IAM_ROLE and IAM_USER are for AWS S3. IAM_USER, SERVICE_ACCOUNT, and the Private Preview SERVICE_ACCOUNT_WORKLOAD_IDENTITY are for GCS. If not provided, no authentication is used.
+                              CONNECTION_STRING is for Azure Blob Storage. IAM_ROLE is for AWS S3 only. IAM_USER is for AWS S3, GCS, DigitalOcean Spaces, Cloudflare R2 and OVH Object Storage. SERVICE_ACCOUNT and the Private Preview SERVICE_ACCOUNT_WORKLOAD_IDENTITY are for GCS only. If not provided, no authentication is used.
                             type: string
                           azureContainerName:
                             description: |-
@@ -4881,15 +4985,15 @@ spec:
                             type: string
                           compression:
                             description: |-
-                              Compression algorithm used for the files.. (`none`, `auto`, `gzip`, `brotli`, `br`, `xz`, `LZMA`, `zstd`)
+                              Compression algorithm used for the files.. (`none`, `auto`, `gzip`, `gz`, `brotli`, `br`, `xz`, `LZMA`, `zstd`)
                             type: string
                           delimiter:
                             description: |-
-                              The delimiter for the S3 source. Default is `,`.
+                              The field delimiter. Applies to the `CSV` and `CSVWithNames` formats only and is ignored for other formats. Default is `,`.
                             type: string
                           format:
                             description: |-
-                              The format of the S3 objects. (`JSONEachRow`, `CSV`, `CSVWithNames`, `Parquet`, `Avro`)
+                              The format of the S3 objects. (`JSONEachRow`, `JSONAsObject`, `CSV`, `CSVWithNames`, `TabSeparated`, `TabSeparatedWithNames`, `Parquet`, `Avro`)
                             type: string
                           iamRole:
                             description: |-
@@ -4907,22 +5011,25 @@ spec:
                             description: |-
                               Queue URL for event-based continuous ingestion. When provided, files are ingested based on event notifications rather than lexicographical order. Only applicable when `is_continuous` is `true` and authentication is provided. For S3: SQS URL in the format `https://sqs.{region}.amazonaws.com/{account-id}/{queue-name}`. For GCS: Pub/Sub subscription in the format `projects/{project}/subscriptions/{subscription}`.
                             type: string
+                          skipFirstLines:
+                            description: |-
+                              The number of lines to skip at the start of each file, from 0 to 100. Only supported with the `TabSeparated` and `TabSeparatedWithNames` formats. Changing it forces replacement.
+                            type: number
                           skipInitialLoad:
                             description: |-
                               If set to true, skips the initial load and only ingests files delivered by queue notifications. Only applicable when `queue_url` is provided.
                             type: boolean
                           startAfter:
                             description: |-
-                              06-01/). Cannot be provided when skip_initial_load is true.
                               Skip all files up to and including this object key during the initial load (e.g. `events/2026-06-01/`). Cannot be provided when `skip_initial_load` is true.
                             type: string
                           type:
                             description: |-
-                              The type of the S3-compatible source (`s3`, `gcs`, `azureblobstorage`). Default is `s3`.
+                              The type of the S3-compatible source (`s3`, `gcs`, `dospaces`, `azureblobstorage`, `cloudflarer2`, `ovhobjectstorage`). Default is `s3`.
                             type: string
                           url:
                             description: |-
-                              The URL of the S3/GCS bucket. Required for S3 and GCS types. Not used for Azure Blob Storage (use path and azure_container_name instead). You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations
+                              The URL of the bucket. Required for every type except Azure Blob Storage, which uses `path` and `azure_container_name` instead. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations
                             type: string
                         type: object
                       postgres:
@@ -5019,6 +5126,10 @@ spec:
                                 description: |-
                                   Interval in seconds to sync data from Postgres.
                                 type: number
+                              useJsonNativeFormat:
+                                description: |-
+                                  Store `json` and `jsonb` columns as native ClickHouse `JSON` instead of `String`. Non-object values (scalars, arrays, JSON `null`) are wrapped as `{"_value": ...}`; `json[]` and `jsonb[]` become `Array(JSON)`. Can only be set at creation time. Changing it on an existing pipe forces replacement: the pipe is deleted and recreated with a full initial load, and existing destination tables are not dropped. Defaults to `false`.
+                                type: boolean
                             type: object
                           skipCertVerification:
                             description: |-
@@ -5043,12 +5154,16 @@ spec:
                                   x-kubernetes-list-type: set
                                 partitionByExpr:
                                   description: |-
-                                    ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it. Cannot be changed on an existing table mapping: remove the mapping in one apply, then re-add it with the new value in a subsequent apply (re-adding re-snapshots the table).
+                                    ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it.
                                   type: string
                                 partitionKey:
                                   description: |-
                                     Custom partitioning column used for parallel snapshotting. Only beneficial for PostgreSQL 13 (no benefit for PG14+, which supports indexed ctid scans). Must be an indexed column of type: `smallint`, `integer`, `bigint`, `timestamp without time zone`, or `timestamp with time zone`. Unrelated to ClickHouse partitioning.
                                   type: string
+                                resyncVersion:
+                                  description: |-
+                                    Change this value to resync the table. See *Table resync* above.
+                                  type: number
                                 sortingKeys:
                                   description: |-
                                     Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
@@ -5102,6 +5217,10 @@ spec:
                             description: |-
                               Whether to enable ordered message delivery. Immutable — changing it requires destroy+create because ordered delivery is a property of the subscription at creation time.
                             type: boolean
+                          exactlyOnce:
+                            description: |-
+                              Enable exactly-once delivery. Guarantees every Pub/Sub message is inserted exactly once across restarts and redeliveries. Cannot be combined with `enable_ordering`. Immutable — changing it requires destroy+create. In private preview: contact support to enable this feature for your organization.
+                            type: boolean
                           filter:
                             description: |-
                               Optional Pub/Sub subscription filter expression (CEL). Max 256 characters. Immutable — changing it requires destroy+create because the underlying subscription filter cannot be edited in place.
@@ -5116,7 +5235,6 @@ spec:
                             type: string
                           seekTimestamp:
                             description: |-
-                              04-10T12:00:00Z). Required when seek_type = "timestamp"; must be omitted otherwise.
                               RFC 3339 timestamp (e.g. `2026-04-10T12:00:00Z`). Required when `seek_type = "timestamp"`; must be omitted otherwise.
                             type: string
                           seekType:
@@ -5124,9 +5242,9 @@ spec:
                               The starting position for consuming the subscription. (`latest`, `earliest`, `timestamp`)
                             type: string
                           serviceAccountKey:
-                            description: encoded GCP service account JSON key for
-                              GCS authentication. Required when authentication is
-                              SERVICE_ACCOUNT.
+                            description: Base64-encoded GCP service
+                              account JSON key for GCS authentication. Required when
+                              authentication is SERVICE_ACCOUNT.
                             properties:
                               serviceAccountFileSecretRef:
                                 description: |-

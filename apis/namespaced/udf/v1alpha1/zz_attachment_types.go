@@ -19,7 +19,7 @@ type AttachmentInitParameters struct {
 	// Name of the UDF.
 	FunctionName *string `json:"functionName,omitempty" tf:"function_name,omitempty"`
 
-	// to a fixed number.
+	// (Number) Version to attach.
 	// Version to attach.
 	Version *float64 `json:"version,omitempty" tf:"version,omitempty"`
 }
@@ -36,7 +36,7 @@ type AttachmentObservation struct {
 	// Current attachment lifecycle state.
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
-	// to a fixed number.
+	// (Number) Version to attach.
 	// Version to attach.
 	Version *float64 `json:"version,omitempty" tf:"version,omitempty"`
 }
@@ -48,7 +48,7 @@ type AttachmentParameters struct {
 	// +kubebuilder:validation:Optional
 	FunctionName *string `json:"functionName,omitempty" tf:"function_name,omitempty"`
 
-	// to a fixed number.
+	// (Number) Version to attach.
 	// Version to attach.
 	// +kubebuilder:validation:Optional
 	Version *float64 `json:"version,omitempty" tf:"version,omitempty"`

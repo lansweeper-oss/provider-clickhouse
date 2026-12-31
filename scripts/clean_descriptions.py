@@ -3,15 +3,20 @@
 
   crds <dir>...  Strip TF type-annotated description blocks from
                  upjet-generated CRD YAML files. Run after `make generate`.
-  docs <dir>...  Make the front matter description of Terraform docs
-                 readable by upjet's scraper. Run on the pulled docs before
-                 scraping.
+  docs <dir>...  Make Terraform docs readable by upjet's scraper. Run on the
+                 pulled docs before scraping.
 
 The scraper keeps only the first markdown text node of the front matter, so
 the description is cut at any inline markup (`*`, `<tag>`, ...) or blank line
 (the HCL examples upstream embeds). `docs` rewrites it as one line without the
 HCL, with inline markup as HTML entities, which the scraper decodes back. '&'
 is left alone so a re-run is a no-op.
+
+The scraper also reads any bullet that mentions an attribute as its
+documentation. `docs` drops the prose between the title and the first example,
+which repeats the front matter, so only the schema section documents attributes.
+Upjet then cuts an attribute's text after its first hyphen. `docs` puts one
+before the type, so nothing else is lost.
 """
 import argparse
 import re
@@ -26,6 +31,9 @@ _LOWERCASE_START = re.compile(r'^\s*[a-z]')
 
 _MD_DESC = re.compile(r'^(description: \|-\n)(.*?)^(?=---$)', re.M | re.S)
 _MD_HCL_BLOCK = re.compile(r'[{}]\s*$', re.M)
+_MD_PROSE = re.compile(
+    r'(^---\n\n# [^\n]*\n).*?(?=^## (?:Example Usage|Schema)$)', re.M | re.S)
+_MD_ATTRIBUTE = re.compile(r'^(- `\w+`) (?=\()', re.M)
 _MD_ENTITIES = str.maketrans({
     '\\': '&#92;', '*': '&#42;', '_': '&#95;',
     '`': '&#96;', '<': '&lt;', '[': '&#91;',
@@ -130,7 +138,9 @@ def _clean_md_desc(m: re.Match) -> str:
 
 
 def clean_doc(text: str) -> str:
-    return _MD_DESC.sub(_clean_md_desc, text, count=1)
+    text = _MD_DESC.sub(_clean_md_desc, text, count=1)
+    text = _MD_PROSE.sub(r'\1\n', text, count=1)
+    return _MD_ATTRIBUTE.sub(r'\1 - ', text)
 
 
 if __name__ == '__main__':

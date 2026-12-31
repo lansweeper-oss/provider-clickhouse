@@ -99,12 +99,10 @@ spec:
                 properties:
                   startHourUtc:
                     description: |-
-                      : one of 0, 6, 12, 18
                       UTC hour when the upgrade window starts. Must be one of 0, 6, 12, or 18.
                     type: number
                   weekday:
                     description: |-
-                      : 0 (Sunday) – 6 (Saturday)
                       Day of the week the upgrade window starts. 0 = Sunday, 1 = Monday, …, 6 = Saturday.
                     type: number
                 type: object
@@ -123,12 +121,10 @@ spec:
                 properties:
                   startHourUtc:
                     description: |-
-                      : one of 0, 6, 12, 18
                       UTC hour when the upgrade window starts. Must be one of 0, 6, 12, or 18.
                     type: number
                   weekday:
                     description: |-
-                      : 0 (Sunday) – 6 (Saturday)
                       Day of the week the upgrade window starts. 0 = Sunday, 1 = Monday, …, 6 = Saturday.
                     type: number
                 type: object
@@ -242,12 +238,10 @@ spec:
                     type: string
                   startHourUtc:
                     description: |-
-                      : one of 0, 6, 12, 18
                       UTC hour when the upgrade window starts. Must be one of 0, 6, 12, or 18.
                     type: number
                   weekday:
                     description: |-
-                      : 0 (Sunday) – 6 (Saturday)
                       Day of the week the upgrade window starts. 0 = Sunday, 1 = Monday, …, 6 = Saturday.
                     type: number
                 type: object

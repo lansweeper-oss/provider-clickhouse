@@ -150,7 +150,7 @@ type TagsInitParameters struct {
 	// Ordered SQL GRANT and REVOKE statements for custom SQL console access.
 	Grants []*string `json:"grants,omitempty" tf:"grants,omitempty"`
 
-	// console-admin (full access), sql-console-readonly (read-only).
+	// (String) SQL console role level for passwordless DB access. One of: sql-console-admin (full access), sql-console-readonly (read-only).
 	// SQL console role level for passwordless DB access. One of: sql-console-admin (full access), sql-console-readonly (read-only).
 	Role *string `json:"role,omitempty" tf:"role,omitempty"`
 }
@@ -161,7 +161,7 @@ type TagsObservation struct {
 	// Ordered SQL GRANT and REVOKE statements for custom SQL console access.
 	Grants []*string `json:"grants,omitempty" tf:"grants,omitempty"`
 
-	// console-admin (full access), sql-console-readonly (read-only).
+	// (String) SQL console role level for passwordless DB access. One of: sql-console-admin (full access), sql-console-readonly (read-only).
 	// SQL console role level for passwordless DB access. One of: sql-console-admin (full access), sql-console-readonly (read-only).
 	Role *string `json:"role,omitempty" tf:"role,omitempty"`
 }
@@ -173,7 +173,7 @@ type TagsParameters struct {
 	// +kubebuilder:validation:Optional
 	Grants []*string `json:"grants,omitempty" tf:"grants,omitempty"`
 
-	// console-admin (full access), sql-console-readonly (read-only).
+	// (String) SQL console role level for passwordless DB access. One of: sql-console-admin (full access), sql-console-readonly (read-only).
 	// SQL console role level for passwordless DB access. One of: sql-console-admin (full access), sql-console-readonly (read-only).
 	// +kubebuilder:validation:Optional
 	Role *string `json:"role,omitempty" tf:"role,omitempty"`

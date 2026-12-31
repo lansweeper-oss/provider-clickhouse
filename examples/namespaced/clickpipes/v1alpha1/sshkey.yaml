@@ -11,6 +11,7 @@ spec:
   forProvider:
     description: Bastion for the prod VPC
     host: bastion.example.com
+    keyType: ecdsa-p384
     name: production-bastion
     port: 22
     serviceIdSelector:

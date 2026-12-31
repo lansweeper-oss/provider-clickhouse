@@ -231,7 +231,7 @@ type QueryAPIEndpointsInitParameters struct {
 	// +kubebuilder:validation:Optional
 	APIKeyIdsSelector *v2.NamespacedSelector `json:"apiKeyIdsSelector,omitempty" tf:"-"`
 
-	// origin resource sharing (CORS) access to the query API. Leave this field empty to restrict access to backend servers only
+	// (String) Comma separated list of domain names to be allowed cross-origin resource sharing (CORS) access to the query API. Leave this field empty to restrict access to backend servers only
 	// Comma separated list of domain names to be allowed cross-origin resource sharing (CORS) access to the query API. Leave this field empty to restrict access to backend servers only
 	AllowedOrigins *string `json:"allowedOrigins,omitempty" tf:"allowed_origins,omitempty"`
 
@@ -246,7 +246,7 @@ type QueryAPIEndpointsObservation struct {
 	// The UUIDs of the API Keys to grant access to the query API.
 	APIKeyIds []*string `json:"apiKeyIds,omitempty" tf:"api_key_ids,omitempty"`
 
-	// origin resource sharing (CORS) access to the query API. Leave this field empty to restrict access to backend servers only
+	// (String) Comma separated list of domain names to be allowed cross-origin resource sharing (CORS) access to the query API. Leave this field empty to restrict access to backend servers only
 	// Comma separated list of domain names to be allowed cross-origin resource sharing (CORS) access to the query API. Leave this field empty to restrict access to backend servers only
 	AllowedOrigins *string `json:"allowedOrigins,omitempty" tf:"allowed_origins,omitempty"`
 
@@ -271,7 +271,7 @@ type QueryAPIEndpointsParameters struct {
 	// +kubebuilder:validation:Optional
 	APIKeyIdsSelector *v2.NamespacedSelector `json:"apiKeyIdsSelector,omitempty" tf:"-"`
 
-	// origin resource sharing (CORS) access to the query API. Leave this field empty to restrict access to backend servers only
+	// (String) Comma separated list of domain names to be allowed cross-origin resource sharing (CORS) access to the query API. Leave this field empty to restrict access to backend servers only
 	// Comma separated list of domain names to be allowed cross-origin resource sharing (CORS) access to the query API. Leave this field empty to restrict access to backend servers only
 	// +kubebuilder:validation:Optional
 	AllowedOrigins *string `json:"allowedOrigins,omitempty" tf:"allowed_origins,omitempty"`
@@ -284,7 +284,7 @@ type QueryAPIEndpointsParameters struct {
 
 type ReplicaAwareRoutingInitParameters struct {
 
-	// ClickHouse-Replica-Tag header.
+	// (Boolean) Whether replica aware routing is enabled for HTTP connections. When enabled, clients must send the X-ClickHouse-Replica-Tag header.
 	// Whether replica aware routing is enabled for HTTP connections. When enabled, clients must send the X-ClickHouse-Replica-Tag header.
 	HTTPEnabled *bool `json:"httpEnabled,omitempty" tf:"http_enabled,omitempty"`
 
@@ -295,7 +295,7 @@ type ReplicaAwareRoutingInitParameters struct {
 
 type ReplicaAwareRoutingObservation struct {
 
-	// ClickHouse-Replica-Tag header.
+	// (Boolean) Whether replica aware routing is enabled for HTTP connections. When enabled, clients must send the X-ClickHouse-Replica-Tag header.
 	// Whether replica aware routing is enabled for HTTP connections. When enabled, clients must send the X-ClickHouse-Replica-Tag header.
 	HTTPEnabled *bool `json:"httpEnabled,omitempty" tf:"http_enabled,omitempty"`
 
@@ -306,7 +306,7 @@ type ReplicaAwareRoutingObservation struct {
 
 type ReplicaAwareRoutingParameters struct {
 
-	// ClickHouse-Replica-Tag header.
+	// (Boolean) Whether replica aware routing is enabled for HTTP connections. When enabled, clients must send the X-ClickHouse-Replica-Tag header.
 	// Whether replica aware routing is enabled for HTTP connections. When enabled, clients must send the X-ClickHouse-Replica-Tag header.
 	// +kubebuilder:validation:Optional
 	HTTPEnabled *bool `json:"httpEnabled" tf:"http_enabled,omitempty"`
@@ -319,19 +319,23 @@ type ReplicaAwareRoutingParameters struct {
 
 type ServiceInitParameters struct {
 
-	// replica memory, min_replica_memory_gb == max_replica_memory_gb). When omitted on create the mode is inferred from the scaling fields — a distinct min_replicas/max_replicas band is horizontal, otherwise vertical; on an existing service omitting it keeps the current mode. It is unset for development-tier services (which cannot set an autoscaling mode). Horizontal autoscaling must be enabled for your organization.
+	// (String) Autoscaling mode for the service: "vertical" (fixed replica count, memory scales between min_replica_memory_gb and max_replica_memory_gb) or "horizontal" (replica count scales between min_replicas and max_replicas at fixed per-replica memory, min_replica_memory_gb == max_replica_memory_gb). When omitted on create the mode is inferred from the scaling fields — a distinct min_replicas/max_replicas band is horizontal, otherwise vertical; on an existing service omitting it keeps the current mode. It is unset for development-tier services (which cannot set an autoscaling mode). Horizontal autoscaling must be enabled for your organization.
 	// Autoscaling mode for the service: "vertical" (fixed replica count, memory scales between min_replica_memory_gb and max_replica_memory_gb) or "horizontal" (replica count scales between min_replicas and max_replicas at fixed per-replica memory, min_replica_memory_gb == max_replica_memory_gb). When omitted on create the mode is inferred from the scaling fields — a distinct min_replicas/max_replicas band is horizontal, otherwise vertical; on an existing service omitting it keeps the current mode. It is unset for development-tier services (which cannot set an autoscaling mode). Horizontal autoscaling must be enabled for your organization.
 	AutoscalingMode *string `json:"autoscalingMode,omitempty" tf:"autoscaling_mode,omitempty"`
 
 	// (Attributes) Configuration of service backup settings. (see below for nested schema)
 	BackupConfiguration *BackupConfigurationInitParameters `json:"backupConfiguration,omitempty" tf:"backup_configuration,omitempty"`
 
+	// (String, Sensitive, Write-only) Contents of the encryption_config.json file from your own bucket, as a JSON string (e.g. file("encryption_config.json")), passed to the API without interpretation. Required when backup_id refers to a backup stored in your own bucket, and rejected otherwise.11) and never stored in state, so changing it has no effect on an existing service. backup_id cannot be changed on an existing service; to restore a different backup, destroy the service and create a new one. A service restored from your own bucket always has Transparent Data Encryption enabled, so transparent_data_encryption.enabled must be set to true. Requires the bring-your-own-bucket TDE feature to be enabled for your organization.
+	// Contents of the `encryption_config.json` file from your own bucket, as a JSON string (e.g. `file("encryption_config.json")`), passed to the API without interpretation. Required when `backup_id` refers to a backup stored in your own bucket, and rejected otherwise.11) and never stored in state, so changing it has no effect on an existing service. `backup_id` cannot be changed on an existing service; to restore a different backup, destroy the service and create a new one. A service restored from your own bucket always has Transparent Data Encryption enabled, so `transparent_data_encryption.enabled` must be set to true. Requires the bring-your-own-bucket TDE feature to be enabled for your organization.
+	BackupEncryptionConfigSecretRef *v2.LocalSecretKeySelector `json:"backupEncryptionConfigSecretRef,omitempty" tf:"-"`
+
 	// (String) ID of the backup to restore when creating new service. If specified, the service will be created as a restore operation
 	// ID of the backup to restore when creating new service. If specified, the service will be created as a restore operation
 	BackupID *string `json:"backupId,omitempty" tf:"backup_id,omitempty"`
 
-	// replica memory fields (min_replica_memory_gb and max_replica_memory_gb) are required on create — a BYOC service cannot be sized via the deprecated min_total_memory_gb/max_total_memory_gb fields that non-BYOC production services accept.
-	// BYOC ID related to the cloud provider account you want to create this service into. When set, the per-replica memory fields (min_replica_memory_gb and max_replica_memory_gb) are required on create — a BYOC service cannot be sized via the deprecated min_total_memory_gb/max_total_memory_gb fields that non-BYOC production services accept.
+	// (String) BYOC ID related to the cloud provider account you want to create this service into. When set, the per-replica memory fields (min_replica_memory_gb and max_replica_memory_gb) are required on create — a BYOC service cannot be sized via the deprecated min_total_memory_gb/max_total_memory_gb fields that non-BYOC production services accept. For a restricted-access BYOC infrastructure, reference the id of its clickhouse_byoc_infrastructure_ready resource so the service is created only once the connector has enrolled. A service on restricted-access infrastructure runs at one fixed size: no 'profile' other than 'v1-default', equal 'min_replica_memory_gb' and 'max_replica_memory_gb', a fixed replica count, no idle scaling, and an 'ip_access' list that only allows 0.0.0.0/0. It also can't set 'transparent_data_encryption', 'compliance_type' or 'backup_id', attach private endpoints, or change 'release_channel'. The API refuses these at apply, not at plan.
+	// BYOC ID related to the cloud provider account you want to create this service into. When set, the per-replica memory fields (min_replica_memory_gb and max_replica_memory_gb) are required on create — a BYOC service cannot be sized via the deprecated min_total_memory_gb/max_total_memory_gb fields that non-BYOC production services accept. For a restricted-access BYOC infrastructure, reference the id of its clickhouse_byoc_infrastructure_ready resource so the service is created only once the connector has enrolled. A service on restricted-access infrastructure runs at one fixed size: no 'profile' other than 'v1-default', equal 'min_replica_memory_gb' and 'max_replica_memory_gb', a fixed replica count, no idle scaling, and an 'ip_access' list that only allows 0.0.0.0/0. It also can't set 'transparent_data_encryption', 'compliance_type' or 'backup_id', attach private endpoints, or change 'release_channel'. The API refuses these at apply, not at plan.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/byoc/v1alpha1.Infrastructure
 	ByocID *string `json:"byocId,omitempty" tf:"byoc_id,omitempty"`
 
@@ -350,6 +354,10 @@ type ServiceInitParameters struct {
 	// (String) Compliance type of the service. Can be 'hipaa', 'pci'. Required for organizations that wish to deploy their services in the hipaa/pci compliant environment. NOTE: hipaa/pci compliance should be enabled for your ClickHouse organization before using this field.
 	// Compliance type of the service. Can be 'hipaa', 'pci'. Required for organizations that wish to deploy their services in the hipaa/pci compliant environment. NOTE: hipaa/pci compliance should be enabled for your ClickHouse organization before using this field.
 	ComplianceType *string `json:"complianceType,omitempty" tf:"compliance_type,omitempty"`
+
+	// (Boolean) Prevent the service from being deleted. To delete the service, first set this to false in its own apply. Removing the attribute from configuration leaves the current setting unchanged. Setting it to true when creating a service needs an API key that can delete all services in the organization, and changing it later needs delete permission on the service.
+	// Prevent the service from being deleted. To delete the service, first set this to `false` in its own apply. Removing the attribute from configuration leaves the current setting unchanged. Setting it to `true` when creating a service needs an API key that can delete all services in the organization, and changing it later needs delete permission on the service.
+	DeletionProtection *bool `json:"deletionProtection,omitempty" tf:"deletion_protection,omitempty"`
 
 	// (String, Sensitive) Double SHA1 hash of password for connecting with the MySQL protocol. Cannot be specified if password or password_wo is specified.
 	// Double SHA1 hash of password for connecting with the MySQL protocol. Cannot be specified if `password` or `password_wo` is specified.
@@ -381,7 +389,7 @@ type ServiceInitParameters struct {
 	// Set minimum idling timeout (in minutes). Must be greater than or equal to 5 minutes. Must be set if idle_scaling is enabled.
 	IdleTimeoutMinutes *float64 `json:"idleTimeoutMinutes,omitempty" tf:"idle_timeout_minutes,omitempty"`
 
-	// replica memory is fixed).
+	// (Number) Maximum memory of a single replica in GiB. For vertical autoscaling this is the high end of the memory range; for horizontal the API requires it to equal min_replica_memory_gb (per-replica memory is fixed).
 	// Maximum memory of a single replica in GiB. For vertical autoscaling this is the high end of the memory range; for horizontal the API requires it to equal min_replica_memory_gb (per-replica memory is fixed).
 	MaxReplicaMemoryGb *float64 `json:"maxReplicaMemoryGb,omitempty" tf:"max_replica_memory_gb,omitempty"`
 
@@ -389,19 +397,19 @@ type ServiceInitParameters struct {
 	// Maximum number of replicas. Horizontal autoscaling only — this is the high end of the replica band. For a vertical service set the replica count with num_replicas instead. Conflicts with num_replicas.
 	MaxReplicas *float64 `json:"maxReplicas,omitempty" tf:"max_replicas,omitempty"`
 
-	// scaling in GiB.
+	// (Number, Deprecated) Maximum total memory of all workers during auto-scaling in GiB.
 	// Maximum total memory of all workers during auto-scaling in GiB.
 	MaxTotalMemoryGb *float64 `json:"maxTotalMemoryGb,omitempty" tf:"max_total_memory_gb,omitempty"`
 
-	// replica memory is fixed).
+	// (Number) Minimum memory of a single replica in GiB. For vertical autoscaling this is the low end of the memory range; for horizontal the API requires it to equal max_replica_memory_gb (per-replica memory is fixed).
 	// Minimum memory of a single replica in GiB. For vertical autoscaling this is the low end of the memory range; for horizontal the API requires it to equal max_replica_memory_gb (per-replica memory is fixed).
 	MinReplicaMemoryGb *float64 `json:"minReplicaMemoryGb,omitempty" tf:"min_replica_memory_gb,omitempty"`
 
-	// trip). Conflicts with num_replicas.
+	// (Number) Minimum number of replicas. Horizontal autoscaling only — this is the low end of the replica band. For a vertical service set the replica count with num_replicas instead (the API reports a vertical count as num_replicas, so a vertical min/max band cannot round-trip). Conflicts with num_replicas.
 	// Minimum number of replicas. Horizontal autoscaling only — this is the low end of the replica band. For a vertical service set the replica count with num_replicas instead (the API reports a vertical count as num_replicas, so a vertical min/max band cannot round-trip). Conflicts with num_replicas.
 	MinReplicas *float64 `json:"minReplicas,omitempty" tf:"min_replicas,omitempty"`
 
-	// scaling in GiB.
+	// (Number, Deprecated) Minimum total memory of all workers during auto-scaling in GiB.
 	// Minimum total memory of all workers during auto-scaling in GiB.
 	MinTotalMemoryGb *float64 `json:"minTotalMemoryGb,omitempty" tf:"min_total_memory_gb,omitempty"`
 
@@ -423,7 +431,7 @@ type ServiceInitParameters struct {
 	// Otherwise a password is auto-generated and written to writeConnectionSecretToRef.
 	PasswordSecretRef *v2.LocalSecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
-	// only) Password for the default user (write-only, not persisted to state).
+	// (String, Sensitive, Write-only) Password for the default user (write-only, not persisted to state).
 	// Password for the default user (write-only, not persisted to state).
 	PasswordWoSecretRef *v2.LocalSecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
 
@@ -431,14 +439,14 @@ type ServiceInitParameters struct {
 	// Version number for password_wo. Increment this to trigger a password update when using password_wo.
 	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
 
-	// standard-byoc-4'); this requires 'byoc_id' to be set, and 'min_replica_memory_gb' and 'max_replica_memory_gb' must both equal the profile's per-replica memory size. Changing the profile updates the service in place: a BYOC profile change must keep 'min_replica_memory_gb' and 'max_replica_memory_gb' equal to the new profile's memory size, and a non-BYOC custom profile cannot be changed in the same apply as a memory change. Use the 'clickhouse_service_profiles' data source to list the profiles available to your organization.
-	// Custom instance profile for the service, only available for ENTERPRISE and BYOC organization tiers. BYOC services may use a dynamic BYOC profile configured for their infrastructure (e.g. 'v1-standard-byoc-4'); this requires 'byoc_id' to be set, and 'min_replica_memory_gb' and 'max_replica_memory_gb' must both equal the profile's per-replica memory size. Changing the profile updates the service in place: a BYOC profile change must keep 'min_replica_memory_gb' and 'max_replica_memory_gb' equal to the new profile's memory size, and a non-BYOC custom profile cannot be changed in the same apply as a memory change. Use the 'clickhouse_service_profiles' data source to list the profiles available to your organization.
+	// (String) Custom instance profile for the service. 'v2-default' creates a Gen 2 hardware service: it needs an organization enabled for Gen 2 on a SCALE or ENTERPRISE plan (or through a per-organization override), an AWS region where Gen 2 is available, and no 'byoc_id'. Gen 2 services use a fixed size and can't idle: 'min_replica_memory_gb' must equal 'max_replica_memory_gb', the replica count is fixed ('num_replicas', or equal 'min_replicas' and 'max_replicas' with 'autoscaling_mode' set to 'horizontal'), and 'idle_scaling' must be false. Changing an existing service's profile between 'v1-default' (or no profile) and 'v2-default' switches it between Gen 1 and Gen 2 hardware in place, and can change its size and idling in the same apply. The API checks the switch when you apply, not at plan: a service with a 'byoc_id' can't move to Gen 2, a service on another custom profile can't switch (ask ClickHouse support to move it), a switch to Gen 2 needs the organization and region to be enabled for Gen 2, and a service with a schedule ('clickhouse_service_scheduled_scaling') can't switch while the schedule exists. Remove the schedule resource in the same apply as the profile change when its 'service_id' references this resource's 'id', or in an earlier apply otherwise, and add a schedule for the new hardware in a later apply (the 'clickhouse_service_scheduled_scaling' documentation explains the steps). To switch a Gen 2 service back to Gen 1, set 'profile' to 'v1-default': removing 'profile' from the configuration keeps the service on Gen 2. A switch to Gen 1 keeps the fixed Gen 2 size and no idling unless the same change also sets 'min_replica_memory_gb', 'max_replica_memory_gb', 'idle_scaling' and 'idle_timeout_minutes'. Other custom profiles are only available for ENTERPRISE and BYOC organization tiers. BYOC services may use a dynamic BYOC profile configured for their infrastructure (e.g. 'v1-standard-byoc-4'); this requires 'byoc_id' to be set, and 'min_replica_memory_gb' and 'max_replica_memory_gb' must both equal the profile's per-replica memory size. Changing the profile updates the service in place: a BYOC profile change must keep 'min_replica_memory_gb' and 'max_replica_memory_gb' equal to the new profile's memory size, and the API rejects a change to a fixed-size custom profile (any non-BYOC profile other than 'v1-default' and 'v2-default') combined with a memory change in the same apply. Use the 'clickhouse_service_profiles' data source to list the profiles available to your organization.
+	// Custom instance profile for the service. 'v2-default' creates a Gen 2 hardware service: it needs an organization enabled for Gen 2 on a SCALE or ENTERPRISE plan (or through a per-organization override), an AWS region where Gen 2 is available, and no 'byoc_id'. Gen 2 services use a fixed size and can't idle: 'min_replica_memory_gb' must equal 'max_replica_memory_gb', the replica count is fixed ('num_replicas', or equal 'min_replicas' and 'max_replicas' with 'autoscaling_mode' set to 'horizontal'), and 'idle_scaling' must be false. Changing an existing service's profile between 'v1-default' (or no profile) and 'v2-default' switches it between Gen 1 and Gen 2 hardware in place, and can change its size and idling in the same apply. The API checks the switch when you apply, not at plan: a service with a 'byoc_id' can't move to Gen 2, a service on another custom profile can't switch (ask ClickHouse support to move it), a switch to Gen 2 needs the organization and region to be enabled for Gen 2, and a service with a schedule ('clickhouse_service_scheduled_scaling') can't switch while the schedule exists. Remove the schedule resource in the same apply as the profile change when its 'service_id' references this resource's 'id', or in an earlier apply otherwise, and add a schedule for the new hardware in a later apply (the 'clickhouse_service_scheduled_scaling' documentation explains the steps). To switch a Gen 2 service back to Gen 1, set 'profile' to 'v1-default': removing 'profile' from the configuration keeps the service on Gen 2. A switch to Gen 1 keeps the fixed Gen 2 size and no idling unless the same change also sets 'min_replica_memory_gb', 'max_replica_memory_gb', 'idle_scaling' and 'idle_timeout_minutes'. Other custom profiles are only available for ENTERPRISE and BYOC organization tiers. BYOC services may use a dynamic BYOC profile configured for their infrastructure (e.g. 'v1-standard-byoc-4'); this requires 'byoc_id' to be set, and 'min_replica_memory_gb' and 'max_replica_memory_gb' must both equal the profile's per-replica memory size. Changing the profile updates the service in place: a BYOC profile change must keep 'min_replica_memory_gb' and 'max_replica_memory_gb' equal to the new profile's memory size, and the API rejects a change to a fixed-size custom profile (any non-BYOC profile other than 'v1-default' and 'v2-default') combined with a memory change in the same apply. Use the 'clickhouse_service_profiles' data source to list the profiles available to your organization.
 	Profile *string `json:"profile,omitempty" tf:"profile,omitempty"`
 
 	// (Attributes) Configuration of the query API endpoints feature. (see below for nested schema)
 	QueryAPIEndpoints *QueryAPIEndpointsInitParameters `json:"queryApiEndpoints,omitempty" tf:"query_api_endpoints,omitempty"`
 
-	// flag set to true and then remove readonly flag completely, the provider won't detect the change. If you want to make a secondary service read write, explicitly set the readonly flag to false.
+	// (Boolean) Indicates if this service should be read only. Only allowed for secondary services, those which share data with another service (i.e. when warehouse_id field is set).
 	// Indicates if this service should be read only. Only allowed for secondary services, those which share data with another service (i.e. when `warehouse_id` field is set).
 	Readonly *bool `json:"readonly,omitempty" tf:"readonly,omitempty"`
 
@@ -456,7 +464,7 @@ type ServiceInitParameters struct {
 	// (Attributes) Configuration of service snapshot settings. Snapshots are a beta feature that requires the snapshots feature enabled for your organization, a PPv2 tier, and the backups entitlement. When enabling snapshots, an ineligible organization is rejected at plan time (when the organization API reports eligibility); otherwise an ineligible organization can still fail at apply. When enabled, gap and time_frame must be supplied together as a supported preset: (gap 30, time_frame 1440) or (gap 60, time_frame 2880). (see below for nested schema)
 	SnapshotConfiguration *SnapshotConfigurationInitParameters `json:"snapshotConfiguration,omitempty" tf:"snapshot_configuration,omitempty"`
 
-	// value pairs.
+	// (Map of String) Tags associated with the service as key-value pairs.
 	// Tags associated with the service as key-value pairs.
 	// +mapType=granular
 	Tags map[string]*string `json:"tags,omitempty" tf:"tags,omitempty"`
@@ -468,7 +476,7 @@ type ServiceInitParameters struct {
 	// (Attributes) Configuration of the Transparent Data Encryption (TDE) feature. Requires an organization with the Enterprise plan. (see below for nested schema)
 	TransparentDataEncryption *TransparentDataEncryptionInitParameters `json:"transparentDataEncryption,omitempty" tf:"transparent_data_encryption,omitempty"`
 
-	// set and then remove warehouse_id attribute completely, the provider won't detect the change. If you want to make a secondary service become primary, remove the warehouse_id and taint it before applying.
+	// (String) Set it to the 'warehouse_id' attribute of another service to share the data with it. The service must be in the same cloud and region.
 	// Set it to the 'warehouse_id' attribute of another service to share the data with it. The service must be in the same cloud and region.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickhouse/v1alpha1.Service
 	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath("warehouse_id",true)
@@ -485,7 +493,7 @@ type ServiceInitParameters struct {
 
 type ServiceObservation struct {
 
-	// replica memory, min_replica_memory_gb == max_replica_memory_gb). When omitted on create the mode is inferred from the scaling fields — a distinct min_replicas/max_replicas band is horizontal, otherwise vertical; on an existing service omitting it keeps the current mode. It is unset for development-tier services (which cannot set an autoscaling mode). Horizontal autoscaling must be enabled for your organization.
+	// (String) Autoscaling mode for the service: "vertical" (fixed replica count, memory scales between min_replica_memory_gb and max_replica_memory_gb) or "horizontal" (replica count scales between min_replicas and max_replicas at fixed per-replica memory, min_replica_memory_gb == max_replica_memory_gb). When omitted on create the mode is inferred from the scaling fields — a distinct min_replicas/max_replicas band is horizontal, otherwise vertical; on an existing service omitting it keeps the current mode. It is unset for development-tier services (which cannot set an autoscaling mode). Horizontal autoscaling must be enabled for your organization.
 	// Autoscaling mode for the service: "vertical" (fixed replica count, memory scales between min_replica_memory_gb and max_replica_memory_gb) or "horizontal" (replica count scales between min_replicas and max_replicas at fixed per-replica memory, min_replica_memory_gb == max_replica_memory_gb). When omitted on create the mode is inferred from the scaling fields — a distinct min_replicas/max_replicas band is horizontal, otherwise vertical; on an existing service omitting it keeps the current mode. It is unset for development-tier services (which cannot set an autoscaling mode). Horizontal autoscaling must be enabled for your organization.
 	AutoscalingMode *string `json:"autoscalingMode,omitempty" tf:"autoscaling_mode,omitempty"`
 
@@ -496,8 +504,8 @@ type ServiceObservation struct {
 	// ID of the backup to restore when creating new service. If specified, the service will be created as a restore operation
 	BackupID *string `json:"backupId,omitempty" tf:"backup_id,omitempty"`
 
-	// replica memory fields (min_replica_memory_gb and max_replica_memory_gb) are required on create — a BYOC service cannot be sized via the deprecated min_total_memory_gb/max_total_memory_gb fields that non-BYOC production services accept.
-	// BYOC ID related to the cloud provider account you want to create this service into. When set, the per-replica memory fields (min_replica_memory_gb and max_replica_memory_gb) are required on create — a BYOC service cannot be sized via the deprecated min_total_memory_gb/max_total_memory_gb fields that non-BYOC production services accept.
+	// (String) BYOC ID related to the cloud provider account you want to create this service into. When set, the per-replica memory fields (min_replica_memory_gb and max_replica_memory_gb) are required on create — a BYOC service cannot be sized via the deprecated min_total_memory_gb/max_total_memory_gb fields that non-BYOC production services accept. For a restricted-access BYOC infrastructure, reference the id of its clickhouse_byoc_infrastructure_ready resource so the service is created only once the connector has enrolled. A service on restricted-access infrastructure runs at one fixed size: no 'profile' other than 'v1-default', equal 'min_replica_memory_gb' and 'max_replica_memory_gb', a fixed replica count, no idle scaling, and an 'ip_access' list that only allows 0.0.0.0/0. It also can't set 'transparent_data_encryption', 'compliance_type' or 'backup_id', attach private endpoints, or change 'release_channel'. The API refuses these at apply, not at plan.
+	// BYOC ID related to the cloud provider account you want to create this service into. When set, the per-replica memory fields (min_replica_memory_gb and max_replica_memory_gb) are required on create — a BYOC service cannot be sized via the deprecated min_total_memory_gb/max_total_memory_gb fields that non-BYOC production services accept. For a restricted-access BYOC infrastructure, reference the id of its clickhouse_byoc_infrastructure_ready resource so the service is created only once the connector has enrolled. A service on restricted-access infrastructure runs at one fixed size: no 'profile' other than 'v1-default', equal 'min_replica_memory_gb' and 'max_replica_memory_gb', a fixed replica count, no idle scaling, and an 'ip_access' list that only allows 0.0.0.0/0. It also can't set 'transparent_data_encryption', 'compliance_type' or 'backup_id', attach private endpoints, or change 'release_channel'. The API refuses these at apply, not at plan.
 	ByocID *string `json:"byocId,omitempty" tf:"byoc_id,omitempty"`
 
 	// (String) Cloud provider ('aws', 'gcp', or 'azure') in which the service is deployed in.
@@ -507,6 +515,10 @@ type ServiceObservation struct {
 	// (String) Compliance type of the service. Can be 'hipaa', 'pci'. Required for organizations that wish to deploy their services in the hipaa/pci compliant environment. NOTE: hipaa/pci compliance should be enabled for your ClickHouse organization before using this field.
 	// Compliance type of the service. Can be 'hipaa', 'pci'. Required for organizations that wish to deploy their services in the hipaa/pci compliant environment. NOTE: hipaa/pci compliance should be enabled for your ClickHouse organization before using this field.
 	ComplianceType *string `json:"complianceType,omitempty" tf:"compliance_type,omitempty"`
+
+	// (Boolean) Prevent the service from being deleted. To delete the service, first set this to false in its own apply. Removing the attribute from configuration leaves the current setting unchanged. Setting it to true when creating a service needs an API key that can delete all services in the organization, and changing it later needs delete permission on the service.
+	// Prevent the service from being deleted. To delete the service, first set this to `false` in its own apply. Removing the attribute from configuration leaves the current setting unchanged. Setting it to `true` when creating a service needs an API key that can delete all services in the organization, and changing it later needs delete permission on the service.
+	DeletionProtection *bool `json:"deletionProtection,omitempty" tf:"deletion_protection,omitempty"`
 
 	// (Boolean) Enable core dumps for the service.
 	// Enable core dumps for the service.
@@ -545,7 +557,7 @@ type ServiceObservation struct {
 	// If true, it indicates this is a primary service using its own data. If false it means this service is a secondary service, thus using data from a warehouse.
 	IsPrimary *bool `json:"isPrimary,omitempty" tf:"is_primary,omitempty"`
 
-	// replica memory is fixed).
+	// (Number) Maximum memory of a single replica in GiB. For vertical autoscaling this is the high end of the memory range; for horizontal the API requires it to equal min_replica_memory_gb (per-replica memory is fixed).
 	// Maximum memory of a single replica in GiB. For vertical autoscaling this is the high end of the memory range; for horizontal the API requires it to equal min_replica_memory_gb (per-replica memory is fixed).
 	MaxReplicaMemoryGb *float64 `json:"maxReplicaMemoryGb,omitempty" tf:"max_replica_memory_gb,omitempty"`
 
@@ -553,19 +565,19 @@ type ServiceObservation struct {
 	// Maximum number of replicas. Horizontal autoscaling only — this is the high end of the replica band. For a vertical service set the replica count with num_replicas instead. Conflicts with num_replicas.
 	MaxReplicas *float64 `json:"maxReplicas,omitempty" tf:"max_replicas,omitempty"`
 
-	// scaling in GiB.
+	// (Number, Deprecated) Maximum total memory of all workers during auto-scaling in GiB.
 	// Maximum total memory of all workers during auto-scaling in GiB.
 	MaxTotalMemoryGb *float64 `json:"maxTotalMemoryGb,omitempty" tf:"max_total_memory_gb,omitempty"`
 
-	// replica memory is fixed).
+	// (Number) Minimum memory of a single replica in GiB. For vertical autoscaling this is the low end of the memory range; for horizontal the API requires it to equal max_replica_memory_gb (per-replica memory is fixed).
 	// Minimum memory of a single replica in GiB. For vertical autoscaling this is the low end of the memory range; for horizontal the API requires it to equal max_replica_memory_gb (per-replica memory is fixed).
 	MinReplicaMemoryGb *float64 `json:"minReplicaMemoryGb,omitempty" tf:"min_replica_memory_gb,omitempty"`
 
-	// trip). Conflicts with num_replicas.
+	// (Number) Minimum number of replicas. Horizontal autoscaling only — this is the low end of the replica band. For a vertical service set the replica count with num_replicas instead (the API reports a vertical count as num_replicas, so a vertical min/max band cannot round-trip). Conflicts with num_replicas.
 	// Minimum number of replicas. Horizontal autoscaling only — this is the low end of the replica band. For a vertical service set the replica count with num_replicas instead (the API reports a vertical count as num_replicas, so a vertical min/max band cannot round-trip). Conflicts with num_replicas.
 	MinReplicas *float64 `json:"minReplicas,omitempty" tf:"min_replicas,omitempty"`
 
-	// scaling in GiB.
+	// (Number, Deprecated) Minimum total memory of all workers during auto-scaling in GiB.
 	// Minimum total memory of all workers during auto-scaling in GiB.
 	MinTotalMemoryGb *float64 `json:"minTotalMemoryGb,omitempty" tf:"min_total_memory_gb,omitempty"`
 
@@ -584,14 +596,14 @@ type ServiceObservation struct {
 	// (Attributes) Service config for private endpoints (see below for nested schema)
 	PrivateEndpointConfig *PrivateEndpointConfigObservation `json:"privateEndpointConfig,omitempty" tf:"private_endpoint_config,omitempty"`
 
-	// standard-byoc-4'); this requires 'byoc_id' to be set, and 'min_replica_memory_gb' and 'max_replica_memory_gb' must both equal the profile's per-replica memory size. Changing the profile updates the service in place: a BYOC profile change must keep 'min_replica_memory_gb' and 'max_replica_memory_gb' equal to the new profile's memory size, and a non-BYOC custom profile cannot be changed in the same apply as a memory change. Use the 'clickhouse_service_profiles' data source to list the profiles available to your organization.
-	// Custom instance profile for the service, only available for ENTERPRISE and BYOC organization tiers. BYOC services may use a dynamic BYOC profile configured for their infrastructure (e.g. 'v1-standard-byoc-4'); this requires 'byoc_id' to be set, and 'min_replica_memory_gb' and 'max_replica_memory_gb' must both equal the profile's per-replica memory size. Changing the profile updates the service in place: a BYOC profile change must keep 'min_replica_memory_gb' and 'max_replica_memory_gb' equal to the new profile's memory size, and a non-BYOC custom profile cannot be changed in the same apply as a memory change. Use the 'clickhouse_service_profiles' data source to list the profiles available to your organization.
+	// (String) Custom instance profile for the service. 'v2-default' creates a Gen 2 hardware service: it needs an organization enabled for Gen 2 on a SCALE or ENTERPRISE plan (or through a per-organization override), an AWS region where Gen 2 is available, and no 'byoc_id'. Gen 2 services use a fixed size and can't idle: 'min_replica_memory_gb' must equal 'max_replica_memory_gb', the replica count is fixed ('num_replicas', or equal 'min_replicas' and 'max_replicas' with 'autoscaling_mode' set to 'horizontal'), and 'idle_scaling' must be false. Changing an existing service's profile between 'v1-default' (or no profile) and 'v2-default' switches it between Gen 1 and Gen 2 hardware in place, and can change its size and idling in the same apply. The API checks the switch when you apply, not at plan: a service with a 'byoc_id' can't move to Gen 2, a service on another custom profile can't switch (ask ClickHouse support to move it), a switch to Gen 2 needs the organization and region to be enabled for Gen 2, and a service with a schedule ('clickhouse_service_scheduled_scaling') can't switch while the schedule exists. Remove the schedule resource in the same apply as the profile change when its 'service_id' references this resource's 'id', or in an earlier apply otherwise, and add a schedule for the new hardware in a later apply (the 'clickhouse_service_scheduled_scaling' documentation explains the steps). To switch a Gen 2 service back to Gen 1, set 'profile' to 'v1-default': removing 'profile' from the configuration keeps the service on Gen 2. A switch to Gen 1 keeps the fixed Gen 2 size and no idling unless the same change also sets 'min_replica_memory_gb', 'max_replica_memory_gb', 'idle_scaling' and 'idle_timeout_minutes'. Other custom profiles are only available for ENTERPRISE and BYOC organization tiers. BYOC services may use a dynamic BYOC profile configured for their infrastructure (e.g. 'v1-standard-byoc-4'); this requires 'byoc_id' to be set, and 'min_replica_memory_gb' and 'max_replica_memory_gb' must both equal the profile's per-replica memory size. Changing the profile updates the service in place: a BYOC profile change must keep 'min_replica_memory_gb' and 'max_replica_memory_gb' equal to the new profile's memory size, and the API rejects a change to a fixed-size custom profile (any non-BYOC profile other than 'v1-default' and 'v2-default') combined with a memory change in the same apply. Use the 'clickhouse_service_profiles' data source to list the profiles available to your organization.
+	// Custom instance profile for the service. 'v2-default' creates a Gen 2 hardware service: it needs an organization enabled for Gen 2 on a SCALE or ENTERPRISE plan (or through a per-organization override), an AWS region where Gen 2 is available, and no 'byoc_id'. Gen 2 services use a fixed size and can't idle: 'min_replica_memory_gb' must equal 'max_replica_memory_gb', the replica count is fixed ('num_replicas', or equal 'min_replicas' and 'max_replicas' with 'autoscaling_mode' set to 'horizontal'), and 'idle_scaling' must be false. Changing an existing service's profile between 'v1-default' (or no profile) and 'v2-default' switches it between Gen 1 and Gen 2 hardware in place, and can change its size and idling in the same apply. The API checks the switch when you apply, not at plan: a service with a 'byoc_id' can't move to Gen 2, a service on another custom profile can't switch (ask ClickHouse support to move it), a switch to Gen 2 needs the organization and region to be enabled for Gen 2, and a service with a schedule ('clickhouse_service_scheduled_scaling') can't switch while the schedule exists. Remove the schedule resource in the same apply as the profile change when its 'service_id' references this resource's 'id', or in an earlier apply otherwise, and add a schedule for the new hardware in a later apply (the 'clickhouse_service_scheduled_scaling' documentation explains the steps). To switch a Gen 2 service back to Gen 1, set 'profile' to 'v1-default': removing 'profile' from the configuration keeps the service on Gen 2. A switch to Gen 1 keeps the fixed Gen 2 size and no idling unless the same change also sets 'min_replica_memory_gb', 'max_replica_memory_gb', 'idle_scaling' and 'idle_timeout_minutes'. Other custom profiles are only available for ENTERPRISE and BYOC organization tiers. BYOC services may use a dynamic BYOC profile configured for their infrastructure (e.g. 'v1-standard-byoc-4'); this requires 'byoc_id' to be set, and 'min_replica_memory_gb' and 'max_replica_memory_gb' must both equal the profile's per-replica memory size. Changing the profile updates the service in place: a BYOC profile change must keep 'min_replica_memory_gb' and 'max_replica_memory_gb' equal to the new profile's memory size, and the API rejects a change to a fixed-size custom profile (any non-BYOC profile other than 'v1-default' and 'v2-default') combined with a memory change in the same apply. Use the 'clickhouse_service_profiles' data source to list the profiles available to your organization.
 	Profile *string `json:"profile,omitempty" tf:"profile,omitempty"`
 
 	// (Attributes) Configuration of the query API endpoints feature. (see below for nested schema)
 	QueryAPIEndpoints *QueryAPIEndpointsObservation `json:"queryApiEndpoints,omitempty" tf:"query_api_endpoints,omitempty"`
 
-	// flag set to true and then remove readonly flag completely, the provider won't detect the change. If you want to make a secondary service read write, explicitly set the readonly flag to false.
+	// (Boolean) Indicates if this service should be read only. Only allowed for secondary services, those which share data with another service (i.e. when warehouse_id field is set).
 	// Indicates if this service should be read only. Only allowed for secondary services, those which share data with another service (i.e. when `warehouse_id` field is set).
 	Readonly *bool `json:"readonly,omitempty" tf:"readonly,omitempty"`
 
@@ -609,7 +621,7 @@ type ServiceObservation struct {
 	// (Attributes) Configuration of service snapshot settings. Snapshots are a beta feature that requires the snapshots feature enabled for your organization, a PPv2 tier, and the backups entitlement. When enabling snapshots, an ineligible organization is rejected at plan time (when the organization API reports eligibility); otherwise an ineligible organization can still fail at apply. When enabled, gap and time_frame must be supplied together as a supported preset: (gap 30, time_frame 1440) or (gap 60, time_frame 2880). (see below for nested schema)
 	SnapshotConfiguration *SnapshotConfigurationObservation `json:"snapshotConfiguration,omitempty" tf:"snapshot_configuration,omitempty"`
 
-	// value pairs.
+	// (Map of String) Tags associated with the service as key-value pairs.
 	// Tags associated with the service as key-value pairs.
 	// +mapType=granular
 	Tags map[string]*string `json:"tags,omitempty" tf:"tags,omitempty"`
@@ -621,14 +633,14 @@ type ServiceObservation struct {
 	// (Attributes) Configuration of the Transparent Data Encryption (TDE) feature. Requires an organization with the Enterprise plan. (see below for nested schema)
 	TransparentDataEncryption *TransparentDataEncryptionObservation `json:"transparentDataEncryption,omitempty" tf:"transparent_data_encryption,omitempty"`
 
-	// set and then remove warehouse_id attribute completely, the provider won't detect the change. If you want to make a secondary service become primary, remove the warehouse_id and taint it before applying.
+	// (String) Set it to the 'warehouse_id' attribute of another service to share the data with it. The service must be in the same cloud and region.
 	// Set it to the 'warehouse_id' attribute of another service to share the data with it. The service must be in the same cloud and region.
 	WarehouseID *string `json:"warehouseId,omitempty" tf:"warehouse_id,omitempty"`
 }
 
 type ServiceParameters struct {
 
-	// replica memory, min_replica_memory_gb == max_replica_memory_gb). When omitted on create the mode is inferred from the scaling fields — a distinct min_replicas/max_replicas band is horizontal, otherwise vertical; on an existing service omitting it keeps the current mode. It is unset for development-tier services (which cannot set an autoscaling mode). Horizontal autoscaling must be enabled for your organization.
+	// (String) Autoscaling mode for the service: "vertical" (fixed replica count, memory scales between min_replica_memory_gb and max_replica_memory_gb) or "horizontal" (replica count scales between min_replicas and max_replicas at fixed per-replica memory, min_replica_memory_gb == max_replica_memory_gb). When omitted on create the mode is inferred from the scaling fields — a distinct min_replicas/max_replicas band is horizontal, otherwise vertical; on an existing service omitting it keeps the current mode. It is unset for development-tier services (which cannot set an autoscaling mode). Horizontal autoscaling must be enabled for your organization.
 	// Autoscaling mode for the service: "vertical" (fixed replica count, memory scales between min_replica_memory_gb and max_replica_memory_gb) or "horizontal" (replica count scales between min_replicas and max_replicas at fixed per-replica memory, min_replica_memory_gb == max_replica_memory_gb). When omitted on create the mode is inferred from the scaling fields — a distinct min_replicas/max_replicas band is horizontal, otherwise vertical; on an existing service omitting it keeps the current mode. It is unset for development-tier services (which cannot set an autoscaling mode). Horizontal autoscaling must be enabled for your organization.
 	// +kubebuilder:validation:Optional
 	AutoscalingMode *string `json:"autoscalingMode,omitempty" tf:"autoscaling_mode,omitempty"`
@@ -637,13 +649,18 @@ type ServiceParameters struct {
 	// +kubebuilder:validation:Optional
 	BackupConfiguration *BackupConfigurationParameters `json:"backupConfiguration,omitempty" tf:"backup_configuration,omitempty"`
 
+	// (String, Sensitive, Write-only) Contents of the encryption_config.json file from your own bucket, as a JSON string (e.g. file("encryption_config.json")), passed to the API without interpretation. Required when backup_id refers to a backup stored in your own bucket, and rejected otherwise.11) and never stored in state, so changing it has no effect on an existing service. backup_id cannot be changed on an existing service; to restore a different backup, destroy the service and create a new one. A service restored from your own bucket always has Transparent Data Encryption enabled, so transparent_data_encryption.enabled must be set to true. Requires the bring-your-own-bucket TDE feature to be enabled for your organization.
+	// Contents of the `encryption_config.json` file from your own bucket, as a JSON string (e.g. `file("encryption_config.json")`), passed to the API without interpretation. Required when `backup_id` refers to a backup stored in your own bucket, and rejected otherwise.11) and never stored in state, so changing it has no effect on an existing service. `backup_id` cannot be changed on an existing service; to restore a different backup, destroy the service and create a new one. A service restored from your own bucket always has Transparent Data Encryption enabled, so `transparent_data_encryption.enabled` must be set to true. Requires the bring-your-own-bucket TDE feature to be enabled for your organization.
+	// +kubebuilder:validation:Optional
+	BackupEncryptionConfigSecretRef *v2.LocalSecretKeySelector `json:"backupEncryptionConfigSecretRef,omitempty" tf:"-"`
+
 	// (String) ID of the backup to restore when creating new service. If specified, the service will be created as a restore operation
 	// ID of the backup to restore when creating new service. If specified, the service will be created as a restore operation
 	// +kubebuilder:validation:Optional
 	BackupID *string `json:"backupId,omitempty" tf:"backup_id,omitempty"`
 
-	// replica memory fields (min_replica_memory_gb and max_replica_memory_gb) are required on create — a BYOC service cannot be sized via the deprecated min_total_memory_gb/max_total_memory_gb fields that non-BYOC production services accept.
-	// BYOC ID related to the cloud provider account you want to create this service into. When set, the per-replica memory fields (min_replica_memory_gb and max_replica_memory_gb) are required on create — a BYOC service cannot be sized via the deprecated min_total_memory_gb/max_total_memory_gb fields that non-BYOC production services accept.
+	// (String) BYOC ID related to the cloud provider account you want to create this service into. When set, the per-replica memory fields (min_replica_memory_gb and max_replica_memory_gb) are required on create — a BYOC service cannot be sized via the deprecated min_total_memory_gb/max_total_memory_gb fields that non-BYOC production services accept. For a restricted-access BYOC infrastructure, reference the id of its clickhouse_byoc_infrastructure_ready resource so the service is created only once the connector has enrolled. A service on restricted-access infrastructure runs at one fixed size: no 'profile' other than 'v1-default', equal 'min_replica_memory_gb' and 'max_replica_memory_gb', a fixed replica count, no idle scaling, and an 'ip_access' list that only allows 0.0.0.0/0. It also can't set 'transparent_data_encryption', 'compliance_type' or 'backup_id', attach private endpoints, or change 'release_channel'. The API refuses these at apply, not at plan.
+	// BYOC ID related to the cloud provider account you want to create this service into. When set, the per-replica memory fields (min_replica_memory_gb and max_replica_memory_gb) are required on create — a BYOC service cannot be sized via the deprecated min_total_memory_gb/max_total_memory_gb fields that non-BYOC production services accept. For a restricted-access BYOC infrastructure, reference the id of its clickhouse_byoc_infrastructure_ready resource so the service is created only once the connector has enrolled. A service on restricted-access infrastructure runs at one fixed size: no 'profile' other than 'v1-default', equal 'min_replica_memory_gb' and 'max_replica_memory_gb', a fixed replica count, no idle scaling, and an 'ip_access' list that only allows 0.0.0.0/0. It also can't set 'transparent_data_encryption', 'compliance_type' or 'backup_id', attach private endpoints, or change 'release_channel'. The API refuses these at apply, not at plan.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/byoc/v1alpha1.Infrastructure
 	// +kubebuilder:validation:Optional
 	ByocID *string `json:"byocId,omitempty" tf:"byoc_id,omitempty"`
@@ -665,6 +682,11 @@ type ServiceParameters struct {
 	// Compliance type of the service. Can be 'hipaa', 'pci'. Required for organizations that wish to deploy their services in the hipaa/pci compliant environment. NOTE: hipaa/pci compliance should be enabled for your ClickHouse organization before using this field.
 	// +kubebuilder:validation:Optional
 	ComplianceType *string `json:"complianceType,omitempty" tf:"compliance_type,omitempty"`
+
+	// (Boolean) Prevent the service from being deleted. To delete the service, first set this to false in its own apply. Removing the attribute from configuration leaves the current setting unchanged. Setting it to true when creating a service needs an API key that can delete all services in the organization, and changing it later needs delete permission on the service.
+	// Prevent the service from being deleted. To delete the service, first set this to `false` in its own apply. Removing the attribute from configuration leaves the current setting unchanged. Setting it to `true` when creating a service needs an API key that can delete all services in the organization, and changing it later needs delete permission on the service.
+	// +kubebuilder:validation:Optional
+	DeletionProtection *bool `json:"deletionProtection,omitempty" tf:"deletion_protection,omitempty"`
 
 	// (String, Sensitive) Double SHA1 hash of password for connecting with the MySQL protocol. Cannot be specified if password or password_wo is specified.
 	// Double SHA1 hash of password for connecting with the MySQL protocol. Cannot be specified if `password` or `password_wo` is specified.
@@ -704,7 +726,7 @@ type ServiceParameters struct {
 	// +kubebuilder:validation:Optional
 	IdleTimeoutMinutes *float64 `json:"idleTimeoutMinutes,omitempty" tf:"idle_timeout_minutes,omitempty"`
 
-	// replica memory is fixed).
+	// (Number) Maximum memory of a single replica in GiB. For vertical autoscaling this is the high end of the memory range; for horizontal the API requires it to equal min_replica_memory_gb (per-replica memory is fixed).
 	// Maximum memory of a single replica in GiB. For vertical autoscaling this is the high end of the memory range; for horizontal the API requires it to equal min_replica_memory_gb (per-replica memory is fixed).
 	// +kubebuilder:validation:Optional
 	MaxReplicaMemoryGb *float64 `json:"maxReplicaMemoryGb,omitempty" tf:"max_replica_memory_gb,omitempty"`
@@ -714,22 +736,22 @@ type ServiceParameters struct {
 	// +kubebuilder:validation:Optional
 	MaxReplicas *float64 `json:"maxReplicas,omitempty" tf:"max_replicas,omitempty"`
 
-	// scaling in GiB.
+	// (Number, Deprecated) Maximum total memory of all workers during auto-scaling in GiB.
 	// Maximum total memory of all workers during auto-scaling in GiB.
 	// +kubebuilder:validation:Optional
 	MaxTotalMemoryGb *float64 `json:"maxTotalMemoryGb,omitempty" tf:"max_total_memory_gb,omitempty"`
 
-	// replica memory is fixed).
+	// (Number) Minimum memory of a single replica in GiB. For vertical autoscaling this is the low end of the memory range; for horizontal the API requires it to equal max_replica_memory_gb (per-replica memory is fixed).
 	// Minimum memory of a single replica in GiB. For vertical autoscaling this is the low end of the memory range; for horizontal the API requires it to equal max_replica_memory_gb (per-replica memory is fixed).
 	// +kubebuilder:validation:Optional
 	MinReplicaMemoryGb *float64 `json:"minReplicaMemoryGb,omitempty" tf:"min_replica_memory_gb,omitempty"`
 
-	// trip). Conflicts with num_replicas.
+	// (Number) Minimum number of replicas. Horizontal autoscaling only — this is the low end of the replica band. For a vertical service set the replica count with num_replicas instead (the API reports a vertical count as num_replicas, so a vertical min/max band cannot round-trip). Conflicts with num_replicas.
 	// Minimum number of replicas. Horizontal autoscaling only — this is the low end of the replica band. For a vertical service set the replica count with num_replicas instead (the API reports a vertical count as num_replicas, so a vertical min/max band cannot round-trip). Conflicts with num_replicas.
 	// +kubebuilder:validation:Optional
 	MinReplicas *float64 `json:"minReplicas,omitempty" tf:"min_replicas,omitempty"`
 
-	// scaling in GiB.
+	// (Number, Deprecated) Minimum total memory of all workers during auto-scaling in GiB.
 	// Minimum total memory of all workers during auto-scaling in GiB.
 	// +kubebuilder:validation:Optional
 	MinTotalMemoryGb *float64 `json:"minTotalMemoryGb,omitempty" tf:"min_total_memory_gb,omitempty"`
@@ -756,7 +778,7 @@ type ServiceParameters struct {
 	// +kubebuilder:validation:Optional
 	PasswordSecretRef *v2.LocalSecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
-	// only) Password for the default user (write-only, not persisted to state).
+	// (String, Sensitive, Write-only) Password for the default user (write-only, not persisted to state).
 	// Password for the default user (write-only, not persisted to state).
 	// +kubebuilder:validation:Optional
 	PasswordWoSecretRef *v2.LocalSecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
@@ -766,8 +788,8 @@ type ServiceParameters struct {
 	// +kubebuilder:validation:Optional
 	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
 
-	// standard-byoc-4'); this requires 'byoc_id' to be set, and 'min_replica_memory_gb' and 'max_replica_memory_gb' must both equal the profile's per-replica memory size. Changing the profile updates the service in place: a BYOC profile change must keep 'min_replica_memory_gb' and 'max_replica_memory_gb' equal to the new profile's memory size, and a non-BYOC custom profile cannot be changed in the same apply as a memory change. Use the 'clickhouse_service_profiles' data source to list the profiles available to your organization.
-	// Custom instance profile for the service, only available for ENTERPRISE and BYOC organization tiers. BYOC services may use a dynamic BYOC profile configured for their infrastructure (e.g. 'v1-standard-byoc-4'); this requires 'byoc_id' to be set, and 'min_replica_memory_gb' and 'max_replica_memory_gb' must both equal the profile's per-replica memory size. Changing the profile updates the service in place: a BYOC profile change must keep 'min_replica_memory_gb' and 'max_replica_memory_gb' equal to the new profile's memory size, and a non-BYOC custom profile cannot be changed in the same apply as a memory change. Use the 'clickhouse_service_profiles' data source to list the profiles available to your organization.
+	// (String) Custom instance profile for the service. 'v2-default' creates a Gen 2 hardware service: it needs an organization enabled for Gen 2 on a SCALE or ENTERPRISE plan (or through a per-organization override), an AWS region where Gen 2 is available, and no 'byoc_id'. Gen 2 services use a fixed size and can't idle: 'min_replica_memory_gb' must equal 'max_replica_memory_gb', the replica count is fixed ('num_replicas', or equal 'min_replicas' and 'max_replicas' with 'autoscaling_mode' set to 'horizontal'), and 'idle_scaling' must be false. Changing an existing service's profile between 'v1-default' (or no profile) and 'v2-default' switches it between Gen 1 and Gen 2 hardware in place, and can change its size and idling in the same apply. The API checks the switch when you apply, not at plan: a service with a 'byoc_id' can't move to Gen 2, a service on another custom profile can't switch (ask ClickHouse support to move it), a switch to Gen 2 needs the organization and region to be enabled for Gen 2, and a service with a schedule ('clickhouse_service_scheduled_scaling') can't switch while the schedule exists. Remove the schedule resource in the same apply as the profile change when its 'service_id' references this resource's 'id', or in an earlier apply otherwise, and add a schedule for the new hardware in a later apply (the 'clickhouse_service_scheduled_scaling' documentation explains the steps). To switch a Gen 2 service back to Gen 1, set 'profile' to 'v1-default': removing 'profile' from the configuration keeps the service on Gen 2. A switch to Gen 1 keeps the fixed Gen 2 size and no idling unless the same change also sets 'min_replica_memory_gb', 'max_replica_memory_gb', 'idle_scaling' and 'idle_timeout_minutes'. Other custom profiles are only available for ENTERPRISE and BYOC organization tiers. BYOC services may use a dynamic BYOC profile configured for their infrastructure (e.g. 'v1-standard-byoc-4'); this requires 'byoc_id' to be set, and 'min_replica_memory_gb' and 'max_replica_memory_gb' must both equal the profile's per-replica memory size. Changing the profile updates the service in place: a BYOC profile change must keep 'min_replica_memory_gb' and 'max_replica_memory_gb' equal to the new profile's memory size, and the API rejects a change to a fixed-size custom profile (any non-BYOC profile other than 'v1-default' and 'v2-default') combined with a memory change in the same apply. Use the 'clickhouse_service_profiles' data source to list the profiles available to your organization.
+	// Custom instance profile for the service. 'v2-default' creates a Gen 2 hardware service: it needs an organization enabled for Gen 2 on a SCALE or ENTERPRISE plan (or through a per-organization override), an AWS region where Gen 2 is available, and no 'byoc_id'. Gen 2 services use a fixed size and can't idle: 'min_replica_memory_gb' must equal 'max_replica_memory_gb', the replica count is fixed ('num_replicas', or equal 'min_replicas' and 'max_replicas' with 'autoscaling_mode' set to 'horizontal'), and 'idle_scaling' must be false. Changing an existing service's profile between 'v1-default' (or no profile) and 'v2-default' switches it between Gen 1 and Gen 2 hardware in place, and can change its size and idling in the same apply. The API checks the switch when you apply, not at plan: a service with a 'byoc_id' can't move to Gen 2, a service on another custom profile can't switch (ask ClickHouse support to move it), a switch to Gen 2 needs the organization and region to be enabled for Gen 2, and a service with a schedule ('clickhouse_service_scheduled_scaling') can't switch while the schedule exists. Remove the schedule resource in the same apply as the profile change when its 'service_id' references this resource's 'id', or in an earlier apply otherwise, and add a schedule for the new hardware in a later apply (the 'clickhouse_service_scheduled_scaling' documentation explains the steps). To switch a Gen 2 service back to Gen 1, set 'profile' to 'v1-default': removing 'profile' from the configuration keeps the service on Gen 2. A switch to Gen 1 keeps the fixed Gen 2 size and no idling unless the same change also sets 'min_replica_memory_gb', 'max_replica_memory_gb', 'idle_scaling' and 'idle_timeout_minutes'. Other custom profiles are only available for ENTERPRISE and BYOC organization tiers. BYOC services may use a dynamic BYOC profile configured for their infrastructure (e.g. 'v1-standard-byoc-4'); this requires 'byoc_id' to be set, and 'min_replica_memory_gb' and 'max_replica_memory_gb' must both equal the profile's per-replica memory size. Changing the profile updates the service in place: a BYOC profile change must keep 'min_replica_memory_gb' and 'max_replica_memory_gb' equal to the new profile's memory size, and the API rejects a change to a fixed-size custom profile (any non-BYOC profile other than 'v1-default' and 'v2-default') combined with a memory change in the same apply. Use the 'clickhouse_service_profiles' data source to list the profiles available to your organization.
 	// +kubebuilder:validation:Optional
 	Profile *string `json:"profile,omitempty" tf:"profile,omitempty"`
 
@@ -775,7 +797,7 @@ type ServiceParameters struct {
 	// +kubebuilder:validation:Optional
 	QueryAPIEndpoints *QueryAPIEndpointsParameters `json:"queryApiEndpoints,omitempty" tf:"query_api_endpoints,omitempty"`
 
-	// flag set to true and then remove readonly flag completely, the provider won't detect the change. If you want to make a secondary service read write, explicitly set the readonly flag to false.
+	// (Boolean) Indicates if this service should be read only. Only allowed for secondary services, those which share data with another service (i.e. when warehouse_id field is set).
 	// Indicates if this service should be read only. Only allowed for secondary services, those which share data with another service (i.e. when `warehouse_id` field is set).
 	// +kubebuilder:validation:Optional
 	Readonly *bool `json:"readonly,omitempty" tf:"readonly,omitempty"`
@@ -798,7 +820,7 @@ type ServiceParameters struct {
 	// +kubebuilder:validation:Optional
 	SnapshotConfiguration *SnapshotConfigurationParameters `json:"snapshotConfiguration,omitempty" tf:"snapshot_configuration,omitempty"`
 
-	// value pairs.
+	// (Map of String) Tags associated with the service as key-value pairs.
 	// Tags associated with the service as key-value pairs.
 	// +kubebuilder:validation:Optional
 	// +mapType=granular
@@ -813,7 +835,7 @@ type ServiceParameters struct {
 	// +kubebuilder:validation:Optional
 	TransparentDataEncryption *TransparentDataEncryptionParameters `json:"transparentDataEncryption,omitempty" tf:"transparent_data_encryption,omitempty"`
 
-	// set and then remove warehouse_id attribute completely, the provider won't detect the change. If you want to make a secondary service become primary, remove the warehouse_id and taint it before applying.
+	// (String) Set it to the 'warehouse_id' attribute of another service to share the data with it. The service must be in the same cloud and region.
 	// Set it to the 'warehouse_id' attribute of another service to share the data with it. The service must be in the same cloud and region.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickhouse/v1alpha1.Service
 	// +crossplane:generate:reference:extractor=github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath("warehouse_id",true)

@@ -1,0 +1,26 @@
+apiVersion: notification.clickhouse.m.crossplane.io/v1alpha1
+kind: Settings
+metadata:
+  annotations:
+    meta.upbound.io/example-id: notification/v1alpha1/settings
+  labels:
+    testing.upbound.io/example-name: alice_services
+  name: alice-services
+  namespace: crossplane-system
+spec:
+  forProvider:
+    channels:
+    - ui
+    - email
+    rules:
+    - effect: disabled
+      notifications:
+      - service_metrics_too_many_parts
+      resources:
+      - ${clickhouse_service.prod.id}
+    - effect: inherit
+      notifications:
+      - service_backup_failed
+      resources:
+      - ${clickhouse_service.prod.id}
+    userId: ${data.clickhouse_user.alice.id}

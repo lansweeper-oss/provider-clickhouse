@@ -1,0 +1,43 @@
+apiVersion: clickhouse.clickhouse.crossplane.io/v1alpha1
+kind: Warehouse
+metadata:
+  annotations:
+    meta.upbound.io/example-id: clickhouse/v1alpha1/warehouse
+  labels:
+    testing.upbound.io/example-name: main
+  name: main
+spec:
+  forProvider:
+    name: analytics
+    warehouseIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: primary
+
+---
+
+apiVersion: clickhouse.clickhouse.crossplane.io/v1alpha1
+kind: Service
+metadata:
+  annotations:
+    meta.upbound.io/example-id: clickhouse/v1alpha1/warehouse
+  labels:
+    testing.upbound.io/example-name: primary
+  name: primary
+spec:
+  forProvider: {}
+
+---
+
+apiVersion: clickhouse.clickhouse.crossplane.io/v1alpha1
+kind: Service
+metadata:
+  annotations:
+    meta.upbound.io/example-id: clickhouse/v1alpha1/warehouse
+  labels:
+    testing.upbound.io/example-name: secondary
+  name: secondary
+spec:
+  forProvider:
+    warehouseIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: main

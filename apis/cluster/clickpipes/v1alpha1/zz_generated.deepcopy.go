@@ -823,6 +823,11 @@ func (in *SSHKeyInitParameters) DeepCopyInto(out *SSHKeyInitParameters) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.KeyType != nil {
+		in, out := &in.KeyType, &out.KeyType
+		*out = new(string)
+		**out = **in
+	}
 	if in.Name != nil {
 		in, out := &in.Name, &out.Name
 		*out = new(string)
@@ -920,6 +925,11 @@ func (in *SSHKeyObservation) DeepCopyInto(out *SSHKeyObservation) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.KeyType != nil {
+		in, out := &in.KeyType, &out.KeyType
+		*out = new(string)
+		**out = **in
+	}
 	if in.LastValidatedAt != nil {
 		in, out := &in.LastValidatedAt, &out.LastValidatedAt
 		*out = new(string)
@@ -987,6 +997,11 @@ func (in *SSHKeyParameters) DeepCopyInto(out *SSHKeyParameters) {
 	}
 	if in.Host != nil {
 		in, out := &in.Host, &out.Host
+		*out = new(string)
+		**out = **in
+	}
+	if in.KeyType != nil {
+		in, out := &in.KeyType, &out.KeyType
 		*out = new(string)
 		**out = **in
 	}

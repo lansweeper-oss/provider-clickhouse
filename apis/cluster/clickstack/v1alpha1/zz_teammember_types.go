@@ -36,7 +36,7 @@ type TeamMemberInitParameters struct {
 	// +kubebuilder:validation:Optional
 	RoleIDSelector *v2.Selector `json:"roleIdSelector,omitempty" tf:"-"`
 
-	// hdx-team header. Defaults to the API key's team. Changing this forces the member to be replaced.
+	// (String) Team ID to manage this member under, sent as the x-hdx-team header. Defaults to the API key's team. Changing this forces the member to be replaced.
 	// Team ID to manage this member under, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the member to be replaced.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickstack/v1alpha1.Team
 	Team *string `json:"team,omitempty" tf:"team,omitempty"`
@@ -71,7 +71,7 @@ type TeamMemberObservation struct {
 	// Membership status: `active` (account assigned the role) or `pending` (invitation outstanding).
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
-	// hdx-team header. Defaults to the API key's team. Changing this forces the member to be replaced.
+	// (String) Team ID to manage this member under, sent as the x-hdx-team header. Defaults to the API key's team. Changing this forces the member to be replaced.
 	// Team ID to manage this member under, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the member to be replaced.
 	Team *string `json:"team,omitempty" tf:"team,omitempty"`
 }
@@ -102,7 +102,7 @@ type TeamMemberParameters struct {
 	// +kubebuilder:validation:Optional
 	RoleIDSelector *v2.Selector `json:"roleIdSelector,omitempty" tf:"-"`
 
-	// hdx-team header. Defaults to the API key's team. Changing this forces the member to be replaced.
+	// (String) Team ID to manage this member under, sent as the x-hdx-team header. Defaults to the API key's team. Changing this forces the member to be replaced.
 	// Team ID to manage this member under, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the member to be replaced.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickstack/v1alpha1.Team
 	// +kubebuilder:validation:Optional

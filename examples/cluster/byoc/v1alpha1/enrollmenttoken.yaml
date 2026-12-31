@@ -1,0 +1,59 @@
+apiVersion: byoc.clickhouse.crossplane.io/v1alpha1
+kind: EnrollmentToken
+metadata:
+  annotations:
+    meta.upbound.io/example-id: byoc/v1alpha1/enrollmenttoken
+  labels:
+    testing.upbound.io/example-name: connector
+  name: connector
+spec:
+  forProvider:
+    byocIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: restricted
+    ttlSeconds: 14400
+
+---
+
+apiVersion: byoc.clickhouse.crossplane.io/v1alpha1
+kind: Infrastructure
+metadata:
+  annotations:
+    meta.upbound.io/example-id: byoc/v1alpha1/enrollmenttoken
+  labels:
+    testing.upbound.io/example-name: restricted
+  name: restricted
+spec:
+  forProvider:
+    accessModel: restricted
+    accountId: ${var.aws_account_id}
+    regionId: us-east-1
+    restrictedFacts:
+      availabilityZones:
+      - us-east-1a
+      - us-east-1b
+      - us-east-1c
+      backupBucket: ${module.storage.backup_bucket}
+      clusterName: ${module.eks.cluster_name}
+      dataBucket: ${module.storage.data_bucket}
+      enableMonitoring: false
+      executorRoleArn: ${module.connector.executor_role_arn}
+      imageMode: direct
+      nodeRoleArns: ${module.eks.node_role_arns}
+      storageRoleArn: ${module.storage.role_arn}
+
+---
+
+apiVersion: byoc.clickhouse.crossplane.io/v1alpha1
+kind: InfrastructureReady
+metadata:
+  annotations:
+    meta.upbound.io/example-id: byoc/v1alpha1/enrollmenttoken
+  labels:
+    testing.upbound.io/example-name: restricted
+  name: restricted
+spec:
+  forProvider:
+    byocIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: restricted

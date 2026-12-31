@@ -38,6 +38,10 @@ const sentinelUUID = "00000000-0000-1000-8000-000000000000"
 // missing there.
 const clickPipeSentinelUUID = "00000000-0000-4000-8000-000000000000"
 
+// clickStackSentinelID is the sentinel for ClickStack, whose ids are 24 hex characters.
+// An empty id would make the Read call the list endpoint and fail to decode the array.
+const clickStackSentinelID = "000000000000000000000000"
+
 // uuidRe matches a canonical UUID. Used to detect a real ClickHouse Cloud
 // resource id versus a pre-create placeholder (k8s name or empty).
 var uuidRe = regexp.MustCompile(`^[[:xdigit:]]{8}(-[[:xdigit:]]{4}){3}-[[:xdigit:]]{12}$`)
@@ -47,12 +51,15 @@ var uuidRe = regexp.MustCompile(`^[[:xdigit:]]{8}(-[[:xdigit:]]{4}){3}-[[:xdigit
 var ExternalNameConfigs = map[string]config.ExternalName{
 	// ClickHouse Cloud resources
 	"clickhouse_api_key":                                                withSentinelWhenNotUUID(config.IdentifierFromProvider),
+	"clickhouse_byoc_enrollment_token":                                  config.IdentifierFromProvider,
+	"clickhouse_byoc_infrastructure_ready":                              config.IdentifierFromProvider,
 	"clickhouse_byoc_infrastructure":                                    withSentinelWhenNotUUID(config.IdentifierFromProvider),
 	"clickhouse_clickpipe_cdc_infrastructure":                           withSentinelWhenNotUUID(config.ParameterAsIdentifier("service_id")),
 	"clickhouse_clickpipe":                                              withSentinel(config.IdentifierFromProvider, clickPipeSentinelUUID),
 	"clickhouse_clickpipes_reverse_private_endpoint_custom_private_dns": config.IdentifierFromProvider,
 	"clickhouse_clickpipes_reverse_private_endpoint":                    config.IdentifierFromProvider,
 	"clickhouse_clickpipes_ssh_key":                                     withSentinelWhenNotUUID(config.IdentifierFromProvider),
+	"clickhouse_notification_settings":                                  identifierFromParameterOrAnnotation("user_id"),
 	"clickhouse_organization_settings":                                  config.IdentifierFromProvider,
 	"clickhouse_query_api_endpoint":                                     withSentinelWhenNotUUID(config.IdentifierFromProvider),
 	"clickhouse_role_assignment":                                        withSentinelWhenNotUUID(config.ParameterAsIdentifier("role_id")),
@@ -67,10 +74,15 @@ var ExternalNameConfigs = map[string]config.ExternalName{
 	"clickhouse_udf_attachment":                                         withSentinelWhenNotUUID(config.ParameterAsIdentifier("service_id")),
 	"clickhouse_udf":                                                    identifierFromParameter("function_name"),
 	"clickhouse_service":                                                withSentinelWhenNotUUID(config.IdentifierFromProvider),
+	"clickhouse_warehouse":                                              identifierFromParameterOrAnnotation("warehouse_id"),
 	// Postgres resources
-	"clickhouse_postgres_service": withSentinelWhenNotUUID(config.IdentifierFromProvider),
+	"clickhouse_postgres_jwt_provider":                withSentinelWhenNotUUID(config.IdentifierFromProvider),
+	"clickhouse_postgres_private_endpoint":            identifierFromParameter("postgres_id"),
+	"clickhouse_postgres_private_endpoint_attachment": identifierFromParameter("postgres_id"),
+	"clickhouse_postgres_service":                     withSentinelWhenNotUUID(config.IdentifierFromProvider),
 	// ClickStack resources
 	"clickhouse_clickstack_alert":        config.IdentifierFromProvider,
+	"clickhouse_clickstack_app":          withSentinelWhenEmpty(config.IdentifierFromProvider, clickStackSentinelID),
 	"clickhouse_clickstack_connection":   config.IdentifierFromProvider,
 	"clickhouse_clickstack_dashboard":    config.IdentifierFromProvider,
 	"clickhouse_clickstack_role":         config.IdentifierFromProvider,
@@ -151,6 +163,22 @@ func withSentinel(base config.ExternalName, sentinel string) config.ExternalName
 			return "", err
 		}
 		if !uuidRe.MatchString(id) {
+			return sentinel, nil
+		}
+		return id, nil
+	}
+	return base
+}
+
+// withSentinelWhenEmpty wraps an ExternalName so GetIDFn returns sentinel while the resource has no id yet.
+func withSentinelWhenEmpty(base config.ExternalName, sentinel string) config.ExternalName {
+	parentGetID := base.GetIDFn
+	base.GetIDFn = func(ctx context.Context, externalName string, parameters map[string]any, setup map[string]any) (string, error) {
+		id, err := parentGetID(ctx, externalName, parameters, setup)
+		if err != nil {
+			return "", err
+		}
+		if id == "" {
 			return sentinel, nil
 		}
 		return id, nil

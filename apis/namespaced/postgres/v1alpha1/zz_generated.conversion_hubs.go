@@ -7,4 +7,13 @@
 package v1alpha1
 
 // Hub marks this type as a conversion hub.
+func (tr *JwtProvider) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *PrivateEndpoint) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *PrivateEndpointAttachment) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Service) Hub() {}

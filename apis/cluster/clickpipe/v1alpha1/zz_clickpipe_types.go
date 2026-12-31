@@ -57,7 +57,7 @@ type BigqueryInitParameters struct {
 	// (Dynamic) Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
 	Settings *SettingsInitParameters `json:"settings,omitempty" tf:"settings,omitempty"`
 
-	// bucket/staging/). Data will be automatically cleaned up after initial load.
+	// (String) GCS bucket path for staging snapshot data (e.g., gs://my-bucket/staging/). Data will be automatically cleaned up after initial load.
 	// GCS bucket path for staging snapshot data (e.g., gs://my-bucket/staging/). Data will be automatically cleaned up after initial load.
 	SnapshotStagingPath *string `json:"snapshotStagingPath,omitempty" tf:"snapshot_staging_path,omitempty"`
 
@@ -81,7 +81,7 @@ type BigqueryObservation struct {
 	// (Dynamic) Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
 	Settings *SettingsObservation `json:"settings,omitempty" tf:"settings,omitempty"`
 
-	// bucket/staging/). Data will be automatically cleaned up after initial load.
+	// (String) GCS bucket path for staging snapshot data (e.g., gs://my-bucket/staging/). Data will be automatically cleaned up after initial load.
 	// GCS bucket path for staging snapshot data (e.g., gs://my-bucket/staging/). Data will be automatically cleaned up after initial load.
 	SnapshotStagingPath *string `json:"snapshotStagingPath,omitempty" tf:"snapshot_staging_path,omitempty"`
 
@@ -109,7 +109,7 @@ type BigqueryParameters struct {
 	// +kubebuilder:validation:Optional
 	Settings *SettingsParameters `json:"settings" tf:"settings,omitempty"`
 
-	// bucket/staging/). Data will be automatically cleaned up after initial load.
+	// (String) GCS bucket path for staging snapshot data (e.g., gs://my-bucket/staging/). Data will be automatically cleaned up after initial load.
 	// GCS bucket path for staging snapshot data (e.g., gs://my-bucket/staging/). Data will be automatically cleaned up after initial load.
 	// +kubebuilder:validation:Optional
 	SnapshotStagingPath *string `json:"snapshotStagingPath" tf:"snapshot_staging_path,omitempty"`
@@ -154,7 +154,7 @@ type ClickpipeInitParameters struct {
 	// (Attributes) The data source for the ClickPipe. At least one source configuration must be provided. (see below for nested schema)
 	Source *SourceInitParameters `json:"source,omitempty" tf:"source,omitempty"`
 
-	// storage ClickPipes, set to true to create the pipe without starting ingestion, then set to false and apply to start it. Database ClickPipes cannot be created stopped. This is the configured intent; state reports the live status.
+	// (Boolean) Whether the ClickPipe should be stopped. Default is false. For streaming and object-storage ClickPipes, set to true to create the pipe without starting ingestion, then set to false and apply to start it. Database ClickPipes cannot be created stopped. This is the configured intent; state reports the live status.
 	// Whether the ClickPipe should be stopped. Default is `false`. For streaming and object-storage ClickPipes, set to `true` to create the pipe without starting ingestion, then set to `false` and apply to start it. Database ClickPipes cannot be created stopped. This is the configured intent; `state` reports the live status.
 	Stopped *bool `json:"stopped,omitempty" tf:"stopped,omitempty"`
 
@@ -192,11 +192,11 @@ type ClickpipeObservation struct {
 	// (Attributes) The data source for the ClickPipe. At least one source configuration must be provided. (see below for nested schema)
 	Source *SourceObservation `json:"source,omitempty" tf:"source,omitempty"`
 
-	// only field that reports the actual state from ClickHouse Cloud. Possible values include Running, Stopped, Paused, Provisioning, Failed, InternalError, etc.
+	// (String) The current state of the ClickPipe. This is a read-only field that reports the actual state from ClickHouse Cloud. Possible values include Running, Stopped, Paused, Provisioning, Failed, InternalError, etc.
 	// The current state of the ClickPipe. This is a read-only field that reports the actual state from ClickHouse Cloud. Possible values include `Running`, `Stopped`, `Paused`, `Provisioning`, `Failed`, `InternalError`, etc.
 	State *string `json:"state,omitempty" tf:"state,omitempty"`
 
-	// storage ClickPipes, set to true to create the pipe without starting ingestion, then set to false and apply to start it. Database ClickPipes cannot be created stopped. This is the configured intent; state reports the live status.
+	// (Boolean) Whether the ClickPipe should be stopped. Default is false. For streaming and object-storage ClickPipes, set to true to create the pipe without starting ingestion, then set to false and apply to start it. Database ClickPipes cannot be created stopped. This is the configured intent; state reports the live status.
 	// Whether the ClickPipe should be stopped. Default is `false`. For streaming and object-storage ClickPipes, set to `true` to create the pipe without starting ingestion, then set to `false` and apply to start it. Database ClickPipes cannot be created stopped. This is the configured intent; `state` reports the live status.
 	Stopped *bool `json:"stopped,omitempty" tf:"stopped,omitempty"`
 
@@ -247,7 +247,7 @@ type ClickpipeParameters struct {
 	// +kubebuilder:validation:Optional
 	Source *SourceParameters `json:"source,omitempty" tf:"source,omitempty"`
 
-	// storage ClickPipes, set to true to create the pipe without starting ingestion, then set to false and apply to start it. Database ClickPipes cannot be created stopped. This is the configured intent; state reports the live status.
+	// (Boolean) Whether the ClickPipe should be stopped. Default is false. For streaming and object-storage ClickPipes, set to true to create the pipe without starting ingestion, then set to false and apply to start it. Database ClickPipes cannot be created stopped. This is the configured intent; state reports the live status.
 	// Whether the ClickPipe should be stopped. Default is `false`. For streaming and object-storage ClickPipes, set to `true` to create the pipe without starting ingestion, then set to `false` and apply to start it. Database ClickPipes cannot be created stopped. This is the configured intent; `state` reports the live status.
 	// +kubebuilder:validation:Optional
 	Stopped *bool `json:"stopped,omitempty" tf:"stopped,omitempty"`
@@ -320,7 +320,7 @@ type DestinationInitParameters struct {
 	// The name of the ClickHouse database. Default is `default`.
 	Database *string `json:"database,omitempty" tf:"database,omitempty"`
 
-	// table via table_mappings, so this field is ignored and not sent to the API.
+	// (Boolean) Whether the table is managed by ClickHouse Cloud. If false, the table must exist in the database. Default is true. Not applicable to database/CDC pipes (Postgres, MySQL, BigQuery, MongoDB): for those sources destination tables are always managed per-table via table_mappings, so this field is ignored and not sent to the API.
 	// Whether the table is managed by ClickHouse Cloud. If `false`, the table must exist in the database. Default is `true`. **Not applicable to database/CDC pipes** (Postgres, MySQL, BigQuery, MongoDB): for those sources destination tables are always managed per-table via `table_mappings`, so this field is ignored and not sent to the API.
 	ManagedTable *bool `json:"managedTable,omitempty" tf:"managed_table,omitempty"`
 
@@ -332,7 +332,7 @@ type DestinationInitParameters struct {
 	// The name of the ClickHouse table. Required for all sources except Postgres CDC (where tables are created from table_mappings).
 	Table *string `json:"table,omitempty" tf:"table,omitempty"`
 
-	// table via table_mappings (each mapping's target_table, table_engine, sorting_keys, etc.), so configuring this is rejected at plan time. (see below for nested schema)
+	// (Attributes) Definition of the destination table. Required for ClickPipes managed tables. Not supported for database/CDC pipes (Postgres, MySQL, BigQuery, MongoDB): for those sources destination tables are defined per-table via table_mappings (each mapping's target_table, table_engine, sorting_keys, etc.), so configuring this is rejected at plan time. (see below for nested schema)
 	TableDefinition *TableDefinitionInitParameters `json:"tableDefinition,omitempty" tf:"table_definition,omitempty"`
 }
 
@@ -345,7 +345,7 @@ type DestinationObservation struct {
 	// The name of the ClickHouse database. Default is `default`.
 	Database *string `json:"database,omitempty" tf:"database,omitempty"`
 
-	// table via table_mappings, so this field is ignored and not sent to the API.
+	// (Boolean) Whether the table is managed by ClickHouse Cloud. If false, the table must exist in the database. Default is true. Not applicable to database/CDC pipes (Postgres, MySQL, BigQuery, MongoDB): for those sources destination tables are always managed per-table via table_mappings, so this field is ignored and not sent to the API.
 	// Whether the table is managed by ClickHouse Cloud. If `false`, the table must exist in the database. Default is `true`. **Not applicable to database/CDC pipes** (Postgres, MySQL, BigQuery, MongoDB): for those sources destination tables are always managed per-table via `table_mappings`, so this field is ignored and not sent to the API.
 	ManagedTable *bool `json:"managedTable,omitempty" tf:"managed_table,omitempty"`
 
@@ -357,7 +357,7 @@ type DestinationObservation struct {
 	// The name of the ClickHouse table. Required for all sources except Postgres CDC (where tables are created from table_mappings).
 	Table *string `json:"table,omitempty" tf:"table,omitempty"`
 
-	// table via table_mappings (each mapping's target_table, table_engine, sorting_keys, etc.), so configuring this is rejected at plan time. (see below for nested schema)
+	// (Attributes) Definition of the destination table. Required for ClickPipes managed tables. Not supported for database/CDC pipes (Postgres, MySQL, BigQuery, MongoDB): for those sources destination tables are defined per-table via table_mappings (each mapping's target_table, table_engine, sorting_keys, etc.), so configuring this is rejected at plan time. (see below for nested schema)
 	TableDefinition *TableDefinitionObservation `json:"tableDefinition,omitempty" tf:"table_definition,omitempty"`
 }
 
@@ -372,7 +372,7 @@ type DestinationParameters struct {
 	// +kubebuilder:validation:Optional
 	Database *string `json:"database,omitempty" tf:"database,omitempty"`
 
-	// table via table_mappings, so this field is ignored and not sent to the API.
+	// (Boolean) Whether the table is managed by ClickHouse Cloud. If false, the table must exist in the database. Default is true. Not applicable to database/CDC pipes (Postgres, MySQL, BigQuery, MongoDB): for those sources destination tables are always managed per-table via table_mappings, so this field is ignored and not sent to the API.
 	// Whether the table is managed by ClickHouse Cloud. If `false`, the table must exist in the database. Default is `true`. **Not applicable to database/CDC pipes** (Postgres, MySQL, BigQuery, MongoDB): for those sources destination tables are always managed per-table via `table_mappings`, so this field is ignored and not sent to the API.
 	// +kubebuilder:validation:Optional
 	ManagedTable *bool `json:"managedTable,omitempty" tf:"managed_table,omitempty"`
@@ -387,7 +387,7 @@ type DestinationParameters struct {
 	// +kubebuilder:validation:Optional
 	Table *string `json:"table,omitempty" tf:"table,omitempty"`
 
-	// table via table_mappings (each mapping's target_table, table_engine, sorting_keys, etc.), so configuring this is rejected at plan time. (see below for nested schema)
+	// (Attributes) Definition of the destination table. Required for ClickPipes managed tables. Not supported for database/CDC pipes (Postgres, MySQL, BigQuery, MongoDB): for those sources destination tables are defined per-table via table_mappings (each mapping's target_table, table_engine, sorting_keys, etc.), so configuring this is rejected at plan time. (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	TableDefinition *TableDefinitionParameters `json:"tableDefinition,omitempty" tf:"table_definition,omitempty"`
 }
@@ -541,7 +541,7 @@ type KafkaCredentialsInitParameters struct {
 	// The password for the Kafka source. Use `password_wo` instead to keep the value out of state.
 	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
-	// only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
+	// (String, Sensitive, Write-only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
 	// Write-only password for the Kafka source. Not persisted to state. Pair with `password_wo_version` to trigger updates.
 	PasswordWoSecretRef *v2.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
 
@@ -591,7 +591,7 @@ type KafkaCredentialsParameters struct {
 	// +kubebuilder:validation:Optional
 	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
-	// only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
+	// (String, Sensitive, Write-only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
 	// Write-only password for the Kafka source. Not persisted to state. Pair with `password_wo_version` to trigger updates.
 	// +kubebuilder:validation:Optional
 	PasswordWoSecretRef *v2.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
@@ -631,14 +631,14 @@ type KafkaInitParameters struct {
 	// PEM encoded CA certificates to validate the broker's certificate.
 	CACertificate *string `json:"caCertificate,omitempty" tf:"ca_certificate,omitempty"`
 
-	// <ID> will be used.
+	// (String) Consumer group of the Kafka source. If not provided clickpipes-<ID> will be used.
 	// Consumer group of the Kafka source. If not provided `clickpipes-<ID>` will be used.
 	ConsumerGroup *string `json:"consumerGroup,omitempty" tf:"consumer_group,omitempty"`
 
 	// (Attributes, Sensitive) The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY. (see below for nested schema)
 	Credentials *KafkaCredentialsInitParameters `json:"credentials,omitempty" tf:"credentials,omitempty"`
 
-	// once delivery. Guarantees every Kafka record is inserted exactly once across restarts and rebalances.
+	// (Boolean) Enable exactly-once delivery. Guarantees every Kafka record is inserted exactly once across restarts and rebalances.
 	// Enable exactly-once delivery. Guarantees every Kafka record is inserted exactly once across restarts and rebalances.
 	ExactlyOnce *bool `json:"exactlyOnce,omitempty" tf:"exactly_once,omitempty"`
 
@@ -653,7 +653,7 @@ type KafkaInitParameters struct {
 	// (Attributes) The Kafka offset. (see below for nested schema)
 	Offset *OffsetInitParameters `json:"offset,omitempty" tf:"offset,omitempty"`
 
-	// encoded Protobuf schema used instead of schema_registry. Use filebase64() with a .proto or serialized FileDescriptorSet file up to 768 KiB. Requires format = "Protobuf" and forces replacement when changed.
+	// (String, Sensitive) Base64-encoded Protobuf schema used instead of schema_registry. Use filebase64() with a .proto or serialized FileDescriptorSet file up to 768 KiB. Requires format = "Protobuf" and forces replacement when changed.
 	// Base64-encoded Protobuf schema used instead of `schema_registry`. Use `filebase64()` with a `.proto` or serialized `FileDescriptorSet` file up to 768 KiB. Requires `format = "Protobuf"` and forces replacement when changed.
 	ProtobufSchemaSecretRef *v2.SecretKeySelector `json:"protobufSchemaSecretRef,omitempty" tf:"-"`
 
@@ -683,14 +683,14 @@ type KafkaInitParameters struct {
 	// +kubebuilder:validation:Optional
 	SSHKeyResourceIDSelector *v2.Selector `json:"sshKeyResourceIdSelector,omitempty" tf:"-"`
 
-	// compatible registry (url, authentication, credentials) or an AWS Glue schema registry (type = "glue" with a glue block). Immutable: any change forces pipe replacement. (see below for nested schema)
+	// (Attributes) The schema registry for the Kafka source: a Confluent-compatible registry (url, authentication, credentials) or an AWS Glue schema registry (type = "glue" with a glue block). Immutable: any change forces pipe replacement. (see below for nested schema)
 	SchemaRegistry *SchemaRegistryInitParameters `json:"schemaRegistry,omitempty" tf:"schema_registry,omitempty"`
 
-	// once delivery is not required. This setting is create-only; changing it forces ClickPipe replacement.
+	// (String) How Kafka tombstone records are handled. Set to delete to delete the matching destination row using field mappings sourced from _key or _key.<field>; this requires exactly_once = true. Set to soft_delete to write a row with the _is_deleted virtual column set to true; exactly-once delivery is not required. This setting is create-only; changing it forces ClickPipe replacement.
 	// How Kafka tombstone records are handled. Set to `delete` to delete the matching destination row using field mappings sourced from `_key` or `_key.<field>`; this requires `exactly_once = true`. Set to `soft_delete` to write a row with the `_is_deleted` virtual column set to `true`; exactly-once delivery is not required. This setting is create-only; changing it forces ClickPipe replacement.
 	TombstoneMode *string `json:"tombstoneMode,omitempty" tf:"tombstone_mode,omitempty"`
 
-	// separated string (for example, topic1,topic2). All topics must have the same schema and are ingested into the same destination table by a single ClickPipe.
+	// (String) One or more Kafka topics as a comma-separated string (for example, topic1,topic2). All topics must have the same schema and are ingested into the same destination table by a single ClickPipe.
 	// One or more Kafka topics as a comma-separated string (for example, topic1,topic2). All topics must have the same schema and are ingested into the same destination table by a single ClickPipe.
 	Topics *string `json:"topics,omitempty" tf:"topics,omitempty"`
 
@@ -713,14 +713,14 @@ type KafkaObservation struct {
 	// PEM encoded CA certificates to validate the broker's certificate.
 	CACertificate *string `json:"caCertificate,omitempty" tf:"ca_certificate,omitempty"`
 
-	// <ID> will be used.
+	// (String) Consumer group of the Kafka source. If not provided clickpipes-<ID> will be used.
 	// Consumer group of the Kafka source. If not provided `clickpipes-<ID>` will be used.
 	ConsumerGroup *string `json:"consumerGroup,omitempty" tf:"consumer_group,omitempty"`
 
 	// (Attributes, Sensitive) The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY. (see below for nested schema)
 	Credentials *KafkaCredentialsObservation `json:"credentials,omitempty" tf:"credentials,omitempty"`
 
-	// once delivery. Guarantees every Kafka record is inserted exactly once across restarts and rebalances.
+	// (Boolean) Enable exactly-once delivery. Guarantees every Kafka record is inserted exactly once across restarts and rebalances.
 	// Enable exactly-once delivery. Guarantees every Kafka record is inserted exactly once across restarts and rebalances.
 	ExactlyOnce *bool `json:"exactlyOnce,omitempty" tf:"exactly_once,omitempty"`
 
@@ -743,14 +743,14 @@ type KafkaObservation struct {
 	// ID of a standalone SSH key resource (`clickhouse_clickpipes_ssh_key`) to tunnel the connection through. Mutually exclusive with inline SSH configuration. Immutable; changing it forces resource replacement.
 	SSHKeyResourceID *string `json:"sshKeyResourceId,omitempty" tf:"ssh_key_resource_id,omitempty"`
 
-	// compatible registry (url, authentication, credentials) or an AWS Glue schema registry (type = "glue" with a glue block). Immutable: any change forces pipe replacement. (see below for nested schema)
+	// (Attributes) The schema registry for the Kafka source: a Confluent-compatible registry (url, authentication, credentials) or an AWS Glue schema registry (type = "glue" with a glue block). Immutable: any change forces pipe replacement. (see below for nested schema)
 	SchemaRegistry *SchemaRegistryObservation `json:"schemaRegistry,omitempty" tf:"schema_registry,omitempty"`
 
-	// once delivery is not required. This setting is create-only; changing it forces ClickPipe replacement.
+	// (String) How Kafka tombstone records are handled. Set to delete to delete the matching destination row using field mappings sourced from _key or _key.<field>; this requires exactly_once = true. Set to soft_delete to write a row with the _is_deleted virtual column set to true; exactly-once delivery is not required. This setting is create-only; changing it forces ClickPipe replacement.
 	// How Kafka tombstone records are handled. Set to `delete` to delete the matching destination row using field mappings sourced from `_key` or `_key.<field>`; this requires `exactly_once = true`. Set to `soft_delete` to write a row with the `_is_deleted` virtual column set to `true`; exactly-once delivery is not required. This setting is create-only; changing it forces ClickPipe replacement.
 	TombstoneMode *string `json:"tombstoneMode,omitempty" tf:"tombstone_mode,omitempty"`
 
-	// separated string (for example, topic1,topic2). All topics must have the same schema and are ingested into the same destination table by a single ClickPipe.
+	// (String) One or more Kafka topics as a comma-separated string (for example, topic1,topic2). All topics must have the same schema and are ingested into the same destination table by a single ClickPipe.
 	// One or more Kafka topics as a comma-separated string (for example, topic1,topic2). All topics must have the same schema and are ingested into the same destination table by a single ClickPipe.
 	Topics *string `json:"topics,omitempty" tf:"topics,omitempty"`
 
@@ -776,7 +776,7 @@ type KafkaParameters struct {
 	// +kubebuilder:validation:Optional
 	CACertificate *string `json:"caCertificate,omitempty" tf:"ca_certificate,omitempty"`
 
-	// <ID> will be used.
+	// (String) Consumer group of the Kafka source. If not provided clickpipes-<ID> will be used.
 	// Consumer group of the Kafka source. If not provided `clickpipes-<ID>` will be used.
 	// +kubebuilder:validation:Optional
 	ConsumerGroup *string `json:"consumerGroup,omitempty" tf:"consumer_group,omitempty"`
@@ -785,7 +785,7 @@ type KafkaParameters struct {
 	// +kubebuilder:validation:Optional
 	Credentials *KafkaCredentialsParameters `json:"credentials,omitempty" tf:"credentials,omitempty"`
 
-	// once delivery. Guarantees every Kafka record is inserted exactly once across restarts and rebalances.
+	// (Boolean) Enable exactly-once delivery. Guarantees every Kafka record is inserted exactly once across restarts and rebalances.
 	// Enable exactly-once delivery. Guarantees every Kafka record is inserted exactly once across restarts and rebalances.
 	// +kubebuilder:validation:Optional
 	ExactlyOnce *bool `json:"exactlyOnce,omitempty" tf:"exactly_once,omitempty"`
@@ -804,7 +804,7 @@ type KafkaParameters struct {
 	// +kubebuilder:validation:Optional
 	Offset *OffsetParameters `json:"offset,omitempty" tf:"offset,omitempty"`
 
-	// encoded Protobuf schema used instead of schema_registry. Use filebase64() with a .proto or serialized FileDescriptorSet file up to 768 KiB. Requires format = "Protobuf" and forces replacement when changed.
+	// (String, Sensitive) Base64-encoded Protobuf schema used instead of schema_registry. Use filebase64() with a .proto or serialized FileDescriptorSet file up to 768 KiB. Requires format = "Protobuf" and forces replacement when changed.
 	// Base64-encoded Protobuf schema used instead of `schema_registry`. Use `filebase64()` with a `.proto` or serialized `FileDescriptorSet` file up to 768 KiB. Requires `format = "Protobuf"` and forces replacement when changed.
 	// +kubebuilder:validation:Optional
 	ProtobufSchemaSecretRef *v2.SecretKeySelector `json:"protobufSchemaSecretRef,omitempty" tf:"-"`
@@ -837,16 +837,16 @@ type KafkaParameters struct {
 	// +kubebuilder:validation:Optional
 	SSHKeyResourceIDSelector *v2.Selector `json:"sshKeyResourceIdSelector,omitempty" tf:"-"`
 
-	// compatible registry (url, authentication, credentials) or an AWS Glue schema registry (type = "glue" with a glue block). Immutable: any change forces pipe replacement. (see below for nested schema)
+	// (Attributes) The schema registry for the Kafka source: a Confluent-compatible registry (url, authentication, credentials) or an AWS Glue schema registry (type = "glue" with a glue block). Immutable: any change forces pipe replacement. (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	SchemaRegistry *SchemaRegistryParameters `json:"schemaRegistry,omitempty" tf:"schema_registry,omitempty"`
 
-	// once delivery is not required. This setting is create-only; changing it forces ClickPipe replacement.
+	// (String) How Kafka tombstone records are handled. Set to delete to delete the matching destination row using field mappings sourced from _key or _key.<field>; this requires exactly_once = true. Set to soft_delete to write a row with the _is_deleted virtual column set to true; exactly-once delivery is not required. This setting is create-only; changing it forces ClickPipe replacement.
 	// How Kafka tombstone records are handled. Set to `delete` to delete the matching destination row using field mappings sourced from `_key` or `_key.<field>`; this requires `exactly_once = true`. Set to `soft_delete` to write a row with the `_is_deleted` virtual column set to `true`; exactly-once delivery is not required. This setting is create-only; changing it forces ClickPipe replacement.
 	// +kubebuilder:validation:Optional
 	TombstoneMode *string `json:"tombstoneMode,omitempty" tf:"tombstone_mode,omitempty"`
 
-	// separated string (for example, topic1,topic2). All topics must have the same schema and are ingested into the same destination table by a single ClickPipe.
+	// (String) One or more Kafka topics as a comma-separated string (for example, topic1,topic2). All topics must have the same schema and are ingested into the same destination table by a single ClickPipe.
 	// One or more Kafka topics as a comma-separated string (for example, topic1,topic2). All topics must have the same schema and are ingested into the same destination table by a single ClickPipe.
 	// +kubebuilder:validation:Optional
 	Topics *string `json:"topics" tf:"topics,omitempty"`
@@ -878,7 +878,7 @@ type KinesisInitParameters struct {
 	// The iterator type for the Kinesis source. (`TRIM_HORIZON`, `LATEST`, `AT_TIMESTAMP`)
 	IteratorType *string `json:"iteratorType,omitempty" tf:"iterator_type,omitempty"`
 
-	// encoded Protobuf schema used instead of schema_registry. Use filebase64() with a .proto or serialized FileDescriptorSet file up to 768 KiB. Requires format = "Protobuf" and forces replacement when changed.
+	// (String, Sensitive) Base64-encoded Protobuf schema used instead of schema_registry. Use filebase64() with a .proto or serialized FileDescriptorSet file up to 768 KiB. Requires format = "Protobuf" and forces replacement when changed.
 	// Base64-encoded Protobuf schema. Use `filebase64()` with a `.proto` or serialized `FileDescriptorSet` file up to 768 KiB. Required with `format = "Protobuf"` unless `schema_registry` is set, and not supported with other formats. Changing it forces replacement.
 	ProtobufSchema *string `json:"protobufSchema,omitempty" tf:"protobuf_schema,omitempty"`
 
@@ -886,18 +886,18 @@ type KinesisInitParameters struct {
 	// The AWS region of the Kinesis stream.
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
-	// compatible registry (url, authentication, credentials) or an AWS Glue schema registry (type = "glue" with a glue block). Immutable: any change forces pipe replacement. (see below for nested schema)
+	// (Attributes) The schema registry for the Kafka source: a Confluent-compatible registry (url, authentication, credentials) or an AWS Glue schema registry (type = "glue" with a glue block). Immutable: any change forces pipe replacement. (see below for nested schema)
 	SchemaRegistry *KinesisSchemaRegistryInitParameters `json:"schemaRegistry,omitempty" tf:"schema_registry,omitempty"`
 
 	// (String) The name of the Kinesis stream.
 	// The name of the Kinesis stream.
 	StreamName *string `json:"streamName,omitempty" tf:"stream_name,omitempty"`
 
-	// 01-01T00:00)
-	// The timestamp for the Kinesis source. Use with `AT_TIMESTAMP` iterator type. (format `2021-01-01T00:00`)
+	// (String) The timestamp for the Kafka offset. Use with from_timestamp offset strategy. (format 2021-01-01T00:00)
+	// The UTC date and time to start reading the Kinesis stream from. Use with `AT_TIMESTAMP` iterator type. (format `2021-01-01T00:00`, or `2021-01-01T00:00:30` to include seconds)
 	Timestamp *string `json:"timestamp,omitempty" tf:"timestamp,omitempty"`
 
-	// out consumer.
+	// (Boolean) Whether to use enhanced fan-out consumer.
 	// Whether to use enhanced fan-out consumer.
 	UseEnhancedFanOut *bool `json:"useEnhancedFanOut,omitempty" tf:"use_enhanced_fan_out,omitempty"`
 }
@@ -923,7 +923,7 @@ type KinesisObservation struct {
 	// The iterator type for the Kinesis source. (`TRIM_HORIZON`, `LATEST`, `AT_TIMESTAMP`)
 	IteratorType *string `json:"iteratorType,omitempty" tf:"iterator_type,omitempty"`
 
-	// encoded Protobuf schema used instead of schema_registry. Use filebase64() with a .proto or serialized FileDescriptorSet file up to 768 KiB. Requires format = "Protobuf" and forces replacement when changed.
+	// (String, Sensitive) Base64-encoded Protobuf schema used instead of schema_registry. Use filebase64() with a .proto or serialized FileDescriptorSet file up to 768 KiB. Requires format = "Protobuf" and forces replacement when changed.
 	// Base64-encoded Protobuf schema. Use `filebase64()` with a `.proto` or serialized `FileDescriptorSet` file up to 768 KiB. Required with `format = "Protobuf"` unless `schema_registry` is set, and not supported with other formats. Changing it forces replacement.
 	ProtobufSchema *string `json:"protobufSchema,omitempty" tf:"protobuf_schema,omitempty"`
 
@@ -931,18 +931,18 @@ type KinesisObservation struct {
 	// The AWS region of the Kinesis stream.
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
-	// compatible registry (url, authentication, credentials) or an AWS Glue schema registry (type = "glue" with a glue block). Immutable: any change forces pipe replacement. (see below for nested schema)
+	// (Attributes) The schema registry for the Kafka source: a Confluent-compatible registry (url, authentication, credentials) or an AWS Glue schema registry (type = "glue" with a glue block). Immutable: any change forces pipe replacement. (see below for nested schema)
 	SchemaRegistry *KinesisSchemaRegistryObservation `json:"schemaRegistry,omitempty" tf:"schema_registry,omitempty"`
 
 	// (String) The name of the Kinesis stream.
 	// The name of the Kinesis stream.
 	StreamName *string `json:"streamName,omitempty" tf:"stream_name,omitempty"`
 
-	// 01-01T00:00)
-	// The timestamp for the Kinesis source. Use with `AT_TIMESTAMP` iterator type. (format `2021-01-01T00:00`)
+	// (String) The timestamp for the Kafka offset. Use with from_timestamp offset strategy. (format 2021-01-01T00:00)
+	// The UTC date and time to start reading the Kinesis stream from. Use with `AT_TIMESTAMP` iterator type. (format `2021-01-01T00:00`, or `2021-01-01T00:00:30` to include seconds)
 	Timestamp *string `json:"timestamp,omitempty" tf:"timestamp,omitempty"`
 
-	// out consumer.
+	// (Boolean) Whether to use enhanced fan-out consumer.
 	// Whether to use enhanced fan-out consumer.
 	UseEnhancedFanOut *bool `json:"useEnhancedFanOut,omitempty" tf:"use_enhanced_fan_out,omitempty"`
 }
@@ -973,7 +973,7 @@ type KinesisParameters struct {
 	// +kubebuilder:validation:Optional
 	IteratorType *string `json:"iteratorType" tf:"iterator_type,omitempty"`
 
-	// encoded Protobuf schema used instead of schema_registry. Use filebase64() with a .proto or serialized FileDescriptorSet file up to 768 KiB. Requires format = "Protobuf" and forces replacement when changed.
+	// (String, Sensitive) Base64-encoded Protobuf schema used instead of schema_registry. Use filebase64() with a .proto or serialized FileDescriptorSet file up to 768 KiB. Requires format = "Protobuf" and forces replacement when changed.
 	// Base64-encoded Protobuf schema. Use `filebase64()` with a `.proto` or serialized `FileDescriptorSet` file up to 768 KiB. Required with `format = "Protobuf"` unless `schema_registry` is set, and not supported with other formats. Changing it forces replacement.
 	// +kubebuilder:validation:Optional
 	ProtobufSchema *string `json:"protobufSchema,omitempty" tf:"protobuf_schema,omitempty"`
@@ -983,7 +983,7 @@ type KinesisParameters struct {
 	// +kubebuilder:validation:Optional
 	Region *string `json:"region" tf:"region,omitempty"`
 
-	// compatible registry (url, authentication, credentials) or an AWS Glue schema registry (type = "glue" with a glue block). Immutable: any change forces pipe replacement. (see below for nested schema)
+	// (Attributes) The schema registry for the Kafka source: a Confluent-compatible registry (url, authentication, credentials) or an AWS Glue schema registry (type = "glue" with a glue block). Immutable: any change forces pipe replacement. (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	SchemaRegistry *KinesisSchemaRegistryParameters `json:"schemaRegistry,omitempty" tf:"schema_registry,omitempty"`
 
@@ -992,12 +992,12 @@ type KinesisParameters struct {
 	// +kubebuilder:validation:Optional
 	StreamName *string `json:"streamName" tf:"stream_name,omitempty"`
 
-	// 01-01T00:00)
-	// The timestamp for the Kinesis source. Use with `AT_TIMESTAMP` iterator type. (format `2021-01-01T00:00`)
+	// (String) The timestamp for the Kafka offset. Use with from_timestamp offset strategy. (format 2021-01-01T00:00)
+	// The UTC date and time to start reading the Kinesis stream from. Use with `AT_TIMESTAMP` iterator type. (format `2021-01-01T00:00`, or `2021-01-01T00:00:30` to include seconds)
 	// +kubebuilder:validation:Optional
 	Timestamp *string `json:"timestamp,omitempty" tf:"timestamp,omitempty"`
 
-	// out consumer.
+	// (Boolean) Whether to use enhanced fan-out consumer.
 	// Whether to use enhanced fan-out consumer.
 	// +kubebuilder:validation:Optional
 	UseEnhancedFanOut *bool `json:"useEnhancedFanOut,omitempty" tf:"use_enhanced_fan_out,omitempty"`
@@ -1070,7 +1070,7 @@ type MongodbCredentialsInitParameters struct {
 	// The password for the MongoDB instance. Use `password_wo` instead to keep the value out of state.
 	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
-	// only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
+	// (String, Sensitive, Write-only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
 	// Write-only password for the MongoDB instance. Not persisted to state. Pair with `password_wo_version` to trigger updates.
 	PasswordWoSecretRef *v2.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
 
@@ -1101,7 +1101,7 @@ type MongodbCredentialsParameters struct {
 	// +kubebuilder:validation:Optional
 	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
-	// only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
+	// (String, Sensitive, Write-only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
 	// Write-only password for the MongoDB instance. Not persisted to state. Pair with `password_wo_version` to trigger updates.
 	// +kubebuilder:validation:Optional
 	PasswordWoSecretRef *v2.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
@@ -1384,6 +1384,10 @@ type MongodbTableMappingsInitParameters struct {
 	// Persist the full document as it was right before it was deleted, instead of just its `_id`, when MongoDB delete events are ingested. Requires `changeStreamPreAndPostImages` to be enabled on the source collection. Has no effect on `snapshot` only pipes.
 	PersistDeletedDocuments *bool `json:"persistDeletedDocuments,omitempty" tf:"persist_deleted_documents,omitempty"`
 
+	// (Number) Change this value to resync the collection. See Table resync above.
+	// Change this value to resync the collection. See *Table resync* above.
+	ResyncVersion *float64 `json:"resyncVersion,omitempty" tf:"resync_version,omitempty"`
+
 	// (String) MongoDB source collection name.
 	// MongoDB source collection name.
 	SourceCollection *string `json:"sourceCollection,omitempty" tf:"source_collection,omitempty"`
@@ -1392,7 +1396,7 @@ type MongodbTableMappingsInitParameters struct {
 	// MongoDB source database name.
 	SourceDatabaseName *string `json:"sourceDatabaseName,omitempty" tf:"source_database_name,omitempty"`
 
-	// (Attributes) Replicate the collection into typed ClickHouse columns instead of a single JSON document column. Setting this block enables structured ingestion. When columns is omitted, they are inferred from a sample of the collection documents, however inference is not available for pipes using ssh_key_resource_id. Cannot be changed on an existing table mapping: remove the mapping and add it again instead. (see below for nested schema)
+	// (Attributes) Replicate the collection into typed ClickHouse columns instead of a single JSON document column. Setting this block enables structured ingestion. When columns is omitted, they are inferred from a sample of the collection documents, however inference is not available for pipes using ssh_key_resource_id. A resync, of the collection with resync_version or of the whole pipe, keeps the current columns, unless reinfer_columns_on_resync is true when resync_version changes. (see below for nested schema)
 	StructuredIngestion *StructuredIngestionInitParameters `json:"structuredIngestion,omitempty" tf:"structured_ingestion,omitempty"`
 
 	// (String) Table engine to use for the target table. (MergeTree, ReplacingMergeTree, Null)
@@ -1410,6 +1414,10 @@ type MongodbTableMappingsObservation struct {
 	// Persist the full document as it was right before it was deleted, instead of just its `_id`, when MongoDB delete events are ingested. Requires `changeStreamPreAndPostImages` to be enabled on the source collection. Has no effect on `snapshot` only pipes.
 	PersistDeletedDocuments *bool `json:"persistDeletedDocuments,omitempty" tf:"persist_deleted_documents,omitempty"`
 
+	// (Number) Change this value to resync the collection. See Table resync above.
+	// Change this value to resync the collection. See *Table resync* above.
+	ResyncVersion *float64 `json:"resyncVersion,omitempty" tf:"resync_version,omitempty"`
+
 	// (String) MongoDB source collection name.
 	// MongoDB source collection name.
 	SourceCollection *string `json:"sourceCollection,omitempty" tf:"source_collection,omitempty"`
@@ -1418,7 +1426,7 @@ type MongodbTableMappingsObservation struct {
 	// MongoDB source database name.
 	SourceDatabaseName *string `json:"sourceDatabaseName,omitempty" tf:"source_database_name,omitempty"`
 
-	// (Attributes) Replicate the collection into typed ClickHouse columns instead of a single JSON document column. Setting this block enables structured ingestion. When columns is omitted, they are inferred from a sample of the collection documents, however inference is not available for pipes using ssh_key_resource_id. Cannot be changed on an existing table mapping: remove the mapping and add it again instead. (see below for nested schema)
+	// (Attributes) Replicate the collection into typed ClickHouse columns instead of a single JSON document column. Setting this block enables structured ingestion. When columns is omitted, they are inferred from a sample of the collection documents, however inference is not available for pipes using ssh_key_resource_id. A resync, of the collection with resync_version or of the whole pipe, keeps the current columns, unless reinfer_columns_on_resync is true when resync_version changes. (see below for nested schema)
 	StructuredIngestion *StructuredIngestionObservation `json:"structuredIngestion,omitempty" tf:"structured_ingestion,omitempty"`
 
 	// (String) Table engine to use for the target table. (MergeTree, ReplacingMergeTree, Null)
@@ -1437,6 +1445,11 @@ type MongodbTableMappingsParameters struct {
 	// +kubebuilder:validation:Optional
 	PersistDeletedDocuments *bool `json:"persistDeletedDocuments,omitempty" tf:"persist_deleted_documents,omitempty"`
 
+	// (Number) Change this value to resync the collection. See Table resync above.
+	// Change this value to resync the collection. See *Table resync* above.
+	// +kubebuilder:validation:Optional
+	ResyncVersion *float64 `json:"resyncVersion,omitempty" tf:"resync_version,omitempty"`
+
 	// (String) MongoDB source collection name.
 	// MongoDB source collection name.
 	// +kubebuilder:validation:Optional
@@ -1447,7 +1460,7 @@ type MongodbTableMappingsParameters struct {
 	// +kubebuilder:validation:Optional
 	SourceDatabaseName *string `json:"sourceDatabaseName" tf:"source_database_name,omitempty"`
 
-	// (Attributes) Replicate the collection into typed ClickHouse columns instead of a single JSON document column. Setting this block enables structured ingestion. When columns is omitted, they are inferred from a sample of the collection documents, however inference is not available for pipes using ssh_key_resource_id. Cannot be changed on an existing table mapping: remove the mapping and add it again instead. (see below for nested schema)
+	// (Attributes) Replicate the collection into typed ClickHouse columns instead of a single JSON document column. Setting this block enables structured ingestion. When columns is omitted, they are inferred from a sample of the collection documents, however inference is not available for pipes using ssh_key_resource_id. A resync, of the collection with resync_version or of the whole pipe, keeps the current columns, unless reinfer_columns_on_resync is true when resync_version changes. (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	StructuredIngestion *StructuredIngestionParameters `json:"structuredIngestion,omitempty" tf:"structured_ingestion,omitempty"`
 
@@ -1468,7 +1481,7 @@ type MySQLCredentialsInitParameters struct {
 	// The password for the MySQL instance. Use `password_wo` instead to keep the value out of state.
 	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
-	// only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
+	// (String, Sensitive, Write-only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
 	// Write-only password for the MySQL instance. Not persisted to state. Pair with `password_wo_version` to trigger updates.
 	PasswordWoSecretRef *v2.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
 
@@ -1495,7 +1508,7 @@ type MySQLCredentialsParameters struct {
 	// +kubebuilder:validation:Optional
 	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
-	// only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
+	// (String, Sensitive, Write-only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
 	// Write-only password for the MySQL instance. Not persisted to state. Pair with `password_wo_version` to trigger updates.
 	// +kubebuilder:validation:Optional
 	PasswordWoSecretRef *v2.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
@@ -1553,7 +1566,7 @@ type MySQLInitParameters struct {
 	// +kubebuilder:validation:Optional
 	SSHKeyResourceIDSelector *v2.Selector `json:"sshKeyResourceIdSelector,omitempty" tf:"-"`
 
-	// zero unsigned 32-bit integer (1 to 4294967295).
+	// (Number) Optional MySQL server_id the pipe declares itself as in the MySQL replication topology. Must be unique across replicas connected to the source. If omitted, one is assigned randomly. Must be a non-zero unsigned 32-bit integer (1 to 4294967295).
 	// Optional MySQL `server_id` the pipe declares itself as in the MySQL replication topology. Must be unique across replicas connected to the source. If omitted, one is assigned randomly. Must be a non-zero unsigned 32-bit integer (1 to 4294967295).
 	ServerID *float64 `json:"serverId,omitempty" tf:"server_id,omitempty"`
 
@@ -1609,7 +1622,7 @@ type MySQLObservation struct {
 	// ID of a standalone SSH key resource (`clickhouse_clickpipes_ssh_key`) to tunnel the connection through. Mutually exclusive with inline SSH configuration. Immutable; changing it forces resource replacement.
 	SSHKeyResourceID *string `json:"sshKeyResourceId,omitempty" tf:"ssh_key_resource_id,omitempty"`
 
-	// zero unsigned 32-bit integer (1 to 4294967295).
+	// (Number) Optional MySQL server_id the pipe declares itself as in the MySQL replication topology. Must be unique across replicas connected to the source. If omitted, one is assigned randomly. Must be a non-zero unsigned 32-bit integer (1 to 4294967295).
 	// Optional MySQL `server_id` the pipe declares itself as in the MySQL replication topology. Must be unique across replicas connected to the source. If omitted, one is assigned randomly. Must be a non-zero unsigned 32-bit integer (1 to 4294967295).
 	ServerID *float64 `json:"serverId,omitempty" tf:"server_id,omitempty"`
 
@@ -1682,7 +1695,7 @@ type MySQLParameters struct {
 	// +kubebuilder:validation:Optional
 	SSHKeyResourceIDSelector *v2.Selector `json:"sshKeyResourceIdSelector,omitempty" tf:"-"`
 
-	// zero unsigned 32-bit integer (1 to 4294967295).
+	// (Number) Optional MySQL server_id the pipe declares itself as in the MySQL replication topology. Must be unique across replicas connected to the source. If omitted, one is assigned randomly. Must be a non-zero unsigned 32-bit integer (1 to 4294967295).
 	// Optional MySQL `server_id` the pipe declares itself as in the MySQL replication topology. Must be unique across replicas connected to the source. If omitted, one is assigned randomly. Must be a non-zero unsigned 32-bit integer (1 to 4294967295).
 	// +kubebuilder:validation:Optional
 	ServerID *float64 `json:"serverId,omitempty" tf:"server_id,omitempty"`
@@ -1752,6 +1765,10 @@ type MySQLSettingsInitParameters struct {
 	// (Boolean) Enable compression for the MySQL replication connection.
 	// Enable compression for the MySQL replication connection.
 	UseCompression *bool `json:"useCompression,omitempty" tf:"use_compression,omitempty"`
+
+	// (Boolean) Store JSON values in native ClickHouse JSON format. When disabled, JSON data is stored as String.
+	// Store `JSON` columns as native ClickHouse `JSON` instead of `String`. Non-object values (scalars, arrays, JSON `null`) are wrapped as `{"_value": ...}`. Can only be set at creation time. Changing it on an existing pipe forces replacement: the pipe is deleted and recreated with a full initial load, and existing destination tables are not dropped. Defaults to `false`.
+	UseJSONNativeFormat *bool `json:"useJsonNativeFormat,omitempty" tf:"use_json_native_format,omitempty"`
 }
 
 type MySQLSettingsObservation struct {
@@ -1795,6 +1812,10 @@ type MySQLSettingsObservation struct {
 	// (Boolean) Enable compression for the MySQL replication connection.
 	// Enable compression for the MySQL replication connection.
 	UseCompression *bool `json:"useCompression,omitempty" tf:"use_compression,omitempty"`
+
+	// (Boolean) Store JSON values in native ClickHouse JSON format. When disabled, JSON data is stored as String.
+	// Store `JSON` columns as native ClickHouse `JSON` instead of `String`. Non-object values (scalars, arrays, JSON `null`) are wrapped as `{"_value": ...}`. Can only be set at creation time. Changing it on an existing pipe forces replacement: the pipe is deleted and recreated with a full initial load, and existing destination tables are not dropped. Defaults to `false`.
+	UseJSONNativeFormat *bool `json:"useJsonNativeFormat,omitempty" tf:"use_json_native_format,omitempty"`
 }
 
 type MySQLSettingsParameters struct {
@@ -1848,6 +1869,11 @@ type MySQLSettingsParameters struct {
 	// Enable compression for the MySQL replication connection.
 	// +kubebuilder:validation:Optional
 	UseCompression *bool `json:"useCompression,omitempty" tf:"use_compression,omitempty"`
+
+	// (Boolean) Store JSON values in native ClickHouse JSON format. When disabled, JSON data is stored as String.
+	// Store `JSON` columns as native ClickHouse `JSON` instead of `String`. Non-object values (scalars, arrays, JSON `null`) are wrapped as `{"_value": ...}`. Can only be set at creation time. Changing it on an existing pipe forces replacement: the pipe is deleted and recreated with a full initial load, and existing destination tables are not dropped. Defaults to `false`.
+	// +kubebuilder:validation:Optional
+	UseJSONNativeFormat *bool `json:"useJsonNativeFormat,omitempty" tf:"use_json_native_format,omitempty"`
 }
 
 type MySQLTableMappingsInitParameters struct {
@@ -1858,12 +1884,16 @@ type MySQLTableMappingsInitParameters struct {
 	ExcludedColumns []*string `json:"excludedColumns,omitempty" tf:"excluded_columns,omitempty"`
 
 	// (String) ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it, e.g. toYYYYMM(created_at).
-	// ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it. Cannot be changed on an existing table mapping.
+	// ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it.
 	PartitionByExpr *string `json:"partitionByExpr,omitempty" tf:"partition_by_expr,omitempty"`
 
 	// (String) Custom partitioning column used for parallel snapshotting. Must be an indexed column of integer, date, datetime, or timestamp type.
 	// Custom partitioning column used for parallel snapshotting. Must be an indexed column of integer, date, datetime, or timestamp type.
 	PartitionKey *string `json:"partitionKey,omitempty" tf:"partition_key,omitempty"`
+
+	// (Number) Change this value to resync the collection. See Table resync above.
+	// Change this value to resync the table. See *Table resync* above.
+	ResyncVersion *float64 `json:"resyncVersion,omitempty" tf:"resync_version,omitempty"`
 
 	// (List of String) Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	// Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
@@ -1898,12 +1928,16 @@ type MySQLTableMappingsObservation struct {
 	ExcludedColumns []*string `json:"excludedColumns,omitempty" tf:"excluded_columns,omitempty"`
 
 	// (String) ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it, e.g. toYYYYMM(created_at).
-	// ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it. Cannot be changed on an existing table mapping.
+	// ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it.
 	PartitionByExpr *string `json:"partitionByExpr,omitempty" tf:"partition_by_expr,omitempty"`
 
 	// (String) Custom partitioning column used for parallel snapshotting. Must be an indexed column of integer, date, datetime, or timestamp type.
 	// Custom partitioning column used for parallel snapshotting. Must be an indexed column of integer, date, datetime, or timestamp type.
 	PartitionKey *string `json:"partitionKey,omitempty" tf:"partition_key,omitempty"`
+
+	// (Number) Change this value to resync the collection. See Table resync above.
+	// Change this value to resync the table. See *Table resync* above.
+	ResyncVersion *float64 `json:"resyncVersion,omitempty" tf:"resync_version,omitempty"`
 
 	// (List of String) Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	// Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
@@ -1939,7 +1973,7 @@ type MySQLTableMappingsParameters struct {
 	ExcludedColumns []*string `json:"excludedColumns,omitempty" tf:"excluded_columns,omitempty"`
 
 	// (String) ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it, e.g. toYYYYMM(created_at).
-	// ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it. Cannot be changed on an existing table mapping.
+	// ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it.
 	// +kubebuilder:validation:Optional
 	PartitionByExpr *string `json:"partitionByExpr,omitempty" tf:"partition_by_expr,omitempty"`
 
@@ -1947,6 +1981,11 @@ type MySQLTableMappingsParameters struct {
 	// Custom partitioning column used for parallel snapshotting. Must be an indexed column of integer, date, datetime, or timestamp type.
 	// +kubebuilder:validation:Optional
 	PartitionKey *string `json:"partitionKey,omitempty" tf:"partition_key,omitempty"`
+
+	// (Number) Change this value to resync the collection. See Table resync above.
+	// Change this value to resync the table. See *Table resync* above.
+	// +kubebuilder:validation:Optional
+	ResyncVersion *float64 `json:"resyncVersion,omitempty" tf:"resync_version,omitempty"`
 
 	// (List of String) Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	// Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
@@ -2012,27 +2051,27 @@ type ObjectStorageInitParameters struct {
 	AccessKey *ObjectStorageAccessKeyInitParameters `json:"accessKey,omitempty" tf:"access_key,omitempty"`
 
 	// (String) Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
-	// CONNECTION_STRING is for Azure Blob Storage. IAM_ROLE and IAM_USER are for AWS S3. IAM_USER, SERVICE_ACCOUNT, and the Private Preview SERVICE_ACCOUNT_WORKLOAD_IDENTITY are for GCS. If not provided, no authentication is used.
+	// CONNECTION_STRING is for Azure Blob Storage. IAM_ROLE is for AWS S3 only. IAM_USER is for AWS S3, GCS, DigitalOcean Spaces, Cloudflare R2 and OVH Object Storage. SERVICE_ACCOUNT and the Private Preview SERVICE_ACCOUNT_WORKLOAD_IDENTITY are for GCS only. If not provided, no authentication is used.
 	Authentication *string `json:"authentication,omitempty" tf:"authentication,omitempty"`
 
 	// (String) Container name for Azure Blob Storage. Required when type is azureblobstorage. Example: mycontainer
 	// Container name for Azure Blob Storage. Required when type is azureblobstorage. Example: `mycontainer`
 	AzureContainerName *string `json:"azureContainerName,omitempty" tf:"azure_container_name,omitempty"`
 
-	// (String) Compression algorithm used for the files.. (none, auto, gzip, brotli, br, xz, LZMA, zstd)
-	// Compression algorithm used for the files.. (`none`, `auto`, `gzip`, `brotli`, `br`, `xz`, `LZMA`, `zstd`)
+	// (String) Compression algorithm used for the files.. (none, auto, gzip, gz, brotli, br, xz, LZMA, zstd)
+	// Compression algorithm used for the files.. (`none`, `auto`, `gzip`, `gz`, `brotli`, `br`, `xz`, `LZMA`, `zstd`)
 	Compression *string `json:"compression,omitempty" tf:"compression,omitempty"`
 
 	// (String, Sensitive) The connection string for the Kafka source. Use with azureeventhub Kafka source type. Use with PLAIN authentication.
 	// Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING. Example: `DefaultEndpointsProtocol=https;AccountName=myaccount;AccountKey=mykey;EndpointSuffix=core.windows.net`
 	ConnectionStringSecretRef *v2.SecretKeySelector `json:"connectionStringSecretRef,omitempty" tf:"-"`
 
-	// (String) The delimiter for the S3 source. Default is ,.
-	// The delimiter for the S3 source. Default is `,`.
+	// (String) The field delimiter. Applies to the CSV and CSVWithNames formats only and is ignored for other formats. Default is ,.
+	// The field delimiter. Applies to the `CSV` and `CSVWithNames` formats only and is ignored for other formats. Default is `,`.
 	Delimiter *string `json:"delimiter,omitempty" tf:"delimiter,omitempty"`
 
 	// (String) The format of the Kafka source. (JSONEachRow, Avro, AvroConfluent, Protobuf)
-	// The format of the S3 objects. (`JSONEachRow`, `CSV`, `CSVWithNames`, `Parquet`, `Avro`)
+	// The format of the S3 objects. (`JSONEachRow`, `JSONAsObject`, `CSV`, `CSVWithNames`, `TabSeparated`, `TabSeparatedWithNames`, `Parquet`, `Avro`)
 	Format *string `json:"format,omitempty" tf:"format,omitempty"`
 
 	// (String) The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
@@ -2043,32 +2082,36 @@ type ObjectStorageInitParameters struct {
 	// If set to true, the pipe will continuously read new files from the source. If set to false, the pipe will read the files only once. New files have to be uploaded lexically order.
 	IsContinuous *bool `json:"isContinuous,omitempty" tf:"is_continuous,omitempty"`
 
-	// like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations. Example: data/logs/*.json
+	// (String) Path to the file(s) within the Azure container. Used for Azure Blob Storage sources. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations. Example: data/logs/*.json
 	// Path to the file(s) within the Azure container. Used for Azure Blob Storage sources. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations. Example: `data/logs/*.json`
 	Path *string `json:"path,omitempty" tf:"path,omitempty"`
 
-	// based continuous ingestion. When provided, files are ingested based on event notifications rather than lexicographical order. Only applicable when is_continuous is true and authentication is provided. For S3: SQS URL in the format https://sqs.{region}.amazonaws.com/{account-id}/{queue-name}. For GCS: Pub/Sub subscription in the format projects/{project}/subscriptions/{subscription}.
+	// (String) Queue URL for event-based continuous ingestion. When provided, files are ingested based on event notifications rather than lexicographical order. Only applicable when is_continuous is true and authentication is provided. For S3: SQS URL in the format https://sqs.{region}.amazonaws.com/{account-id}/{queue-name}. For GCS: Pub/Sub subscription in the format projects/{project}/subscriptions/{subscription}.
 	// Queue URL for event-based continuous ingestion. When provided, files are ingested based on event notifications rather than lexicographical order. Only applicable when `is_continuous` is `true` and authentication is provided. For S3: SQS URL in the format `https://sqs.{region}.amazonaws.com/{account-id}/{queue-name}`. For GCS: Pub/Sub subscription in the format `projects/{project}/subscriptions/{subscription}`.
 	QueueURL *string `json:"queueUrl,omitempty" tf:"queue_url,omitempty"`
 
-	// encoded GCP service account JSON key for GCS authentication. Required when authentication is SERVICE_ACCOUNT.
+	// (String, Sensitive) Base64-encoded GCP service account JSON key for GCS authentication. Required when authentication is SERVICE_ACCOUNT.
 	// Base64-encoded GCP service account JSON key for GCS authentication. Required when authentication is `SERVICE_ACCOUNT`.
 	ServiceAccountKeySecretRef *v2.SecretKeySelector `json:"serviceAccountKeySecretRef,omitempty" tf:"-"`
+
+	// (Number) The number of lines to skip at the start of each file, from 0 to 100. Only supported with the TabSeparated and TabSeparatedWithNames formats. Changing it forces replacement.
+	// The number of lines to skip at the start of each file, from 0 to 100. Only supported with the `TabSeparated` and `TabSeparatedWithNames` formats. Changing it forces replacement.
+	SkipFirstLines *float64 `json:"skipFirstLines,omitempty" tf:"skip_first_lines,omitempty"`
 
 	// (Boolean) If set to true, skips the initial load and only ingests files delivered by queue notifications. Only applicable when queue_url is provided.
 	// If set to true, skips the initial load and only ingests files delivered by queue notifications. Only applicable when `queue_url` is provided.
 	SkipInitialLoad *bool `json:"skipInitialLoad,omitempty" tf:"skip_initial_load,omitempty"`
 
-	// 06-01/). Cannot be provided when skip_initial_load is true.
+	// (String) Skip all files up to and including this object key during the initial load (e.g. events/2026-06-01/). Cannot be provided when skip_initial_load is true.
 	// Skip all files up to and including this object key during the initial load (e.g. `events/2026-06-01/`). Cannot be provided when `skip_initial_load` is true.
 	StartAfter *string `json:"startAfter,omitempty" tf:"start_after,omitempty"`
 
 	// (String) The type of the column.
-	// The type of the S3-compatible source (`s3`, `gcs`, `azureblobstorage`). Default is `s3`.
+	// The type of the S3-compatible source (`s3`, `gcs`, `dospaces`, `azureblobstorage`, `cloudflarer2`, `ovhobjectstorage`). Default is `s3`.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
 	// (String) The URL of the schema registry. Required for confluent registries.
-	// The URL of the S3/GCS bucket. Required for S3 and GCS types. Not used for Azure Blob Storage (use path and azure_container_name instead). You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations
+	// The URL of the bucket. Required for every type except Azure Blob Storage, which uses `path` and `azure_container_name` instead. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 }
 
@@ -2078,23 +2121,23 @@ type ObjectStorageObservation struct {
 	AccessKey *ObjectStorageAccessKeyParameters `json:"accessKey,omitempty" tf:"access_key,omitempty"`
 
 	// (String) Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
-	// CONNECTION_STRING is for Azure Blob Storage. IAM_ROLE and IAM_USER are for AWS S3. IAM_USER, SERVICE_ACCOUNT, and the Private Preview SERVICE_ACCOUNT_WORKLOAD_IDENTITY are for GCS. If not provided, no authentication is used.
+	// CONNECTION_STRING is for Azure Blob Storage. IAM_ROLE is for AWS S3 only. IAM_USER is for AWS S3, GCS, DigitalOcean Spaces, Cloudflare R2 and OVH Object Storage. SERVICE_ACCOUNT and the Private Preview SERVICE_ACCOUNT_WORKLOAD_IDENTITY are for GCS only. If not provided, no authentication is used.
 	Authentication *string `json:"authentication,omitempty" tf:"authentication,omitempty"`
 
 	// (String) Container name for Azure Blob Storage. Required when type is azureblobstorage. Example: mycontainer
 	// Container name for Azure Blob Storage. Required when type is azureblobstorage. Example: `mycontainer`
 	AzureContainerName *string `json:"azureContainerName,omitempty" tf:"azure_container_name,omitempty"`
 
-	// (String) Compression algorithm used for the files.. (none, auto, gzip, brotli, br, xz, LZMA, zstd)
-	// Compression algorithm used for the files.. (`none`, `auto`, `gzip`, `brotli`, `br`, `xz`, `LZMA`, `zstd`)
+	// (String) Compression algorithm used for the files.. (none, auto, gzip, gz, brotli, br, xz, LZMA, zstd)
+	// Compression algorithm used for the files.. (`none`, `auto`, `gzip`, `gz`, `brotli`, `br`, `xz`, `LZMA`, `zstd`)
 	Compression *string `json:"compression,omitempty" tf:"compression,omitempty"`
 
-	// (String) The delimiter for the S3 source. Default is ,.
-	// The delimiter for the S3 source. Default is `,`.
+	// (String) The field delimiter. Applies to the CSV and CSVWithNames formats only and is ignored for other formats. Default is ,.
+	// The field delimiter. Applies to the `CSV` and `CSVWithNames` formats only and is ignored for other formats. Default is `,`.
 	Delimiter *string `json:"delimiter,omitempty" tf:"delimiter,omitempty"`
 
 	// (String) The format of the Kafka source. (JSONEachRow, Avro, AvroConfluent, Protobuf)
-	// The format of the S3 objects. (`JSONEachRow`, `CSV`, `CSVWithNames`, `Parquet`, `Avro`)
+	// The format of the S3 objects. (`JSONEachRow`, `JSONAsObject`, `CSV`, `CSVWithNames`, `TabSeparated`, `TabSeparatedWithNames`, `Parquet`, `Avro`)
 	Format *string `json:"format,omitempty" tf:"format,omitempty"`
 
 	// (String) The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
@@ -2105,28 +2148,32 @@ type ObjectStorageObservation struct {
 	// If set to true, the pipe will continuously read new files from the source. If set to false, the pipe will read the files only once. New files have to be uploaded lexically order.
 	IsContinuous *bool `json:"isContinuous,omitempty" tf:"is_continuous,omitempty"`
 
-	// like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations. Example: data/logs/*.json
+	// (String) Path to the file(s) within the Azure container. Used for Azure Blob Storage sources. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations. Example: data/logs/*.json
 	// Path to the file(s) within the Azure container. Used for Azure Blob Storage sources. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations. Example: `data/logs/*.json`
 	Path *string `json:"path,omitempty" tf:"path,omitempty"`
 
-	// based continuous ingestion. When provided, files are ingested based on event notifications rather than lexicographical order. Only applicable when is_continuous is true and authentication is provided. For S3: SQS URL in the format https://sqs.{region}.amazonaws.com/{account-id}/{queue-name}. For GCS: Pub/Sub subscription in the format projects/{project}/subscriptions/{subscription}.
+	// (String) Queue URL for event-based continuous ingestion. When provided, files are ingested based on event notifications rather than lexicographical order. Only applicable when is_continuous is true and authentication is provided. For S3: SQS URL in the format https://sqs.{region}.amazonaws.com/{account-id}/{queue-name}. For GCS: Pub/Sub subscription in the format projects/{project}/subscriptions/{subscription}.
 	// Queue URL for event-based continuous ingestion. When provided, files are ingested based on event notifications rather than lexicographical order. Only applicable when `is_continuous` is `true` and authentication is provided. For S3: SQS URL in the format `https://sqs.{region}.amazonaws.com/{account-id}/{queue-name}`. For GCS: Pub/Sub subscription in the format `projects/{project}/subscriptions/{subscription}`.
 	QueueURL *string `json:"queueUrl,omitempty" tf:"queue_url,omitempty"`
+
+	// (Number) The number of lines to skip at the start of each file, from 0 to 100. Only supported with the TabSeparated and TabSeparatedWithNames formats. Changing it forces replacement.
+	// The number of lines to skip at the start of each file, from 0 to 100. Only supported with the `TabSeparated` and `TabSeparatedWithNames` formats. Changing it forces replacement.
+	SkipFirstLines *float64 `json:"skipFirstLines,omitempty" tf:"skip_first_lines,omitempty"`
 
 	// (Boolean) If set to true, skips the initial load and only ingests files delivered by queue notifications. Only applicable when queue_url is provided.
 	// If set to true, skips the initial load and only ingests files delivered by queue notifications. Only applicable when `queue_url` is provided.
 	SkipInitialLoad *bool `json:"skipInitialLoad,omitempty" tf:"skip_initial_load,omitempty"`
 
-	// 06-01/). Cannot be provided when skip_initial_load is true.
+	// (String) Skip all files up to and including this object key during the initial load (e.g. events/2026-06-01/). Cannot be provided when skip_initial_load is true.
 	// Skip all files up to and including this object key during the initial load (e.g. `events/2026-06-01/`). Cannot be provided when `skip_initial_load` is true.
 	StartAfter *string `json:"startAfter,omitempty" tf:"start_after,omitempty"`
 
 	// (String) The type of the column.
-	// The type of the S3-compatible source (`s3`, `gcs`, `azureblobstorage`). Default is `s3`.
+	// The type of the S3-compatible source (`s3`, `gcs`, `dospaces`, `azureblobstorage`, `cloudflarer2`, `ovhobjectstorage`). Default is `s3`.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
 	// (String) The URL of the schema registry. Required for confluent registries.
-	// The URL of the S3/GCS bucket. Required for S3 and GCS types. Not used for Azure Blob Storage (use path and azure_container_name instead). You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations
+	// The URL of the bucket. Required for every type except Azure Blob Storage, which uses `path` and `azure_container_name` instead. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 }
 
@@ -2137,7 +2184,7 @@ type ObjectStorageParameters struct {
 	AccessKey *ObjectStorageAccessKeyParameters `json:"accessKey,omitempty" tf:"access_key,omitempty"`
 
 	// (String) Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
-	// CONNECTION_STRING is for Azure Blob Storage. IAM_ROLE and IAM_USER are for AWS S3. IAM_USER, SERVICE_ACCOUNT, and the Private Preview SERVICE_ACCOUNT_WORKLOAD_IDENTITY are for GCS. If not provided, no authentication is used.
+	// CONNECTION_STRING is for Azure Blob Storage. IAM_ROLE is for AWS S3 only. IAM_USER is for AWS S3, GCS, DigitalOcean Spaces, Cloudflare R2 and OVH Object Storage. SERVICE_ACCOUNT and the Private Preview SERVICE_ACCOUNT_WORKLOAD_IDENTITY are for GCS only. If not provided, no authentication is used.
 	// +kubebuilder:validation:Optional
 	Authentication *string `json:"authentication,omitempty" tf:"authentication,omitempty"`
 
@@ -2146,8 +2193,8 @@ type ObjectStorageParameters struct {
 	// +kubebuilder:validation:Optional
 	AzureContainerName *string `json:"azureContainerName,omitempty" tf:"azure_container_name,omitempty"`
 
-	// (String) Compression algorithm used for the files.. (none, auto, gzip, brotli, br, xz, LZMA, zstd)
-	// Compression algorithm used for the files.. (`none`, `auto`, `gzip`, `brotli`, `br`, `xz`, `LZMA`, `zstd`)
+	// (String) Compression algorithm used for the files.. (none, auto, gzip, gz, brotli, br, xz, LZMA, zstd)
+	// Compression algorithm used for the files.. (`none`, `auto`, `gzip`, `gz`, `brotli`, `br`, `xz`, `LZMA`, `zstd`)
 	// +kubebuilder:validation:Optional
 	Compression *string `json:"compression,omitempty" tf:"compression,omitempty"`
 
@@ -2156,13 +2203,13 @@ type ObjectStorageParameters struct {
 	// +kubebuilder:validation:Optional
 	ConnectionStringSecretRef *v2.SecretKeySelector `json:"connectionStringSecretRef,omitempty" tf:"-"`
 
-	// (String) The delimiter for the S3 source. Default is ,.
-	// The delimiter for the S3 source. Default is `,`.
+	// (String) The field delimiter. Applies to the CSV and CSVWithNames formats only and is ignored for other formats. Default is ,.
+	// The field delimiter. Applies to the `CSV` and `CSVWithNames` formats only and is ignored for other formats. Default is `,`.
 	// +kubebuilder:validation:Optional
 	Delimiter *string `json:"delimiter,omitempty" tf:"delimiter,omitempty"`
 
 	// (String) The format of the Kafka source. (JSONEachRow, Avro, AvroConfluent, Protobuf)
-	// The format of the S3 objects. (`JSONEachRow`, `CSV`, `CSVWithNames`, `Parquet`, `Avro`)
+	// The format of the S3 objects. (`JSONEachRow`, `JSONAsObject`, `CSV`, `CSVWithNames`, `TabSeparated`, `TabSeparatedWithNames`, `Parquet`, `Avro`)
 	// +kubebuilder:validation:Optional
 	Format *string `json:"format" tf:"format,omitempty"`
 
@@ -2176,38 +2223,43 @@ type ObjectStorageParameters struct {
 	// +kubebuilder:validation:Optional
 	IsContinuous *bool `json:"isContinuous,omitempty" tf:"is_continuous,omitempty"`
 
-	// like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations. Example: data/logs/*.json
+	// (String) Path to the file(s) within the Azure container. Used for Azure Blob Storage sources. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations. Example: data/logs/*.json
 	// Path to the file(s) within the Azure container. Used for Azure Blob Storage sources. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations. Example: `data/logs/*.json`
 	// +kubebuilder:validation:Optional
 	Path *string `json:"path,omitempty" tf:"path,omitempty"`
 
-	// based continuous ingestion. When provided, files are ingested based on event notifications rather than lexicographical order. Only applicable when is_continuous is true and authentication is provided. For S3: SQS URL in the format https://sqs.{region}.amazonaws.com/{account-id}/{queue-name}. For GCS: Pub/Sub subscription in the format projects/{project}/subscriptions/{subscription}.
+	// (String) Queue URL for event-based continuous ingestion. When provided, files are ingested based on event notifications rather than lexicographical order. Only applicable when is_continuous is true and authentication is provided. For S3: SQS URL in the format https://sqs.{region}.amazonaws.com/{account-id}/{queue-name}. For GCS: Pub/Sub subscription in the format projects/{project}/subscriptions/{subscription}.
 	// Queue URL for event-based continuous ingestion. When provided, files are ingested based on event notifications rather than lexicographical order. Only applicable when `is_continuous` is `true` and authentication is provided. For S3: SQS URL in the format `https://sqs.{region}.amazonaws.com/{account-id}/{queue-name}`. For GCS: Pub/Sub subscription in the format `projects/{project}/subscriptions/{subscription}`.
 	// +kubebuilder:validation:Optional
 	QueueURL *string `json:"queueUrl,omitempty" tf:"queue_url,omitempty"`
 
-	// encoded GCP service account JSON key for GCS authentication. Required when authentication is SERVICE_ACCOUNT.
+	// (String, Sensitive) Base64-encoded GCP service account JSON key for GCS authentication. Required when authentication is SERVICE_ACCOUNT.
 	// Base64-encoded GCP service account JSON key for GCS authentication. Required when authentication is `SERVICE_ACCOUNT`.
 	// +kubebuilder:validation:Optional
 	ServiceAccountKeySecretRef *v2.SecretKeySelector `json:"serviceAccountKeySecretRef,omitempty" tf:"-"`
+
+	// (Number) The number of lines to skip at the start of each file, from 0 to 100. Only supported with the TabSeparated and TabSeparatedWithNames formats. Changing it forces replacement.
+	// The number of lines to skip at the start of each file, from 0 to 100. Only supported with the `TabSeparated` and `TabSeparatedWithNames` formats. Changing it forces replacement.
+	// +kubebuilder:validation:Optional
+	SkipFirstLines *float64 `json:"skipFirstLines,omitempty" tf:"skip_first_lines,omitempty"`
 
 	// (Boolean) If set to true, skips the initial load and only ingests files delivered by queue notifications. Only applicable when queue_url is provided.
 	// If set to true, skips the initial load and only ingests files delivered by queue notifications. Only applicable when `queue_url` is provided.
 	// +kubebuilder:validation:Optional
 	SkipInitialLoad *bool `json:"skipInitialLoad,omitempty" tf:"skip_initial_load,omitempty"`
 
-	// 06-01/). Cannot be provided when skip_initial_load is true.
+	// (String) Skip all files up to and including this object key during the initial load (e.g. events/2026-06-01/). Cannot be provided when skip_initial_load is true.
 	// Skip all files up to and including this object key during the initial load (e.g. `events/2026-06-01/`). Cannot be provided when `skip_initial_load` is true.
 	// +kubebuilder:validation:Optional
 	StartAfter *string `json:"startAfter,omitempty" tf:"start_after,omitempty"`
 
 	// (String) The type of the column.
-	// The type of the S3-compatible source (`s3`, `gcs`, `azureblobstorage`). Default is `s3`.
+	// The type of the S3-compatible source (`s3`, `gcs`, `dospaces`, `azureblobstorage`, `cloudflarer2`, `ovhobjectstorage`). Default is `s3`.
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
 	// (String) The URL of the schema registry. Required for confluent registries.
-	// The URL of the S3/GCS bucket. Required for S3 and GCS types. Not used for Azure Blob Storage (use path and azure_container_name instead). You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations
+	// The URL of the bucket. Required for every type except Azure Blob Storage, which uses `path` and `azure_container_name` instead. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations
 	// +kubebuilder:validation:Optional
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 }
@@ -2218,7 +2270,7 @@ type OffsetInitParameters struct {
 	// The offset strategy for the Kafka source. (`from_beginning`, `from_latest`, `from_timestamp`)
 	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 
-	// 01-01T00:00)
+	// (String) The timestamp for the Kafka offset. Use with from_timestamp offset strategy. (format 2021-01-01T00:00)
 	// The timestamp for the Kafka offset. Use with `from_timestamp` offset strategy. (format `2021-01-01T00:00`)
 	Timestamp *string `json:"timestamp,omitempty" tf:"timestamp,omitempty"`
 }
@@ -2229,7 +2281,7 @@ type OffsetObservation struct {
 	// The offset strategy for the Kafka source. (`from_beginning`, `from_latest`, `from_timestamp`)
 	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 
-	// 01-01T00:00)
+	// (String) The timestamp for the Kafka offset. Use with from_timestamp offset strategy. (format 2021-01-01T00:00)
 	// The timestamp for the Kafka offset. Use with `from_timestamp` offset strategy. (format `2021-01-01T00:00`)
 	Timestamp *string `json:"timestamp,omitempty" tf:"timestamp,omitempty"`
 }
@@ -2241,7 +2293,7 @@ type OffsetParameters struct {
 	// +kubebuilder:validation:Optional
 	Strategy *string `json:"strategy" tf:"strategy,omitempty"`
 
-	// 01-01T00:00)
+	// (String) The timestamp for the Kafka offset. Use with from_timestamp offset strategy. (format 2021-01-01T00:00)
 	// The timestamp for the Kafka offset. Use with `from_timestamp` offset strategy. (format `2021-01-01T00:00`)
 	// +kubebuilder:validation:Optional
 	Timestamp *string `json:"timestamp,omitempty" tf:"timestamp,omitempty"`
@@ -2253,7 +2305,7 @@ type PostgresCredentialsInitParameters struct {
 	// The password for the Postgres instance. Use `password_wo` instead to keep the value out of state.
 	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
-	// only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
+	// (String, Sensitive, Write-only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
 	// Write-only password for the Postgres instance. Not persisted to state. Pair with `password_wo_version` to trigger updates.
 	PasswordWoSecretRef *v2.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
 
@@ -2280,7 +2332,7 @@ type PostgresCredentialsParameters struct {
 	// +kubebuilder:validation:Optional
 	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
-	// only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
+	// (String, Sensitive, Write-only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
 	// Write-only password for the Postgres instance. Not persisted to state. Pair with `password_wo_version` to trigger updates.
 	// +kubebuilder:validation:Optional
 	PasswordWoSecretRef *v2.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
@@ -2541,6 +2593,10 @@ type PostgresSettingsInitParameters struct {
 	// (Number) Interval in seconds between CDC syncs. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
 	// Interval in seconds to sync data from Postgres.
 	SyncIntervalSeconds *float64 `json:"syncIntervalSeconds,omitempty" tf:"sync_interval_seconds,omitempty"`
+
+	// (Boolean) Store JSON values in native ClickHouse JSON format. When disabled, JSON data is stored as String.
+	// Store `json` and `jsonb` columns as native ClickHouse `JSON` instead of `String`. Non-object values (scalars, arrays, JSON `null`) are wrapped as `{"_value": ...}`; `json[]` and `jsonb[]` become `Array(JSON)`. Can only be set at creation time. Changing it on an existing pipe forces replacement: the pipe is deleted and recreated with a full initial load, and existing destination tables are not dropped. Defaults to `false`.
+	UseJSONNativeFormat *bool `json:"useJsonNativeFormat,omitempty" tf:"use_json_native_format,omitempty"`
 }
 
 type PostgresSettingsObservation struct {
@@ -2588,6 +2644,10 @@ type PostgresSettingsObservation struct {
 	// (Number) Interval in seconds between CDC syncs. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
 	// Interval in seconds to sync data from Postgres.
 	SyncIntervalSeconds *float64 `json:"syncIntervalSeconds,omitempty" tf:"sync_interval_seconds,omitempty"`
+
+	// (Boolean) Store JSON values in native ClickHouse JSON format. When disabled, JSON data is stored as String.
+	// Store `json` and `jsonb` columns as native ClickHouse `JSON` instead of `String`. Non-object values (scalars, arrays, JSON `null`) are wrapped as `{"_value": ...}`; `json[]` and `jsonb[]` become `Array(JSON)`. Can only be set at creation time. Changing it on an existing pipe forces replacement: the pipe is deleted and recreated with a full initial load, and existing destination tables are not dropped. Defaults to `false`.
+	UseJSONNativeFormat *bool `json:"useJsonNativeFormat,omitempty" tf:"use_json_native_format,omitempty"`
 }
 
 type PostgresSettingsParameters struct {
@@ -2646,6 +2706,11 @@ type PostgresSettingsParameters struct {
 	// Interval in seconds to sync data from Postgres.
 	// +kubebuilder:validation:Optional
 	SyncIntervalSeconds *float64 `json:"syncIntervalSeconds,omitempty" tf:"sync_interval_seconds,omitempty"`
+
+	// (Boolean) Store JSON values in native ClickHouse JSON format. When disabled, JSON data is stored as String.
+	// Store `json` and `jsonb` columns as native ClickHouse `JSON` instead of `String`. Non-object values (scalars, arrays, JSON `null`) are wrapped as `{"_value": ...}`; `json[]` and `jsonb[]` become `Array(JSON)`. Can only be set at creation time. Changing it on an existing pipe forces replacement: the pipe is deleted and recreated with a full initial load, and existing destination tables are not dropped. Defaults to `false`.
+	// +kubebuilder:validation:Optional
+	UseJSONNativeFormat *bool `json:"useJsonNativeFormat,omitempty" tf:"use_json_native_format,omitempty"`
 }
 
 type PostgresTableMappingsInitParameters struct {
@@ -2656,12 +2721,16 @@ type PostgresTableMappingsInitParameters struct {
 	ExcludedColumns []*string `json:"excludedColumns,omitempty" tf:"excluded_columns,omitempty"`
 
 	// (String) ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it, e.g. toYYYYMM(created_at).
-	// ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it. Cannot be changed on an existing table mapping: remove the mapping in one apply, then re-add it with the new value in a subsequent apply (re-adding re-snapshots the table).
+	// ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it.
 	PartitionByExpr *string `json:"partitionByExpr,omitempty" tf:"partition_by_expr,omitempty"`
 
 	// (String) Custom partitioning column used for parallel snapshotting. Must be an indexed column of integer, date, datetime, or timestamp type.
 	// Custom partitioning column used for parallel snapshotting. Only beneficial for PostgreSQL 13 (no benefit for PG14+, which supports indexed ctid scans). Must be an indexed column of type: `smallint`, `integer`, `bigint`, `timestamp without time zone`, or `timestamp with time zone`. Unrelated to ClickHouse partitioning.
 	PartitionKey *string `json:"partitionKey,omitempty" tf:"partition_key,omitempty"`
+
+	// (Number) Change this value to resync the collection. See Table resync above.
+	// Change this value to resync the table. See *Table resync* above.
+	ResyncVersion *float64 `json:"resyncVersion,omitempty" tf:"resync_version,omitempty"`
 
 	// (List of String) Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	// Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
@@ -2696,12 +2765,16 @@ type PostgresTableMappingsObservation struct {
 	ExcludedColumns []*string `json:"excludedColumns,omitempty" tf:"excluded_columns,omitempty"`
 
 	// (String) ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it, e.g. toYYYYMM(created_at).
-	// ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it. Cannot be changed on an existing table mapping: remove the mapping in one apply, then re-add it with the new value in a subsequent apply (re-adding re-snapshots the table).
+	// ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it.
 	PartitionByExpr *string `json:"partitionByExpr,omitempty" tf:"partition_by_expr,omitempty"`
 
 	// (String) Custom partitioning column used for parallel snapshotting. Must be an indexed column of integer, date, datetime, or timestamp type.
 	// Custom partitioning column used for parallel snapshotting. Only beneficial for PostgreSQL 13 (no benefit for PG14+, which supports indexed ctid scans). Must be an indexed column of type: `smallint`, `integer`, `bigint`, `timestamp without time zone`, or `timestamp with time zone`. Unrelated to ClickHouse partitioning.
 	PartitionKey *string `json:"partitionKey,omitempty" tf:"partition_key,omitempty"`
+
+	// (Number) Change this value to resync the collection. See Table resync above.
+	// Change this value to resync the table. See *Table resync* above.
+	ResyncVersion *float64 `json:"resyncVersion,omitempty" tf:"resync_version,omitempty"`
 
 	// (List of String) Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	// Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
@@ -2737,7 +2810,7 @@ type PostgresTableMappingsParameters struct {
 	ExcludedColumns []*string `json:"excludedColumns,omitempty" tf:"excluded_columns,omitempty"`
 
 	// (String) ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it, e.g. toYYYYMM(created_at).
-	// ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it. Cannot be changed on an existing table mapping: remove the mapping in one apply, then re-add it with the new value in a subsequent apply (re-adding re-snapshots the table).
+	// ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it.
 	// +kubebuilder:validation:Optional
 	PartitionByExpr *string `json:"partitionByExpr,omitempty" tf:"partition_by_expr,omitempty"`
 
@@ -2745,6 +2818,11 @@ type PostgresTableMappingsParameters struct {
 	// Custom partitioning column used for parallel snapshotting. Only beneficial for PostgreSQL 13 (no benefit for PG14+, which supports indexed ctid scans). Must be an indexed column of type: `smallint`, `integer`, `bigint`, `timestamp without time zone`, or `timestamp with time zone`. Unrelated to ClickHouse partitioning.
 	// +kubebuilder:validation:Optional
 	PartitionKey *string `json:"partitionKey,omitempty" tf:"partition_key,omitempty"`
+
+	// (Number) Change this value to resync the collection. See Table resync above.
+	// Change this value to resync the table. See *Table resync* above.
+	// +kubebuilder:validation:Optional
+	ResyncVersion *float64 `json:"resyncVersion,omitempty" tf:"resync_version,omitempty"`
 
 	// (List of String) Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	// Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
@@ -2791,6 +2869,10 @@ type PubsubInitParameters struct {
 	// Whether to enable ordered message delivery. Immutable — changing it requires destroy+create because ordered delivery is a property of the subscription at creation time.
 	EnableOrdering *bool `json:"enableOrdering,omitempty" tf:"enable_ordering,omitempty"`
 
+	// (Boolean) Enable exactly-once delivery. Guarantees every Kafka record is inserted exactly once across restarts and rebalances.
+	// Enable exactly-once delivery. Guarantees every Pub/Sub message is inserted exactly once across restarts and redeliveries. Cannot be combined with `enable_ordering`. Immutable — changing it requires destroy+create. In private preview: contact support to enable this feature for your organization.
+	ExactlyOnce *bool `json:"exactlyOnce,omitempty" tf:"exactly_once,omitempty"`
+
 	// (String) Optional Pub/Sub subscription filter expression (CEL). Max 256 characters. Immutable — changing it requires destroy+create because the underlying subscription filter cannot be edited in place.
 	// Optional Pub/Sub subscription filter expression (CEL). Max 256 characters. Immutable — changing it requires destroy+create because the underlying subscription filter cannot be edited in place.
 	Filter *string `json:"filter,omitempty" tf:"filter,omitempty"`
@@ -2803,7 +2885,7 @@ type PubsubInitParameters struct {
 	// The GCP project ID that owns the Pub/Sub topic.
 	ProjectID *string `json:"projectId,omitempty" tf:"project_id,omitempty"`
 
-	// 04-10T12:00:00Z). Required when seek_type = "timestamp"; must be omitted otherwise.
+	// (String) RFC 3339 timestamp (e.g. 2026-04-10T12:00:00Z). Required when seek_type = "timestamp"; must be omitted otherwise.
 	// RFC 3339 timestamp (e.g. `2026-04-10T12:00:00Z`). Required when `seek_type = "timestamp"`; must be omitted otherwise.
 	SeekTimestamp *string `json:"seekTimestamp,omitempty" tf:"seek_timestamp,omitempty"`
 
@@ -2811,10 +2893,10 @@ type PubsubInitParameters struct {
 	// The starting position for consuming the subscription. (`latest`, `earliest`, `timestamp`)
 	SeekType *string `json:"seekType,omitempty" tf:"seek_type,omitempty"`
 
-	// encoded GCP service account JSON key for GCS authentication. Required when authentication is SERVICE_ACCOUNT.
+	// (String, Sensitive) Base64-encoded GCP service account JSON key for GCS authentication. Required when authentication is SERVICE_ACCOUNT.
 	ServiceAccountKey *ServiceAccountKeyInitParameters `json:"serviceAccountKey,omitempty" tf:"service_account_key,omitempty"`
 
-	// qualified path).
+	// (String) The Pub/Sub topic name (not the fully-qualified path).
 	// The Pub/Sub topic name (not the fully-qualified path).
 	Topic *string `json:"topic,omitempty" tf:"topic,omitempty"`
 }
@@ -2833,6 +2915,10 @@ type PubsubObservation struct {
 	// Whether to enable ordered message delivery. Immutable — changing it requires destroy+create because ordered delivery is a property of the subscription at creation time.
 	EnableOrdering *bool `json:"enableOrdering,omitempty" tf:"enable_ordering,omitempty"`
 
+	// (Boolean) Enable exactly-once delivery. Guarantees every Kafka record is inserted exactly once across restarts and rebalances.
+	// Enable exactly-once delivery. Guarantees every Pub/Sub message is inserted exactly once across restarts and redeliveries. Cannot be combined with `enable_ordering`. Immutable — changing it requires destroy+create. In private preview: contact support to enable this feature for your organization.
+	ExactlyOnce *bool `json:"exactlyOnce,omitempty" tf:"exactly_once,omitempty"`
+
 	// (String) Optional Pub/Sub subscription filter expression (CEL). Max 256 characters. Immutable — changing it requires destroy+create because the underlying subscription filter cannot be edited in place.
 	// Optional Pub/Sub subscription filter expression (CEL). Max 256 characters. Immutable — changing it requires destroy+create because the underlying subscription filter cannot be edited in place.
 	Filter *string `json:"filter,omitempty" tf:"filter,omitempty"`
@@ -2845,7 +2931,7 @@ type PubsubObservation struct {
 	// The GCP project ID that owns the Pub/Sub topic.
 	ProjectID *string `json:"projectId,omitempty" tf:"project_id,omitempty"`
 
-	// 04-10T12:00:00Z). Required when seek_type = "timestamp"; must be omitted otherwise.
+	// (String) RFC 3339 timestamp (e.g. 2026-04-10T12:00:00Z). Required when seek_type = "timestamp"; must be omitted otherwise.
 	// RFC 3339 timestamp (e.g. `2026-04-10T12:00:00Z`). Required when `seek_type = "timestamp"`; must be omitted otherwise.
 	SeekTimestamp *string `json:"seekTimestamp,omitempty" tf:"seek_timestamp,omitempty"`
 
@@ -2853,10 +2939,10 @@ type PubsubObservation struct {
 	// The starting position for consuming the subscription. (`latest`, `earliest`, `timestamp`)
 	SeekType *string `json:"seekType,omitempty" tf:"seek_type,omitempty"`
 
-	// encoded GCP service account JSON key for GCS authentication. Required when authentication is SERVICE_ACCOUNT.
+	// (String, Sensitive) Base64-encoded GCP service account JSON key for GCS authentication. Required when authentication is SERVICE_ACCOUNT.
 	ServiceAccountKey *ServiceAccountKeyParameters `json:"serviceAccountKey,omitempty" tf:"service_account_key,omitempty"`
 
-	// qualified path).
+	// (String) The Pub/Sub topic name (not the fully-qualified path).
 	// The Pub/Sub topic name (not the fully-qualified path).
 	Topic *string `json:"topic,omitempty" tf:"topic,omitempty"`
 }
@@ -2878,6 +2964,11 @@ type PubsubParameters struct {
 	// +kubebuilder:validation:Optional
 	EnableOrdering *bool `json:"enableOrdering,omitempty" tf:"enable_ordering,omitempty"`
 
+	// (Boolean) Enable exactly-once delivery. Guarantees every Kafka record is inserted exactly once across restarts and rebalances.
+	// Enable exactly-once delivery. Guarantees every Pub/Sub message is inserted exactly once across restarts and redeliveries. Cannot be combined with `enable_ordering`. Immutable — changing it requires destroy+create. In private preview: contact support to enable this feature for your organization.
+	// +kubebuilder:validation:Optional
+	ExactlyOnce *bool `json:"exactlyOnce,omitempty" tf:"exactly_once,omitempty"`
+
 	// (String) Optional Pub/Sub subscription filter expression (CEL). Max 256 characters. Immutable — changing it requires destroy+create because the underlying subscription filter cannot be edited in place.
 	// Optional Pub/Sub subscription filter expression (CEL). Max 256 characters. Immutable — changing it requires destroy+create because the underlying subscription filter cannot be edited in place.
 	// +kubebuilder:validation:Optional
@@ -2893,7 +2984,7 @@ type PubsubParameters struct {
 	// +kubebuilder:validation:Optional
 	ProjectID *string `json:"projectId" tf:"project_id,omitempty"`
 
-	// 04-10T12:00:00Z). Required when seek_type = "timestamp"; must be omitted otherwise.
+	// (String) RFC 3339 timestamp (e.g. 2026-04-10T12:00:00Z). Required when seek_type = "timestamp"; must be omitted otherwise.
 	// RFC 3339 timestamp (e.g. `2026-04-10T12:00:00Z`). Required when `seek_type = "timestamp"`; must be omitted otherwise.
 	// +kubebuilder:validation:Optional
 	SeekTimestamp *string `json:"seekTimestamp,omitempty" tf:"seek_timestamp,omitempty"`
@@ -2903,11 +2994,11 @@ type PubsubParameters struct {
 	// +kubebuilder:validation:Optional
 	SeekType *string `json:"seekType" tf:"seek_type,omitempty"`
 
-	// encoded GCP service account JSON key for GCS authentication. Required when authentication is SERVICE_ACCOUNT.
+	// (String, Sensitive) Base64-encoded GCP service account JSON key for GCS authentication. Required when authentication is SERVICE_ACCOUNT.
 	// +kubebuilder:validation:Optional
 	ServiceAccountKey *ServiceAccountKeyParameters `json:"serviceAccountKey,omitempty" tf:"service_account_key,omitempty"`
 
-	// qualified path).
+	// (String) The Pub/Sub topic name (not the fully-qualified path).
 	// The Pub/Sub topic name (not the fully-qualified path).
 	// +kubebuilder:validation:Optional
 	Topic *string `json:"topic" tf:"topic,omitempty"`
@@ -2967,7 +3058,7 @@ type SchemaRegistryCredentialsInitParameters struct {
 	// The password for the Schema Registry. Either `password` or `password_wo` must be provided.
 	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
-	// only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
+	// (String, Sensitive, Write-only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
 	// Write-only password for the Schema Registry. Not persisted to state. Pair with `password_wo_version`; changing schema registry credentials forces pipe replacement.
 	PasswordWoSecretRef *v2.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
 
@@ -2994,7 +3085,7 @@ type SchemaRegistryCredentialsParameters struct {
 	// +kubebuilder:validation:Optional
 	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
-	// only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
+	// (String, Sensitive, Write-only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
 	// Write-only password for the Schema Registry. Not persisted to state. Pair with `password_wo_version`; changing schema registry credentials forces pipe replacement.
 	// +kubebuilder:validation:Optional
 	PasswordWoSecretRef *v2.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
@@ -3130,7 +3221,7 @@ type SettingsInitParameters struct {
 	// Number of parallel tables to snapshot.
 	SnapshotNumberOfParallelTables *float64 `json:"snapshotNumberOfParallelTables,omitempty" tf:"snapshot_number_of_parallel_tables,omitempty"`
 
-	// visible rows may be skipped. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
+	// (Number) Each CDC sync reads data only up to now minus this delay, giving recently written rows time to become visible in BigQuery. Increase it if your tables are loaded via batch jobs or Google Cloud Dataflow; if set too low, late-visible rows may be skipped. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
 	// Each CDC sync reads data only up to now minus this delay, giving recently written rows time to become visible in BigQuery. Increase it if your tables are loaded via batch jobs or Google Cloud Dataflow; if set too low, late-visible rows may be skipped. Must be omitted when replication_mode is `snapshot`. Defaults to 60 for CDC modes.
 	SyncDelaySeconds *float64 `json:"syncDelaySeconds,omitempty" tf:"sync_delay_seconds,omitempty"`
 
@@ -3173,7 +3264,7 @@ type SettingsObservation struct {
 	// Number of parallel tables to snapshot.
 	SnapshotNumberOfParallelTables *float64 `json:"snapshotNumberOfParallelTables,omitempty" tf:"snapshot_number_of_parallel_tables,omitempty"`
 
-	// visible rows may be skipped. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
+	// (Number) Each CDC sync reads data only up to now minus this delay, giving recently written rows time to become visible in BigQuery. Increase it if your tables are loaded via batch jobs or Google Cloud Dataflow; if set too low, late-visible rows may be skipped. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
 	// Each CDC sync reads data only up to now minus this delay, giving recently written rows time to become visible in BigQuery. Increase it if your tables are loaded via batch jobs or Google Cloud Dataflow; if set too low, late-visible rows may be skipped. Must be omitted when replication_mode is `snapshot`. Defaults to 60 for CDC modes.
 	SyncDelaySeconds *float64 `json:"syncDelaySeconds,omitempty" tf:"sync_delay_seconds,omitempty"`
 
@@ -3224,7 +3315,7 @@ type SettingsParameters struct {
 	// +kubebuilder:validation:Optional
 	SnapshotNumberOfParallelTables *float64 `json:"snapshotNumberOfParallelTables,omitempty" tf:"snapshot_number_of_parallel_tables,omitempty"`
 
-	// visible rows may be skipped. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
+	// (Number) Each CDC sync reads data only up to now minus this delay, giving recently written rows time to become visible in BigQuery. Increase it if your tables are loaded via batch jobs or Google Cloud Dataflow; if set too low, late-visible rows may be skipped. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
 	// Each CDC sync reads data only up to now minus this delay, giving recently written rows time to become visible in BigQuery. Increase it if your tables are loaded via batch jobs or Google Cloud Dataflow; if set too low, late-visible rows may be skipped. Must be omitted when replication_mode is `snapshot`. Defaults to 60 for CDC modes.
 	// +kubebuilder:validation:Optional
 	SyncDelaySeconds *float64 `json:"syncDelaySeconds,omitempty" tf:"sync_delay_seconds,omitempty"`
@@ -3377,6 +3468,10 @@ type StructuredIngestionInitParameters struct {
 	// ClickHouse `PARTITION BY` expression applied to the destination table when ClickPipes creates it, e.g. `toYYYYMM(created_at)`.
 	PartitionByExpr *string `json:"partitionByExpr,omitempty" tf:"partition_by_expr,omitempty"`
 
+	// (Boolean) When true, changing resync_version infers the columns of the collection again from a sample of the collection documents, instead of keeping the current ones. It has no effect otherwise: the columns of an added collection are inferred whenever columns is omitted, and a resync of the whole pipe always keeps them. Cannot be set together with columns.
+	// When `true`, changing `resync_version` infers the columns of the collection again from a sample of the collection documents, instead of keeping the current ones. It has no effect otherwise: the columns of an added collection are inferred whenever `columns` is omitted, and a resync of the whole pipe always keeps them. Cannot be set together with `columns`.
+	ReinferColumnsOnResync *bool `json:"reinferColumnsOnResync,omitempty" tf:"reinfer_columns_on_resync,omitempty"`
+
 	// (List of String) Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	// Ordered list of column names to use as the sorting (`ORDER BY`) key. Each must be `_id` or one of the collection columns, and not excluded. Defaults to the `_id` document key.
 	SortingKeys []*string `json:"sortingKeys,omitempty" tf:"sorting_keys,omitempty"`
@@ -3399,6 +3494,10 @@ type StructuredIngestionObservation struct {
 	// (String) ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it, e.g. toYYYYMM(created_at).
 	// ClickHouse `PARTITION BY` expression applied to the destination table when ClickPipes creates it, e.g. `toYYYYMM(created_at)`.
 	PartitionByExpr *string `json:"partitionByExpr,omitempty" tf:"partition_by_expr,omitempty"`
+
+	// (Boolean) When true, changing resync_version infers the columns of the collection again from a sample of the collection documents, instead of keeping the current ones. It has no effect otherwise: the columns of an added collection are inferred whenever columns is omitted, and a resync of the whole pipe always keeps them. Cannot be set together with columns.
+	// When `true`, changing `resync_version` infers the columns of the collection again from a sample of the collection documents, instead of keeping the current ones. It has no effect otherwise: the columns of an added collection are inferred whenever `columns` is omitted, and a resync of the whole pipe always keeps them. Cannot be set together with `columns`.
+	ReinferColumnsOnResync *bool `json:"reinferColumnsOnResync,omitempty" tf:"reinfer_columns_on_resync,omitempty"`
 
 	// (List of String) Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	// Ordered list of column names to use as the sorting (`ORDER BY`) key. Each must be `_id` or one of the collection columns, and not excluded. Defaults to the `_id` document key.
@@ -3426,6 +3525,11 @@ type StructuredIngestionParameters struct {
 	// ClickHouse `PARTITION BY` expression applied to the destination table when ClickPipes creates it, e.g. `toYYYYMM(created_at)`.
 	// +kubebuilder:validation:Optional
 	PartitionByExpr *string `json:"partitionByExpr,omitempty" tf:"partition_by_expr,omitempty"`
+
+	// (Boolean) When true, changing resync_version infers the columns of the collection again from a sample of the collection documents, instead of keeping the current ones. It has no effect otherwise: the columns of an added collection are inferred whenever columns is omitted, and a resync of the whole pipe always keeps them. Cannot be set together with columns.
+	// When `true`, changing `resync_version` infers the columns of the collection again from a sample of the collection documents, instead of keeping the current ones. It has no effect otherwise: the columns of an added collection are inferred whenever `columns` is omitted, and a resync of the whole pipe always keeps them. Cannot be set together with `columns`.
+	// +kubebuilder:validation:Optional
+	ReinferColumnsOnResync *bool `json:"reinferColumnsOnResync,omitempty" tf:"reinfer_columns_on_resync,omitempty"`
 
 	// (List of String) Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	// Ordered list of column names to use as the sorting (`ORDER BY`) key. Each must be `_id` or one of the collection columns, and not excluded. Defaults to the `_id` document key.
@@ -3660,7 +3764,7 @@ type ClickpipeStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// Clickpipe is the Schema for the Clickpipes API. You can use the clickhouse_clickpipe resource to create and manage ClickPipes data ingestion pipelines in ClickHouse Cloud. Supported source types: Kafka (Confluent, MSK, Azure Event Hubs, Redpanda, WarpStream), Object Storage (S3, GCS, Azure Blob), Kinesis, Postgres CDC, MySQL CDC, BigQuery, and MongoDB CDC. Known limitations: ClickPipe does not support table updates for managed tables. If you need to update the table schema, you will have to do that externally.Changing the source type of an existing ClickPipe will force replacement (destroy and recreate).
+// Clickpipe is the Schema for the Clickpipes API. You can use the clickhouse_clickpipe resource to create and manage ClickPipes data ingestion pipelines in ClickHouse Cloud. Supported source types: Kafka (Confluent, MSK, Azure Event Hubs, Redpanda, WarpStream), Object Storage (S3, GCS, Azure Blob), Kinesis, Postgres CDC, MySQL CDC, BigQuery, and MongoDB CDC. Known limitations: ClickPipe does not support table updates for managed tables. If you need to update the table schema, you will have to do that externally.Changing the source type of an existing ClickPipe will force replacement (destroy and recreate). Table resync (Postgres, MySQL and MongoDB CDC pipes): Changing a table mapping's resync_version, e.g. incrementing it, resyncs that table: it is copied again from the source with the mapping's current settings, then replaces its current destination table. Replication of the other tables is paused until the resync completes; track its progress in the ClickHouse Cloud console.Changing any other attribute of an existing mapping, except target_table, requires changing its resync_version in the same apply. target_table cannot be changed: remove the mapping and add a new one.A resync cannot be planned while the pipe stays stopped: the API resumes the pipe to resync the table, and it cannot be stopped again until the resync completes. Set stopped = false in the same apply, or resync after resuming the pipe. Removing it resyncs nothing either.MongoDB structured ingestion: a resynced collection keeps its current columns, unless structured_ingestion.reinfer_columns_on_resync is true, which infers them again. A resync that changes structured_ingestion.excluded_columns requires columns or reinfer_columns_on_resync, as the current columns no longer match. reinfer_columns_on_resync can be changed without a resync. A resync of the whole pipe always keeps the current columns.
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

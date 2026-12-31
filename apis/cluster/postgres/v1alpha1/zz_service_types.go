@@ -63,7 +63,7 @@ type IPAccessParameters struct {
 
 type RestoreToPointInTimeInitParameters struct {
 
-	// 06-01T12:00:00Z'). The server restores to the closest available recovery point at or before this time.
+	// (String) RFC3339 timestamp to restore to (e.g. '2026-06-01T12:00:00Z'). The server restores to the closest available recovery point at or before this time.
 	// RFC3339 timestamp to restore to (e.g. '2026-06-01T12:00:00Z'). The server restores to the closest available recovery point at or before this time.
 	RestoreTarget *string `json:"restoreTarget,omitempty" tf:"restore_target,omitempty"`
 
@@ -83,7 +83,7 @@ type RestoreToPointInTimeInitParameters struct {
 
 type RestoreToPointInTimeObservation struct {
 
-	// 06-01T12:00:00Z'). The server restores to the closest available recovery point at or before this time.
+	// (String) RFC3339 timestamp to restore to (e.g. '2026-06-01T12:00:00Z'). The server restores to the closest available recovery point at or before this time.
 	// RFC3339 timestamp to restore to (e.g. '2026-06-01T12:00:00Z'). The server restores to the closest available recovery point at or before this time.
 	RestoreTarget *string `json:"restoreTarget,omitempty" tf:"restore_target,omitempty"`
 
@@ -94,7 +94,7 @@ type RestoreToPointInTimeObservation struct {
 
 type RestoreToPointInTimeParameters struct {
 
-	// 06-01T12:00:00Z'). The server restores to the closest available recovery point at or before this time.
+	// (String) RFC3339 timestamp to restore to (e.g. '2026-06-01T12:00:00Z'). The server restores to the closest available recovery point at or before this time.
 	// RFC3339 timestamp to restore to (e.g. '2026-06-01T12:00:00Z'). The server restores to the closest available recovery point at or before this time.
 	// +kubebuilder:validation:Optional
 	RestoreTarget *string `json:"restoreTarget" tf:"restore_target,omitempty"`
@@ -116,25 +116,26 @@ type RestoreToPointInTimeParameters struct {
 
 type ServiceInitParameters struct {
 
-	// time error ("conflicts with the source
-	// instance"). The provider pins these into the plan so it shows real values.
+	// (String) Cloud provider hosting the instance. Supported values are 'aws' and 'gcp'. Postgres on GCP is in private preview; contact ClickHouse support to enable access for your organization and region. Required for a standard create; omit for a read replica or point-in-time restore (inherited from the source).
 	// Cloud provider hosting the instance. Supported values are 'aws' and 'gcp'. Postgres on GCP is in private preview; contact ClickHouse support to enable access for your organization and region. Required for a standard create; omit for a read replica or point-in-time restore (inherited from the source).
 	CloudProvider *string `json:"cloudProvider,omitempty" tf:"cloud_provider,omitempty"`
 
-	// availability mode. One of 'none' (single replica), 'async' (asynchronous replica), or 'sync' (synchronous replica). Mutable post-create; an HA flip triggers a transition. Omitting the attribute preserves the prior value (the server defaults to 'none' on Create); to actively downgrade, set 'ha_type = "none"' explicitly. Omit for a read replica or point-in-time restore (inherited from the source).
+	// (Boolean) Prevent the Postgres service from being deleted. To delete the service, first set this to false in its own apply. Removing the attribute from configuration leaves the current setting unchanged. The API does not accept this setting on create, so the provider turns it on with an update once the new service is running. Only available for organizations with deletion protection enabled. Cannot be set on a live read replica (the server rejects direct modifications to replicas).
+	// Prevent the Postgres service from being deleted. To delete the service, first set this to `false` in its own apply. Removing the attribute from configuration leaves the current setting unchanged. The API does not accept this setting on create, so the provider turns it on with an update once the new service is running. Only available for organizations with deletion protection enabled. Cannot be set on a live read replica (the server rejects direct modifications to replicas).
+	DeletionProtection *bool `json:"deletionProtection,omitempty" tf:"deletion_protection,omitempty"`
+
+	// (String) High-availability mode. One of 'none' (single replica), 'async' (asynchronous replica), or 'sync' (synchronous replica). Mutable post-create; an HA flip triggers a transition. Omitting the attribute preserves the prior value (the server defaults to 'none' on Create); to actively downgrade, set 'ha_type = "none"' explicitly. Omit for a read replica or point-in-time restore (inherited from the source).
 	// High-availability mode. One of 'none' (single replica), 'async' (asynchronous replica), or 'sync' (synchronous replica). Mutable post-create; an HA flip triggers a transition. Omitting the attribute preserves the prior value (the server defaults to 'none' on Create); to actively downgrade, set 'ha_type = "none"' explicitly. Omit for a read replica or point-in-time restore (inherited from the source).
 	HaType *string `json:"haType,omitempty" tf:"ha_type,omitempty"`
 
 	// (Attributes List) IPv4 TCP access list. Omit to preserve existing rules or use the public defaults on creation. An empty list blocks public access on standard creation; on update it removes IPv4 rules only. IPv6 rules are not managed. (see below for nested schema)
 	IPAccess []IPAccessInitParameters `json:"ipAccess,omitempty" tf:"ip_access,omitempty"`
 
-	// time only: changing source_id /
-	// restore_target or removing it destroys and recreates the instance.
+	// (String) Human-readable name. Immutable post-create; changes force destroy-and-recreate. Differs from clickhouse_service, which allows in-place rename.
 	// Human-readable name. Immutable post-create; changes force destroy-and-recreate. Differs from clickhouse_service, which allows in-place rename.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// 11, and increment
-	// password_wo_version to rotate).
+	// (String, Sensitive) Superuser password. Changing this value rotates the password (PATCH /password). Must be ≥12 chars with at least one lowercase, one uppercase, and one digit. Stored in (sensitive) state — prefer password_wo to keep it out of state.
 	// Superuser password. Changing this value rotates the password (PATCH /password). Must be ≥12 chars with at least one lowercase, one uppercase, and one digit. Stored in (sensitive) state — prefer `password_wo` to keep it out of state.
 	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
@@ -145,21 +146,21 @@ type ServiceInitParameters struct {
 	// Version number for `password_wo`. Increment to trigger a password rotation using the current `password_wo` value.
 	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
 
-	// value map. Declared parameters are the desired state — every apply sends the full map via POST /config (full replacement), so removing a key from the map removes it server-side. Set pg_config = {} to clear all parameters; omit the attribute to preserve the prior state (read replicas inherit the primary's parameters, and the server may surface values the configuration never declared — so it is Optional+Computed like tags). Out-of-band changes are reverted on the next apply. Some parameters require a database restart; the provider surfaces the server's restart-required hint as a warning (restart out-of-band).
+	// (Map of String) Postgres server parameters (pgConfig) as a key-value map. Declared parameters are the desired state — every apply sends the full map via POST /config (full replacement), so removing a key from the map removes it server-side. Set pg_config = {} to clear all parameters; omit the attribute to preserve the prior state (read replicas inherit the primary's parameters, and the server may surface values the configuration never declared — so it is Optional+Computed like tags). Out-of-band changes are reverted on the next apply. Some parameters require a database restart; the provider surfaces the server's restart-required hint as a warning (restart out-of-band).
 	// Postgres server parameters (pgConfig) as a key-value map. Declared parameters are the desired state — every apply sends the full map via POST /config (full replacement), so removing a key from the map removes it server-side. Set `pg_config = {}` to clear all parameters; omit the attribute to preserve the prior state (read replicas inherit the primary's parameters, and the server may surface values the configuration never declared — so it is Optional+Computed like tags). Out-of-band changes are reverted on the next apply. Some parameters require a database restart; the provider surfaces the server's restart-required hint as a warning (restart out-of-band).
 	// +mapType=granular
 	PgConfig map[string]*string `json:"pgConfig,omitempty" tf:"pg_config,omitempty"`
 
-	// pooler parameters (pgBouncerConfig) as a key-value map. Same Optional+Computed semantics as pg_config; set pgbouncer_config = {} to clear.
+	// (Map of String) PgBouncer connection-pooler parameters (pgBouncerConfig) as a key-value map. Same Optional+Computed semantics as pg_config; set pgbouncer_config = {} to clear.
 	// PgBouncer connection-pooler parameters (pgBouncerConfig) as a key-value map. Same Optional+Computed semantics as pg_config; set `pgbouncer_config = {}` to clear.
 	// +mapType=granular
 	PgbouncerConfig map[string]*string `json:"pgbouncerConfig,omitempty" tf:"pgbouncer_config,omitempty"`
 
-	// and-recreate. Omit for a read replica or point-in-time restore (inherited from the source).
+	// (String) Major Postgres version (e.g. '18'). The server picks the patch release within that major. Changing the major triggers destroy-and-recreate. Omit for a read replica or point-in-time restore (inherited from the source).
 	// Major Postgres version (e.g. '18'). The server picks the patch release within that major. Changing the major triggers destroy-and-recreate. Omit for a read replica or point-in-time restore (inherited from the source).
 	PostgresVersion *string `json:"postgresVersion,omitempty" tf:"postgres_version,omitempty"`
 
-	// in-time restore (restore_to_point_in_time)
+	// (String) ID of the primary instance to replicate. When set, this instance is created as a read replica (streaming replication) of that primary. Immutable for a live replica: changing or removing it destroys and recreates the instance as a standalone primary. The one exception is an out-of-band promotion — if you promote the replica via the API/UI (is_primary becomes true), changing or removing read_replica_of then reconciles state in place without destroying the promoted primary. Mutually exclusive with restore_to_point_in_time and with password/password_wo (a replica inherits the primary's superuser). After an out-of-band promotion, removing read_replica_of requires declaring password or password_wo, which rotates the promoted primary's superuser password.
 	// ID of the primary instance to replicate. When set, this instance is created as a read replica (streaming replication) of that primary. Immutable for a live replica: changing or removing it destroys and recreates the instance as a standalone primary. The one exception is an out-of-band promotion — if you promote the replica via the API/UI (is_primary becomes true), changing or removing read_replica_of then reconciles state in place without destroying the promoted primary. Mutually exclusive with restore_to_point_in_time and with password/password_wo (a replica inherits the primary's superuser). After an out-of-band promotion, removing read_replica_of requires declaring password or password_wo, which rotates the promoted primary's superuser password.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/postgres/v1alpha1.Service
 	ReadReplicaOf *string `json:"readReplicaOf,omitempty" tf:"read_replica_of,omitempty"`
@@ -172,28 +173,22 @@ type ServiceInitParameters struct {
 	// +kubebuilder:validation:Optional
 	ReadReplicaOfSelector *v2.Selector `json:"readReplicaOfSelector,omitempty" tf:"-"`
 
-	// east-1' for AWS or 'us-west1' for GCP). No client-side validation; the server rejects unsupported regions. Required for a standard create; omit for a read replica or point-in-time restore (inherited from the source).
+	// (String) Cloud region (e.g. 'us-east-1' for AWS or 'us-west1' for GCP). No client-side validation; the server rejects unsupported regions. Required for a standard create; omit for a read replica or point-in-time restore (inherited from the source).
 	// Cloud region (e.g. 'us-east-1' for AWS or 'us-west1' for GCP). No client-side validation; the server rejects unsupported regions. Required for a standard create; omit for a read replica or point-in-time restore (inherited from the source).
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
-	// of-band changes" for the promotion exception).
-	// A live read replica cannot be modified directly: changing size,
-	// ha_type, or tags is a plan-time error ("read replica cannot be
-	// modified directly"), because the server rejects any such change on a replica.
-	// Resize/retag the parent instead. (Removing read_replica_of turns this
-	// into a standalone primary, but — as noted above — that destroys and
-	// recreates a live replica; it is not an in-place detach.) pg_config /
-	// pgbouncer_config are changeable on a replica — they use a separate
-	// endpoint that allows per-replica values. ip_access is also changeable
-	// independently on a replica.
+	// (Attributes) Create this instance by restoring another Postgres instance's backup to a point in time. The whole block is create-time only: changing source_id / restore_target (re-restore to a new point) OR removing it both destroy and recreate the instance. The restored instance's name is this resource's top-level name and it is independent of its source. cloud_provider / region / postgres_version are inherited from the source — omit them, or set them to match (a mismatch is a plan-time error); size, ha_type and standby_count must be omitted (the restored instance comes up at the backup's size and a server-assigned HA mode). Mutually exclusive with read_replica_of. (see below for nested schema)
 	RestoreToPointInTime *RestoreToPointInTimeInitParameters `json:"restoreToPointInTime,omitempty" tf:"restore_to_point_in_time,omitempty"`
 
-	// , ha_type, tags, ip_access, pg_config, pgbouncer_config,
-	// password rotation
+	// (String) Instance size (VM SKU). See https://clickhouse.com/docs/cloud/managed-postgres/scaling for the supported instance families. No client-side enum; the server rejects unsupported sizes with HTTP 400 at apply time. Resizable in place. Required for a standard create; omit for a read replica or point-in-time restore (inherited from the source).
 	// Instance size (VM SKU). See https://clickhouse.com/docs/cloud/managed-postgres/scaling for the supported instance families. No client-side enum; the server rejects unsupported sizes with HTTP 400 at apply time. Resizable in place. Required for a standard create; omit for a read replica or point-in-time restore (inherited from the source).
 	Size *string `json:"size,omitempty" tf:"size,omitempty"`
 
-	// value map. Values must be non-empty (server's PATCH returns 400 on omitted value). Set tags = {} to clear all tags; omit the attribute to preserve the prior value.
+	// (Number) Optional number of standbys. For 1 Standby Synchronous (Preview), which uses one standby and a WAL listener, set ha_type = "sync" and standby_count = 1. See High availability for the options.
+	// Optional number of standbys. For 1 Standby Synchronous (Preview), which uses one standby and a WAL listener, set `ha_type = "sync"` and `standby_count = 1`. See [High availability](https://clickhouse.com/docs/cloud/managed-postgres/high-availability) for the options.
+	StandbyCount *float64 `json:"standbyCount,omitempty" tf:"standby_count,omitempty"`
+
+	// (Map of String) Resource tags as a key-value map. Values must be non-empty (server's PATCH returns 400 on omitted value). Set tags = {} to clear all tags; omit the attribute to preserve the prior value.
 	// Resource tags as a key-value map. Values must be non-empty (server's PATCH returns 400 on omitted value). Set `tags = {}` to clear all tags; omit the attribute to preserve the prior value.
 	// +mapType=granular
 	Tags map[string]*string `json:"tags,omitempty" tf:"tags,omitempty"`
@@ -201,8 +196,7 @@ type ServiceInitParameters struct {
 
 type ServiceObservation struct {
 
-	// time error ("conflicts with the source
-	// instance"). The provider pins these into the plan so it shows real values.
+	// (String) Cloud provider hosting the instance. Supported values are 'aws' and 'gcp'. Postgres on GCP is in private preview; contact ClickHouse support to enable access for your organization and region. Required for a standard create; omit for a read replica or point-in-time restore (inherited from the source).
 	// Cloud provider hosting the instance. Supported values are 'aws' and 'gcp'. Postgres on GCP is in private preview; contact ClickHouse support to enable access for your organization and region. Required for a standard create; omit for a read replica or point-in-time restore (inherited from the source).
 	CloudProvider *string `json:"cloudProvider,omitempty" tf:"cloud_provider,omitempty"`
 
@@ -210,13 +204,15 @@ type ServiceObservation struct {
 	// RFC3339 timestamp when the service was created.
 	CreatedAt *string `json:"createdAt,omitempty" tf:"created_at,omitempty"`
 
-	// availability mode. One of 'none' (single replica), 'async' (asynchronous replica), or 'sync' (synchronous replica). Mutable post-create; an HA flip triggers a transition. Omitting the attribute preserves the prior value (the server defaults to 'none' on Create); to actively downgrade, set 'ha_type = "none"' explicitly. Omit for a read replica or point-in-time restore (inherited from the source).
+	// (Boolean) Prevent the Postgres service from being deleted. To delete the service, first set this to false in its own apply. Removing the attribute from configuration leaves the current setting unchanged. The API does not accept this setting on create, so the provider turns it on with an update once the new service is running. Only available for organizations with deletion protection enabled. Cannot be set on a live read replica (the server rejects direct modifications to replicas).
+	// Prevent the Postgres service from being deleted. To delete the service, first set this to `false` in its own apply. Removing the attribute from configuration leaves the current setting unchanged. The API does not accept this setting on create, so the provider turns it on with an update once the new service is running. Only available for organizations with deletion protection enabled. Cannot be set on a live read replica (the server rejects direct modifications to replicas).
+	DeletionProtection *bool `json:"deletionProtection,omitempty" tf:"deletion_protection,omitempty"`
+
+	// (String) High-availability mode. One of 'none' (single replica), 'async' (asynchronous replica), or 'sync' (synchronous replica). Mutable post-create; an HA flip triggers a transition. Omitting the attribute preserves the prior value (the server defaults to 'none' on Create); to actively downgrade, set 'ha_type = "none"' explicitly. Omit for a read replica or point-in-time restore (inherited from the source).
 	// High-availability mode. One of 'none' (single replica), 'async' (asynchronous replica), or 'sync' (synchronous replica). Mutable post-create; an HA flip triggers a transition. Omitting the attribute preserves the prior value (the server defaults to 'none' on Create); to actively downgrade, set 'ha_type = "none"' explicitly. Omit for a read replica or point-in-time restore (inherited from the source).
 	HaType *string `json:"haType,omitempty" tf:"ha_type,omitempty"`
 
-	// , port, username,
-	// and your declared password, e.g.
-	// postgres://${username}:${password}@${hostname}:${port}/postgres?sslmode=require.
+	// (String) Network hostname for client connections.
 	// Network hostname for client connections.
 	Hostname *string `json:"hostname,omitempty" tf:"hostname,omitempty"`
 
@@ -226,13 +222,11 @@ type ServiceObservation struct {
 	// (Attributes List) IPv4 TCP access list. Omit to preserve existing rules or use the public defaults on creation. An empty list blocks public access on standard creation; on update it removes IPv4 rules only. IPv6 rules are not managed. (see below for nested schema)
 	IPAccess []IPAccessObservation `json:"ipAccess,omitempty" tf:"ip_access,omitempty"`
 
-	// promoted replica instead destroys and
-	// recreates it as a standalone primary.)
+	// (Boolean) True when this instance is a writeable primary cluster; false only for separately-provisioned read replicas. HA standby servers (ha_type = async/sync) live inside the same primary instance and don't affect this value.
 	// True when this instance is a writeable primary cluster; false only for separately-provisioned read replicas. HA standby servers (`ha_type = async`/`sync`) live inside the same primary instance and don't affect this value.
 	IsPrimary *bool `json:"isPrimary,omitempty" tf:"is_primary,omitempty"`
 
-	// time only: changing source_id /
-	// restore_target or removing it destroys and recreates the instance.
+	// (String) Human-readable name. Immutable post-create; changes force destroy-and-recreate. Differs from clickhouse_service, which allows in-place rename.
 	// Human-readable name. Immutable post-create; changes force destroy-and-recreate. Differs from clickhouse_service, which allows in-place rename.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
@@ -240,54 +234,48 @@ type ServiceObservation struct {
 	// Version number for `password_wo`. Increment to trigger a password rotation using the current `password_wo` value.
 	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
 
-	// value map. Declared parameters are the desired state — every apply sends the full map via POST /config (full replacement), so removing a key from the map removes it server-side. Set pg_config = {} to clear all parameters; omit the attribute to preserve the prior state (read replicas inherit the primary's parameters, and the server may surface values the configuration never declared — so it is Optional+Computed like tags). Out-of-band changes are reverted on the next apply. Some parameters require a database restart; the provider surfaces the server's restart-required hint as a warning (restart out-of-band).
+	// (Map of String) Postgres server parameters (pgConfig) as a key-value map. Declared parameters are the desired state — every apply sends the full map via POST /config (full replacement), so removing a key from the map removes it server-side. Set pg_config = {} to clear all parameters; omit the attribute to preserve the prior state (read replicas inherit the primary's parameters, and the server may surface values the configuration never declared — so it is Optional+Computed like tags). Out-of-band changes are reverted on the next apply. Some parameters require a database restart; the provider surfaces the server's restart-required hint as a warning (restart out-of-band).
 	// Postgres server parameters (pgConfig) as a key-value map. Declared parameters are the desired state — every apply sends the full map via POST /config (full replacement), so removing a key from the map removes it server-side. Set `pg_config = {}` to clear all parameters; omit the attribute to preserve the prior state (read replicas inherit the primary's parameters, and the server may surface values the configuration never declared — so it is Optional+Computed like tags). Out-of-band changes are reverted on the next apply. Some parameters require a database restart; the provider surfaces the server's restart-required hint as a warning (restart out-of-band).
 	// +mapType=granular
 	PgConfig map[string]*string `json:"pgConfig,omitempty" tf:"pg_config,omitempty"`
 
-	// pooler parameters (pgBouncerConfig) as a key-value map. Same Optional+Computed semantics as pg_config; set pgbouncer_config = {} to clear.
+	// (Map of String) PgBouncer connection-pooler parameters (pgBouncerConfig) as a key-value map. Same Optional+Computed semantics as pg_config; set pgbouncer_config = {} to clear.
 	// PgBouncer connection-pooler parameters (pgBouncerConfig) as a key-value map. Same Optional+Computed semantics as pg_config; set `pgbouncer_config = {}` to clear.
 	// +mapType=granular
 	PgbouncerConfig map[string]*string `json:"pgbouncerConfig,omitempty" tf:"pgbouncer_config,omitempty"`
 
-	// supplied once the API exposes a per-instance port field.
+	// (Number) TCP port for client connections. Hardcoded to 5432 today; will become server-supplied once the API exposes a per-instance port field.
 	// TCP port for client connections. Hardcoded to 5432 today; will become server-supplied once the API exposes a per-instance port field.
 	Port *float64 `json:"port,omitempty" tf:"port,omitempty"`
 
-	// and-recreate. Omit for a read replica or point-in-time restore (inherited from the source).
+	// (String) Major Postgres version (e.g. '18'). The server picks the patch release within that major. Changing the major triggers destroy-and-recreate. Omit for a read replica or point-in-time restore (inherited from the source).
 	// Major Postgres version (e.g. '18'). The server picks the patch release within that major. Changing the major triggers destroy-and-recreate. Omit for a read replica or point-in-time restore (inherited from the source).
 	PostgresVersion *string `json:"postgresVersion,omitempty" tf:"postgres_version,omitempty"`
 
-	// in-time restore (restore_to_point_in_time)
+	// (String) ID of the primary instance to replicate. When set, this instance is created as a read replica (streaming replication) of that primary. Immutable for a live replica: changing or removing it destroys and recreates the instance as a standalone primary. The one exception is an out-of-band promotion — if you promote the replica via the API/UI (is_primary becomes true), changing or removing read_replica_of then reconciles state in place without destroying the promoted primary. Mutually exclusive with restore_to_point_in_time and with password/password_wo (a replica inherits the primary's superuser). After an out-of-band promotion, removing read_replica_of requires declaring password or password_wo, which rotates the promoted primary's superuser password.
 	// ID of the primary instance to replicate. When set, this instance is created as a read replica (streaming replication) of that primary. Immutable for a live replica: changing or removing it destroys and recreates the instance as a standalone primary. The one exception is an out-of-band promotion — if you promote the replica via the API/UI (is_primary becomes true), changing or removing read_replica_of then reconciles state in place without destroying the promoted primary. Mutually exclusive with restore_to_point_in_time and with password/password_wo (a replica inherits the primary's superuser). After an out-of-band promotion, removing read_replica_of requires declaring password or password_wo, which rotates the promoted primary's superuser password.
 	ReadReplicaOf *string `json:"readReplicaOf,omitempty" tf:"read_replica_of,omitempty"`
 
-	// east-1' for AWS or 'us-west1' for GCP). No client-side validation; the server rejects unsupported regions. Required for a standard create; omit for a read replica or point-in-time restore (inherited from the source).
+	// (String) Cloud region (e.g. 'us-east-1' for AWS or 'us-west1' for GCP). No client-side validation; the server rejects unsupported regions. Required for a standard create; omit for a read replica or point-in-time restore (inherited from the source).
 	// Cloud region (e.g. 'us-east-1' for AWS or 'us-west1' for GCP). No client-side validation; the server rejects unsupported regions. Required for a standard create; omit for a read replica or point-in-time restore (inherited from the source).
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
-	// of-band changes" for the promotion exception).
-	// A live read replica cannot be modified directly: changing size,
-	// ha_type, or tags is a plan-time error ("read replica cannot be
-	// modified directly"), because the server rejects any such change on a replica.
-	// Resize/retag the parent instead. (Removing read_replica_of turns this
-	// into a standalone primary, but — as noted above — that destroys and
-	// recreates a live replica; it is not an in-place detach.) pg_config /
-	// pgbouncer_config are changeable on a replica — they use a separate
-	// endpoint that allows per-replica values. ip_access is also changeable
-	// independently on a replica.
+	// (Attributes) Create this instance by restoring another Postgres instance's backup to a point in time. The whole block is create-time only: changing source_id / restore_target (re-restore to a new point) OR removing it both destroy and recreate the instance. The restored instance's name is this resource's top-level name and it is independent of its source. cloud_provider / region / postgres_version are inherited from the source — omit them, or set them to match (a mismatch is a plan-time error); size, ha_type and standby_count must be omitted (the restored instance comes up at the backup's size and a server-assigned HA mode). Mutually exclusive with read_replica_of. (see below for nested schema)
 	RestoreToPointInTime *RestoreToPointInTimeObservation `json:"restoreToPointInTime,omitempty" tf:"restore_to_point_in_time,omitempty"`
 
-	// , ha_type, tags, ip_access, pg_config, pgbouncer_config,
-	// password rotation
+	// (String) Instance size (VM SKU). See https://clickhouse.com/docs/cloud/managed-postgres/scaling for the supported instance families. No client-side enum; the server rejects unsupported sizes with HTTP 400 at apply time. Resizable in place. Required for a standard create; omit for a read replica or point-in-time restore (inherited from the source).
 	// Instance size (VM SKU). See https://clickhouse.com/docs/cloud/managed-postgres/scaling for the supported instance families. No client-side enum; the server rejects unsupported sizes with HTTP 400 at apply time. Resizable in place. Required for a standard create; omit for a read replica or point-in-time restore (inherited from the source).
 	Size *string `json:"size,omitempty" tf:"size,omitempty"`
 
-	// reported state. Examples: 'creating', 'running', 'restarting', 'unavailable', 'deleting'. Forward-compatible: unknown values from the server are surfaced verbatim.
+	// (Number) Optional number of standbys. For 1 Standby Synchronous (Preview), which uses one standby and a WAL listener, set ha_type = "sync" and standby_count = 1. See High availability for the options.
+	// Optional number of standbys. For 1 Standby Synchronous (Preview), which uses one standby and a WAL listener, set `ha_type = "sync"` and `standby_count = 1`. See [High availability](https://clickhouse.com/docs/cloud/managed-postgres/high-availability) for the options.
+	StandbyCount *float64 `json:"standbyCount,omitempty" tf:"standby_count,omitempty"`
+
+	// (String) Server-reported state. Examples: 'creating', 'running', 'restarting', 'unavailable', 'deleting'. Forward-compatible: unknown values from the server are surfaced verbatim.
 	// Server-reported state. Examples: 'creating', 'running', 'restarting', 'unavailable', 'deleting'. Forward-compatible: unknown values from the server are surfaced verbatim.
 	State *string `json:"state,omitempty" tf:"state,omitempty"`
 
-	// value map. Values must be non-empty (server's PATCH returns 400 on omitted value). Set tags = {} to clear all tags; omit the attribute to preserve the prior value.
+	// (Map of String) Resource tags as a key-value map. Values must be non-empty (server's PATCH returns 400 on omitted value). Set tags = {} to clear all tags; omit the attribute to preserve the prior value.
 	// Resource tags as a key-value map. Values must be non-empty (server's PATCH returns 400 on omitted value). Set `tags = {}` to clear all tags; omit the attribute to preserve the prior value.
 	// +mapType=granular
 	Tags map[string]*string `json:"tags,omitempty" tf:"tags,omitempty"`
@@ -299,13 +287,17 @@ type ServiceObservation struct {
 
 type ServiceParameters struct {
 
-	// time error ("conflicts with the source
-	// instance"). The provider pins these into the plan so it shows real values.
+	// (String) Cloud provider hosting the instance. Supported values are 'aws' and 'gcp'. Postgres on GCP is in private preview; contact ClickHouse support to enable access for your organization and region. Required for a standard create; omit for a read replica or point-in-time restore (inherited from the source).
 	// Cloud provider hosting the instance. Supported values are 'aws' and 'gcp'. Postgres on GCP is in private preview; contact ClickHouse support to enable access for your organization and region. Required for a standard create; omit for a read replica or point-in-time restore (inherited from the source).
 	// +kubebuilder:validation:Optional
 	CloudProvider *string `json:"cloudProvider,omitempty" tf:"cloud_provider,omitempty"`
 
-	// availability mode. One of 'none' (single replica), 'async' (asynchronous replica), or 'sync' (synchronous replica). Mutable post-create; an HA flip triggers a transition. Omitting the attribute preserves the prior value (the server defaults to 'none' on Create); to actively downgrade, set 'ha_type = "none"' explicitly. Omit for a read replica or point-in-time restore (inherited from the source).
+	// (Boolean) Prevent the Postgres service from being deleted. To delete the service, first set this to false in its own apply. Removing the attribute from configuration leaves the current setting unchanged. The API does not accept this setting on create, so the provider turns it on with an update once the new service is running. Only available for organizations with deletion protection enabled. Cannot be set on a live read replica (the server rejects direct modifications to replicas).
+	// Prevent the Postgres service from being deleted. To delete the service, first set this to `false` in its own apply. Removing the attribute from configuration leaves the current setting unchanged. The API does not accept this setting on create, so the provider turns it on with an update once the new service is running. Only available for organizations with deletion protection enabled. Cannot be set on a live read replica (the server rejects direct modifications to replicas).
+	// +kubebuilder:validation:Optional
+	DeletionProtection *bool `json:"deletionProtection,omitempty" tf:"deletion_protection,omitempty"`
+
+	// (String) High-availability mode. One of 'none' (single replica), 'async' (asynchronous replica), or 'sync' (synchronous replica). Mutable post-create; an HA flip triggers a transition. Omitting the attribute preserves the prior value (the server defaults to 'none' on Create); to actively downgrade, set 'ha_type = "none"' explicitly. Omit for a read replica or point-in-time restore (inherited from the source).
 	// High-availability mode. One of 'none' (single replica), 'async' (asynchronous replica), or 'sync' (synchronous replica). Mutable post-create; an HA flip triggers a transition. Omitting the attribute preserves the prior value (the server defaults to 'none' on Create); to actively downgrade, set 'ha_type = "none"' explicitly. Omit for a read replica or point-in-time restore (inherited from the source).
 	// +kubebuilder:validation:Optional
 	HaType *string `json:"haType,omitempty" tf:"ha_type,omitempty"`
@@ -314,14 +306,12 @@ type ServiceParameters struct {
 	// +kubebuilder:validation:Optional
 	IPAccess []IPAccessParameters `json:"ipAccess,omitempty" tf:"ip_access,omitempty"`
 
-	// time only: changing source_id /
-	// restore_target or removing it destroys and recreates the instance.
+	// (String) Human-readable name. Immutable post-create; changes force destroy-and-recreate. Differs from clickhouse_service, which allows in-place rename.
 	// Human-readable name. Immutable post-create; changes force destroy-and-recreate. Differs from clickhouse_service, which allows in-place rename.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// 11, and increment
-	// password_wo_version to rotate).
+	// (String, Sensitive) Superuser password. Changing this value rotates the password (PATCH /password). Must be ≥12 chars with at least one lowercase, one uppercase, and one digit. Stored in (sensitive) state — prefer password_wo to keep it out of state.
 	// Superuser password. Changing this value rotates the password (PATCH /password). Must be ≥12 chars with at least one lowercase, one uppercase, and one digit. Stored in (sensitive) state — prefer `password_wo` to keep it out of state.
 	// +kubebuilder:validation:Optional
 	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
@@ -335,24 +325,24 @@ type ServiceParameters struct {
 	// +kubebuilder:validation:Optional
 	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
 
-	// value map. Declared parameters are the desired state — every apply sends the full map via POST /config (full replacement), so removing a key from the map removes it server-side. Set pg_config = {} to clear all parameters; omit the attribute to preserve the prior state (read replicas inherit the primary's parameters, and the server may surface values the configuration never declared — so it is Optional+Computed like tags). Out-of-band changes are reverted on the next apply. Some parameters require a database restart; the provider surfaces the server's restart-required hint as a warning (restart out-of-band).
+	// (Map of String) Postgres server parameters (pgConfig) as a key-value map. Declared parameters are the desired state — every apply sends the full map via POST /config (full replacement), so removing a key from the map removes it server-side. Set pg_config = {} to clear all parameters; omit the attribute to preserve the prior state (read replicas inherit the primary's parameters, and the server may surface values the configuration never declared — so it is Optional+Computed like tags). Out-of-band changes are reverted on the next apply. Some parameters require a database restart; the provider surfaces the server's restart-required hint as a warning (restart out-of-band).
 	// Postgres server parameters (pgConfig) as a key-value map. Declared parameters are the desired state — every apply sends the full map via POST /config (full replacement), so removing a key from the map removes it server-side. Set `pg_config = {}` to clear all parameters; omit the attribute to preserve the prior state (read replicas inherit the primary's parameters, and the server may surface values the configuration never declared — so it is Optional+Computed like tags). Out-of-band changes are reverted on the next apply. Some parameters require a database restart; the provider surfaces the server's restart-required hint as a warning (restart out-of-band).
 	// +kubebuilder:validation:Optional
 	// +mapType=granular
 	PgConfig map[string]*string `json:"pgConfig,omitempty" tf:"pg_config,omitempty"`
 
-	// pooler parameters (pgBouncerConfig) as a key-value map. Same Optional+Computed semantics as pg_config; set pgbouncer_config = {} to clear.
+	// (Map of String) PgBouncer connection-pooler parameters (pgBouncerConfig) as a key-value map. Same Optional+Computed semantics as pg_config; set pgbouncer_config = {} to clear.
 	// PgBouncer connection-pooler parameters (pgBouncerConfig) as a key-value map. Same Optional+Computed semantics as pg_config; set `pgbouncer_config = {}` to clear.
 	// +kubebuilder:validation:Optional
 	// +mapType=granular
 	PgbouncerConfig map[string]*string `json:"pgbouncerConfig,omitempty" tf:"pgbouncer_config,omitempty"`
 
-	// and-recreate. Omit for a read replica or point-in-time restore (inherited from the source).
+	// (String) Major Postgres version (e.g. '18'). The server picks the patch release within that major. Changing the major triggers destroy-and-recreate. Omit for a read replica or point-in-time restore (inherited from the source).
 	// Major Postgres version (e.g. '18'). The server picks the patch release within that major. Changing the major triggers destroy-and-recreate. Omit for a read replica or point-in-time restore (inherited from the source).
 	// +kubebuilder:validation:Optional
 	PostgresVersion *string `json:"postgresVersion,omitempty" tf:"postgres_version,omitempty"`
 
-	// in-time restore (restore_to_point_in_time)
+	// (String) ID of the primary instance to replicate. When set, this instance is created as a read replica (streaming replication) of that primary. Immutable for a live replica: changing or removing it destroys and recreates the instance as a standalone primary. The one exception is an out-of-band promotion — if you promote the replica via the API/UI (is_primary becomes true), changing or removing read_replica_of then reconciles state in place without destroying the promoted primary. Mutually exclusive with restore_to_point_in_time and with password/password_wo (a replica inherits the primary's superuser). After an out-of-band promotion, removing read_replica_of requires declaring password or password_wo, which rotates the promoted primary's superuser password.
 	// ID of the primary instance to replicate. When set, this instance is created as a read replica (streaming replication) of that primary. Immutable for a live replica: changing or removing it destroys and recreates the instance as a standalone primary. The one exception is an out-of-band promotion — if you promote the replica via the API/UI (is_primary becomes true), changing or removing read_replica_of then reconciles state in place without destroying the promoted primary. Mutually exclusive with restore_to_point_in_time and with password/password_wo (a replica inherits the primary's superuser). After an out-of-band promotion, removing read_replica_of requires declaring password or password_wo, which rotates the promoted primary's superuser password.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/postgres/v1alpha1.Service
 	// +kubebuilder:validation:Optional
@@ -366,31 +356,26 @@ type ServiceParameters struct {
 	// +kubebuilder:validation:Optional
 	ReadReplicaOfSelector *v2.Selector `json:"readReplicaOfSelector,omitempty" tf:"-"`
 
-	// east-1' for AWS or 'us-west1' for GCP). No client-side validation; the server rejects unsupported regions. Required for a standard create; omit for a read replica or point-in-time restore (inherited from the source).
+	// (String) Cloud region (e.g. 'us-east-1' for AWS or 'us-west1' for GCP). No client-side validation; the server rejects unsupported regions. Required for a standard create; omit for a read replica or point-in-time restore (inherited from the source).
 	// Cloud region (e.g. 'us-east-1' for AWS or 'us-west1' for GCP). No client-side validation; the server rejects unsupported regions. Required for a standard create; omit for a read replica or point-in-time restore (inherited from the source).
 	// +kubebuilder:validation:Optional
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
-	// of-band changes" for the promotion exception).
-	// A live read replica cannot be modified directly: changing size,
-	// ha_type, or tags is a plan-time error ("read replica cannot be
-	// modified directly"), because the server rejects any such change on a replica.
-	// Resize/retag the parent instead. (Removing read_replica_of turns this
-	// into a standalone primary, but — as noted above — that destroys and
-	// recreates a live replica; it is not an in-place detach.) pg_config /
-	// pgbouncer_config are changeable on a replica — they use a separate
-	// endpoint that allows per-replica values. ip_access is also changeable
-	// independently on a replica.
+	// (Attributes) Create this instance by restoring another Postgres instance's backup to a point in time. The whole block is create-time only: changing source_id / restore_target (re-restore to a new point) OR removing it both destroy and recreate the instance. The restored instance's name is this resource's top-level name and it is independent of its source. cloud_provider / region / postgres_version are inherited from the source — omit them, or set them to match (a mismatch is a plan-time error); size, ha_type and standby_count must be omitted (the restored instance comes up at the backup's size and a server-assigned HA mode). Mutually exclusive with read_replica_of. (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	RestoreToPointInTime *RestoreToPointInTimeParameters `json:"restoreToPointInTime,omitempty" tf:"restore_to_point_in_time,omitempty"`
 
-	// , ha_type, tags, ip_access, pg_config, pgbouncer_config,
-	// password rotation
+	// (String) Instance size (VM SKU). See https://clickhouse.com/docs/cloud/managed-postgres/scaling for the supported instance families. No client-side enum; the server rejects unsupported sizes with HTTP 400 at apply time. Resizable in place. Required for a standard create; omit for a read replica or point-in-time restore (inherited from the source).
 	// Instance size (VM SKU). See https://clickhouse.com/docs/cloud/managed-postgres/scaling for the supported instance families. No client-side enum; the server rejects unsupported sizes with HTTP 400 at apply time. Resizable in place. Required for a standard create; omit for a read replica or point-in-time restore (inherited from the source).
 	// +kubebuilder:validation:Optional
 	Size *string `json:"size,omitempty" tf:"size,omitempty"`
 
-	// value map. Values must be non-empty (server's PATCH returns 400 on omitted value). Set tags = {} to clear all tags; omit the attribute to preserve the prior value.
+	// (Number) Optional number of standbys. For 1 Standby Synchronous (Preview), which uses one standby and a WAL listener, set ha_type = "sync" and standby_count = 1. See High availability for the options.
+	// Optional number of standbys. For 1 Standby Synchronous (Preview), which uses one standby and a WAL listener, set `ha_type = "sync"` and `standby_count = 1`. See [High availability](https://clickhouse.com/docs/cloud/managed-postgres/high-availability) for the options.
+	// +kubebuilder:validation:Optional
+	StandbyCount *float64 `json:"standbyCount,omitempty" tf:"standby_count,omitempty"`
+
+	// (Map of String) Resource tags as a key-value map. Values must be non-empty (server's PATCH returns 400 on omitted value). Set tags = {} to clear all tags; omit the attribute to preserve the prior value.
 	// Resource tags as a key-value map. Values must be non-empty (server's PATCH returns 400 on omitted value). Set `tags = {}` to clear all tags; omit the attribute to preserve the prior value.
 	// +kubebuilder:validation:Optional
 	// +mapType=granular
@@ -424,7 +409,7 @@ type ServiceStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// Service is the Schema for the Services API. ~> Note: This resource is in beta and its behavior may change in future provider versions. Manages a ClickHouse Cloud Managed Postgres https://clickhouse.com/cloud/postgres service. A Managed Postgres service is a fully-managed Postgres instance provisioned in the ClickHouse Cloud control plane. Supports AWS (cloud_provider = "aws") and GCP (cloud_provider = "gcp"). ~> Note: Postgres on GCP is in private preview. Contact ClickHouse support to enable access for your organization and region. Supported lifecycle Create — standard, as a read replica (read_replica_of), or by point-in-time restore (restore_to_point_in_time)ReadUpdate — size, ha_type, tags, ip_access, pg_config, pgbouncer_config, password rotationDeleteImport Three companion data sources are also provided (beta): clickhouse_postgres_service, clickhouse_postgres_services, and clickhouse_postgres_service_ca_certificates. Unsupported attributes The following are intentionally absent from the schema: Operational commands (restart / promote / switchover). See "Operational commands" below for the rationale.Private endpoints, backup configuration, maintenance windows, customer-managed encryption keys, BYOC. These depend on server-side endpoint additions.Configurable lifecycle timeouts — there is no timeouts {} block; the provider uses fixed internal poll/retry budgets. IP access list ip_access manages all IPv4 TCP rules. Use separate entries for Postgres (5432) and PgBouncer (6432), as shown in the example below. Omitting the list uses public defaults on creation: all IPv4 and IPv6 addresses on ports 5432 and 6432. On update, it preserves existing rules.On standard creation, a supplied list replaces the public defaults; ip_access = [] blocks public access.On update, only IPv4 rules are managed; [] removes them all. Existing IPv6 access is unchanged.Read replicas and restores start with public defaults. Tag semantics Tags are a map(string → string) — same shape as clickhouse_service. Values must be non-empty alphanumeric / . / - / _ strings (server regex ^[a-zA-Z0-9._-]+$); the server's PATCH endpoint returns 400 BAD_REQUEST on omitted values, so the schema rejects empty values at plan time. Setting tags = {} clears all user-controlled tags. Omitting the attribute entirely preserves the prior state value (Optional + Computed + UseStateForUnknown). The Postgres PATCH endpoint has PUT-like semantics specifically for the tags field: omitting it from the request body clears all tags server-side. The provider works around this by re-asserting the current state tags in every PATCH that mutates size or ha_type, so users won't lose tags when they resize or change HA mode. This is invisible end-to-end but worth knowing if you inspect TF_LOG=DEBUG request bodies — you'll see tags repeated on non-tag mutations. Runtime configuration (pg_config / pgbouncer_config) Postgres server parameters and PgBouncer pooler parameters are managed as map(string → string) (same shape as tags): Full replacement of declared parameters. The declared map is the desired state. Every apply sends the full map via POST /config, so removing a key from the map removes it server-side. Out-of-band changes to declared parameters are reverted on the next apply.Optional + Computed (like tags). Omitting the attribute preserves the prior state rather than clearing it — a read replica inherits its primary's parameters, and the server may surface values the configuration never declared, so those must be allowed into state. To change parameters, edit the map; to drop one, remove its key. Writing pg_config = {} on an existing instance clears all declared parameters (same as tags = {}). An empty pg_config = {} is only valid on update — the server rejects it on create, so on a create (including a read replica / restore) omit the attribute to use the default / inherit, or set at least one parameter (the provider blocks an empty map at plan time with a clear error).Values are strings — quote numbers ("200").Restarts are not automatic. Some parameter changes require a database restart; the provider surfaces the server's restart-required hint as a warning during apply. Restart is not exposed by this resource — restart out-of-band.11, and increment password_wo_version to rotate).A read replica must not declare either — it inherits the primary's superuser. Its password is not tracked in state.Rotation: change password, or bump password_wo_version, and apply.Import cannot recover the live password.Connection details: compose the URI from hostname, port, username, and your declared password, e.g. postgres://${username}:${password}@${hostname}:${port}/postgres?sslmode=require. Read replicas and point-in-time restore Both create the instance from a source, so the create-time attributes that define where it runs and how big it is are inherited from the source — omit them. The provider reads the source at plan time and fills them in: cloud_provider, region, postgres_version (and, for a replica, size) are reproduced verbatim. Omit them, or set them to match the source — a mismatch is a plan-time error ("conflicts with the source instance"). The provider pins these into the plan so it shows real values.size on a restore (the restored instance comes up at the backup's size) and ha_type (server-assigned for a new replica/restore) are not taken from the source — they must be omitted; setting them is a plan-time error. They show as "(known after apply)". If the source ID doesn't exist, the plan errors. (A standalone primary or a restored instance can be resized or have its ha_type changed in place — those are normal in-place updates. A live read replica cannot — see below.) read_replica_of — set to a primary's ID to create a streaming read replica. Mutually exclusive with restore_to_point_in_time and with password/password_wo (a replica inherits the primary's superuser). Changing or removing it destroys and recreates the instance as a standalone primary — a live replica can't be converted in place (see "Out-of-band changes" for the promotion exception). A live read replica cannot be modified directly: changing size, ha_type, or tags is a plan-time error ("read replica cannot be modified directly"), because the server rejects any such change on a replica. Resize/retag the parent instead. (Removing read_replica_of turns this into a standalone primary, but — as noted above — that destroys and recreates a live replica; it is not an in-place detach.) pg_config / pgbouncer_config are changeable on a replica — they use a separate endpoint that allows per-replica values. ip_access is also changeable independently on a replica.restore_to_point_in_time = { source_id, restore_target } — create this instance by restoring another instance's backup to an RFC3339 timestamp. The restored instance's name is this resource's top-level name and it is independent of its source. A backup must exist at or before restore_target (the first automatic backup is taken ~10 minutes after the source is created). The block is create-time only: changing source_id / restore_target or removing it destroys and recreates the instance.Replica promoted externally: the next refresh surfaces is_primary flipping true, and the plan then errors ("read replica has been promoted to a primary"), directing you to remove read_replica_of from the configuration. Doing so reconciles the instance in place (no destroy), adopting it as a standalone primary — precisely because is_primary is true. (Removing read_replica_of from a non-promoted replica instead destroys and recreates it as a standalone primary. Known limitations The size attribute is not validated client-side beyond non-empty. Invalid sizes surface as an HTTP 400 at apply time rather than a plan-time error. Pinning the list to a compile-time snapshot would mean new AWS or GCP instance families require a provider patch release before users can adopt them; size is the most frequently changed attribute, so the trade-off goes the other way here. The cloud_provider, ha_type, and postgres_version attributes remain client-side validated because they churn rarely.name is immutable post-create. The server's PATCH body has no name field, so changing it forces destroy-and-recreate via RequiresReplace.
+// Service is the Schema for the Services API. ~> Note: This resource is in beta and its behavior may change in future provider versions. Manages a ClickHouse Cloud Managed Postgres https://clickhouse.com/cloud/postgres service. A Managed Postgres service is a fully-managed Postgres instance provisioned in the ClickHouse Cloud control plane. Supports AWS (cloud_provider = "aws") and GCP (cloud_provider = "gcp"). ~> Note: Postgres on GCP is in private preview. Contact ClickHouse support to enable access for your organization and region. Supported lifecycle Create — standard, as a read replica (read_replica_of), or by point-in-time restore (restore_to_point_in_time)ReadUpdate — size, ha_type, standby_count, tags, ip_access, pg_config, pgbouncer_config, password rotationDeleteImport Three companion data sources are also provided (beta): clickhouse_postgres_service, clickhouse_postgres_services, and clickhouse_postgres_service_ca_certificates. Unsupported attributes The following are intentionally absent from the schema: Operational commands (restart / promote / switchover). See "Operational commands" below for the rationale.Backup configuration, maintenance windows, customer-managed encryption keys, BYOC. These depend on server-side endpoint additions.Private endpoints. Use clickhouse_postgres_private_endpoint and clickhouse_postgres_private_endpoint_attachment.Configurable lifecycle timeouts — there is no timeouts {} block; the provider uses fixed internal poll/retry budgets. IP access list ip_access manages all IPv4 TCP rules. Use separate entries for Postgres (5432) and PgBouncer (6432), as shown in the example below. Omitting the list uses public defaults on creation: all IPv4 and IPv6 addresses on ports 5432 and 6432. On update, it preserves existing rules.On standard creation, a supplied list replaces the public defaults; ip_access = [] blocks public access.On update, only IPv4 rules are managed; [] removes them all. Existing IPv6 access is unchanged.Read replicas and restores start with public defaults. Tag semantics Tags are a map(string → string) — same shape as clickhouse_service. Values must be non-empty alphanumeric / . / - / _ strings (server regex ^[a-zA-Z0-9._-]+$); the server's PATCH endpoint returns 400 BAD_REQUEST on omitted values, so the schema rejects empty values at plan time. Setting tags = {} clears all user-controlled tags. Omitting the attribute entirely preserves the prior state value (Optional + Computed + UseStateForUnknown). The Postgres PATCH endpoint has PUT-like semantics specifically for the tags field: omitting it from the request body clears all tags server-side. The provider works around this by re-asserting the current state tags in every PATCH that mutates size, ha_type or standby_count, so users won't lose tags when they resize or change HA mode. This is invisible end-to-end but worth knowing if you inspect TF_LOG=DEBUG request bodies — you'll see tags repeated on non-tag mutations. Runtime configuration (pg_config / pgbouncer_config) Postgres server parameters and PgBouncer pooler parameters are managed as map(string → string) (same shape as tags): Full replacement of declared parameters. The declared map is the desired state. Every apply sends the full map via POST /config, so removing a key from the map removes it server-side. Out-of-band changes to declared parameters are reverted on the next apply.Optional + Computed (like tags). Omitting the attribute preserves the prior state rather than clearing it — a read replica inherits its primary's parameters, and the server may surface values the configuration never declared, so those must be allowed into state. To change parameters, edit the map; to drop one, remove its key. Writing pg_config = {} on an existing instance clears all declared parameters (same as tags = {}). An empty pg_config = {} is only valid on update — the server rejects it on create, so on a create (including a read replica / restore) omit the attribute to use the default / inherit, or set at least one parameter (the provider blocks an empty map at plan time with a clear error).Values are strings — quote numbers ("200").Restarts are not automatic. Some parameter changes require a database restart; the provider surfaces the server's restart-required hint as a warning during apply. Restart is not exposed by this resource — restart out-of-band.11, and increment password_wo_version to rotate).A read replica must not declare either — it inherits the primary's superuser. Its password is not tracked in state.Rotation: change password, or bump password_wo_version, and apply.Import cannot recover the live password.Connection details: compose the URI from hostname, port, username, and your declared password, e.g. postgres://${username}:${password}@${hostname}:${port}/postgres?sslmode=require. Read replicas and point-in-time restore Both create the instance from a source, so the create-time attributes that define where it runs and how big it is are inherited from the source — omit them. The provider reads the source at plan time and fills them in: cloud_provider, region, postgres_version (and, for a replica, size) are reproduced verbatim. Omit them, or set them to match the source — a mismatch is a plan-time error ("conflicts with the source instance"). The provider pins these into the plan so it shows real values.size on a restore (the restored instance comes up at the backup's size) and ha_type / standby_count (server-assigned for a new replica/restore) are not taken from the source — they must be omitted; setting them is a plan-time error. They show as "(known after apply)". If the source ID doesn't exist, the plan errors. (A standalone primary or a restored instance can be resized or have its ha_type / standby_count changed in place — those are normal in-place updates. A live read replica cannot — see below.) read_replica_of — set to a primary's ID to create a streaming read replica. Mutually exclusive with restore_to_point_in_time and with password/password_wo (a replica inherits the primary's superuser). Changing or removing it destroys and recreates the instance as a standalone primary — a live replica can't be converted in place (see "Out-of-band changes" for the promotion exception). A live read replica cannot be modified directly: changing size, ha_type, standby_count, or tags is a plan-time error ("read replica cannot be modified directly"), because the server rejects any such change on a replica. Resize/retag the parent instead. (Removing read_replica_of turns this into a standalone primary, but — as noted above — that destroys and recreates a live replica; it is not an in-place detach.) pg_config / pgbouncer_config are changeable on a replica — they use a separate endpoint that allows per-replica values. ip_access is also changeable independently on a replica.restore_to_point_in_time = { source_id, restore_target } — create this instance by restoring another instance's backup to an RFC3339 timestamp. The restored instance's name is this resource's top-level name and it is independent of its source. A backup must exist at or before restore_target (the first automatic backup is taken ~10 minutes after the source is created). The block is create-time only: changing source_id / restore_target or removing it destroys and recreates the instance. Deletion protection Set deletion_protection = true to stop the service from being deleted. To delete the service, set deletion_protection = false in its own apply first. The API does not accept the setting on create, so the provider creates the service, waits for it to be running, and then turns protection on with an update.Removing the attribute from configuration leaves the current setting unchanged.Only available for organizations with deletion protection enabled. If ClickHouse Cloud does not confirm the setting, the apply fails.Cannot be set on a live read replica: the server rejects direct modifications to replicas.Replica promoted externally: the next refresh surfaces is_primary flipping true, and the plan then errors ("read replica has been promoted to a primary"), directing you to remove read_replica_of from the configuration. Doing so reconciles the instance in place (no destroy), adopting it as a standalone primary — precisely because is_primary is true. (Removing read_replica_of from a non-promoted replica instead destroys and recreates it as a standalone primary. Known limitations The size attribute is not validated client-side beyond non-empty. Invalid sizes surface as an HTTP 400 at apply time rather than a plan-time error. Pinning the list to a compile-time snapshot would mean new AWS or GCP instance families require a provider patch release before users can adopt them; size is the most frequently changed attribute, so the trade-off goes the other way here. The cloud_provider, ha_type, and postgres_version attributes remain client-side validated because they churn rarely.name is immutable post-create. The server's PATCH body has no name field, so changing it forces destroy-and-recreate via RequiresReplace.
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

@@ -15,7 +15,7 @@ import (
 
 type SavedSearchInitParameters struct {
 
-	// is (removing the attribute resets it to []). Each filter object should include its type (sql, lucene, or sql_ast) and only the keys the API recognizes.
+	// (String) Pinned sidebar filters as a JSON array string. Defaults to []; the authored value is kept as-is (removing the attribute resets it to []). Each filter object should include its type (sql, lucene, or sql_ast) and only the keys the API recognizes.
 	// Pinned sidebar filters as a JSON array string. Defaults to `[]`; the authored value is kept as-is (removing the attribute resets it to `[]`). Each filter object should include its `type` (`sql`, `lucene`, or `sql_ast`) and only the keys the API recognizes.
 	Filters *string `json:"filters,omitempty" tf:"filters,omitempty"`
 
@@ -23,11 +23,11 @@ type SavedSearchInitParameters struct {
 	// Display name for the saved search.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// by expression. Defaults to empty.
+	// (String) Order-by expression. Defaults to empty.
 	// Order-by expression. Defaults to empty.
 	OrderBy *string `json:"orderBy,omitempty" tf:"order_by,omitempty"`
 
-	// separated column expressions to select. Defaults to empty.
+	// (String) Comma-separated column expressions to select. Defaults to empty.
 	// Comma-separated column expressions to select. Defaults to empty.
 	Select *string `json:"select,omitempty" tf:"select,omitempty"`
 
@@ -48,7 +48,7 @@ type SavedSearchInitParameters struct {
 	// Tags applied to the saved search.
 	Tags []*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// hdx-team). Changing this forces the saved search to be replaced.
+	// (String) Team ID to manage this saved search under (x-hdx-team). Changing this forces the saved search to be replaced.
 	// Team ID to manage this saved search under (`x-hdx-team`). Changing this forces the saved search to be replaced.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickstack/v1alpha1.Team
 	Team *string `json:"team,omitempty" tf:"team,omitempty"`
@@ -72,7 +72,7 @@ type SavedSearchInitParameters struct {
 
 type SavedSearchObservation struct {
 
-	// is (removing the attribute resets it to []). Each filter object should include its type (sql, lucene, or sql_ast) and only the keys the API recognizes.
+	// (String) Pinned sidebar filters as a JSON array string. Defaults to []; the authored value is kept as-is (removing the attribute resets it to []). Each filter object should include its type (sql, lucene, or sql_ast) and only the keys the API recognizes.
 	// Pinned sidebar filters as a JSON array string. Defaults to `[]`; the authored value is kept as-is (removing the attribute resets it to `[]`). Each filter object should include its `type` (`sql`, `lucene`, or `sql_ast`) and only the keys the API recognizes.
 	Filters *string `json:"filters,omitempty" tf:"filters,omitempty"`
 
@@ -83,11 +83,11 @@ type SavedSearchObservation struct {
 	// Display name for the saved search.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// by expression. Defaults to empty.
+	// (String) Order-by expression. Defaults to empty.
 	// Order-by expression. Defaults to empty.
 	OrderBy *string `json:"orderBy,omitempty" tf:"order_by,omitempty"`
 
-	// separated column expressions to select. Defaults to empty.
+	// (String) Comma-separated column expressions to select. Defaults to empty.
 	// Comma-separated column expressions to select. Defaults to empty.
 	Select *string `json:"select,omitempty" tf:"select,omitempty"`
 
@@ -104,7 +104,7 @@ type SavedSearchObservation struct {
 	// +listType=set
 	TagsAll []*string `json:"tagsAll,omitempty" tf:"tags_all,omitempty"`
 
-	// hdx-team). Changing this forces the saved search to be replaced.
+	// (String) Team ID to manage this saved search under (x-hdx-team). Changing this forces the saved search to be replaced.
 	// Team ID to manage this saved search under (`x-hdx-team`). Changing this forces the saved search to be replaced.
 	Team *string `json:"team,omitempty" tf:"team,omitempty"`
 
@@ -119,7 +119,7 @@ type SavedSearchObservation struct {
 
 type SavedSearchParameters struct {
 
-	// is (removing the attribute resets it to []). Each filter object should include its type (sql, lucene, or sql_ast) and only the keys the API recognizes.
+	// (String) Pinned sidebar filters as a JSON array string. Defaults to []; the authored value is kept as-is (removing the attribute resets it to []). Each filter object should include its type (sql, lucene, or sql_ast) and only the keys the API recognizes.
 	// Pinned sidebar filters as a JSON array string. Defaults to `[]`; the authored value is kept as-is (removing the attribute resets it to `[]`). Each filter object should include its `type` (`sql`, `lucene`, or `sql_ast`) and only the keys the API recognizes.
 	// +kubebuilder:validation:Optional
 	Filters *string `json:"filters,omitempty" tf:"filters,omitempty"`
@@ -129,12 +129,12 @@ type SavedSearchParameters struct {
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// by expression. Defaults to empty.
+	// (String) Order-by expression. Defaults to empty.
 	// Order-by expression. Defaults to empty.
 	// +kubebuilder:validation:Optional
 	OrderBy *string `json:"orderBy,omitempty" tf:"order_by,omitempty"`
 
-	// separated column expressions to select. Defaults to empty.
+	// (String) Comma-separated column expressions to select. Defaults to empty.
 	// Comma-separated column expressions to select. Defaults to empty.
 	// +kubebuilder:validation:Optional
 	Select *string `json:"select,omitempty" tf:"select,omitempty"`
@@ -158,7 +158,7 @@ type SavedSearchParameters struct {
 	// +kubebuilder:validation:Optional
 	Tags []*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// hdx-team). Changing this forces the saved search to be replaced.
+	// (String) Team ID to manage this saved search under (x-hdx-team). Changing this forces the saved search to be replaced.
 	// Team ID to manage this saved search under (`x-hdx-team`). Changing this forces the saved search to be replaced.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickstack/v1alpha1.Team
 	// +kubebuilder:validation:Optional

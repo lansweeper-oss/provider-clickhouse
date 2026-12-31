@@ -7,4 +7,10 @@
 package v1alpha1
 
 // Hub marks this type as a conversion hub.
+func (tr *EnrollmentToken) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Infrastructure) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *InfrastructureReady) Hub() {}

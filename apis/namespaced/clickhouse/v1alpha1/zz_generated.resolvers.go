@@ -132,3 +132,47 @@ func (mg *Service) ResolveReferences(ctx context.Context, c client.Reader) error
 
 	return nil
 }
+
+// ResolveReferences of this Warehouse.
+func (mg *Warehouse) ResolveReferences(ctx context.Context, c client.Reader) error {
+	r := reference.NewAPINamespacedResolver(c, mg)
+
+	var rsp reference.NamespacedResolutionResponse
+	var err error
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.WarehouseID),
+		Extract:      resource.ExtractParamPath("warehouse_id", true),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.ForProvider.WarehouseIDRef,
+		Selector:     mg.Spec.ForProvider.WarehouseIDSelector,
+		To: reference.To{
+			List:    &ServiceList{},
+			Managed: &Service{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.WarehouseID")
+	}
+	mg.Spec.ForProvider.WarehouseID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.WarehouseIDRef = rsp.ResolvedReference
+
+	rsp, err = r.Resolve(ctx, reference.NamespacedResolutionRequest{
+		CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.WarehouseID),
+		Extract:      resource.ExtractParamPath("warehouse_id", true),
+		Namespace:    mg.GetNamespace(),
+		Reference:    mg.Spec.InitProvider.WarehouseIDRef,
+		Selector:     mg.Spec.InitProvider.WarehouseIDSelector,
+		To: reference.To{
+			List:    &ServiceList{},
+			Managed: &Service{},
+		},
+	})
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.WarehouseID")
+	}
+	mg.Spec.InitProvider.WarehouseID = reference.ToPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.WarehouseIDRef = rsp.ResolvedReference
+
+	return nil
+}

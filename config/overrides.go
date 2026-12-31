@@ -169,7 +169,12 @@ func Configure(p *config.Provider) {
 		r.LateInitializer = config.LateInitializer{
 			// idle_timeout_minutes: the refresh can still see idle scaling on after the spec turned it off.
 			// A copied timeout then fails every plan ("must be null if idle_scaling is disabled").
-			IgnoredFields: []string{"warehouse_id", "backup_configuration", "password", "idle_timeout_minutes"},
+			// num_replicas, min_replicas, max_replicas: the refresh can still see the previous autoscaling mode.
+			// A copied value then fails every plan, because each mode rejects the replica fields of the other.
+			IgnoredFields: []string{
+				"warehouse_id", "backup_configuration", "password", "idle_timeout_minutes",
+				"num_replicas", "min_replicas", "max_replicas",
+			},
 		}
 		r.InitializerFns = append(r.InitializerFns,
 			common.PasswordGenerator(

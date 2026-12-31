@@ -54,3 +54,47 @@ func TestServiceLateInitializeSkipsIdleTimeoutMinutes(t *testing.T) {
 		})
 	}
 }
+
+// TestServiceLateInitializeSkipsReplicaFields asserts that late-initialization does not copy the replica fields
+// of the previous autoscaling mode into a spec that switched modes. The refresh in Observe runs before the switch
+// reaches ClickHouse Cloud, and the Terraform provider rejects the fields of the other mode.
+func TestServiceLateInitializeSkipsReplicaFields(t *testing.T) {
+	cases := map[string]struct {
+		specMode string
+		state    string
+	}{
+		"VerticalToHorizontal": {
+			specMode: "horizontal",
+			state:    `{"autoscaling_mode": "vertical", "num_replicas": 1, "release_channel": "default"}`,
+		},
+		"HorizontalToVertical": {
+			specMode: "vertical",
+			state: `{"autoscaling_mode": "horizontal", "min_replicas": 1, "max_replicas": 3,
+				"release_channel": "default"}`,
+		},
+	}
+	for name, tc := range cases {
+		t.Run(name+"/Cluster", func(t *testing.T) {
+			service := &clusterv1alpha1.Service{}
+			service.Spec.ForProvider.AutoscalingMode = &tc.specMode
+			_, err := service.LateInitialize([]byte(tc.state))
+			require.NoError(t, err)
+			params := service.Spec.ForProvider
+			require.Nil(t, params.NumReplicas)
+			require.Nil(t, params.MinReplicas)
+			require.Nil(t, params.MaxReplicas)
+			require.NotNil(t, params.ReleaseChannel, "other fields must still be late-initialized")
+		})
+		t.Run(name+"/Namespaced", func(t *testing.T) {
+			service := &namespacedv1alpha1.Service{}
+			service.Spec.ForProvider.AutoscalingMode = &tc.specMode
+			_, err := service.LateInitialize([]byte(tc.state))
+			require.NoError(t, err)
+			params := service.Spec.ForProvider
+			require.Nil(t, params.NumReplicas)
+			require.Nil(t, params.MinReplicas)
+			require.Nil(t, params.MaxReplicas)
+			require.NotNil(t, params.ReleaseChannel, "other fields must still be late-initialized")
+		})
+	}
+}

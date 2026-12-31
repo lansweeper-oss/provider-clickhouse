@@ -102,14 +102,6 @@ func Configure(p *config.Provider) {
 		}
 	})
 
-	p.AddResourceConfigurator("clickhouse_clickpipe_cdc_infrastructure", func(r *config.Resource) {
-		r.References = config.References{
-			"service_id": {
-				TerraformName: "clickhouse_service",
-			},
-		}
-	})
-
 	p.AddResourceConfigurator("clickhouse_clickpipes_reverse_private_endpoint_custom_private_dns", func(r *config.Resource) {
 		r.References = config.References{
 			"reverse_private_endpoint_id": {
@@ -152,9 +144,6 @@ func Configure(p *config.Provider) {
 		r.References = config.References{
 			"api_key_ids": {
 				TerraformName: "clickhouse_api_key",
-			},
-			"role_id": {
-				TerraformName: "clickhouse_role",
 			},
 		}
 	})
@@ -238,11 +227,6 @@ func Configure(p *config.Provider) {
 	})
 
 	p.AddResourceConfigurator("clickhouse_service_clickhouse_settings", func(r *config.Resource) {
-		r.References = config.References{
-			"service_id": {
-				TerraformName: "clickhouse_service",
-			},
-		}
 		r.ExternalName.GetExternalNameFn = getExternalNameFromServiceID()
 	})
 
@@ -255,38 +239,18 @@ func Configure(p *config.Provider) {
 	})
 
 	p.AddResourceConfigurator("clickhouse_service_private_endpoints_attachment", func(r *config.Resource) {
-		r.References = config.References{
-			"service_id": {
-				TerraformName: "clickhouse_service",
-			},
-		}
 		r.ExternalName.GetExternalNameFn = getExternalNameFromServiceID()
 	})
 
 	p.AddResourceConfigurator("clickhouse_service_scheduled_scaling", func(r *config.Resource) {
-		r.References = config.References{
-			"service_id": {
-				TerraformName: "clickhouse_service",
-			},
-		}
 		r.ExternalName.GetExternalNameFn = getExternalNameFromServiceID()
 	})
 
 	p.AddResourceConfigurator("clickhouse_service_transparent_data_encryption_key_association", func(r *config.Resource) {
-		r.References = config.References{
-			"service_id": {
-				TerraformName: "clickhouse_service",
-			},
-		}
 		r.ExternalName.GetExternalNameFn = getExternalNameFromServiceID()
 	})
 
 	p.AddResourceConfigurator("clickhouse_service_upgrade_window", func(r *config.Resource) {
-		r.References = config.References{
-			"service_id": {
-				TerraformName: "clickhouse_service",
-			},
-		}
 		r.ExternalName.GetExternalNameFn = getExternalNameFromServiceID()
 	})
 
@@ -309,11 +273,6 @@ func Configure(p *config.Provider) {
 	})
 
 	p.AddResourceConfigurator("clickhouse_udf_attachment", func(r *config.Resource) {
-		r.References = config.References{
-			"service_id": {
-				TerraformName: "clickhouse_service",
-			},
-		}
 		r.ExternalName.GetExternalNameFn = getExternalNameFromServiceID()
 	})
 

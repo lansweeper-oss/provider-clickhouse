@@ -75,24 +75,25 @@ spec:
               forProvider:
                 properties:
                   description:
-                    description: |-
-                      Description of the SSH key resource, at most 255 characters. Immutable; changing it forces resource replacement (the public API has no update operation for SSH key resources).
+                    description: Description of the SSH key resource, at most 255
+                      characters. Immutable; changing it forces resource replacement
+                      (the public API has no update operation for SSH key resources).
                     type: string
                   host:
-                    description: |-
-                      Hostname or IP address of the SSH bastion. Immutable; changing it forces resource replacement.
+                    description: Hostname or IP address of the SSH bastion. Immutable;
+                      changing it forces resource replacement.
                     type: string
                   name:
-                    description: |-
-                      Name of the SSH key resource. Unique per service and immutable; changing it forces resource replacement.
+                    description: Name of the SSH key resource. Unique per service
+                      and immutable; changing it forces resource replacement.
                     type: string
                   port:
-                    description: |-
-                      Port of the SSH bastion. Defaults to 22. Immutable; changing it forces resource replacement.
+                    description: Port of the SSH bastion. Defaults to 22. Immutable;
+                      changing it forces resource replacement.
                     type: number
                   serviceId:
-                    description: |-
-                      The ID of the ClickHouse service this SSH key resource belongs to
+                    description: The ID of the ClickHouse service this SSH key resource
+                      belongs to
                     type: string
                   serviceIdRef:
                     description: Reference to a Service in clickhouse to populate
@@ -177,8 +178,8 @@ spec:
                         type: object
                     type: object
                   username:
-                    description: |-
-                      Username to authenticate with on the SSH bastion. Immutable; changing it forces resource replacement.
+                    description: Username to authenticate with on the SSH bastion.
+                      Immutable; changing it forces resource replacement.
                     type: string
                 type: object
               initProvider:
@@ -195,24 +196,25 @@ spec:
                   autoscaler.
                 properties:
                   description:
-                    description: |-
-                      Description of the SSH key resource, at most 255 characters. Immutable; changing it forces resource replacement (the public API has no update operation for SSH key resources).
+                    description: Description of the SSH key resource, at most 255
+                      characters. Immutable; changing it forces resource replacement
+                      (the public API has no update operation for SSH key resources).
                     type: string
                   host:
-                    description: |-
-                      Hostname or IP address of the SSH bastion. Immutable; changing it forces resource replacement.
+                    description: Hostname or IP address of the SSH bastion. Immutable;
+                      changing it forces resource replacement.
                     type: string
                   name:
-                    description: |-
-                      Name of the SSH key resource. Unique per service and immutable; changing it forces resource replacement.
+                    description: Name of the SSH key resource. Unique per service
+                      and immutable; changing it forces resource replacement.
                     type: string
                   port:
-                    description: |-
-                      Port of the SSH bastion. Defaults to 22. Immutable; changing it forces resource replacement.
+                    description: Port of the SSH bastion. Defaults to 22. Immutable;
+                      changing it forces resource replacement.
                     type: number
                   serviceId:
-                    description: |-
-                      The ID of the ClickHouse service this SSH key resource belongs to
+                    description: The ID of the ClickHouse service this SSH key resource
+                      belongs to
                     type: string
                   serviceIdRef:
                     description: Reference to a Service in clickhouse to populate
@@ -297,8 +299,8 @@ spec:
                         type: object
                     type: object
                   username:
-                    description: |-
-                      Username to authenticate with on the SSH bastion. Immutable; changing it forces resource replacement.
+                    description: Username to authenticate with on the SSH bastion.
+                      Immutable; changing it forces resource replacement.
                     type: string
                 type: object
               managementPolicies:
@@ -378,55 +380,54 @@ spec:
               atProvider:
                 properties:
                   createdAt:
-                    description: |-
-                      Timestamp when the SSH key resource was created.
+                    description: Timestamp when the SSH key resource was created.
                     type: string
                   description:
-                    description: |-
-                      Description of the SSH key resource, at most 255 characters. Immutable; changing it forces resource replacement (the public API has no update operation for SSH key resources).
+                    description: Description of the SSH key resource, at most 255
+                      characters. Immutable; changing it forces resource replacement
+                      (the public API has no update operation for SSH key resources).
                     type: string
                   host:
-                    description: |-
-                      Hostname or IP address of the SSH bastion. Immutable; changing it forces resource replacement.
+                    description: Hostname or IP address of the SSH bastion. Immutable;
+                      changing it forces resource replacement.
                     type: string
                   id:
                     description: Unique identifier for the SSH key resource
                     type: string
                   lastValidatedAt:
-                    description: |-
-                      Timestamp of the last connectivity validation, if any.
+                    description: Timestamp of the last connectivity validation, if
+                      any.
                     type: string
                   name:
-                    description: |-
-                      Name of the SSH key resource. Unique per service and immutable; changing it forces resource replacement.
+                    description: Name of the SSH key resource. Unique per service
+                      and immutable; changing it forces resource replacement.
                     type: string
                   port:
-                    description: |-
-                      Port of the SSH bastion. Defaults to 22. Immutable; changing it forces resource replacement.
+                    description: Port of the SSH bastion. Defaults to 22. Immutable;
+                      changing it forces resource replacement.
                     type: number
                   publicKey:
-                    description: |-
-                      The OpenSSH public key generated by the server. Install this in the bastion's `authorized_keys` before validating connectivity.
+                    description: The OpenSSH public key generated by the server. Install
+                      this in the bastion's `authorized_keys` before validating connectivity.
                     type: string
                   serviceId:
-                    description: |-
-                      The ID of the ClickHouse service this SSH key resource belongs to
+                    description: The ID of the ClickHouse service this SSH key resource
+                      belongs to
                     type: string
                   status:
-                    description: |-
-                      Validation lifecycle status of the SSH key resource (pending, active, or failed).
+                    description: Validation lifecycle status of the SSH key resource
+                      (pending, active, or failed).
                     type: string
                   statusMessage:
-                    description: |-
-                      Human-readable detail about the current status, e.g. the reason a validation failed.
+                    description: Human-readable detail about the current status, e.g.
+                      the reason a validation failed.
                     type: string
                   updatedAt:
-                    description: |-
-                      Timestamp when the SSH key resource was last updated.
+                    description: Timestamp when the SSH key resource was last updated.
                     type: string
                   username:
-                    description: |-
-                      Username to authenticate with on the SSH bastion. Immutable; changing it forces resource replacement.
+                    description: Username to authenticate with on the SSH bastion.
+                      Immutable; changing it forces resource replacement.
                     type: string
                 type: object
               conditions:

@@ -76,24 +76,23 @@ spec:
               forProvider:
                 properties:
                   filters:
-                    description: |-
-                      Pinned sidebar filters as a JSON array string. Defaults to `[]`; the authored value is kept as-is (removing the attribute resets it to `[]`). Each filter object should include its `type` (`sql`, `lucene`, or `sql_ast`) and only the keys the API recognizes.
+                    description: Pinned sidebar filters as a JSON array string. Defaults
+                      to `[]`; the authored value is kept as-is (removing the attribute
+                      resets it to `[]`). Each filter object should include its `type`
+                      (`sql`, `lucene`, or `sql_ast`) and only the keys the API recognizes.
                     type: string
                   name:
-                    description: |-
-                      Display name for the saved search.
+                    description: Display name for the saved search.
                     type: string
                   orderBy:
-                    description: |-
-                      Order-by expression. Defaults to empty.
+                    description: Order-by expression. Defaults to empty.
                     type: string
                   select:
-                    description: |-
-                      Comma-separated column expressions to select. Defaults to empty.
+                    description: Comma-separated column expressions to select. Defaults
+                      to empty.
                     type: string
                   sourceId:
-                    description: |-
-                      ID of the ClickStack source this saved search queries.
+                    description: ID of the ClickStack source this saved search queries.
                     type: string
                   sourceIdRef:
                     description: Reference to a Source in clickstack to populate sourceId.
@@ -170,14 +169,13 @@ spec:
                         type: object
                     type: object
                   tags:
-                    description: |-
-                      Tags applied to the saved search.
+                    description: Tags applied to the saved search.
                     items:
                       type: string
                     type: array
                   team:
-                    description: |-
-                      Team ID to manage this saved search under (`x-hdx-team`). Changing this forces the saved search to be replaced.
+                    description: Team ID to manage this saved search under (`x-hdx-team`).
+                      Changing this forces the saved search to be replaced.
                     type: string
                   teamRef:
                     description: Reference to a Team in clickstack to populate team.
@@ -254,12 +252,10 @@ spec:
                         type: object
                     type: object
                   where:
-                    description: |-
-                      Row filter expression. Defaults to empty.
+                    description: Row filter expression. Defaults to empty.
                     type: string
                   whereLanguage:
-                    description: |-
-                      Language of `where`: `lucene` (default) or `sql`.
+                    description: 'Language of `where`: `lucene` (default) or `sql`.'
                     type: string
                 type: object
               initProvider:
@@ -276,24 +272,23 @@ spec:
                   autoscaler.
                 properties:
                   filters:
-                    description: |-
-                      Pinned sidebar filters as a JSON array string. Defaults to `[]`; the authored value is kept as-is (removing the attribute resets it to `[]`). Each filter object should include its `type` (`sql`, `lucene`, or `sql_ast`) and only the keys the API recognizes.
+                    description: Pinned sidebar filters as a JSON array string. Defaults
+                      to `[]`; the authored value is kept as-is (removing the attribute
+                      resets it to `[]`). Each filter object should include its `type`
+                      (`sql`, `lucene`, or `sql_ast`) and only the keys the API recognizes.
                     type: string
                   name:
-                    description: |-
-                      Display name for the saved search.
+                    description: Display name for the saved search.
                     type: string
                   orderBy:
-                    description: |-
-                      Order-by expression. Defaults to empty.
+                    description: Order-by expression. Defaults to empty.
                     type: string
                   select:
-                    description: |-
-                      Comma-separated column expressions to select. Defaults to empty.
+                    description: Comma-separated column expressions to select. Defaults
+                      to empty.
                     type: string
                   sourceId:
-                    description: |-
-                      ID of the ClickStack source this saved search queries.
+                    description: ID of the ClickStack source this saved search queries.
                     type: string
                   sourceIdRef:
                     description: Reference to a Source in clickstack to populate sourceId.
@@ -370,14 +365,13 @@ spec:
                         type: object
                     type: object
                   tags:
-                    description: |-
-                      Tags applied to the saved search.
+                    description: Tags applied to the saved search.
                     items:
                       type: string
                     type: array
                   team:
-                    description: |-
-                      Team ID to manage this saved search under (`x-hdx-team`). Changing this forces the saved search to be replaced.
+                    description: Team ID to manage this saved search under (`x-hdx-team`).
+                      Changing this forces the saved search to be replaced.
                     type: string
                   teamRef:
                     description: Reference to a Team in clickstack to populate team.
@@ -454,12 +448,10 @@ spec:
                         type: object
                     type: object
                   where:
-                    description: |-
-                      Row filter expression. Defaults to empty.
+                    description: Row filter expression. Defaults to empty.
                     type: string
                   whereLanguage:
-                    description: |-
-                      Language of `where`: `lucene` (default) or `sql`.
+                    description: 'Language of `where`: `lucene` (default) or `sql`.'
                     type: string
                 type: object
               managementPolicies:
@@ -559,52 +551,48 @@ spec:
               atProvider:
                 properties:
                   filters:
-                    description: |-
-                      Pinned sidebar filters as a JSON array string. Defaults to `[]`; the authored value is kept as-is (removing the attribute resets it to `[]`). Each filter object should include its `type` (`sql`, `lucene`, or `sql_ast`) and only the keys the API recognizes.
+                    description: Pinned sidebar filters as a JSON array string. Defaults
+                      to `[]`; the authored value is kept as-is (removing the attribute
+                      resets it to `[]`). Each filter object should include its `type`
+                      (`sql`, `lucene`, or `sql_ast`) and only the keys the API recognizes.
                     type: string
                   id:
                     description: Identifier of the saved search.
                     type: string
                   name:
-                    description: |-
-                      Display name for the saved search.
+                    description: Display name for the saved search.
                     type: string
                   orderBy:
-                    description: |-
-                      Order-by expression. Defaults to empty.
+                    description: Order-by expression. Defaults to empty.
                     type: string
                   select:
-                    description: |-
-                      Comma-separated column expressions to select. Defaults to empty.
+                    description: Comma-separated column expressions to select. Defaults
+                      to empty.
                     type: string
                   sourceId:
-                    description: |-
-                      ID of the ClickStack source this saved search queries.
+                    description: ID of the ClickStack source this saved search queries.
                     type: string
                   tags:
-                    description: |-
-                      Tags applied to the saved search.
+                    description: Tags applied to the saved search.
                     items:
                       type: string
                     type: array
                   tagsAll:
-                    description: |-
-                      All tags on the resource: its own tags plus the provider's `clickstack_default_tags`.
+                    description: 'All tags on the resource: its own tags plus the
+                      provider''s `clickstack_default_tags`.'
                     items:
                       type: string
                     type: array
                     x-kubernetes-list-type: set
                   team:
-                    description: |-
-                      Team ID to manage this saved search under (`x-hdx-team`). Changing this forces the saved search to be replaced.
+                    description: Team ID to manage this saved search under (`x-hdx-team`).
+                      Changing this forces the saved search to be replaced.
                     type: string
                   where:
-                    description: |-
-                      Row filter expression. Defaults to empty.
+                    description: Row filter expression. Defaults to empty.
                     type: string
                   whereLanguage:
-                    description: |-
-                      Language of `where`: `lucene` (default) or `sql`.
+                    description: 'Language of `where`: `lucene` (default) or `sql`.'
                     type: string
                 type: object
               conditions:

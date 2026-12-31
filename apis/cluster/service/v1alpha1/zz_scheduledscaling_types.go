@@ -18,25 +18,25 @@ type BaseConfigInitParameters struct {
 
 type BaseConfigObservation struct {
 
-	// replica memory, min_replica_memory_gb == max_replica_memory_gb). When omitted the server defaults to vertical, so a distinct min_replicas/max_replicas band requires an explicit autoscaling_mode = "horizontal". The schedule update is a full replace and per-entry mode is not preserved across updates, so set autoscaling_mode explicitly on every entry you want to keep horizontal.
+	// Autoscaling mode while the window is active: "vertical" (fixed replica count via min_replicas == max_replicas, memory scales between min_replica_memory_gb and max_replica_memory_gb) or "horizontal" (replica count scales between min_replicas and max_replicas at fixed per-replica memory, min_replica_memory_gb == max_replica_memory_gb). When omitted the server defaults to vertical, so a distinct min_replicas/max_replicas band requires an explicit autoscaling_mode = "horizontal". The schedule update is a full replace and per-entry mode is not preserved across updates, so set autoscaling_mode explicitly on every entry you want to keep horizontal.
 	AutoscalingMode *string `json:"autoscalingMode,omitempty" tf:"autoscaling_mode,omitempty"`
 
-	// (Boolean) Whether idle scaling is enabled while the window is active.
+	// Whether idle scaling is enabled while the window is active.
 	IdleScaling *bool `json:"idleScaling,omitempty" tf:"idle_scaling,omitempty"`
 
-	// (Number) Minutes of inactivity before the service scales to zero. Must be at least 5. Only meaningful when idle_scaling is true.
+	// Minutes of inactivity before the service scales to zero. Must be at least 5. Only meaningful when idle_scaling is true.
 	IdleTimeoutMinutes *float64 `json:"idleTimeoutMinutes,omitempty" tf:"idle_timeout_minutes,omitempty"`
 
-	// (Number) Maximum memory per replica in GiB. Must be set together with min_replica_memory_gb.
+	// Maximum memory per replica in GiB. Must be set together with min_replica_memory_gb.
 	MaxReplicaMemoryGb *float64 `json:"maxReplicaMemoryGb,omitempty" tf:"max_replica_memory_gb,omitempty"`
 
-	// (Number) Maximum replica count while the window is active. For a vertical entry min_replicas must equal max_replicas (fixed count); for a horizontal entry it is the high end of the replica band.
+	// Maximum replica count while the window is active. For a vertical entry min_replicas must equal max_replicas (fixed count); for a horizontal entry it is the high end of the replica band.
 	MaxReplicas *float64 `json:"maxReplicas,omitempty" tf:"max_replicas,omitempty"`
 
-	// (Number) Minimum memory per replica in GiB. Must be set together with max_replica_memory_gb.
+	// Minimum memory per replica in GiB. Must be set together with max_replica_memory_gb.
 	MinReplicaMemoryGb *float64 `json:"minReplicaMemoryGb,omitempty" tf:"min_replica_memory_gb,omitempty"`
 
-	// (Number) Minimum replica count while the window is active. For a vertical entry min_replicas must equal max_replicas (fixed count); for a horizontal entry it is the low end of the replica band.
+	// Minimum replica count while the window is active. For a vertical entry min_replicas must equal max_replicas (fixed count); for a horizontal entry it is the low end of the replica band.
 	MinReplicas *float64 `json:"minReplicas,omitempty" tf:"min_replicas,omitempty"`
 }
 
@@ -45,7 +45,6 @@ type BaseConfigParameters struct {
 
 type EntriesInitParameters struct {
 
-	// replica memory, min_replica_memory_gb == max_replica_memory_gb). When omitted the server defaults to vertical, so a distinct min_replicas/max_replicas band requires an explicit autoscaling_mode = "horizontal". The schedule update is a full replace and per-entry mode is not preserved across updates, so set autoscaling_mode explicitly on every entry you want to keep horizontal.
 	// Autoscaling mode while the window is active: "vertical" (fixed replica count via min_replicas == max_replicas, memory scales between min_replica_memory_gb and max_replica_memory_gb) or "horizontal" (replica count scales between min_replicas and max_replicas at fixed per-replica memory, min_replica_memory_gb == max_replica_memory_gb). When omitted the server defaults to vertical, so a distinct min_replicas/max_replicas band requires an explicit autoscaling_mode = "horizontal". The schedule update is a full replace and per-entry mode is not preserved across updates, so set autoscaling_mode explicitly on every entry you want to keep horizontal.
 	AutoscalingMode *string `json:"autoscalingMode,omitempty" tf:"autoscaling_mode,omitempty"`
 
@@ -53,31 +52,24 @@ type EntriesInitParameters struct {
 	// End hour in UTC (1-24). Must differ from start_hour_utc. Note the asymmetric range: end_hour_utc=0 is invalid; use end_hour_utc=24 to mean midnight at end of day.
 	EndHourUtc *float64 `json:"endHourUtc,omitempty" tf:"end_hour_utc,omitempty"`
 
-	// (Boolean) Whether idle scaling is enabled while the window is active.
 	// Whether idle scaling is enabled while the window is active.
 	IdleScaling *bool `json:"idleScaling,omitempty" tf:"idle_scaling,omitempty"`
 
-	// (Number) Minutes of inactivity before the service scales to zero. Must be at least 5. Only meaningful when idle_scaling is true.
 	// Minutes of inactivity before the service scales to zero. Must be at least 5. Only meaningful when idle_scaling is true.
 	IdleTimeoutMinutes *float64 `json:"idleTimeoutMinutes,omitempty" tf:"idle_timeout_minutes,omitempty"`
 
-	// (Number) Maximum memory per replica in GiB. Must be set together with min_replica_memory_gb.
 	// Maximum memory per replica in GiB. Must be set together with min_replica_memory_gb.
 	MaxReplicaMemoryGb *float64 `json:"maxReplicaMemoryGb,omitempty" tf:"max_replica_memory_gb,omitempty"`
 
-	// (Number) Maximum replica count while the window is active. For a vertical entry min_replicas must equal max_replicas (fixed count); for a horizontal entry it is the high end of the replica band.
 	// Maximum replica count while the window is active. For a vertical entry min_replicas must equal max_replicas (fixed count); for a horizontal entry it is the high end of the replica band.
 	MaxReplicas *float64 `json:"maxReplicas,omitempty" tf:"max_replicas,omitempty"`
 
-	// (Number) Minimum memory per replica in GiB. Must be set together with max_replica_memory_gb.
 	// Minimum memory per replica in GiB. Must be set together with max_replica_memory_gb.
 	MinReplicaMemoryGb *float64 `json:"minReplicaMemoryGb,omitempty" tf:"min_replica_memory_gb,omitempty"`
 
-	// (Number) Minimum replica count while the window is active. For a vertical entry min_replicas must equal max_replicas (fixed count); for a horizontal entry it is the low end of the replica band.
 	// Minimum replica count while the window is active. For a vertical entry min_replicas must equal max_replicas (fixed count); for a horizontal entry it is the low end of the replica band.
 	MinReplicas *float64 `json:"minReplicas,omitempty" tf:"min_replicas,omitempty"`
 
-	// readable name for the entry (e.g. "Business hours").
 	// Human-readable name for the entry (e.g. "Business hours").
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
@@ -85,7 +77,6 @@ type EntriesInitParameters struct {
 	// Start hour in UTC (0-23). If end_hour_utc < start_hour_utc the window wraps overnight. Set start_hour_utc=0 and end_hour_utc=24 for a 24-hour window.
 	StartHourUtc *float64 `json:"startHourUtc,omitempty" tf:"start_hour_utc,omitempty"`
 
-	// (Set of Number) Weekdays this entry covers. 0 = Sunday … 6 = Saturday.
 	// Weekdays this entry covers. 0 = Sunday … 6 = Saturday.
 	// +listType=set
 	Weekdays []*float64 `json:"weekdays,omitempty" tf:"weekdays,omitempty"`
@@ -93,7 +84,6 @@ type EntriesInitParameters struct {
 
 type EntriesObservation struct {
 
-	// replica memory, min_replica_memory_gb == max_replica_memory_gb). When omitted the server defaults to vertical, so a distinct min_replicas/max_replicas band requires an explicit autoscaling_mode = "horizontal". The schedule update is a full replace and per-entry mode is not preserved across updates, so set autoscaling_mode explicitly on every entry you want to keep horizontal.
 	// Autoscaling mode while the window is active: "vertical" (fixed replica count via min_replicas == max_replicas, memory scales between min_replica_memory_gb and max_replica_memory_gb) or "horizontal" (replica count scales between min_replicas and max_replicas at fixed per-replica memory, min_replica_memory_gb == max_replica_memory_gb). When omitted the server defaults to vertical, so a distinct min_replicas/max_replicas band requires an explicit autoscaling_mode = "horizontal". The schedule update is a full replace and per-entry mode is not preserved across updates, so set autoscaling_mode explicitly on every entry you want to keep horizontal.
 	AutoscalingMode *string `json:"autoscalingMode,omitempty" tf:"autoscaling_mode,omitempty"`
 
@@ -101,31 +91,24 @@ type EntriesObservation struct {
 	// End hour in UTC (1-24). Must differ from start_hour_utc. Note the asymmetric range: end_hour_utc=0 is invalid; use end_hour_utc=24 to mean midnight at end of day.
 	EndHourUtc *float64 `json:"endHourUtc,omitempty" tf:"end_hour_utc,omitempty"`
 
-	// (Boolean) Whether idle scaling is enabled while the window is active.
 	// Whether idle scaling is enabled while the window is active.
 	IdleScaling *bool `json:"idleScaling,omitempty" tf:"idle_scaling,omitempty"`
 
-	// (Number) Minutes of inactivity before the service scales to zero. Must be at least 5. Only meaningful when idle_scaling is true.
 	// Minutes of inactivity before the service scales to zero. Must be at least 5. Only meaningful when idle_scaling is true.
 	IdleTimeoutMinutes *float64 `json:"idleTimeoutMinutes,omitempty" tf:"idle_timeout_minutes,omitempty"`
 
-	// (Number) Maximum memory per replica in GiB. Must be set together with min_replica_memory_gb.
 	// Maximum memory per replica in GiB. Must be set together with min_replica_memory_gb.
 	MaxReplicaMemoryGb *float64 `json:"maxReplicaMemoryGb,omitempty" tf:"max_replica_memory_gb,omitempty"`
 
-	// (Number) Maximum replica count while the window is active. For a vertical entry min_replicas must equal max_replicas (fixed count); for a horizontal entry it is the high end of the replica band.
 	// Maximum replica count while the window is active. For a vertical entry min_replicas must equal max_replicas (fixed count); for a horizontal entry it is the high end of the replica band.
 	MaxReplicas *float64 `json:"maxReplicas,omitempty" tf:"max_replicas,omitempty"`
 
-	// (Number) Minimum memory per replica in GiB. Must be set together with max_replica_memory_gb.
 	// Minimum memory per replica in GiB. Must be set together with max_replica_memory_gb.
 	MinReplicaMemoryGb *float64 `json:"minReplicaMemoryGb,omitempty" tf:"min_replica_memory_gb,omitempty"`
 
-	// (Number) Minimum replica count while the window is active. For a vertical entry min_replicas must equal max_replicas (fixed count); for a horizontal entry it is the low end of the replica band.
 	// Minimum replica count while the window is active. For a vertical entry min_replicas must equal max_replicas (fixed count); for a horizontal entry it is the low end of the replica band.
 	MinReplicas *float64 `json:"minReplicas,omitempty" tf:"min_replicas,omitempty"`
 
-	// readable name for the entry (e.g. "Business hours").
 	// Human-readable name for the entry (e.g. "Business hours").
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
@@ -133,7 +116,6 @@ type EntriesObservation struct {
 	// Start hour in UTC (0-23). If end_hour_utc < start_hour_utc the window wraps overnight. Set start_hour_utc=0 and end_hour_utc=24 for a 24-hour window.
 	StartHourUtc *float64 `json:"startHourUtc,omitempty" tf:"start_hour_utc,omitempty"`
 
-	// (Set of Number) Weekdays this entry covers. 0 = Sunday … 6 = Saturday.
 	// Weekdays this entry covers. 0 = Sunday … 6 = Saturday.
 	// +listType=set
 	Weekdays []*float64 `json:"weekdays,omitempty" tf:"weekdays,omitempty"`
@@ -141,7 +123,6 @@ type EntriesObservation struct {
 
 type EntriesParameters struct {
 
-	// replica memory, min_replica_memory_gb == max_replica_memory_gb). When omitted the server defaults to vertical, so a distinct min_replicas/max_replicas band requires an explicit autoscaling_mode = "horizontal". The schedule update is a full replace and per-entry mode is not preserved across updates, so set autoscaling_mode explicitly on every entry you want to keep horizontal.
 	// Autoscaling mode while the window is active: "vertical" (fixed replica count via min_replicas == max_replicas, memory scales between min_replica_memory_gb and max_replica_memory_gb) or "horizontal" (replica count scales between min_replicas and max_replicas at fixed per-replica memory, min_replica_memory_gb == max_replica_memory_gb). When omitted the server defaults to vertical, so a distinct min_replicas/max_replicas band requires an explicit autoscaling_mode = "horizontal". The schedule update is a full replace and per-entry mode is not preserved across updates, so set autoscaling_mode explicitly on every entry you want to keep horizontal.
 	// +kubebuilder:validation:Optional
 	AutoscalingMode *string `json:"autoscalingMode,omitempty" tf:"autoscaling_mode,omitempty"`
@@ -151,37 +132,30 @@ type EntriesParameters struct {
 	// +kubebuilder:validation:Optional
 	EndHourUtc *float64 `json:"endHourUtc" tf:"end_hour_utc,omitempty"`
 
-	// (Boolean) Whether idle scaling is enabled while the window is active.
 	// Whether idle scaling is enabled while the window is active.
 	// +kubebuilder:validation:Optional
 	IdleScaling *bool `json:"idleScaling,omitempty" tf:"idle_scaling,omitempty"`
 
-	// (Number) Minutes of inactivity before the service scales to zero. Must be at least 5. Only meaningful when idle_scaling is true.
 	// Minutes of inactivity before the service scales to zero. Must be at least 5. Only meaningful when idle_scaling is true.
 	// +kubebuilder:validation:Optional
 	IdleTimeoutMinutes *float64 `json:"idleTimeoutMinutes,omitempty" tf:"idle_timeout_minutes,omitempty"`
 
-	// (Number) Maximum memory per replica in GiB. Must be set together with min_replica_memory_gb.
 	// Maximum memory per replica in GiB. Must be set together with min_replica_memory_gb.
 	// +kubebuilder:validation:Optional
 	MaxReplicaMemoryGb *float64 `json:"maxReplicaMemoryGb,omitempty" tf:"max_replica_memory_gb,omitempty"`
 
-	// (Number) Maximum replica count while the window is active. For a vertical entry min_replicas must equal max_replicas (fixed count); for a horizontal entry it is the high end of the replica band.
 	// Maximum replica count while the window is active. For a vertical entry min_replicas must equal max_replicas (fixed count); for a horizontal entry it is the high end of the replica band.
 	// +kubebuilder:validation:Optional
 	MaxReplicas *float64 `json:"maxReplicas,omitempty" tf:"max_replicas,omitempty"`
 
-	// (Number) Minimum memory per replica in GiB. Must be set together with max_replica_memory_gb.
 	// Minimum memory per replica in GiB. Must be set together with max_replica_memory_gb.
 	// +kubebuilder:validation:Optional
 	MinReplicaMemoryGb *float64 `json:"minReplicaMemoryGb,omitempty" tf:"min_replica_memory_gb,omitempty"`
 
-	// (Number) Minimum replica count while the window is active. For a vertical entry min_replicas must equal max_replicas (fixed count); for a horizontal entry it is the low end of the replica band.
 	// Minimum replica count while the window is active. For a vertical entry min_replicas must equal max_replicas (fixed count); for a horizontal entry it is the low end of the replica band.
 	// +kubebuilder:validation:Optional
 	MinReplicas *float64 `json:"minReplicas,omitempty" tf:"min_replicas,omitempty"`
 
-	// readable name for the entry (e.g. "Business hours").
 	// Human-readable name for the entry (e.g. "Business hours").
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name" tf:"name,omitempty"`
@@ -191,7 +165,6 @@ type EntriesParameters struct {
 	// +kubebuilder:validation:Optional
 	StartHourUtc *float64 `json:"startHourUtc" tf:"start_hour_utc,omitempty"`
 
-	// (Set of Number) Weekdays this entry covers. 0 = Sunday … 6 = Saturday.
 	// Weekdays this entry covers. 0 = Sunday … 6 = Saturday.
 	// +kubebuilder:validation:Optional
 	// +listType=set
@@ -200,25 +173,25 @@ type EntriesParameters struct {
 
 type ScheduledScalingInitParameters struct {
 
-	// (Attributes Set) Recurring scaling windows. The server rejects any pair of entries that overlap in time, so at most one window is active at any moment; otherwise base_config applies. (see below for nested schema)
+	// Recurring scaling windows. The server rejects any pair of entries that overlap in time, so at most one window is active at any moment; otherwise base_config applies.
 	Entries []EntriesInitParameters `json:"entries,omitempty" tf:"entries,omitempty"`
 }
 
 type ScheduledScalingObservation struct {
 
-	// managed. (see below for nested schema)
+	// Fallback configuration applied when no entry is currently active. Server-managed.
 	BaseConfig *BaseConfigObservation `json:"baseConfig,omitempty" tf:"base_config,omitempty"`
 
-	// (Attributes Set) Recurring scaling windows. The server rejects any pair of entries that overlap in time, so at most one window is active at any moment; otherwise base_config applies. (see below for nested schema)
+	// Recurring scaling windows. The server rejects any pair of entries that overlap in time, so at most one window is active at any moment; otherwise base_config applies.
 	Entries []EntriesObservation `json:"entries,omitempty" tf:"entries,omitempty"`
 
-	// (String) Resource identifier. Equal to service_id (one schedule per service).
+	// Resource identifier. Equal to service_id (one schedule per service).
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 }
 
 type ScheduledScalingParameters struct {
 
-	// (Attributes Set) Recurring scaling windows. The server rejects any pair of entries that overlap in time, so at most one window is active at any moment; otherwise base_config applies. (see below for nested schema)
+	// Recurring scaling windows. The server rejects any pair of entries that overlap in time, so at most one window is active at any moment; otherwise base_config applies.
 	// +kubebuilder:validation:Optional
 	Entries []EntriesParameters `json:"entries,omitempty" tf:"entries,omitempty"`
 }

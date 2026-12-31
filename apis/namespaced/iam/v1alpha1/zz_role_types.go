@@ -15,165 +15,144 @@ import (
 
 type PoliciesInitParameters struct {
 
-	// (String) Whether this policy allows or denies the specified permissions.
 	// Whether this policy allows or denies the specified permissions.
 	Effect *string `json:"effect,omitempty" tf:"effect,omitempty"`
 
-	// (Set of String) List of permission strings granted or denied by this policy.
 	// List of permission strings granted or denied by this policy.
 	// +listType=set
 	Permissions []*string `json:"permissions,omitempty" tf:"permissions,omitempty"`
 
-	// (Set of String) List of resources this policy applies to. Format: 'instance/' or 'instance/*'.
+	// List of resources this policy applies to. Format: 'instance/' or 'instance/*'.
 	// List of resources this policy applies to. Format: 'instance/<uuid>' or 'instance/*'.
 	// +listType=set
 	Resources []*string `json:"resources,omitempty" tf:"resources,omitempty"`
 
-	// (Attributes) Optional SQL console access configuration. Set exactly one of role or grants. (see below for nested schema)
+	// Optional SQL console access configuration. Set exactly one of role or grants.
 	Tags *TagsInitParameters `json:"tags,omitempty" tf:"tags,omitempty"`
 }
 
 type PoliciesObservation struct {
 
-	// (String) Whether this policy allows or denies the specified permissions.
 	// Whether this policy allows or denies the specified permissions.
 	Effect *string `json:"effect,omitempty" tf:"effect,omitempty"`
 
-	// (String) Unique identifier for the role.
+	// Unique identifier for the role.
 	// Server-assigned policy ID. Changes on every update since the server replaces all policies on PATCH.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (Set of String) List of permission strings granted or denied by this policy.
 	// List of permission strings granted or denied by this policy.
 	// +listType=set
 	Permissions []*string `json:"permissions,omitempty" tf:"permissions,omitempty"`
 
-	// (Set of String) List of resources this policy applies to. Format: 'instance/' or 'instance/*'.
+	// List of resources this policy applies to. Format: 'instance/' or 'instance/*'.
 	// List of resources this policy applies to. Format: 'instance/<uuid>' or 'instance/*'.
 	// +listType=set
 	Resources []*string `json:"resources,omitempty" tf:"resources,omitempty"`
 
-	// (String) ID of the role this policy belongs to.
 	// ID of the role this policy belongs to.
 	RoleID *string `json:"roleId,omitempty" tf:"role_id,omitempty"`
 
-	// (Attributes) Optional SQL console access configuration. Set exactly one of role or grants. (see below for nested schema)
+	// Optional SQL console access configuration. Set exactly one of role or grants.
 	Tags *TagsObservation `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// (String) Tenant ID that owns this role.
+	// Tenant ID that owns this role.
 	// Tenant ID that owns this policy.
 	TenantID *string `json:"tenantId,omitempty" tf:"tenant_id,omitempty"`
 }
 
 type PoliciesParameters struct {
 
-	// (String) Whether this policy allows or denies the specified permissions.
 	// Whether this policy allows or denies the specified permissions.
 	// +kubebuilder:validation:Optional
 	Effect *string `json:"effect" tf:"effect,omitempty"`
 
-	// (Set of String) List of permission strings granted or denied by this policy.
 	// List of permission strings granted or denied by this policy.
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	Permissions []*string `json:"permissions" tf:"permissions,omitempty"`
 
-	// (Set of String) List of resources this policy applies to. Format: 'instance/' or 'instance/*'.
+	// List of resources this policy applies to. Format: 'instance/' or 'instance/*'.
 	// List of resources this policy applies to. Format: 'instance/<uuid>' or 'instance/*'.
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	Resources []*string `json:"resources" tf:"resources,omitempty"`
 
-	// (Attributes) Optional SQL console access configuration. Set exactly one of role or grants. (see below for nested schema)
+	// Optional SQL console access configuration. Set exactly one of role or grants.
 	// +kubebuilder:validation:Optional
 	Tags *TagsParameters `json:"tags,omitempty" tf:"tags,omitempty"`
 }
 
 type RoleInitParameters struct {
 
-	// (String) Name of the custom role.
 	// Name of the custom role.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Attributes List) List of policies attached to this role. (see below for nested schema)
+	// List of policies attached to this role.
 	Policies []PoliciesInitParameters `json:"policies,omitempty" tf:"policies,omitempty"`
 }
 
 type RoleObservation struct {
 
-	// (String) Timestamp when the role was created.
 	// Timestamp when the role was created.
 	CreatedAt *string `json:"createdAt,omitempty" tf:"created_at,omitempty"`
 
-	// (String) Unique identifier for the role.
+	// Unique identifier for the role.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (String) Name of the custom role.
 	// Name of the custom role.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) Owner ID of this role.
 	// Owner ID of this role.
 	OwnerID *string `json:"ownerId,omitempty" tf:"owner_id,omitempty"`
 
-	// (Attributes List) List of policies attached to this role. (see below for nested schema)
+	// List of policies attached to this role.
 	Policies []PoliciesObservation `json:"policies,omitempty" tf:"policies,omitempty"`
 
-	// (String) Tenant ID that owns this role.
 	// Tenant ID that owns this role.
 	TenantID *string `json:"tenantId,omitempty" tf:"tenant_id,omitempty"`
 
-	// (String) Type of the role. Always 'custom' for managed roles.
 	// Type of the role. Always 'custom' for managed roles.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
-	// (String) Timestamp when the role was last updated.
 	// Timestamp when the role was last updated.
 	UpdatedAt *string `json:"updatedAt,omitempty" tf:"updated_at,omitempty"`
 }
 
 type RoleParameters struct {
 
-	// (String) Name of the custom role.
 	// Name of the custom role.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Attributes List) List of policies attached to this role. (see below for nested schema)
+	// List of policies attached to this role.
 	// +kubebuilder:validation:Optional
 	Policies []PoliciesParameters `json:"policies,omitempty" tf:"policies,omitempty"`
 }
 
 type TagsInitParameters struct {
 
-	// (List of String) Ordered SQL GRANT and REVOKE statements for custom SQL console access.
 	// Ordered SQL GRANT and REVOKE statements for custom SQL console access.
 	Grants []*string `json:"grants,omitempty" tf:"grants,omitempty"`
 
-	// console-admin (full access), sql-console-readonly (read-only).
 	// SQL console role level for passwordless DB access. One of: sql-console-admin (full access), sql-console-readonly (read-only).
 	Role *string `json:"role,omitempty" tf:"role,omitempty"`
 }
 
 type TagsObservation struct {
 
-	// (List of String) Ordered SQL GRANT and REVOKE statements for custom SQL console access.
 	// Ordered SQL GRANT and REVOKE statements for custom SQL console access.
 	Grants []*string `json:"grants,omitempty" tf:"grants,omitempty"`
 
-	// console-admin (full access), sql-console-readonly (read-only).
 	// SQL console role level for passwordless DB access. One of: sql-console-admin (full access), sql-console-readonly (read-only).
 	Role *string `json:"role,omitempty" tf:"role,omitempty"`
 }
 
 type TagsParameters struct {
 
-	// (List of String) Ordered SQL GRANT and REVOKE statements for custom SQL console access.
 	// Ordered SQL GRANT and REVOKE statements for custom SQL console access.
 	// +kubebuilder:validation:Optional
 	Grants []*string `json:"grants,omitempty" tf:"grants,omitempty"`
 
-	// console-admin (full access), sql-console-readonly (read-only).
 	// SQL console role level for passwordless DB access. One of: sql-console-admin (full access), sql-console-readonly (read-only).
 	// +kubebuilder:validation:Optional
 	Role *string `json:"role,omitempty" tf:"role,omitempty"`

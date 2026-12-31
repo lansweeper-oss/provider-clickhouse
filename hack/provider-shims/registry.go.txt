@@ -1,0 +1,10 @@
+package registry
+
+import (
+	"github.com/ClickHouse/terraform-provider-clickhouse/internal/service"
+	"github.com/ClickHouse/terraform-provider-clickhouse/internal/service/registry"
+)
+
+func ServicePackages() []service.ServicePackage {
+	return registry.ServicePackages()
+}

@@ -15,11 +15,9 @@ import (
 
 type CdcInfrastructureInitParameters struct {
 
-	// (Number) CPU in millicores for DB ClickPipes. Must be a multiple of 1000, between 1000 and 24000.
 	// CPU in millicores for DB ClickPipes. Must be a multiple of 1000, between 1000 and 24000.
 	ReplicaCPUMillicores *float64 `json:"replicaCpuMillicores,omitempty" tf:"replica_cpu_millicores,omitempty"`
 
-	// (Number) Memory in GiB for DB ClickPipes. Must be a multiple of 4, between 4 and 96. Must be 4× the CPU core count.
 	// Memory in GiB for DB ClickPipes. Must be a multiple of 4, between 4 and 96. Must be 4× the CPU core count.
 	ReplicaMemoryGb *float64 `json:"replicaMemoryGb,omitempty" tf:"replica_memory_gb,omitempty"`
 }
@@ -27,23 +25,19 @@ type CdcInfrastructureInitParameters struct {
 type CdcInfrastructureObservation struct {
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (Number) CPU in millicores for DB ClickPipes. Must be a multiple of 1000, between 1000 and 24000.
 	// CPU in millicores for DB ClickPipes. Must be a multiple of 1000, between 1000 and 24000.
 	ReplicaCPUMillicores *float64 `json:"replicaCpuMillicores,omitempty" tf:"replica_cpu_millicores,omitempty"`
 
-	// (Number) Memory in GiB for DB ClickPipes. Must be a multiple of 4, between 4 and 96. Must be 4× the CPU core count.
 	// Memory in GiB for DB ClickPipes. Must be a multiple of 4, between 4 and 96. Must be 4× the CPU core count.
 	ReplicaMemoryGb *float64 `json:"replicaMemoryGb,omitempty" tf:"replica_memory_gb,omitempty"`
 }
 
 type CdcInfrastructureParameters struct {
 
-	// (Number) CPU in millicores for DB ClickPipes. Must be a multiple of 1000, between 1000 and 24000.
 	// CPU in millicores for DB ClickPipes. Must be a multiple of 1000, between 1000 and 24000.
 	// +kubebuilder:validation:Optional
 	ReplicaCPUMillicores *float64 `json:"replicaCpuMillicores,omitempty" tf:"replica_cpu_millicores,omitempty"`
 
-	// (Number) Memory in GiB for DB ClickPipes. Must be a multiple of 4, between 4 and 96. Must be 4× the CPU core count.
 	// Memory in GiB for DB ClickPipes. Must be a multiple of 4, between 4 and 96. Must be 4× the CPU core count.
 	// +kubebuilder:validation:Optional
 	ReplicaMemoryGb *float64 `json:"replicaMemoryGb,omitempty" tf:"replica_memory_gb,omitempty"`

@@ -82,28 +82,30 @@ spec:
               forProvider:
                 properties:
                   audience:
-                    description: |-
-                      Expected `aud` claim of the tokens.
+                    description: Expected `aud` claim of the tokens.
                     type: string
                   issuer:
-                    description: |-
-                      Expected `iss` claim of the tokens.
+                    description: Expected `iss` claim of the tokens.
                     type: string
                   jwksUrl:
                     description: |-
+                      must be a public https:// URL. The JWKS must contain at least one RS256 (RSA) key. ClickHouse Cloud fetches and validates it when the provider is created or updated, so the apply fails if the URL is unreachable.
                       Public `https://` URL of the JSON Web Key Set used to verify token signatures. It must contain at least one RS256 (RSA) key and is fetched and validated on every create and update.
                     type: string
                   name:
                     description: |-
+                      must be unique within the service. It can only contain lowercase letters, digits and hyphens, with at most 59 characters. It cannot be cloud, clickhouse, ch, internal, system or default, or start with one of these followed by a hyphen.
                       Name of the JWT provider, unique within the service. Lowercase letters, digits and hyphens, at most 59 characters. Cannot be `cloud`, `clickhouse`, `ch`, `internal`, `system` or `default`, or start with one of these followed by a hyphen.
                     type: string
                   rolesClaim:
-                    description: |-
-                      Name of the token claim that lists the ClickHouse roles to grant the user. Cannot be a registered JWT claim (`iss`, `sub`, `aud`, `exp`, `nbf`, `iat`, `jti`). If omitted, users only get the permissions of the `default` user.
+                    description: Name of the token claim that lists the ClickHouse
+                      roles to grant the user. Cannot be a registered JWT claim (`iss`,
+                      `sub`, `aud`, `exp`, `nbf`, `iat`, `jti`). If omitted, users
+                      only get the permissions of the `default` user.
                     type: string
                   serviceId:
-                    description: |-
-                      ID of the ClickHouse Cloud service the JWT provider is configured on.
+                    description: ID of the ClickHouse Cloud service the JWT provider
+                      is configured on.
                     type: string
                   serviceIdRef:
                     description: Reference to a Service in clickhouse to populate
@@ -202,28 +204,30 @@ spec:
                   autoscaler.
                 properties:
                   audience:
-                    description: |-
-                      Expected `aud` claim of the tokens.
+                    description: Expected `aud` claim of the tokens.
                     type: string
                   issuer:
-                    description: |-
-                      Expected `iss` claim of the tokens.
+                    description: Expected `iss` claim of the tokens.
                     type: string
                   jwksUrl:
                     description: |-
+                      must be a public https:// URL. The JWKS must contain at least one RS256 (RSA) key. ClickHouse Cloud fetches and validates it when the provider is created or updated, so the apply fails if the URL is unreachable.
                       Public `https://` URL of the JSON Web Key Set used to verify token signatures. It must contain at least one RS256 (RSA) key and is fetched and validated on every create and update.
                     type: string
                   name:
                     description: |-
+                      must be unique within the service. It can only contain lowercase letters, digits and hyphens, with at most 59 characters. It cannot be cloud, clickhouse, ch, internal, system or default, or start with one of these followed by a hyphen.
                       Name of the JWT provider, unique within the service. Lowercase letters, digits and hyphens, at most 59 characters. Cannot be `cloud`, `clickhouse`, `ch`, `internal`, `system` or `default`, or start with one of these followed by a hyphen.
                     type: string
                   rolesClaim:
-                    description: |-
-                      Name of the token claim that lists the ClickHouse roles to grant the user. Cannot be a registered JWT claim (`iss`, `sub`, `aud`, `exp`, `nbf`, `iat`, `jti`). If omitted, users only get the permissions of the `default` user.
+                    description: Name of the token claim that lists the ClickHouse
+                      roles to grant the user. Cannot be a registered JWT claim (`iss`,
+                      `sub`, `aud`, `exp`, `nbf`, `iat`, `jti`). If omitted, users
+                      only get the permissions of the `default` user.
                     type: string
                   serviceId:
-                    description: |-
-                      ID of the ClickHouse Cloud service the JWT provider is configured on.
+                    description: ID of the ClickHouse Cloud service the JWT provider
+                      is configured on.
                     type: string
                   serviceIdRef:
                     description: Reference to a Service in clickhouse to populate
@@ -389,30 +393,32 @@ spec:
               atProvider:
                 properties:
                   audience:
-                    description: |-
-                      Expected `aud` claim of the tokens.
+                    description: Expected `aud` claim of the tokens.
                     type: string
                   id:
                     type: string
                   issuer:
-                    description: |-
-                      Expected `iss` claim of the tokens.
+                    description: Expected `iss` claim of the tokens.
                     type: string
                   jwksUrl:
                     description: |-
+                      must be a public https:// URL. The JWKS must contain at least one RS256 (RSA) key. ClickHouse Cloud fetches and validates it when the provider is created or updated, so the apply fails if the URL is unreachable.
                       Public `https://` URL of the JSON Web Key Set used to verify token signatures. It must contain at least one RS256 (RSA) key and is fetched and validated on every create and update.
                     type: string
                   name:
                     description: |-
+                      must be unique within the service. It can only contain lowercase letters, digits and hyphens, with at most 59 characters. It cannot be cloud, clickhouse, ch, internal, system or default, or start with one of these followed by a hyphen.
                       Name of the JWT provider, unique within the service. Lowercase letters, digits and hyphens, at most 59 characters. Cannot be `cloud`, `clickhouse`, `ch`, `internal`, `system` or `default`, or start with one of these followed by a hyphen.
                     type: string
                   rolesClaim:
-                    description: |-
-                      Name of the token claim that lists the ClickHouse roles to grant the user. Cannot be a registered JWT claim (`iss`, `sub`, `aud`, `exp`, `nbf`, `iat`, `jti`). If omitted, users only get the permissions of the `default` user.
+                    description: Name of the token claim that lists the ClickHouse
+                      roles to grant the user. Cannot be a registered JWT claim (`iss`,
+                      `sub`, `aud`, `exp`, `nbf`, `iat`, `jti`). If omitted, users
+                      only get the permissions of the `default` user.
                     type: string
                   serviceId:
-                    description: |-
-                      ID of the ClickHouse Cloud service the JWT provider is configured on.
+                    description: ID of the ClickHouse Cloud service the JWT provider
+                      is configured on.
                     type: string
                 type: object
               conditions:

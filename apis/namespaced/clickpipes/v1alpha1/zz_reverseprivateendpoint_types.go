@@ -18,15 +18,13 @@ type DNSTargetsInitParameters struct {
 
 type DNSTargetsObservation struct {
 
-	// (String) Unique identifier for the reverse private endpoint
+	// Unique identifier for the reverse private endpoint
 	// Target ID. For `RESOURCE_CONFIGURATION`, the resource configuration ID (`rcfg-...`); for a GROUP, the CHILD resource configuration ID. For `AVAILABILITY_ZONE`, the AWS availability zone ID, for example `use1-az1`.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (String) Internal DNS name of the target.
 	// Internal DNS name of the target.
 	InternalDNSName *string `json:"internalDnsName,omitempty" tf:"internal_dns_name,omitempty"`
 
-	// (String) Target kind: RESOURCE_CONFIGURATION or AVAILABILITY_ZONE. New kinds may be added.
 	// Target kind: `RESOURCE_CONFIGURATION` or `AVAILABILITY_ZONE`. New kinds may be added.
 	Kind *string `json:"kind,omitempty" tf:"kind,omitempty"`
 }
@@ -39,11 +37,10 @@ type PrivateDNSMappingsInitParameters struct {
 
 type PrivateDNSMappingsObservation struct {
 
-	// (String) Internal DNS name of the target.
+	// Internal DNS name of the target.
 	// Internal DNS name the private DNS name resolves to.
 	InternalDNSName *string `json:"internalDnsName,omitempty" tf:"internal_dns_name,omitempty"`
 
-	// (String) Private DNS name.
 	// Private DNS name.
 	PrivateDNSName *string `json:"privateDnsName,omitempty" tf:"private_dns_name,omitempty"`
 }
@@ -53,23 +50,18 @@ type PrivateDNSMappingsParameters struct {
 
 type ReversePrivateEndpointInitParameters struct {
 
-	// (String) Description of the reverse private endpoint
 	// Description of the reverse private endpoint
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (String) GCP PSC service attachment URI, required for GCP_PSC_SERVICE_ATTACHMENT type. Format: projects/{project}/regions/{region}/serviceAttachments/{name}
 	// GCP PSC service attachment URI, required for GCP_PSC_SERVICE_ATTACHMENT type. Format: projects/{project}/regions/{region}/serviceAttachments/{name}
 	GCPServiceAttachment *string `json:"gcpServiceAttachment,omitempty" tf:"gcp_service_attachment,omitempty"`
 
-	// (String) MSK cluster authentication type (SASL_IAM or SASL_SCRAM), required for MSK_MULTI_VPC type
 	// MSK cluster authentication type (SASL_IAM or SASL_SCRAM), required for MSK_MULTI_VPC type
 	MskAuthentication *string `json:"mskAuthentication,omitempty" tf:"msk_authentication,omitempty"`
 
-	// (String) MSK cluster ARN, required for MSK_MULTI_VPC type
 	// MSK cluster ARN, required for MSK_MULTI_VPC type
 	MskClusterArn *string `json:"mskClusterArn,omitempty" tf:"msk_cluster_arn,omitempty"`
 
-	// (String) The ID of the ClickHouse service to associate with this reverse private endpoint
 	// The ID of the ClickHouse service to associate with this reverse private endpoint
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickhouse/v1alpha1.Service
 	ServiceID *string `json:"serviceId,omitempty" tf:"service_id,omitempty"`
@@ -82,110 +74,88 @@ type ReversePrivateEndpointInitParameters struct {
 	// +kubebuilder:validation:Optional
 	ServiceIDSelector *v2.NamespacedSelector `json:"serviceIdSelector,omitempty" tf:"-"`
 
-	// (String) Type of the reverse private endpoint (VPC_ENDPOINT_SERVICE, VPC_RESOURCE, MSK_MULTI_VPC, or GCP_PSC_SERVICE_ATTACHMENT)
 	// Type of the reverse private endpoint (VPC_ENDPOINT_SERVICE, VPC_RESOURCE, MSK_MULTI_VPC, or GCP_PSC_SERVICE_ATTACHMENT)
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
-	// (String) VPC endpoint service name, required for VPC_ENDPOINT_SERVICE type
 	// VPC endpoint service name, required for VPC_ENDPOINT_SERVICE type
 	VPCEndpointServiceName *string `json:"vpcEndpointServiceName,omitempty" tf:"vpc_endpoint_service_name,omitempty"`
 
-	// (String) VPC resource configuration ID, required for VPC_RESOURCE type
 	// VPC resource configuration ID, required for VPC_RESOURCE type
 	VPCResourceConfigurationID *string `json:"vpcResourceConfigurationId,omitempty" tf:"vpc_resource_configuration_id,omitempty"`
 
-	// (String) VPC resource share ARN, required for VPC_RESOURCE type
 	// VPC resource share ARN, required for VPC_RESOURCE type
 	VPCResourceShareArn *string `json:"vpcResourceShareArn,omitempty" tf:"vpc_resource_share_arn,omitempty"`
 }
 
 type ReversePrivateEndpointObservation struct {
 
-	// (List of String) Reverse private endpoint internal DNS names
 	// Reverse private endpoint internal DNS names
 	DNSNames []*string `json:"dnsNames,omitempty" tf:"dns_names,omitempty"`
 
-	// region VPC_ENDPOINT_SERVICE endpoints report one AVAILABILITY_ZONE target per zonal endpoint DNS name. Other endpoint types, including cross-region VPC_ENDPOINT_SERVICE endpoints, report no targets. (see below for nested schema)
+	// DNS targets reported by the reverse private endpoint. Custom private DNS mappings can reference a target by id using target_id. VPC_RESOURCE endpoints report one RESOURCE_CONFIGURATION target per VPC resource configuration association. Same-region VPC_ENDPOINT_SERVICE endpoints report one AVAILABILITY_ZONE target per zonal endpoint DNS name. Other endpoint types, including cross-region VPC_ENDPOINT_SERVICE endpoints, report no targets.
 	DNSTargets []DNSTargetsObservation `json:"dnsTargets,omitempty" tf:"dns_targets,omitempty"`
 
-	// (String) Description of the reverse private endpoint
 	// Description of the reverse private endpoint
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (String) Reverse private endpoint endpoint ID
 	// Reverse private endpoint endpoint ID
 	EndpointID *string `json:"endpointId,omitempty" tf:"endpoint_id,omitempty"`
 
-	// (String) GCP PSC service attachment URI, required for GCP_PSC_SERVICE_ATTACHMENT type. Format: projects/{project}/regions/{region}/serviceAttachments/{name}
 	// GCP PSC service attachment URI, required for GCP_PSC_SERVICE_ATTACHMENT type. Format: projects/{project}/regions/{region}/serviceAttachments/{name}
 	GCPServiceAttachment *string `json:"gcpServiceAttachment,omitempty" tf:"gcp_service_attachment,omitempty"`
 
-	// (String) Unique identifier for the reverse private endpoint
+	// Unique identifier for the reverse private endpoint
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (String) MSK cluster authentication type (SASL_IAM or SASL_SCRAM), required for MSK_MULTI_VPC type
 	// MSK cluster authentication type (SASL_IAM or SASL_SCRAM), required for MSK_MULTI_VPC type
 	MskAuthentication *string `json:"mskAuthentication,omitempty" tf:"msk_authentication,omitempty"`
 
-	// (String) MSK cluster ARN, required for MSK_MULTI_VPC type
 	// MSK cluster ARN, required for MSK_MULTI_VPC type
 	MskClusterArn *string `json:"mskClusterArn,omitempty" tf:"msk_cluster_arn,omitempty"`
 
-	// (Attributes List) Private DNS names and the internal DNS names they resolve to, as reported by the reverse private endpoint. (see below for nested schema)
+	// Private DNS names and the internal DNS names they resolve to, as reported by the reverse private endpoint.
 	PrivateDNSMappings []PrivateDNSMappingsObservation `json:"privateDnsMappings,omitempty" tf:"private_dns_mappings,omitempty"`
 
-	// (List of String) Reverse private endpoint private DNS names
 	// Reverse private endpoint private DNS names
 	PrivateDNSNames []*string `json:"privateDnsNames,omitempty" tf:"private_dns_names,omitempty"`
 
-	// (String) The ID of the ClickHouse service to associate with this reverse private endpoint
 	// The ID of the ClickHouse service to associate with this reverse private endpoint
 	ServiceID *string `json:"serviceId,omitempty" tf:"service_id,omitempty"`
 
-	// (String) Status of the reverse private endpoint
 	// Status of the reverse private endpoint
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
-	// (String) Type of the reverse private endpoint (VPC_ENDPOINT_SERVICE, VPC_RESOURCE, MSK_MULTI_VPC, or GCP_PSC_SERVICE_ATTACHMENT)
 	// Type of the reverse private endpoint (VPC_ENDPOINT_SERVICE, VPC_RESOURCE, MSK_MULTI_VPC, or GCP_PSC_SERVICE_ATTACHMENT)
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
-	// (String) VPC endpoint service name, required for VPC_ENDPOINT_SERVICE type
 	// VPC endpoint service name, required for VPC_ENDPOINT_SERVICE type
 	VPCEndpointServiceName *string `json:"vpcEndpointServiceName,omitempty" tf:"vpc_endpoint_service_name,omitempty"`
 
-	// (String) VPC resource configuration ID, required for VPC_RESOURCE type
 	// VPC resource configuration ID, required for VPC_RESOURCE type
 	VPCResourceConfigurationID *string `json:"vpcResourceConfigurationId,omitempty" tf:"vpc_resource_configuration_id,omitempty"`
 
-	// (String) VPC resource share ARN, required for VPC_RESOURCE type
 	// VPC resource share ARN, required for VPC_RESOURCE type
 	VPCResourceShareArn *string `json:"vpcResourceShareArn,omitempty" tf:"vpc_resource_share_arn,omitempty"`
 }
 
 type ReversePrivateEndpointParameters struct {
 
-	// (String) Description of the reverse private endpoint
 	// Description of the reverse private endpoint
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (String) GCP PSC service attachment URI, required for GCP_PSC_SERVICE_ATTACHMENT type. Format: projects/{project}/regions/{region}/serviceAttachments/{name}
 	// GCP PSC service attachment URI, required for GCP_PSC_SERVICE_ATTACHMENT type. Format: projects/{project}/regions/{region}/serviceAttachments/{name}
 	// +kubebuilder:validation:Optional
 	GCPServiceAttachment *string `json:"gcpServiceAttachment,omitempty" tf:"gcp_service_attachment,omitempty"`
 
-	// (String) MSK cluster authentication type (SASL_IAM or SASL_SCRAM), required for MSK_MULTI_VPC type
 	// MSK cluster authentication type (SASL_IAM or SASL_SCRAM), required for MSK_MULTI_VPC type
 	// +kubebuilder:validation:Optional
 	MskAuthentication *string `json:"mskAuthentication,omitempty" tf:"msk_authentication,omitempty"`
 
-	// (String) MSK cluster ARN, required for MSK_MULTI_VPC type
 	// MSK cluster ARN, required for MSK_MULTI_VPC type
 	// +kubebuilder:validation:Optional
 	MskClusterArn *string `json:"mskClusterArn,omitempty" tf:"msk_cluster_arn,omitempty"`
 
-	// (String) The ID of the ClickHouse service to associate with this reverse private endpoint
 	// The ID of the ClickHouse service to associate with this reverse private endpoint
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickhouse/v1alpha1.Service
 	// +kubebuilder:validation:Optional
@@ -199,22 +169,18 @@ type ReversePrivateEndpointParameters struct {
 	// +kubebuilder:validation:Optional
 	ServiceIDSelector *v2.NamespacedSelector `json:"serviceIdSelector,omitempty" tf:"-"`
 
-	// (String) Type of the reverse private endpoint (VPC_ENDPOINT_SERVICE, VPC_RESOURCE, MSK_MULTI_VPC, or GCP_PSC_SERVICE_ATTACHMENT)
 	// Type of the reverse private endpoint (VPC_ENDPOINT_SERVICE, VPC_RESOURCE, MSK_MULTI_VPC, or GCP_PSC_SERVICE_ATTACHMENT)
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
-	// (String) VPC endpoint service name, required for VPC_ENDPOINT_SERVICE type
 	// VPC endpoint service name, required for VPC_ENDPOINT_SERVICE type
 	// +kubebuilder:validation:Optional
 	VPCEndpointServiceName *string `json:"vpcEndpointServiceName,omitempty" tf:"vpc_endpoint_service_name,omitempty"`
 
-	// (String) VPC resource configuration ID, required for VPC_RESOURCE type
 	// VPC resource configuration ID, required for VPC_RESOURCE type
 	// +kubebuilder:validation:Optional
 	VPCResourceConfigurationID *string `json:"vpcResourceConfigurationId,omitempty" tf:"vpc_resource_configuration_id,omitempty"`
 
-	// (String) VPC resource share ARN, required for VPC_RESOURCE type
 	// VPC resource share ARN, required for VPC_RESOURCE type
 	// +kubebuilder:validation:Optional
 	VPCResourceShareArn *string `json:"vpcResourceShareArn,omitempty" tf:"vpc_resource_share_arn,omitempty"`

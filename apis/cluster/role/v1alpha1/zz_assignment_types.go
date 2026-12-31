@@ -15,7 +15,6 @@ import (
 
 type AssignmentInitParameters struct {
 
-	// (Set of String) Set of API key IDs to assign to the role.
 	// Set of API key IDs to assign to the role.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/iam/v1alpha1.APIKey
 	// +listType=set
@@ -29,7 +28,6 @@ type AssignmentInitParameters struct {
 	// +kubebuilder:validation:Optional
 	APIKeyIdsSelector *v2.Selector `json:"apiKeyIdsSelector,omitempty" tf:"-"`
 
-	// (Set of String) Set of user IDs to assign to the role.
 	// Set of user IDs to assign to the role.
 	// +listType=set
 	UserIds []*string `json:"userIds,omitempty" tf:"user_ids,omitempty"`
@@ -37,15 +35,13 @@ type AssignmentInitParameters struct {
 
 type AssignmentObservation struct {
 
-	// (Set of String) Set of API key IDs to assign to the role.
 	// Set of API key IDs to assign to the role.
 	// +listType=set
 	APIKeyIds []*string `json:"apiKeyIds,omitempty" tf:"api_key_ids,omitempty"`
 
-	// (String) Same as role_id.
+	// Same as role_id.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (Set of String) Set of user IDs to assign to the role.
 	// Set of user IDs to assign to the role.
 	// +listType=set
 	UserIds []*string `json:"userIds,omitempty" tf:"user_ids,omitempty"`
@@ -53,7 +49,6 @@ type AssignmentObservation struct {
 
 type AssignmentParameters struct {
 
-	// (Set of String) Set of API key IDs to assign to the role.
 	// Set of API key IDs to assign to the role.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/iam/v1alpha1.APIKey
 	// +kubebuilder:validation:Optional
@@ -68,7 +63,6 @@ type AssignmentParameters struct {
 	// +kubebuilder:validation:Optional
 	APIKeyIdsSelector *v2.Selector `json:"apiKeyIdsSelector,omitempty" tf:"-"`
 
-	// (Set of String) Set of user IDs to assign to the role.
 	// Set of user IDs to assign to the role.
 	// +kubebuilder:validation:Optional
 	// +listType=set

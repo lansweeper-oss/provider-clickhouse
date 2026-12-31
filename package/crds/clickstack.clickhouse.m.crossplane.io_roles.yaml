@@ -69,49 +69,49 @@ spec:
               forProvider:
                 properties:
                   description:
-                    description: |-
-                      Human-readable description of the role.
+                    description: Human-readable description of the role.
                     type: string
                   name:
-                    description: |-
-                      Name of the role. Must not match a predefined role name.
+                    description: Name of the role. Must not match a predefined role
+                      name.
                     type: string
                   permissions:
-                    description: Set of CASL permission rules granted
-                      by the role. (see below for nested schema)
+                    description: Set of CASL permission rules granted by the role.
                     items:
                       properties:
                         action:
-                          description: |-
-                            Action: one of `create`, `read`, `update`, `delete`, `manage`.
+                          description: 'Action: one of `create`, `read`, `update`,
+                            `delete`, `manage`.'
                           type: string
                         conditions:
-                          description: |-
-                            Optional JSON-encoded conditions object constraining the permission.
+                          description: Optional JSON-encoded conditions object constraining
+                            the permission.
                           type: string
                         fields:
-                          description: |-
-                            Optional list of fields the permission is restricted to.
+                          description: Optional list of fields the permission is restricted
+                            to.
                           items:
                             type: string
                           type: array
                         integration:
-                          description: |-
-                            Integration the permission applies to: `mongodb` (API) or `clickhouse` (data RBAC). Defaults to `mongodb`.
+                          description: 'Integration the permission applies to: `mongodb`
+                            (API) or `clickhouse` (data RBAC). Defaults to `mongodb`.'
                           type: string
                         inverted:
-                          description: |-
-                            When true, the rule denies rather than allows the action. Defaults to false.
+                          description: When true, the rule denies rather than allows
+                            the action. Defaults to false.
                           type: boolean
                         subject:
-                          description: |-
-                            Subject (resource): e.g. `Alert`, `Connection`, `Dashboard`, `SavedSearch`, `Source`, `Team`, `User`, `Webhook`, `Role`, `Notebook`, or `all`.
+                          description: 'Subject (resource): e.g. `Alert`, `Connection`,
+                            `Dashboard`, `SavedSearch`, `Source`, `Team`, `User`,
+                            `Webhook`, `Role`, `Notebook`, or `all`.'
                           type: string
                       type: object
                     type: array
                   team:
-                    description: |-
-                      Team ID to manage this role under, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the role to be replaced.
+                    description: Team ID to manage this role under, sent as the `x-hdx-team`
+                      header. Defaults to the API key's team. Changing this forces
+                      the role to be replaced.
                     type: string
                   teamRef:
                     description: Reference to a Team in clickstack to populate team.
@@ -208,49 +208,49 @@ spec:
                   autoscaler.
                 properties:
                   description:
-                    description: |-
-                      Human-readable description of the role.
+                    description: Human-readable description of the role.
                     type: string
                   name:
-                    description: |-
-                      Name of the role. Must not match a predefined role name.
+                    description: Name of the role. Must not match a predefined role
+                      name.
                     type: string
                   permissions:
-                    description: Set of CASL permission rules granted
-                      by the role. (see below for nested schema)
+                    description: Set of CASL permission rules granted by the role.
                     items:
                       properties:
                         action:
-                          description: |-
-                            Action: one of `create`, `read`, `update`, `delete`, `manage`.
+                          description: 'Action: one of `create`, `read`, `update`,
+                            `delete`, `manage`.'
                           type: string
                         conditions:
-                          description: |-
-                            Optional JSON-encoded conditions object constraining the permission.
+                          description: Optional JSON-encoded conditions object constraining
+                            the permission.
                           type: string
                         fields:
-                          description: |-
-                            Optional list of fields the permission is restricted to.
+                          description: Optional list of fields the permission is restricted
+                            to.
                           items:
                             type: string
                           type: array
                         integration:
-                          description: |-
-                            Integration the permission applies to: `mongodb` (API) or `clickhouse` (data RBAC). Defaults to `mongodb`.
+                          description: 'Integration the permission applies to: `mongodb`
+                            (API) or `clickhouse` (data RBAC). Defaults to `mongodb`.'
                           type: string
                         inverted:
-                          description: |-
-                            When true, the rule denies rather than allows the action. Defaults to false.
+                          description: When true, the rule denies rather than allows
+                            the action. Defaults to false.
                           type: boolean
                         subject:
-                          description: |-
-                            Subject (resource): e.g. `Alert`, `Connection`, `Dashboard`, `SavedSearch`, `Source`, `Team`, `User`, `Webhook`, `Role`, `Notebook`, or `all`.
+                          description: 'Subject (resource): e.g. `Alert`, `Connection`,
+                            `Dashboard`, `SavedSearch`, `Source`, `Team`, `User`,
+                            `Webhook`, `Role`, `Notebook`, or `all`.'
                           type: string
                       type: object
                     type: array
                   team:
-                    description: |-
-                      Team ID to manage this role under, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the role to be replaced.
+                    description: Team ID to manage this role under, sent as the `x-hdx-team`
+                      header. Defaults to the API key's team. Changing this forces
+                      the role to be replaced.
                     type: string
                   teamRef:
                     description: Reference to a Team in clickstack to populate team.
@@ -406,52 +406,52 @@ spec:
               atProvider:
                 properties:
                   description:
-                    description: |-
-                      Human-readable description of the role.
+                    description: Human-readable description of the role.
                     type: string
                   id:
                     description: Identifier of the role.
                     type: string
                   name:
-                    description: |-
-                      Name of the role. Must not match a predefined role name.
+                    description: Name of the role. Must not match a predefined role
+                      name.
                     type: string
                   permissions:
-                    description: Set of CASL permission rules granted
-                      by the role. (see below for nested schema)
+                    description: Set of CASL permission rules granted by the role.
                     items:
                       properties:
                         action:
-                          description: |-
-                            Action: one of `create`, `read`, `update`, `delete`, `manage`.
+                          description: 'Action: one of `create`, `read`, `update`,
+                            `delete`, `manage`.'
                           type: string
                         conditions:
-                          description: |-
-                            Optional JSON-encoded conditions object constraining the permission.
+                          description: Optional JSON-encoded conditions object constraining
+                            the permission.
                           type: string
                         fields:
-                          description: |-
-                            Optional list of fields the permission is restricted to.
+                          description: Optional list of fields the permission is restricted
+                            to.
                           items:
                             type: string
                           type: array
                         integration:
-                          description: |-
-                            Integration the permission applies to: `mongodb` (API) or `clickhouse` (data RBAC). Defaults to `mongodb`.
+                          description: 'Integration the permission applies to: `mongodb`
+                            (API) or `clickhouse` (data RBAC). Defaults to `mongodb`.'
                           type: string
                         inverted:
-                          description: |-
-                            When true, the rule denies rather than allows the action. Defaults to false.
+                          description: When true, the rule denies rather than allows
+                            the action. Defaults to false.
                           type: boolean
                         subject:
-                          description: |-
-                            Subject (resource): e.g. `Alert`, `Connection`, `Dashboard`, `SavedSearch`, `Source`, `Team`, `User`, `Webhook`, `Role`, `Notebook`, or `all`.
+                          description: 'Subject (resource): e.g. `Alert`, `Connection`,
+                            `Dashboard`, `SavedSearch`, `Source`, `Team`, `User`,
+                            `Webhook`, `Role`, `Notebook`, or `all`.'
                           type: string
                       type: object
                     type: array
                   team:
-                    description: |-
-                      Team ID to manage this role under, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the role to be replaced.
+                    description: Team ID to manage this role under, sent as the `x-hdx-team`
+                      header. Defaults to the API key's team. Changing this forces
+                      the role to be replaced.
                     type: string
                 type: object
               conditions:

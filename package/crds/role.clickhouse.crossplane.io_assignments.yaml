@@ -80,8 +80,7 @@ spec:
               forProvider:
                 properties:
                   apiKeyIds:
-                    description: |-
-                      Set of API key IDs to assign to the role.
+                    description: Set of API key IDs to assign to the role.
                     items:
                       type: string
                     type: array
@@ -165,8 +164,7 @@ spec:
                         type: object
                     type: object
                   userIds:
-                    description: |-
-                      Set of user IDs to assign to the role.
+                    description: Set of user IDs to assign to the role.
                     items:
                       type: string
                     type: array
@@ -186,8 +184,7 @@ spec:
                   autoscaler.
                 properties:
                   apiKeyIds:
-                    description: |-
-                      Set of API key IDs to assign to the role.
+                    description: Set of API key IDs to assign to the role.
                     items:
                       type: string
                     type: array
@@ -271,8 +268,7 @@ spec:
                         type: object
                     type: object
                   userIds:
-                    description: |-
-                      Set of user IDs to assign to the role.
+                    description: Set of user IDs to assign to the role.
                     items:
                       type: string
                     type: array
@@ -370,8 +366,7 @@ spec:
               atProvider:
                 properties:
                   apiKeyIds:
-                    description: |-
-                      Set of API key IDs to assign to the role.
+                    description: Set of API key IDs to assign to the role.
                     items:
                       type: string
                     type: array
@@ -380,8 +375,7 @@ spec:
                     description: Same as role_id.
                     type: string
                   userIds:
-                    description: |-
-                      Set of user IDs to assign to the role.
+                    description: Set of user IDs to assign to the role.
                     items:
                       type: string
                     type: array

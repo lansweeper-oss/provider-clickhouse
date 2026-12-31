@@ -15,87 +15,67 @@ import (
 
 type BackupConfigurationInitParameters struct {
 
-	// (Number) Interval in hours between each backup.
 	// Interval in hours between each backup.
 	BackupPeriodInHours *float64 `json:"backupPeriodInHours,omitempty" tf:"backup_period_in_hours,omitempty"`
 
-	// (Number) How long in hours to keep a backup before deleting it.
 	// How long in hours to keep a backup before deleting it.
 	BackupRetentionPeriodInHours *float64 `json:"backupRetentionPeriodInHours,omitempty" tf:"backup_retention_period_in_hours,omitempty"`
 
-	// (String) Time of the day in UTC that indicates the start time of a 2 hours window to be used for backup. If set, backup_period_in_hours must be null and backups are created once a day.
 	// Time of the day in UTC that indicates the start time of a 2 hours window to be used for backup. If set, backup_period_in_hours must be null and backups are created once a day.
 	BackupStartTime *string `json:"backupStartTime,omitempty" tf:"backup_start_time,omitempty"`
 }
 
 type BackupConfigurationObservation struct {
 
-	// (Number) Interval in hours between each backup.
 	// Interval in hours between each backup.
 	BackupPeriodInHours *float64 `json:"backupPeriodInHours,omitempty" tf:"backup_period_in_hours,omitempty"`
 
-	// (Number) How long in hours to keep a backup before deleting it.
 	// How long in hours to keep a backup before deleting it.
 	BackupRetentionPeriodInHours *float64 `json:"backupRetentionPeriodInHours,omitempty" tf:"backup_retention_period_in_hours,omitempty"`
 
-	// (String) Time of the day in UTC that indicates the start time of a 2 hours window to be used for backup. If set, backup_period_in_hours must be null and backups are created once a day.
 	// Time of the day in UTC that indicates the start time of a 2 hours window to be used for backup. If set, backup_period_in_hours must be null and backups are created once a day.
 	BackupStartTime *string `json:"backupStartTime,omitempty" tf:"backup_start_time,omitempty"`
 }
 
 type BackupConfigurationParameters struct {
 
-	// (Number) Interval in hours between each backup.
 	// Interval in hours between each backup.
 	// +kubebuilder:validation:Optional
 	BackupPeriodInHours *float64 `json:"backupPeriodInHours,omitempty" tf:"backup_period_in_hours,omitempty"`
 
-	// (Number) How long in hours to keep a backup before deleting it.
 	// How long in hours to keep a backup before deleting it.
 	// +kubebuilder:validation:Optional
 	BackupRetentionPeriodInHours *float64 `json:"backupRetentionPeriodInHours,omitempty" tf:"backup_retention_period_in_hours,omitempty"`
 
-	// (String) Time of the day in UTC that indicates the start time of a 2 hours window to be used for backup. If set, backup_period_in_hours must be null and backups are created once a day.
 	// Time of the day in UTC that indicates the start time of a 2 hours window to be used for backup. If set, backup_period_in_hours must be null and backups are created once a day.
 	// +kubebuilder:validation:Optional
 	BackupStartTime *string `json:"backupStartTime,omitempty" tf:"backup_start_time,omitempty"`
 }
 
 type EndpointsInitParameters struct {
-
-	// (Attributes) (see below for nested schema)
 	HTTPS *HTTPSInitParameters `json:"https,omitempty" tf:"https,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	MySQL *MySQLInitParameters `json:"mysql,omitempty" tf:"mysql,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Nativesecure *NativesecureInitParameters `json:"nativesecure,omitempty" tf:"nativesecure,omitempty"`
 }
 
 type EndpointsObservation struct {
-
-	// (Attributes) (see below for nested schema)
 	HTTPS *HTTPSObservation `json:"https,omitempty" tf:"https,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	MySQL *MySQLObservation `json:"mysql,omitempty" tf:"mysql,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Nativesecure *NativesecureObservation `json:"nativesecure,omitempty" tf:"nativesecure,omitempty"`
 }
 
 type EndpointsParameters struct {
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	HTTPS *HTTPSParameters `json:"https,omitempty" tf:"https,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	MySQL *MySQLParameters `json:"mysql,omitempty" tf:"mysql,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Nativesecure *NativesecureParameters `json:"nativesecure,omitempty" tf:"nativesecure,omitempty"`
 }
@@ -105,11 +85,9 @@ type HTTPSInitParameters struct {
 
 type HTTPSObservation struct {
 
-	// (String) Endpoint host.
 	// Endpoint host.
 	Host *string `json:"host,omitempty" tf:"host,omitempty"`
 
-	// (Number) Endpoint port.
 	// Endpoint port.
 	Port *float64 `json:"port,omitempty" tf:"port,omitempty"`
 }
@@ -119,34 +97,28 @@ type HTTPSParameters struct {
 
 type IPAccessInitParameters struct {
 
-	// (String) Description of the IP address.
 	// Description of the IP address.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (String) IP address allowed to access the service. In case you want to set the ip_access to anywhere you should set source to 0.0.0.0/0
 	// IP address allowed to access the service. In case you want to set the ip_access to anywhere you should set source to 0.0.0.0/0
 	Source *string `json:"source,omitempty" tf:"source,omitempty"`
 }
 
 type IPAccessObservation struct {
 
-	// (String) Description of the IP address.
 	// Description of the IP address.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (String) IP address allowed to access the service. In case you want to set the ip_access to anywhere you should set source to 0.0.0.0/0
 	// IP address allowed to access the service. In case you want to set the ip_access to anywhere you should set source to 0.0.0.0/0
 	Source *string `json:"source,omitempty" tf:"source,omitempty"`
 }
 
 type IPAccessParameters struct {
 
-	// (String) Description of the IP address.
 	// Description of the IP address.
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description" tf:"description,omitempty"`
 
-	// (String) IP address allowed to access the service. In case you want to set the ip_access to anywhere you should set source to 0.0.0.0/0
 	// IP address allowed to access the service. In case you want to set the ip_access to anywhere you should set source to 0.0.0.0/0
 	// +kubebuilder:validation:Optional
 	Source *string `json:"source" tf:"source,omitempty"`
@@ -154,29 +126,24 @@ type IPAccessParameters struct {
 
 type MySQLInitParameters struct {
 
-	// (Boolean) Whether to enable the mysql endpoint or not.
 	// Whether to enable the mysql endpoint or not.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 }
 
 type MySQLObservation struct {
 
-	// (Boolean) Whether to enable the mysql endpoint or not.
 	// Whether to enable the mysql endpoint or not.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// (String) Endpoint host.
 	// Endpoint host.
 	Host *string `json:"host,omitempty" tf:"host,omitempty"`
 
-	// (Number) Endpoint port.
 	// Endpoint port.
 	Port *float64 `json:"port,omitempty" tf:"port,omitempty"`
 }
 
 type MySQLParameters struct {
 
-	// (Boolean) Whether to enable the mysql endpoint or not.
 	// Whether to enable the mysql endpoint or not.
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled" tf:"enabled,omitempty"`
@@ -187,11 +154,9 @@ type NativesecureInitParameters struct {
 
 type NativesecureObservation struct {
 
-	// (String) Endpoint host.
 	// Endpoint host.
 	Host *string `json:"host,omitempty" tf:"host,omitempty"`
 
-	// (Number) Endpoint port.
 	// Endpoint port.
 	Port *float64 `json:"port,omitempty" tf:"port,omitempty"`
 }
@@ -204,11 +169,9 @@ type PrivateEndpointConfigInitParameters struct {
 
 type PrivateEndpointConfigObservation struct {
 
-	// (String) Unique identifier of the interface endpoint you created in your VPC with the AWS(Service Name) or GCP(Target Service) resource.
 	// Unique identifier of the interface endpoint you created in your VPC with the AWS(Service Name) or GCP(Target Service) resource.
 	EndpointServiceID *string `json:"endpointServiceId,omitempty" tf:"endpoint_service_id,omitempty"`
 
-	// (String) Private DNS Hostname of the VPC you created.
 	// Private DNS Hostname of the VPC you created.
 	PrivateDNSHostname *string `json:"privateDnsHostname,omitempty" tf:"private_dns_hostname,omitempty"`
 }
@@ -218,7 +181,6 @@ type PrivateEndpointConfigParameters struct {
 
 type QueryAPIEndpointsInitParameters struct {
 
-	// (List of String) The UUIDs of the API Keys to grant access to the query API.
 	// The UUIDs of the API Keys to grant access to the query API.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/iam/v1alpha1.APIKey
 	APIKeyIds []*string `json:"apiKeyIds,omitempty" tf:"api_key_ids,omitempty"`
@@ -231,33 +193,27 @@ type QueryAPIEndpointsInitParameters struct {
 	// +kubebuilder:validation:Optional
 	APIKeyIdsSelector *v2.NamespacedSelector `json:"apiKeyIdsSelector,omitempty" tf:"-"`
 
-	// origin resource sharing (CORS) access to the query API. Leave this field empty to restrict access to backend servers only
 	// Comma separated list of domain names to be allowed cross-origin resource sharing (CORS) access to the query API. Leave this field empty to restrict access to backend servers only
 	AllowedOrigins *string `json:"allowedOrigins,omitempty" tf:"allowed_origins,omitempty"`
 
-	// (List of String) The Database role that will be used to run the query.
 	// The Database role that will be used to run the query.
 	Roles []*string `json:"roles,omitempty" tf:"roles,omitempty"`
 }
 
 type QueryAPIEndpointsObservation struct {
 
-	// (List of String) The UUIDs of the API Keys to grant access to the query API.
 	// The UUIDs of the API Keys to grant access to the query API.
 	APIKeyIds []*string `json:"apiKeyIds,omitempty" tf:"api_key_ids,omitempty"`
 
-	// origin resource sharing (CORS) access to the query API. Leave this field empty to restrict access to backend servers only
 	// Comma separated list of domain names to be allowed cross-origin resource sharing (CORS) access to the query API. Leave this field empty to restrict access to backend servers only
 	AllowedOrigins *string `json:"allowedOrigins,omitempty" tf:"allowed_origins,omitempty"`
 
-	// (List of String) The Database role that will be used to run the query.
 	// The Database role that will be used to run the query.
 	Roles []*string `json:"roles,omitempty" tf:"roles,omitempty"`
 }
 
 type QueryAPIEndpointsParameters struct {
 
-	// (List of String) The UUIDs of the API Keys to grant access to the query API.
 	// The UUIDs of the API Keys to grant access to the query API.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/iam/v1alpha1.APIKey
 	// +kubebuilder:validation:Optional
@@ -271,12 +227,10 @@ type QueryAPIEndpointsParameters struct {
 	// +kubebuilder:validation:Optional
 	APIKeyIdsSelector *v2.NamespacedSelector `json:"apiKeyIdsSelector,omitempty" tf:"-"`
 
-	// origin resource sharing (CORS) access to the query API. Leave this field empty to restrict access to backend servers only
 	// Comma separated list of domain names to be allowed cross-origin resource sharing (CORS) access to the query API. Leave this field empty to restrict access to backend servers only
 	// +kubebuilder:validation:Optional
 	AllowedOrigins *string `json:"allowedOrigins,omitempty" tf:"allowed_origins,omitempty"`
 
-	// (List of String) The Database role that will be used to run the query.
 	// The Database role that will be used to run the query.
 	// +kubebuilder:validation:Optional
 	Roles []*string `json:"roles" tf:"roles,omitempty"`
@@ -284,34 +238,28 @@ type QueryAPIEndpointsParameters struct {
 
 type ReplicaAwareRoutingInitParameters struct {
 
-	// ClickHouse-Replica-Tag header.
 	// Whether replica aware routing is enabled for HTTP connections. When enabled, clients must send the X-ClickHouse-Replica-Tag header.
 	HTTPEnabled *bool `json:"httpEnabled,omitempty" tf:"http_enabled,omitempty"`
 
-	// (Boolean) Whether replica aware routing is enabled for native protocol connections.
 	// Whether replica aware routing is enabled for native protocol connections.
 	NativeEnabled *bool `json:"nativeEnabled,omitempty" tf:"native_enabled,omitempty"`
 }
 
 type ReplicaAwareRoutingObservation struct {
 
-	// ClickHouse-Replica-Tag header.
 	// Whether replica aware routing is enabled for HTTP connections. When enabled, clients must send the X-ClickHouse-Replica-Tag header.
 	HTTPEnabled *bool `json:"httpEnabled,omitempty" tf:"http_enabled,omitempty"`
 
-	// (Boolean) Whether replica aware routing is enabled for native protocol connections.
 	// Whether replica aware routing is enabled for native protocol connections.
 	NativeEnabled *bool `json:"nativeEnabled,omitempty" tf:"native_enabled,omitempty"`
 }
 
 type ReplicaAwareRoutingParameters struct {
 
-	// ClickHouse-Replica-Tag header.
 	// Whether replica aware routing is enabled for HTTP connections. When enabled, clients must send the X-ClickHouse-Replica-Tag header.
 	// +kubebuilder:validation:Optional
 	HTTPEnabled *bool `json:"httpEnabled" tf:"http_enabled,omitempty"`
 
-	// (Boolean) Whether replica aware routing is enabled for native protocol connections.
 	// Whether replica aware routing is enabled for native protocol connections.
 	// +kubebuilder:validation:Optional
 	NativeEnabled *bool `json:"nativeEnabled" tf:"native_enabled,omitempty"`
@@ -319,18 +267,15 @@ type ReplicaAwareRoutingParameters struct {
 
 type ServiceInitParameters struct {
 
-	// replica memory, min_replica_memory_gb == max_replica_memory_gb). When omitted on create the mode is inferred from the scaling fields — a distinct min_replicas/max_replicas band is horizontal, otherwise vertical; on an existing service omitting it keeps the current mode. It is unset for development-tier services (which cannot set an autoscaling mode). Horizontal autoscaling must be enabled for your organization.
 	// Autoscaling mode for the service: "vertical" (fixed replica count, memory scales between min_replica_memory_gb and max_replica_memory_gb) or "horizontal" (replica count scales between min_replicas and max_replicas at fixed per-replica memory, min_replica_memory_gb == max_replica_memory_gb). When omitted on create the mode is inferred from the scaling fields — a distinct min_replicas/max_replicas band is horizontal, otherwise vertical; on an existing service omitting it keeps the current mode. It is unset for development-tier services (which cannot set an autoscaling mode). Horizontal autoscaling must be enabled for your organization.
 	AutoscalingMode *string `json:"autoscalingMode,omitempty" tf:"autoscaling_mode,omitempty"`
 
-	// (Attributes) Configuration of service backup settings. (see below for nested schema)
+	// Configuration of service backup settings.
 	BackupConfiguration *BackupConfigurationInitParameters `json:"backupConfiguration,omitempty" tf:"backup_configuration,omitempty"`
 
-	// (String) ID of the backup to restore when creating new service. If specified, the service will be created as a restore operation
 	// ID of the backup to restore when creating new service. If specified, the service will be created as a restore operation
 	BackupID *string `json:"backupId,omitempty" tf:"backup_id,omitempty"`
 
-	// replica memory fields (min_replica_memory_gb and max_replica_memory_gb) are required on create — a BYOC service cannot be sized via the deprecated min_total_memory_gb/max_total_memory_gb fields that non-BYOC production services accept.
 	// BYOC ID related to the cloud provider account you want to create this service into. When set, the per-replica memory fields (min_replica_memory_gb and max_replica_memory_gb) are required on create — a BYOC service cannot be sized via the deprecated min_total_memory_gb/max_total_memory_gb fields that non-BYOC production services accept.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/byoc/v1alpha1.Infrastructure
 	ByocID *string `json:"byocId,omitempty" tf:"byoc_id,omitempty"`
@@ -343,129 +288,105 @@ type ServiceInitParameters struct {
 	// +kubebuilder:validation:Optional
 	ByocIDSelector *v2.NamespacedSelector `json:"byocIdSelector,omitempty" tf:"-"`
 
-	// (String) Cloud provider ('aws', 'gcp', or 'azure') in which the service is deployed in.
 	// Cloud provider ('aws', 'gcp', or 'azure') in which the service is deployed in.
 	CloudProvider *string `json:"cloudProvider,omitempty" tf:"cloud_provider,omitempty"`
 
-	// (String) Compliance type of the service. Can be 'hipaa', 'pci'. Required for organizations that wish to deploy their services in the hipaa/pci compliant environment. NOTE: hipaa/pci compliance should be enabled for your ClickHouse organization before using this field.
 	// Compliance type of the service. Can be 'hipaa', 'pci'. Required for organizations that wish to deploy their services in the hipaa/pci compliant environment. NOTE: hipaa/pci compliance should be enabled for your ClickHouse organization before using this field.
 	ComplianceType *string `json:"complianceType,omitempty" tf:"compliance_type,omitempty"`
 
-	// (String, Sensitive) Double SHA1 hash of password for connecting with the MySQL protocol. Cannot be specified if password or password_wo is specified.
 	// Double SHA1 hash of password for connecting with the MySQL protocol. Cannot be specified if `password` or `password_wo` is specified.
 	DoubleSha1PasswordHashSecretRef *v2.LocalSecretKeySelector `json:"doubleSha1PasswordHashSecretRef,omitempty" tf:"-"`
 
-	// (Boolean) Enable core dumps for the service.
 	// Enable core dumps for the service.
 	EnableCoreDumps *bool `json:"enableCoreDumps,omitempty" tf:"enable_core_dumps,omitempty"`
 
-	// (String) Custom role identifier ARN.
 	// Custom role identifier ARN.
 	EncryptionAssumedRoleIdentifier *string `json:"encryptionAssumedRoleIdentifier,omitempty" tf:"encryption_assumed_role_identifier,omitempty"`
 
-	// (String) Custom encryption key ARN.
 	// Custom encryption key ARN.
 	EncryptionKey *string `json:"encryptionKey,omitempty" tf:"encryption_key,omitempty"`
 
-	// (Attributes) Allow to enable and configure additional endpoints (read protocols) to expose on the ClickHouse service. (see below for nested schema)
+	// Allow to enable and configure additional endpoints (read protocols) to expose on the ClickHouse service.
 	Endpoints *EndpointsInitParameters `json:"endpoints,omitempty" tf:"endpoints,omitempty"`
 
-	// (Attributes List) List of IP addresses allowed to access the service. (see below for nested schema)
+	// List of IP addresses allowed to access the service.
 	IPAccess []IPAccessInitParameters `json:"ipAccess,omitempty" tf:"ip_access,omitempty"`
 
-	// (Boolean) When set to true the service is allowed to scale down to zero when idle.
 	// When set to true the service is allowed to scale down to zero when idle.
 	IdleScaling *bool `json:"idleScaling,omitempty" tf:"idle_scaling,omitempty"`
 
-	// (Number) Set minimum idling timeout (in minutes). Must be greater than or equal to 5 minutes. Must be set if idle_scaling is enabled.
 	// Set minimum idling timeout (in minutes). Must be greater than or equal to 5 minutes. Must be set if idle_scaling is enabled.
 	IdleTimeoutMinutes *float64 `json:"idleTimeoutMinutes,omitempty" tf:"idle_timeout_minutes,omitempty"`
 
-	// replica memory is fixed).
 	// Maximum memory of a single replica in GiB. For vertical autoscaling this is the high end of the memory range; for horizontal the API requires it to equal min_replica_memory_gb (per-replica memory is fixed).
 	MaxReplicaMemoryGb *float64 `json:"maxReplicaMemoryGb,omitempty" tf:"max_replica_memory_gb,omitempty"`
 
-	// (Number) Maximum number of replicas. Horizontal autoscaling only — this is the high end of the replica band. For a vertical service set the replica count with num_replicas instead. Conflicts with num_replicas.
 	// Maximum number of replicas. Horizontal autoscaling only — this is the high end of the replica band. For a vertical service set the replica count with num_replicas instead. Conflicts with num_replicas.
 	MaxReplicas *float64 `json:"maxReplicas,omitempty" tf:"max_replicas,omitempty"`
 
-	// scaling in GiB.
-	// Maximum total memory of all workers during auto-scaling in GiB.
+	// Deprecated. Maximum total memory of all workers during auto-scaling in GiB.
 	MaxTotalMemoryGb *float64 `json:"maxTotalMemoryGb,omitempty" tf:"max_total_memory_gb,omitempty"`
 
-	// replica memory is fixed).
 	// Minimum memory of a single replica in GiB. For vertical autoscaling this is the low end of the memory range; for horizontal the API requires it to equal max_replica_memory_gb (per-replica memory is fixed).
 	MinReplicaMemoryGb *float64 `json:"minReplicaMemoryGb,omitempty" tf:"min_replica_memory_gb,omitempty"`
 
-	// trip). Conflicts with num_replicas.
 	// Minimum number of replicas. Horizontal autoscaling only — this is the low end of the replica band. For a vertical service set the replica count with num_replicas instead (the API reports a vertical count as num_replicas, so a vertical min/max band cannot round-trip). Conflicts with num_replicas.
 	MinReplicas *float64 `json:"minReplicas,omitempty" tf:"min_replicas,omitempty"`
 
-	// scaling in GiB.
-	// Minimum total memory of all workers during auto-scaling in GiB.
+	// Deprecated. Minimum total memory of all workers during auto-scaling in GiB.
 	MinTotalMemoryGb *float64 `json:"minTotalMemoryGb,omitempty" tf:"min_total_memory_gb,omitempty"`
 
-	// (String) User defined identifier for the service.
 	// User defined identifier for the service.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Number) Fixed replica count for a vertical service. Conflicts with min_replicas/max_replicas. Forbidden when autoscaling_mode is "horizontal".
 	// Fixed replica count for a vertical service. Conflicts with min_replicas/max_replicas. Forbidden when autoscaling_mode is "horizontal".
 	NumReplicas *float64 `json:"numReplicas,omitempty" tf:"num_replicas,omitempty"`
 
-	// (String, Sensitive) SHA256 hash of password for the default user. One of either password, password_wo, or password_hash must be specified.
 	// SHA256 hash of password for the default user. One of either `password`, `password_wo`, or `password_hash` must be specified.
 	PasswordHashSecretRef *v2.LocalSecretKeySelector `json:"passwordHashSecretRef,omitempty" tf:"-"`
 
-	// (String, Sensitive) Password for the default user. One of either password, password_wo, or password_hash must be specified.
+	// Password for the default user. One of either password, password_wo, or password_hash must be specified.
 	// Password for the default ClickHouse user.
 	// When passwordSecretRef is set, that secret is used (Bring Your Own Password).
 	// Otherwise a password is auto-generated and written to writeConnectionSecretToRef.
 	PasswordSecretRef *v2.LocalSecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
-	// only) Password for the default user (write-only, not persisted to state).
 	// Password for the default user (write-only, not persisted to state).
 	PasswordWoSecretRef *v2.LocalSecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
 
-	// (Number) Version number for password_wo. Increment this to trigger a password update when using password_wo.
 	// Version number for password_wo. Increment this to trigger a password update when using password_wo.
 	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
 
-	// standard-byoc-4'); this requires 'byoc_id' to be set, and 'min_replica_memory_gb' and 'max_replica_memory_gb' must both equal the profile's per-replica memory size. Changing the profile updates the service in place: a BYOC profile change must keep 'min_replica_memory_gb' and 'max_replica_memory_gb' equal to the new profile's memory size, and a non-BYOC custom profile cannot be changed in the same apply as a memory change. Use the 'clickhouse_service_profiles' data source to list the profiles available to your organization.
 	// Custom instance profile for the service, only available for ENTERPRISE and BYOC organization tiers. BYOC services may use a dynamic BYOC profile configured for their infrastructure (e.g. 'v1-standard-byoc-4'); this requires 'byoc_id' to be set, and 'min_replica_memory_gb' and 'max_replica_memory_gb' must both equal the profile's per-replica memory size. Changing the profile updates the service in place: a BYOC profile change must keep 'min_replica_memory_gb' and 'max_replica_memory_gb' equal to the new profile's memory size, and a non-BYOC custom profile cannot be changed in the same apply as a memory change. Use the 'clickhouse_service_profiles' data source to list the profiles available to your organization.
 	Profile *string `json:"profile,omitempty" tf:"profile,omitempty"`
 
-	// (Attributes) Configuration of the query API endpoints feature. (see below for nested schema)
+	// Configuration of the query API endpoints feature.
 	QueryAPIEndpoints *QueryAPIEndpointsInitParameters `json:"queryApiEndpoints,omitempty" tf:"query_api_endpoints,omitempty"`
 
 	// flag set to true and then remove readonly flag completely, the provider won't detect the change. If you want to make a secondary service read write, explicitly set the readonly flag to false.
 	// Indicates if this service should be read only. Only allowed for secondary services, those which share data with another service (i.e. when `warehouse_id` field is set).
 	Readonly *bool `json:"readonly,omitempty" tf:"readonly,omitempty"`
 
-	// (String) Region within the cloud provider in which the service is deployed in.
 	// Region within the cloud provider in which the service is deployed in.
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
-	// (String) Release channel to use for this service. Can be 'default', 'fast' or 'slow'.
 	// Release channel to use for this service. Can be 'default', 'fast' or 'slow'.
 	ReleaseChannel *string `json:"releaseChannel,omitempty" tf:"release_channel,omitempty"`
 
-	// (Attributes) Configuration of replica aware routing for this service. Routes later connections from the same client to the same replica. Omit this block to leave the setting unmanaged. Refresh of a managed block treats a missing feature (403) as unset. Applying this block without the feature fails. Requires an organization with the Enterprise plan. (see below for nested schema)
+	// Configuration of replica aware routing for this service. Routes later connections from the same client to the same replica. Omit this block to leave the setting unmanaged. Refresh of a managed block treats a missing feature (403) as unset. Applying this block without the feature fails. Requires an organization with the Enterprise plan.
 	ReplicaAwareRouting *ReplicaAwareRoutingInitParameters `json:"replicaAwareRouting,omitempty" tf:"replica_aware_routing,omitempty"`
 
-	// (Attributes) Configuration of service snapshot settings. Snapshots are a beta feature that requires the snapshots feature enabled for your organization, a PPv2 tier, and the backups entitlement. When enabling snapshots, an ineligible organization is rejected at plan time (when the organization API reports eligibility); otherwise an ineligible organization can still fail at apply. When enabled, gap and time_frame must be supplied together as a supported preset: (gap 30, time_frame 1440) or (gap 60, time_frame 2880). (see below for nested schema)
+	// Configuration of service snapshot settings. Snapshots are a beta feature that requires the snapshots feature enabled for your organization, a PPv2 tier, and the backups entitlement. When enabling snapshots, an ineligible organization is rejected at plan time (when the organization API reports eligibility); otherwise an ineligible organization can still fail at apply. When enabled, gap and time_frame must be supplied together as a supported preset: (gap 30, time_frame 1440) or (gap 60, time_frame 2880).
 	SnapshotConfiguration *SnapshotConfigurationInitParameters `json:"snapshotConfiguration,omitempty" tf:"snapshot_configuration,omitempty"`
 
-	// value pairs.
 	// Tags associated with the service as key-value pairs.
 	// +mapType=granular
 	Tags map[string]*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// (String) Tier of the service: 'development', 'production'. Required for organizations using the Legacy ClickHouse Cloud Tiers, must be omitted for organizations using the new ClickHouse Cloud Tiers.
 	// Tier of the service: 'development', 'production'. Required for organizations using the Legacy ClickHouse Cloud Tiers, must be omitted for organizations using the new ClickHouse Cloud Tiers.
 	Tier *string `json:"tier,omitempty" tf:"tier,omitempty"`
 
-	// (Attributes) Configuration of the Transparent Data Encryption (TDE) feature. Requires an organization with the Enterprise plan. (see below for nested schema)
+	// Configuration of the Transparent Data Encryption (TDE) feature. Requires an organization with the Enterprise plan.
 	TransparentDataEncryption *TransparentDataEncryptionInitParameters `json:"transparentDataEncryption,omitempty" tf:"transparent_data_encryption,omitempty"`
 
 	// set and then remove warehouse_id attribute completely, the provider won't detect the change. If you want to make a secondary service become primary, remove the warehouse_id and taint it before applying.
@@ -485,140 +406,114 @@ type ServiceInitParameters struct {
 
 type ServiceObservation struct {
 
-	// replica memory, min_replica_memory_gb == max_replica_memory_gb). When omitted on create the mode is inferred from the scaling fields — a distinct min_replicas/max_replicas band is horizontal, otherwise vertical; on an existing service omitting it keeps the current mode. It is unset for development-tier services (which cannot set an autoscaling mode). Horizontal autoscaling must be enabled for your organization.
 	// Autoscaling mode for the service: "vertical" (fixed replica count, memory scales between min_replica_memory_gb and max_replica_memory_gb) or "horizontal" (replica count scales between min_replicas and max_replicas at fixed per-replica memory, min_replica_memory_gb == max_replica_memory_gb). When omitted on create the mode is inferred from the scaling fields — a distinct min_replicas/max_replicas band is horizontal, otherwise vertical; on an existing service omitting it keeps the current mode. It is unset for development-tier services (which cannot set an autoscaling mode). Horizontal autoscaling must be enabled for your organization.
 	AutoscalingMode *string `json:"autoscalingMode,omitempty" tf:"autoscaling_mode,omitempty"`
 
-	// (Attributes) Configuration of service backup settings. (see below for nested schema)
+	// Configuration of service backup settings.
 	BackupConfiguration *BackupConfigurationObservation `json:"backupConfiguration,omitempty" tf:"backup_configuration,omitempty"`
 
-	// (String) ID of the backup to restore when creating new service. If specified, the service will be created as a restore operation
 	// ID of the backup to restore when creating new service. If specified, the service will be created as a restore operation
 	BackupID *string `json:"backupId,omitempty" tf:"backup_id,omitempty"`
 
-	// replica memory fields (min_replica_memory_gb and max_replica_memory_gb) are required on create — a BYOC service cannot be sized via the deprecated min_total_memory_gb/max_total_memory_gb fields that non-BYOC production services accept.
 	// BYOC ID related to the cloud provider account you want to create this service into. When set, the per-replica memory fields (min_replica_memory_gb and max_replica_memory_gb) are required on create — a BYOC service cannot be sized via the deprecated min_total_memory_gb/max_total_memory_gb fields that non-BYOC production services accept.
 	ByocID *string `json:"byocId,omitempty" tf:"byoc_id,omitempty"`
 
-	// (String) Cloud provider ('aws', 'gcp', or 'azure') in which the service is deployed in.
 	// Cloud provider ('aws', 'gcp', or 'azure') in which the service is deployed in.
 	CloudProvider *string `json:"cloudProvider,omitempty" tf:"cloud_provider,omitempty"`
 
-	// (String) Compliance type of the service. Can be 'hipaa', 'pci'. Required for organizations that wish to deploy their services in the hipaa/pci compliant environment. NOTE: hipaa/pci compliance should be enabled for your ClickHouse organization before using this field.
 	// Compliance type of the service. Can be 'hipaa', 'pci'. Required for organizations that wish to deploy their services in the hipaa/pci compliant environment. NOTE: hipaa/pci compliance should be enabled for your ClickHouse organization before using this field.
 	ComplianceType *string `json:"complianceType,omitempty" tf:"compliance_type,omitempty"`
 
-	// (Boolean) Enable core dumps for the service.
 	// Enable core dumps for the service.
 	EnableCoreDumps *bool `json:"enableCoreDumps,omitempty" tf:"enable_core_dumps,omitempty"`
 
-	// (String) Custom role identifier ARN.
 	// Custom role identifier ARN.
 	EncryptionAssumedRoleIdentifier *string `json:"encryptionAssumedRoleIdentifier,omitempty" tf:"encryption_assumed_role_identifier,omitempty"`
 
-	// (String) Custom encryption key ARN.
 	// Custom encryption key ARN.
 	EncryptionKey *string `json:"encryptionKey,omitempty" tf:"encryption_key,omitempty"`
 
-	// (Attributes) Allow to enable and configure additional endpoints (read protocols) to expose on the ClickHouse service. (see below for nested schema)
+	// Allow to enable and configure additional endpoints (read protocols) to expose on the ClickHouse service.
 	Endpoints *EndpointsObservation `json:"endpoints,omitempty" tf:"endpoints,omitempty"`
 
-	// (String) IAM role used for accessing objects in s3.
 	// IAM role used for accessing objects in s3.
 	IAMRole *string `json:"iamRole,omitempty" tf:"iam_role,omitempty"`
 
-	// (String) ID of the created service. Generated by ClickHouse Cloud.
+	// ID of the created service. Generated by ClickHouse Cloud.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (Attributes List) List of IP addresses allowed to access the service. (see below for nested schema)
+	// List of IP addresses allowed to access the service.
 	IPAccess []IPAccessObservation `json:"ipAccess,omitempty" tf:"ip_access,omitempty"`
 
-	// (Boolean) When set to true the service is allowed to scale down to zero when idle.
 	// When set to true the service is allowed to scale down to zero when idle.
 	IdleScaling *bool `json:"idleScaling,omitempty" tf:"idle_scaling,omitempty"`
 
-	// (Number) Set minimum idling timeout (in minutes). Must be greater than or equal to 5 minutes. Must be set if idle_scaling is enabled.
 	// Set minimum idling timeout (in minutes). Must be greater than or equal to 5 minutes. Must be set if idle_scaling is enabled.
 	IdleTimeoutMinutes *float64 `json:"idleTimeoutMinutes,omitempty" tf:"idle_timeout_minutes,omitempty"`
 
-	// (Boolean) If true, it indicates this is a primary service using its own data. If false it means this service is a secondary service, thus using data from a warehouse.
 	// If true, it indicates this is a primary service using its own data. If false it means this service is a secondary service, thus using data from a warehouse.
 	IsPrimary *bool `json:"isPrimary,omitempty" tf:"is_primary,omitempty"`
 
-	// replica memory is fixed).
 	// Maximum memory of a single replica in GiB. For vertical autoscaling this is the high end of the memory range; for horizontal the API requires it to equal min_replica_memory_gb (per-replica memory is fixed).
 	MaxReplicaMemoryGb *float64 `json:"maxReplicaMemoryGb,omitempty" tf:"max_replica_memory_gb,omitempty"`
 
-	// (Number) Maximum number of replicas. Horizontal autoscaling only — this is the high end of the replica band. For a vertical service set the replica count with num_replicas instead. Conflicts with num_replicas.
 	// Maximum number of replicas. Horizontal autoscaling only — this is the high end of the replica band. For a vertical service set the replica count with num_replicas instead. Conflicts with num_replicas.
 	MaxReplicas *float64 `json:"maxReplicas,omitempty" tf:"max_replicas,omitempty"`
 
-	// scaling in GiB.
-	// Maximum total memory of all workers during auto-scaling in GiB.
+	// Deprecated. Maximum total memory of all workers during auto-scaling in GiB.
 	MaxTotalMemoryGb *float64 `json:"maxTotalMemoryGb,omitempty" tf:"max_total_memory_gb,omitempty"`
 
-	// replica memory is fixed).
 	// Minimum memory of a single replica in GiB. For vertical autoscaling this is the low end of the memory range; for horizontal the API requires it to equal max_replica_memory_gb (per-replica memory is fixed).
 	MinReplicaMemoryGb *float64 `json:"minReplicaMemoryGb,omitempty" tf:"min_replica_memory_gb,omitempty"`
 
-	// trip). Conflicts with num_replicas.
 	// Minimum number of replicas. Horizontal autoscaling only — this is the low end of the replica band. For a vertical service set the replica count with num_replicas instead (the API reports a vertical count as num_replicas, so a vertical min/max band cannot round-trip). Conflicts with num_replicas.
 	MinReplicas *float64 `json:"minReplicas,omitempty" tf:"min_replicas,omitempty"`
 
-	// scaling in GiB.
-	// Minimum total memory of all workers during auto-scaling in GiB.
+	// Deprecated. Minimum total memory of all workers during auto-scaling in GiB.
 	MinTotalMemoryGb *float64 `json:"minTotalMemoryGb,omitempty" tf:"min_total_memory_gb,omitempty"`
 
-	// (String) User defined identifier for the service.
 	// User defined identifier for the service.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Number) Fixed replica count for a vertical service. Conflicts with min_replicas/max_replicas. Forbidden when autoscaling_mode is "horizontal".
 	// Fixed replica count for a vertical service. Conflicts with min_replicas/max_replicas. Forbidden when autoscaling_mode is "horizontal".
 	NumReplicas *float64 `json:"numReplicas,omitempty" tf:"num_replicas,omitempty"`
 
-	// (Number) Version number for password_wo. Increment this to trigger a password update when using password_wo.
 	// Version number for password_wo. Increment this to trigger a password update when using password_wo.
 	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
 
-	// (Attributes) Service config for private endpoints (see below for nested schema)
+	// Service config for private endpoints
 	PrivateEndpointConfig *PrivateEndpointConfigObservation `json:"privateEndpointConfig,omitempty" tf:"private_endpoint_config,omitempty"`
 
-	// standard-byoc-4'); this requires 'byoc_id' to be set, and 'min_replica_memory_gb' and 'max_replica_memory_gb' must both equal the profile's per-replica memory size. Changing the profile updates the service in place: a BYOC profile change must keep 'min_replica_memory_gb' and 'max_replica_memory_gb' equal to the new profile's memory size, and a non-BYOC custom profile cannot be changed in the same apply as a memory change. Use the 'clickhouse_service_profiles' data source to list the profiles available to your organization.
 	// Custom instance profile for the service, only available for ENTERPRISE and BYOC organization tiers. BYOC services may use a dynamic BYOC profile configured for their infrastructure (e.g. 'v1-standard-byoc-4'); this requires 'byoc_id' to be set, and 'min_replica_memory_gb' and 'max_replica_memory_gb' must both equal the profile's per-replica memory size. Changing the profile updates the service in place: a BYOC profile change must keep 'min_replica_memory_gb' and 'max_replica_memory_gb' equal to the new profile's memory size, and a non-BYOC custom profile cannot be changed in the same apply as a memory change. Use the 'clickhouse_service_profiles' data source to list the profiles available to your organization.
 	Profile *string `json:"profile,omitempty" tf:"profile,omitempty"`
 
-	// (Attributes) Configuration of the query API endpoints feature. (see below for nested schema)
+	// Configuration of the query API endpoints feature.
 	QueryAPIEndpoints *QueryAPIEndpointsObservation `json:"queryApiEndpoints,omitempty" tf:"query_api_endpoints,omitempty"`
 
 	// flag set to true and then remove readonly flag completely, the provider won't detect the change. If you want to make a secondary service read write, explicitly set the readonly flag to false.
 	// Indicates if this service should be read only. Only allowed for secondary services, those which share data with another service (i.e. when `warehouse_id` field is set).
 	Readonly *bool `json:"readonly,omitempty" tf:"readonly,omitempty"`
 
-	// (String) Region within the cloud provider in which the service is deployed in.
 	// Region within the cloud provider in which the service is deployed in.
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
-	// (String) Release channel to use for this service. Can be 'default', 'fast' or 'slow'.
 	// Release channel to use for this service. Can be 'default', 'fast' or 'slow'.
 	ReleaseChannel *string `json:"releaseChannel,omitempty" tf:"release_channel,omitempty"`
 
-	// (Attributes) Configuration of replica aware routing for this service. Routes later connections from the same client to the same replica. Omit this block to leave the setting unmanaged. Refresh of a managed block treats a missing feature (403) as unset. Applying this block without the feature fails. Requires an organization with the Enterprise plan. (see below for nested schema)
+	// Configuration of replica aware routing for this service. Routes later connections from the same client to the same replica. Omit this block to leave the setting unmanaged. Refresh of a managed block treats a missing feature (403) as unset. Applying this block without the feature fails. Requires an organization with the Enterprise plan.
 	ReplicaAwareRouting *ReplicaAwareRoutingObservation `json:"replicaAwareRouting,omitempty" tf:"replica_aware_routing,omitempty"`
 
-	// (Attributes) Configuration of service snapshot settings. Snapshots are a beta feature that requires the snapshots feature enabled for your organization, a PPv2 tier, and the backups entitlement. When enabling snapshots, an ineligible organization is rejected at plan time (when the organization API reports eligibility); otherwise an ineligible organization can still fail at apply. When enabled, gap and time_frame must be supplied together as a supported preset: (gap 30, time_frame 1440) or (gap 60, time_frame 2880). (see below for nested schema)
+	// Configuration of service snapshot settings. Snapshots are a beta feature that requires the snapshots feature enabled for your organization, a PPv2 tier, and the backups entitlement. When enabling snapshots, an ineligible organization is rejected at plan time (when the organization API reports eligibility); otherwise an ineligible organization can still fail at apply. When enabled, gap and time_frame must be supplied together as a supported preset: (gap 30, time_frame 1440) or (gap 60, time_frame 2880).
 	SnapshotConfiguration *SnapshotConfigurationObservation `json:"snapshotConfiguration,omitempty" tf:"snapshot_configuration,omitempty"`
 
-	// value pairs.
 	// Tags associated with the service as key-value pairs.
 	// +mapType=granular
 	Tags map[string]*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// (String) Tier of the service: 'development', 'production'. Required for organizations using the Legacy ClickHouse Cloud Tiers, must be omitted for organizations using the new ClickHouse Cloud Tiers.
 	// Tier of the service: 'development', 'production'. Required for organizations using the Legacy ClickHouse Cloud Tiers, must be omitted for organizations using the new ClickHouse Cloud Tiers.
 	Tier *string `json:"tier,omitempty" tf:"tier,omitempty"`
 
-	// (Attributes) Configuration of the Transparent Data Encryption (TDE) feature. Requires an organization with the Enterprise plan. (see below for nested schema)
+	// Configuration of the Transparent Data Encryption (TDE) feature. Requires an organization with the Enterprise plan.
 	TransparentDataEncryption *TransparentDataEncryptionObservation `json:"transparentDataEncryption,omitempty" tf:"transparent_data_encryption,omitempty"`
 
 	// set and then remove warehouse_id attribute completely, the provider won't detect the change. If you want to make a secondary service become primary, remove the warehouse_id and taint it before applying.
@@ -628,21 +523,18 @@ type ServiceObservation struct {
 
 type ServiceParameters struct {
 
-	// replica memory, min_replica_memory_gb == max_replica_memory_gb). When omitted on create the mode is inferred from the scaling fields — a distinct min_replicas/max_replicas band is horizontal, otherwise vertical; on an existing service omitting it keeps the current mode. It is unset for development-tier services (which cannot set an autoscaling mode). Horizontal autoscaling must be enabled for your organization.
 	// Autoscaling mode for the service: "vertical" (fixed replica count, memory scales between min_replica_memory_gb and max_replica_memory_gb) or "horizontal" (replica count scales between min_replicas and max_replicas at fixed per-replica memory, min_replica_memory_gb == max_replica_memory_gb). When omitted on create the mode is inferred from the scaling fields — a distinct min_replicas/max_replicas band is horizontal, otherwise vertical; on an existing service omitting it keeps the current mode. It is unset for development-tier services (which cannot set an autoscaling mode). Horizontal autoscaling must be enabled for your organization.
 	// +kubebuilder:validation:Optional
 	AutoscalingMode *string `json:"autoscalingMode,omitempty" tf:"autoscaling_mode,omitempty"`
 
-	// (Attributes) Configuration of service backup settings. (see below for nested schema)
+	// Configuration of service backup settings.
 	// +kubebuilder:validation:Optional
 	BackupConfiguration *BackupConfigurationParameters `json:"backupConfiguration,omitempty" tf:"backup_configuration,omitempty"`
 
-	// (String) ID of the backup to restore when creating new service. If specified, the service will be created as a restore operation
 	// ID of the backup to restore when creating new service. If specified, the service will be created as a restore operation
 	// +kubebuilder:validation:Optional
 	BackupID *string `json:"backupId,omitempty" tf:"backup_id,omitempty"`
 
-	// replica memory fields (min_replica_memory_gb and max_replica_memory_gb) are required on create — a BYOC service cannot be sized via the deprecated min_total_memory_gb/max_total_memory_gb fields that non-BYOC production services accept.
 	// BYOC ID related to the cloud provider account you want to create this service into. When set, the per-replica memory fields (min_replica_memory_gb and max_replica_memory_gb) are required on create — a BYOC service cannot be sized via the deprecated min_total_memory_gb/max_total_memory_gb fields that non-BYOC production services accept.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/byoc/v1alpha1.Infrastructure
 	// +kubebuilder:validation:Optional
@@ -656,122 +548,102 @@ type ServiceParameters struct {
 	// +kubebuilder:validation:Optional
 	ByocIDSelector *v2.NamespacedSelector `json:"byocIdSelector,omitempty" tf:"-"`
 
-	// (String) Cloud provider ('aws', 'gcp', or 'azure') in which the service is deployed in.
 	// Cloud provider ('aws', 'gcp', or 'azure') in which the service is deployed in.
 	// +kubebuilder:validation:Optional
 	CloudProvider *string `json:"cloudProvider,omitempty" tf:"cloud_provider,omitempty"`
 
-	// (String) Compliance type of the service. Can be 'hipaa', 'pci'. Required for organizations that wish to deploy their services in the hipaa/pci compliant environment. NOTE: hipaa/pci compliance should be enabled for your ClickHouse organization before using this field.
 	// Compliance type of the service. Can be 'hipaa', 'pci'. Required for organizations that wish to deploy their services in the hipaa/pci compliant environment. NOTE: hipaa/pci compliance should be enabled for your ClickHouse organization before using this field.
 	// +kubebuilder:validation:Optional
 	ComplianceType *string `json:"complianceType,omitempty" tf:"compliance_type,omitempty"`
 
-	// (String, Sensitive) Double SHA1 hash of password for connecting with the MySQL protocol. Cannot be specified if password or password_wo is specified.
 	// Double SHA1 hash of password for connecting with the MySQL protocol. Cannot be specified if `password` or `password_wo` is specified.
 	// +kubebuilder:validation:Optional
 	DoubleSha1PasswordHashSecretRef *v2.LocalSecretKeySelector `json:"doubleSha1PasswordHashSecretRef,omitempty" tf:"-"`
 
-	// (Boolean) Enable core dumps for the service.
 	// Enable core dumps for the service.
 	// +kubebuilder:validation:Optional
 	EnableCoreDumps *bool `json:"enableCoreDumps,omitempty" tf:"enable_core_dumps,omitempty"`
 
-	// (String) Custom role identifier ARN.
 	// Custom role identifier ARN.
 	// +kubebuilder:validation:Optional
 	EncryptionAssumedRoleIdentifier *string `json:"encryptionAssumedRoleIdentifier,omitempty" tf:"encryption_assumed_role_identifier,omitempty"`
 
-	// (String) Custom encryption key ARN.
 	// Custom encryption key ARN.
 	// +kubebuilder:validation:Optional
 	EncryptionKey *string `json:"encryptionKey,omitempty" tf:"encryption_key,omitempty"`
 
-	// (Attributes) Allow to enable and configure additional endpoints (read protocols) to expose on the ClickHouse service. (see below for nested schema)
+	// Allow to enable and configure additional endpoints (read protocols) to expose on the ClickHouse service.
 	// +kubebuilder:validation:Optional
 	Endpoints *EndpointsParameters `json:"endpoints,omitempty" tf:"endpoints,omitempty"`
 
-	// (Attributes List) List of IP addresses allowed to access the service. (see below for nested schema)
+	// List of IP addresses allowed to access the service.
 	// +kubebuilder:validation:Optional
 	IPAccess []IPAccessParameters `json:"ipAccess,omitempty" tf:"ip_access,omitempty"`
 
-	// (Boolean) When set to true the service is allowed to scale down to zero when idle.
 	// When set to true the service is allowed to scale down to zero when idle.
 	// +kubebuilder:validation:Optional
 	IdleScaling *bool `json:"idleScaling,omitempty" tf:"idle_scaling,omitempty"`
 
-	// (Number) Set minimum idling timeout (in minutes). Must be greater than or equal to 5 minutes. Must be set if idle_scaling is enabled.
 	// Set minimum idling timeout (in minutes). Must be greater than or equal to 5 minutes. Must be set if idle_scaling is enabled.
 	// +kubebuilder:validation:Optional
 	IdleTimeoutMinutes *float64 `json:"idleTimeoutMinutes,omitempty" tf:"idle_timeout_minutes,omitempty"`
 
-	// replica memory is fixed).
 	// Maximum memory of a single replica in GiB. For vertical autoscaling this is the high end of the memory range; for horizontal the API requires it to equal min_replica_memory_gb (per-replica memory is fixed).
 	// +kubebuilder:validation:Optional
 	MaxReplicaMemoryGb *float64 `json:"maxReplicaMemoryGb,omitempty" tf:"max_replica_memory_gb,omitempty"`
 
-	// (Number) Maximum number of replicas. Horizontal autoscaling only — this is the high end of the replica band. For a vertical service set the replica count with num_replicas instead. Conflicts with num_replicas.
 	// Maximum number of replicas. Horizontal autoscaling only — this is the high end of the replica band. For a vertical service set the replica count with num_replicas instead. Conflicts with num_replicas.
 	// +kubebuilder:validation:Optional
 	MaxReplicas *float64 `json:"maxReplicas,omitempty" tf:"max_replicas,omitempty"`
 
-	// scaling in GiB.
-	// Maximum total memory of all workers during auto-scaling in GiB.
+	// Deprecated. Maximum total memory of all workers during auto-scaling in GiB.
 	// +kubebuilder:validation:Optional
 	MaxTotalMemoryGb *float64 `json:"maxTotalMemoryGb,omitempty" tf:"max_total_memory_gb,omitempty"`
 
-	// replica memory is fixed).
 	// Minimum memory of a single replica in GiB. For vertical autoscaling this is the low end of the memory range; for horizontal the API requires it to equal max_replica_memory_gb (per-replica memory is fixed).
 	// +kubebuilder:validation:Optional
 	MinReplicaMemoryGb *float64 `json:"minReplicaMemoryGb,omitempty" tf:"min_replica_memory_gb,omitempty"`
 
-	// trip). Conflicts with num_replicas.
 	// Minimum number of replicas. Horizontal autoscaling only — this is the low end of the replica band. For a vertical service set the replica count with num_replicas instead (the API reports a vertical count as num_replicas, so a vertical min/max band cannot round-trip). Conflicts with num_replicas.
 	// +kubebuilder:validation:Optional
 	MinReplicas *float64 `json:"minReplicas,omitempty" tf:"min_replicas,omitempty"`
 
-	// scaling in GiB.
-	// Minimum total memory of all workers during auto-scaling in GiB.
+	// Deprecated. Minimum total memory of all workers during auto-scaling in GiB.
 	// +kubebuilder:validation:Optional
 	MinTotalMemoryGb *float64 `json:"minTotalMemoryGb,omitempty" tf:"min_total_memory_gb,omitempty"`
 
-	// (String) User defined identifier for the service.
 	// User defined identifier for the service.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Number) Fixed replica count for a vertical service. Conflicts with min_replicas/max_replicas. Forbidden when autoscaling_mode is "horizontal".
 	// Fixed replica count for a vertical service. Conflicts with min_replicas/max_replicas. Forbidden when autoscaling_mode is "horizontal".
 	// +kubebuilder:validation:Optional
 	NumReplicas *float64 `json:"numReplicas,omitempty" tf:"num_replicas,omitempty"`
 
-	// (String, Sensitive) SHA256 hash of password for the default user. One of either password, password_wo, or password_hash must be specified.
 	// SHA256 hash of password for the default user. One of either `password`, `password_wo`, or `password_hash` must be specified.
 	// +kubebuilder:validation:Optional
 	PasswordHashSecretRef *v2.LocalSecretKeySelector `json:"passwordHashSecretRef,omitempty" tf:"-"`
 
-	// (String, Sensitive) Password for the default user. One of either password, password_wo, or password_hash must be specified.
+	// Password for the default user. One of either password, password_wo, or password_hash must be specified.
 	// Password for the default ClickHouse user.
 	// When passwordSecretRef is set, that secret is used (Bring Your Own Password).
 	// Otherwise a password is auto-generated and written to writeConnectionSecretToRef.
 	// +kubebuilder:validation:Optional
 	PasswordSecretRef *v2.LocalSecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
-	// only) Password for the default user (write-only, not persisted to state).
 	// Password for the default user (write-only, not persisted to state).
 	// +kubebuilder:validation:Optional
 	PasswordWoSecretRef *v2.LocalSecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
 
-	// (Number) Version number for password_wo. Increment this to trigger a password update when using password_wo.
 	// Version number for password_wo. Increment this to trigger a password update when using password_wo.
 	// +kubebuilder:validation:Optional
 	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
 
-	// standard-byoc-4'); this requires 'byoc_id' to be set, and 'min_replica_memory_gb' and 'max_replica_memory_gb' must both equal the profile's per-replica memory size. Changing the profile updates the service in place: a BYOC profile change must keep 'min_replica_memory_gb' and 'max_replica_memory_gb' equal to the new profile's memory size, and a non-BYOC custom profile cannot be changed in the same apply as a memory change. Use the 'clickhouse_service_profiles' data source to list the profiles available to your organization.
 	// Custom instance profile for the service, only available for ENTERPRISE and BYOC organization tiers. BYOC services may use a dynamic BYOC profile configured for their infrastructure (e.g. 'v1-standard-byoc-4'); this requires 'byoc_id' to be set, and 'min_replica_memory_gb' and 'max_replica_memory_gb' must both equal the profile's per-replica memory size. Changing the profile updates the service in place: a BYOC profile change must keep 'min_replica_memory_gb' and 'max_replica_memory_gb' equal to the new profile's memory size, and a non-BYOC custom profile cannot be changed in the same apply as a memory change. Use the 'clickhouse_service_profiles' data source to list the profiles available to your organization.
 	// +kubebuilder:validation:Optional
 	Profile *string `json:"profile,omitempty" tf:"profile,omitempty"`
 
-	// (Attributes) Configuration of the query API endpoints feature. (see below for nested schema)
+	// Configuration of the query API endpoints feature.
 	// +kubebuilder:validation:Optional
 	QueryAPIEndpoints *QueryAPIEndpointsParameters `json:"queryApiEndpoints,omitempty" tf:"query_api_endpoints,omitempty"`
 
@@ -780,36 +652,32 @@ type ServiceParameters struct {
 	// +kubebuilder:validation:Optional
 	Readonly *bool `json:"readonly,omitempty" tf:"readonly,omitempty"`
 
-	// (String) Region within the cloud provider in which the service is deployed in.
 	// Region within the cloud provider in which the service is deployed in.
 	// +kubebuilder:validation:Optional
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
-	// (String) Release channel to use for this service. Can be 'default', 'fast' or 'slow'.
 	// Release channel to use for this service. Can be 'default', 'fast' or 'slow'.
 	// +kubebuilder:validation:Optional
 	ReleaseChannel *string `json:"releaseChannel,omitempty" tf:"release_channel,omitempty"`
 
-	// (Attributes) Configuration of replica aware routing for this service. Routes later connections from the same client to the same replica. Omit this block to leave the setting unmanaged. Refresh of a managed block treats a missing feature (403) as unset. Applying this block without the feature fails. Requires an organization with the Enterprise plan. (see below for nested schema)
+	// Configuration of replica aware routing for this service. Routes later connections from the same client to the same replica. Omit this block to leave the setting unmanaged. Refresh of a managed block treats a missing feature (403) as unset. Applying this block without the feature fails. Requires an organization with the Enterprise plan.
 	// +kubebuilder:validation:Optional
 	ReplicaAwareRouting *ReplicaAwareRoutingParameters `json:"replicaAwareRouting,omitempty" tf:"replica_aware_routing,omitempty"`
 
-	// (Attributes) Configuration of service snapshot settings. Snapshots are a beta feature that requires the snapshots feature enabled for your organization, a PPv2 tier, and the backups entitlement. When enabling snapshots, an ineligible organization is rejected at plan time (when the organization API reports eligibility); otherwise an ineligible organization can still fail at apply. When enabled, gap and time_frame must be supplied together as a supported preset: (gap 30, time_frame 1440) or (gap 60, time_frame 2880). (see below for nested schema)
+	// Configuration of service snapshot settings. Snapshots are a beta feature that requires the snapshots feature enabled for your organization, a PPv2 tier, and the backups entitlement. When enabling snapshots, an ineligible organization is rejected at plan time (when the organization API reports eligibility); otherwise an ineligible organization can still fail at apply. When enabled, gap and time_frame must be supplied together as a supported preset: (gap 30, time_frame 1440) or (gap 60, time_frame 2880).
 	// +kubebuilder:validation:Optional
 	SnapshotConfiguration *SnapshotConfigurationParameters `json:"snapshotConfiguration,omitempty" tf:"snapshot_configuration,omitempty"`
 
-	// value pairs.
 	// Tags associated with the service as key-value pairs.
 	// +kubebuilder:validation:Optional
 	// +mapType=granular
 	Tags map[string]*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// (String) Tier of the service: 'development', 'production'. Required for organizations using the Legacy ClickHouse Cloud Tiers, must be omitted for organizations using the new ClickHouse Cloud Tiers.
 	// Tier of the service: 'development', 'production'. Required for organizations using the Legacy ClickHouse Cloud Tiers, must be omitted for organizations using the new ClickHouse Cloud Tiers.
 	// +kubebuilder:validation:Optional
 	Tier *string `json:"tier,omitempty" tf:"tier,omitempty"`
 
-	// (Attributes) Configuration of the Transparent Data Encryption (TDE) feature. Requires an organization with the Enterprise plan. (see below for nested schema)
+	// Configuration of the Transparent Data Encryption (TDE) feature. Requires an organization with the Enterprise plan.
 	// +kubebuilder:validation:Optional
 	TransparentDataEncryption *TransparentDataEncryptionParameters `json:"transparentDataEncryption,omitempty" tf:"transparent_data_encryption,omitempty"`
 
@@ -831,47 +699,41 @@ type ServiceParameters struct {
 
 type SnapshotConfigurationInitParameters struct {
 
-	// (Boolean) Whether to enable the mysql endpoint or not.
+	// Whether to enable the mysql endpoint or not.
 	// Whether scheduled snapshots are enabled for the service. When true, gap and time_frame are required.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// (Number) Interval in minutes between snapshots. Required when enabled, and paired with time_frame: only the presets (gap 30, time_frame 1440) and (gap 60, time_frame 2880) are accepted.
 	// Interval in minutes between snapshots. Required when enabled, and paired with time_frame: only the presets (gap 30, time_frame 1440) and (gap 60, time_frame 2880) are accepted.
 	Gap *float64 `json:"gap,omitempty" tf:"gap,omitempty"`
 
-	// (Number) Retention window in minutes the snapshots cover. Required when enabled, and paired with gap: only the presets (gap 30, time_frame 1440) and (gap 60, time_frame 2880) are accepted.
 	// Retention window in minutes the snapshots cover. Required when enabled, and paired with gap: only the presets (gap 30, time_frame 1440) and (gap 60, time_frame 2880) are accepted.
 	TimeFrame *float64 `json:"timeFrame,omitempty" tf:"time_frame,omitempty"`
 }
 
 type SnapshotConfigurationObservation struct {
 
-	// (Boolean) Whether to enable the mysql endpoint or not.
+	// Whether to enable the mysql endpoint or not.
 	// Whether scheduled snapshots are enabled for the service. When true, gap and time_frame are required.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// (Number) Interval in minutes between snapshots. Required when enabled, and paired with time_frame: only the presets (gap 30, time_frame 1440) and (gap 60, time_frame 2880) are accepted.
 	// Interval in minutes between snapshots. Required when enabled, and paired with time_frame: only the presets (gap 30, time_frame 1440) and (gap 60, time_frame 2880) are accepted.
 	Gap *float64 `json:"gap,omitempty" tf:"gap,omitempty"`
 
-	// (Number) Retention window in minutes the snapshots cover. Required when enabled, and paired with gap: only the presets (gap 30, time_frame 1440) and (gap 60, time_frame 2880) are accepted.
 	// Retention window in minutes the snapshots cover. Required when enabled, and paired with gap: only the presets (gap 30, time_frame 1440) and (gap 60, time_frame 2880) are accepted.
 	TimeFrame *float64 `json:"timeFrame,omitempty" tf:"time_frame,omitempty"`
 }
 
 type SnapshotConfigurationParameters struct {
 
-	// (Boolean) Whether to enable the mysql endpoint or not.
+	// Whether to enable the mysql endpoint or not.
 	// Whether scheduled snapshots are enabled for the service. When true, gap and time_frame are required.
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled" tf:"enabled,omitempty"`
 
-	// (Number) Interval in minutes between snapshots. Required when enabled, and paired with time_frame: only the presets (gap 30, time_frame 1440) and (gap 60, time_frame 2880) are accepted.
 	// Interval in minutes between snapshots. Required when enabled, and paired with time_frame: only the presets (gap 30, time_frame 1440) and (gap 60, time_frame 2880) are accepted.
 	// +kubebuilder:validation:Optional
 	Gap *float64 `json:"gap,omitempty" tf:"gap,omitempty"`
 
-	// (Number) Retention window in minutes the snapshots cover. Required when enabled, and paired with gap: only the presets (gap 30, time_frame 1440) and (gap 60, time_frame 2880) are accepted.
 	// Retention window in minutes the snapshots cover. Required when enabled, and paired with gap: only the presets (gap 30, time_frame 1440) and (gap 60, time_frame 2880) are accepted.
 	// +kubebuilder:validation:Optional
 	TimeFrame *float64 `json:"timeFrame,omitempty" tf:"time_frame,omitempty"`
@@ -879,25 +741,24 @@ type SnapshotConfigurationParameters struct {
 
 type TransparentDataEncryptionInitParameters struct {
 
-	// (Boolean) Whether to enable the mysql endpoint or not.
+	// Whether to enable the mysql endpoint or not.
 	// If true, TDE is enabled for the service.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 }
 
 type TransparentDataEncryptionObservation struct {
 
-	// (Boolean) Whether to enable the mysql endpoint or not.
+	// Whether to enable the mysql endpoint or not.
 	// If true, TDE is enabled for the service.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// (String) ID of Role to be used for granting access to the Encryption Key. This is an ARN for AWS services and a Service Account Identifier for GCP.
 	// ID of Role to be used for granting access to the Encryption Key. This is an ARN for AWS services and a Service Account Identifier for GCP.
 	RoleID *string `json:"roleId,omitempty" tf:"role_id,omitempty"`
 }
 
 type TransparentDataEncryptionParameters struct {
 
-	// (Boolean) Whether to enable the mysql endpoint or not.
+	// Whether to enable the mysql endpoint or not.
 	// If true, TDE is enabled for the service.
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`

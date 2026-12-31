@@ -81,33 +81,46 @@ spec:
               forProvider:
                 properties:
                   autoscalingMode:
-                    description: |-
-                      Autoscaling mode for the service: "vertical" (fixed replica count, memory scales between min_replica_memory_gb and max_replica_memory_gb) or "horizontal" (replica count scales between min_replicas and max_replicas at fixed per-replica memory, min_replica_memory_gb == max_replica_memory_gb). When omitted on create the mode is inferred from the scaling fields — a distinct min_replicas/max_replicas band is horizontal, otherwise vertical; on an existing service omitting it keeps the current mode. It is unset for development-tier services (which cannot set an autoscaling mode). Horizontal autoscaling must be enabled for your organization.
+                    description: 'Autoscaling mode for the service: "vertical" (fixed
+                      replica count, memory scales between min_replica_memory_gb and
+                      max_replica_memory_gb) or "horizontal" (replica count scales
+                      between min_replicas and max_replicas at fixed per-replica memory,
+                      min_replica_memory_gb == max_replica_memory_gb). When omitted
+                      on create the mode is inferred from the scaling fields — a distinct
+                      min_replicas/max_replicas band is horizontal, otherwise vertical;
+                      on an existing service omitting it keeps the current mode. It
+                      is unset for development-tier services (which cannot set an
+                      autoscaling mode). Horizontal autoscaling must be enabled for
+                      your organization.'
                     type: string
                   backupConfiguration:
                     description: Configuration of service backup settings.
-                      (see below for nested schema)
                     properties:
                       backupPeriodInHours:
-                        description: |-
-                          Interval in hours between each backup.
+                        description: Interval in hours between each backup.
                         type: number
                       backupRetentionPeriodInHours:
-                        description: |-
-                          How long in hours to keep a backup before deleting it.
+                        description: How long in hours to keep a backup before deleting
+                          it.
                         type: number
                       backupStartTime:
-                        description: |-
-                          Time of the day in UTC that indicates the start time of a 2 hours window to be used for backup. If set, backup_period_in_hours must be null and backups are created once a day.
+                        description: Time of the day in UTC that indicates the start
+                          time of a 2 hours window to be used for backup. If set,
+                          backup_period_in_hours must be null and backups are created
+                          once a day.
                         type: string
                     type: object
                   backupId:
-                    description: |-
-                      ID of the backup to restore when creating new service. If specified, the service will be created as a restore operation
+                    description: ID of the backup to restore when creating new service.
+                      If specified, the service will be created as a restore operation
                     type: string
                   byocId:
-                    description: |-
-                      BYOC ID related to the cloud provider account you want to create this service into. When set, the per-replica memory fields (min_replica_memory_gb and max_replica_memory_gb) are required on create — a BYOC service cannot be sized via the deprecated min_total_memory_gb/max_total_memory_gb fields that non-BYOC production services accept.
+                    description: BYOC ID related to the cloud provider account you
+                      want to create this service into. When set, the per-replica
+                      memory fields (min_replica_memory_gb and max_replica_memory_gb)
+                      are required on create — a BYOC service cannot be sized via
+                      the deprecated min_total_memory_gb/max_total_memory_gb fields
+                      that non-BYOC production services accept.
                     type: string
                   byocIdRef:
                     description: Reference to a Infrastructure in byoc to populate
@@ -186,16 +199,20 @@ spec:
                         type: object
                     type: object
                   cloudProvider:
-                    description: |-
-                      Cloud provider ('aws', 'gcp', or 'azure') in which the service is deployed in.
+                    description: Cloud provider ('aws', 'gcp', or 'azure') in which
+                      the service is deployed in.
                     type: string
                   complianceType:
-                    description: |-
-                      Compliance type of the service. Can be 'hipaa', 'pci'. Required for organizations that wish to deploy their services in the hipaa/pci compliant environment. NOTE: hipaa/pci compliance should be enabled for your ClickHouse organization before using this field.
+                    description: 'Compliance type of the service. Can be ''hipaa'',
+                      ''pci''. Required for organizations that wish to deploy their
+                      services in the hipaa/pci compliant environment. NOTE: hipaa/pci
+                      compliance should be enabled for your ClickHouse organization
+                      before using this field.'
                     type: string
                   doubleSha1PasswordHashSecretRef:
-                    description: |-
-                      Double SHA1 hash of password for connecting with the MySQL protocol. Cannot be specified if `password` or `password_wo` is specified.
+                    description: Double SHA1 hash of password for connecting with
+                      the MySQL protocol. Cannot be specified if `password` or `password_wo`
+                      is specified.
                     properties:
                       key:
                         description: The key to select.
@@ -212,95 +229,97 @@ spec:
                     - namespace
                     type: object
                   enableCoreDumps:
-                    description: |-
-                      Enable core dumps for the service.
+                    description: Enable core dumps for the service.
                     type: boolean
                   encryptionAssumedRoleIdentifier:
-                    description: |-
-                      Custom role identifier ARN.
+                    description: Custom role identifier ARN.
                     type: string
                   encryptionKey:
-                    description: |-
-                      Custom encryption key ARN.
+                    description: Custom encryption key ARN.
                     type: string
                   endpoints:
-                    description: Allow to enable and configure additional
-                      endpoints (read protocols) to expose on the ClickHouse service.
-                      (see below for nested schema)
+                    description: Allow to enable and configure additional endpoints
+                      (read protocols) to expose on the ClickHouse service.
                     properties:
                       https:
-                        description: (see below for nested schema)
                         type: object
                       mysql:
-                        description: (see below for nested schema)
                         properties:
                           enabled:
-                            description: |-
-                              Whether to enable the mysql endpoint or not.
+                            description: Whether to enable the mysql endpoint or not.
                             type: boolean
                         type: object
                       nativesecure:
-                        description: (see below for nested schema)
                         type: object
                     type: object
                   idleScaling:
-                    description: |-
-                      When set to true the service is allowed to scale down to zero when idle.
+                    description: When set to true the service is allowed to scale
+                      down to zero when idle.
                     type: boolean
                   idleTimeoutMinutes:
-                    description: |-
-                      Set minimum idling timeout (in minutes). Must be greater than or equal to 5 minutes. Must be set if idle_scaling is enabled.
+                    description: Set minimum idling timeout (in minutes). Must be
+                      greater than or equal to 5 minutes. Must be set if idle_scaling
+                      is enabled.
                     type: number
                   ipAccess:
-                    description: List of IP addresses allowed to
-                      access the service. (see below for nested schema)
+                    description: List of IP addresses allowed to access the service.
                     items:
                       properties:
                         description:
-                          description: |-
-                            Description of the IP address.
+                          description: Description of the IP address.
                           type: string
                         source:
-                          description: |-
-                            IP address allowed to access the service. In case you want to set the ip_access to anywhere you should set source to 0.0.0.0/0
+                          description: IP address allowed to access the service. In
+                            case you want to set the ip_access to anywhere you should
+                            set source to 0.0.0.0/0
                           type: string
                       type: object
                     type: array
                   maxReplicaMemoryGb:
-                    description: |-
-                      Maximum memory of a single replica in GiB. For vertical autoscaling this is the high end of the memory range; for horizontal the API requires it to equal min_replica_memory_gb (per-replica memory is fixed).
+                    description: Maximum memory of a single replica in GiB. For vertical
+                      autoscaling this is the high end of the memory range; for horizontal
+                      the API requires it to equal min_replica_memory_gb (per-replica
+                      memory is fixed).
                     type: number
                   maxReplicas:
-                    description: |-
-                      Maximum number of replicas. Horizontal autoscaling only — this is the high end of the replica band. For a vertical service set the replica count with num_replicas instead. Conflicts with num_replicas.
+                    description: Maximum number of replicas. Horizontal autoscaling
+                      only — this is the high end of the replica band. For a vertical
+                      service set the replica count with num_replicas instead. Conflicts
+                      with num_replicas.
                     type: number
                   maxTotalMemoryGb:
-                    description: |-
-                      Maximum total memory of all workers during auto-scaling in GiB.
+                    description: Deprecated. Maximum total memory of all workers during
+                      auto-scaling in GiB.
                     type: number
                   minReplicaMemoryGb:
-                    description: |-
-                      Minimum memory of a single replica in GiB. For vertical autoscaling this is the low end of the memory range; for horizontal the API requires it to equal max_replica_memory_gb (per-replica memory is fixed).
+                    description: Minimum memory of a single replica in GiB. For vertical
+                      autoscaling this is the low end of the memory range; for horizontal
+                      the API requires it to equal max_replica_memory_gb (per-replica
+                      memory is fixed).
                     type: number
                   minReplicas:
-                    description: |-
-                      Minimum number of replicas. Horizontal autoscaling only — this is the low end of the replica band. For a vertical service set the replica count with num_replicas instead (the API reports a vertical count as num_replicas, so a vertical min/max band cannot round-trip). Conflicts with num_replicas.
+                    description: Minimum number of replicas. Horizontal autoscaling
+                      only — this is the low end of the replica band. For a vertical
+                      service set the replica count with num_replicas instead (the
+                      API reports a vertical count as num_replicas, so a vertical
+                      min/max band cannot round-trip). Conflicts with num_replicas.
                     type: number
                   minTotalMemoryGb:
-                    description: |-
-                      Minimum total memory of all workers during auto-scaling in GiB.
+                    description: Deprecated. Minimum total memory of all workers during
+                      auto-scaling in GiB.
                     type: number
                   name:
-                    description: |-
-                      User defined identifier for the service.
+                    description: User defined identifier for the service.
                     type: string
                   numReplicas:
-                    description: |-
-                      Fixed replica count for a vertical service. Conflicts with min_replicas/max_replicas. Forbidden when autoscaling_mode is "horizontal".
+                    description: Fixed replica count for a vertical service. Conflicts
+                      with min_replicas/max_replicas. Forbidden when autoscaling_mode
+                      is "horizontal".
                     type: number
                   passwordHashSecretRef:
-                    description: |-
-                      SHA256 hash of password for the default user. One of either `password`, `password_wo`, or `password_hash` must be specified.
+                    description: SHA256 hash of password for the default user. One
+                      of either `password`, `password_wo`, or `password_hash` must
+                      be specified.
                     properties:
                       key:
                         description: The key to select.
@@ -318,6 +337,7 @@ spec:
                     type: object
                   passwordSecretRef:
                     description: |-
+                      Password for the default user. One of either password, password_wo, or password_hash must be specified.
                       Password for the default ClickHouse user.
                       When passwordSecretRef is set, that secret is used (Bring Your Own Password).
                       Otherwise a password is auto-generated and written to writeConnectionSecretToRef.
@@ -337,8 +357,8 @@ spec:
                     - namespace
                     type: object
                   passwordWoSecretRef:
-                    description: |-
-                      Password for the default user (write-only, not persisted to state).
+                    description: Password for the default user (write-only, not persisted
+                      to state).
                     properties:
                       key:
                         description: The key to select.
@@ -355,24 +375,35 @@ spec:
                     - namespace
                     type: object
                   passwordWoVersion:
-                    description: |-
-                      Version number for password_wo. Increment this to trigger a password update when using password_wo.
+                    description: Version number for password_wo. Increment this to
+                      trigger a password update when using password_wo.
                     type: number
                   profile:
-                    description: |-
-                      Custom instance profile for the service, only available for ENTERPRISE and BYOC organization tiers. BYOC services may use a dynamic BYOC profile configured for their infrastructure (e.g. 'v1-standard-byoc-4'); this requires 'byoc_id' to be set, and 'min_replica_memory_gb' and 'max_replica_memory_gb' must both equal the profile's per-replica memory size. Changing the profile updates the service in place: a BYOC profile change must keep 'min_replica_memory_gb' and 'max_replica_memory_gb' equal to the new profile's memory size, and a non-BYOC custom profile cannot be changed in the same apply as a memory change. Use the 'clickhouse_service_profiles' data source to list the profiles available to your organization.
+                    description: 'Custom instance profile for the service, only available
+                      for ENTERPRISE and BYOC organization tiers. BYOC services may
+                      use a dynamic BYOC profile configured for their infrastructure
+                      (e.g. ''v1-standard-byoc-4''); this requires ''byoc_id'' to
+                      be set, and ''min_replica_memory_gb'' and ''max_replica_memory_gb''
+                      must both equal the profile''s per-replica memory size. Changing
+                      the profile updates the service in place: a BYOC profile change
+                      must keep ''min_replica_memory_gb'' and ''max_replica_memory_gb''
+                      equal to the new profile''s memory size, and a non-BYOC custom
+                      profile cannot be changed in the same apply as a memory change.
+                      Use the ''clickhouse_service_profiles'' data source to list
+                      the profiles available to your organization.'
                     type: string
                   queryApiEndpoints:
-                    description: Configuration of the query API endpoints
-                      feature. (see below for nested schema)
+                    description: Configuration of the query API endpoints feature.
                     properties:
                       allowedOrigins:
-                        description: |-
-                          Comma separated list of domain names to be allowed cross-origin resource sharing (CORS) access to the query API. Leave this field empty to restrict access to backend servers only
+                        description: Comma separated list of domain names to be allowed
+                          cross-origin resource sharing (CORS) access to the query
+                          API. Leave this field empty to restrict access to backend
+                          servers only
                         type: string
                       apiKeyIds:
-                        description: |-
-                          The UUIDs of the API Keys to grant access to the query API.
+                        description: The UUIDs of the API Keys to grant access to
+                          the query API.
                         items:
                           type: string
                         type: array
@@ -455,90 +486,98 @@ spec:
                             type: object
                         type: object
                       roles:
-                        description: |-
-                          The Database role that will be used to run the query.
+                        description: The Database role that will be used to run the
+                          query.
                         items:
                           type: string
                         type: array
                     type: object
                   readonly:
                     description: |-
+                      flag set to true and then remove readonly flag completely, the provider won't detect the change. If you want to make a secondary service read write, explicitly set the readonly flag to false.
                       Indicates if this service should be read only. Only allowed for secondary services, those which share data with another service (i.e. when `warehouse_id` field is set).
                     type: boolean
                   region:
-                    description: |-
-                      Region within the cloud provider in which the service is deployed in.
+                    description: Region within the cloud provider in which the service
+                      is deployed in.
                     type: string
                   releaseChannel:
-                    description: |-
-                      Release channel to use for this service. Can be 'default', 'fast' or 'slow'.
+                    description: Release channel to use for this service. Can be 'default',
+                      'fast' or 'slow'.
                     type: string
                   replicaAwareRouting:
-                    description: Configuration of replica aware routing
-                      for this service. Routes later connections from the same client
-                      to the same replica. Omit this block to leave the setting unmanaged.
-                      Refresh of a managed block treats a missing feature (403) as
-                      unset. Applying this block without the feature fails. Requires
-                      an organization with the Enterprise plan. (see below for nested
-                      schema)
+                    description: Configuration of replica aware routing for this service.
+                      Routes later connections from the same client to the same replica.
+                      Omit this block to leave the setting unmanaged. Refresh of a
+                      managed block treats a missing feature (403) as unset. Applying
+                      this block without the feature fails. Requires an organization
+                      with the Enterprise plan.
                     properties:
                       httpEnabled:
-                        description: |-
-                          ClickHouse-Replica-Tag header.
-                          Whether replica aware routing is enabled for HTTP connections. When enabled, clients must send the X-ClickHouse-Replica-Tag header.
+                        description: Whether replica aware routing is enabled for
+                          HTTP connections. When enabled, clients must send the X-ClickHouse-Replica-Tag
+                          header.
                         type: boolean
                       nativeEnabled:
-                        description: |-
-                          Whether replica aware routing is enabled for native protocol connections.
+                        description: Whether replica aware routing is enabled for
+                          native protocol connections.
                         type: boolean
                     type: object
                   snapshotConfiguration:
-                    description: '(Attributes) Configuration of service snapshot settings.
-                      Snapshots are a beta feature that requires the snapshots feature
-                      enabled for your organization, a PPv2 tier, and the backups
-                      entitlement. When enabling snapshots, an ineligible organization
-                      is rejected at plan time (when the organization API reports
-                      eligibility); otherwise an ineligible organization can still
-                      fail at apply. When enabled, gap and time_frame must be supplied
-                      together as a supported preset: (gap 30, time_frame 1440) or
-                      (gap 60, time_frame 2880). (see below for nested schema)'
+                    description: 'Configuration of service snapshot settings. Snapshots
+                      are a beta feature that requires the snapshots feature enabled
+                      for your organization, a PPv2 tier, and the backups entitlement.
+                      When enabling snapshots, an ineligible organization is rejected
+                      at plan time (when the organization API reports eligibility);
+                      otherwise an ineligible organization can still fail at apply.
+                      When enabled, gap and time_frame must be supplied together as
+                      a supported preset: (gap 30, time_frame 1440) or (gap 60, time_frame
+                      2880).'
                     properties:
                       enabled:
                         description: |-
+                          Whether to enable the mysql endpoint or not.
                           Whether scheduled snapshots are enabled for the service. When true, gap and time_frame are required.
                         type: boolean
                       gap:
-                        description: |-
-                          Interval in minutes between snapshots. Required when enabled, and paired with time_frame: only the presets (gap 30, time_frame 1440) and (gap 60, time_frame 2880) are accepted.
+                        description: 'Interval in minutes between snapshots. Required
+                          when enabled, and paired with time_frame: only the presets
+                          (gap 30, time_frame 1440) and (gap 60, time_frame 2880)
+                          are accepted.'
                         type: number
                       timeFrame:
-                        description: |-
-                          Retention window in minutes the snapshots cover. Required when enabled, and paired with gap: only the presets (gap 30, time_frame 1440) and (gap 60, time_frame 2880) are accepted.
+                        description: 'Retention window in minutes the snapshots cover.
+                          Required when enabled, and paired with gap: only the presets
+                          (gap 30, time_frame 1440) and (gap 60, time_frame 2880)
+                          are accepted.'
                         type: number
                     type: object
                   tags:
                     additionalProperties:
                       type: string
-                    description: |-
-                      Tags associated with the service as key-value pairs.
+                    description: Tags associated with the service as key-value pairs.
                     type: object
                     x-kubernetes-map-type: granular
                   tier:
-                    description: |-
-                      Tier of the service: 'development', 'production'. Required for organizations using the Legacy ClickHouse Cloud Tiers, must be omitted for organizations using the new ClickHouse Cloud Tiers.
+                    description: 'Tier of the service: ''development'', ''production''.
+                      Required for organizations using the Legacy ClickHouse Cloud
+                      Tiers, must be omitted for organizations using the new ClickHouse
+                      Cloud Tiers.'
                     type: string
                   transparentDataEncryption:
-                    description: Configuration of the Transparent Data
-                      Encryption (TDE) feature. Requires an organization with the
-                      Enterprise plan. (see below for nested schema)
+                    description: Configuration of the Transparent Data Encryption
+                      (TDE) feature. Requires an organization with the Enterprise
+                      plan.
                     properties:
                       enabled:
                         description: |-
+                          Whether to enable the mysql endpoint or not.
                           If true, TDE is enabled for the service.
                         type: boolean
                     type: object
                   warehouseId:
                     description: |-
+                      set and then remove warehouse_id attribute completely, the provider won't detect the change. If you want to make a secondary service become primary, remove the warehouse_id and taint it before applying.
                       Set it to the 'warehouse_id' attribute of another service to share the data with it. The service must be in the same cloud and region.
                     type: string
                   warehouseIdRef:
@@ -632,33 +671,46 @@ spec:
                   autoscaler.
                 properties:
                   autoscalingMode:
-                    description: |-
-                      Autoscaling mode for the service: "vertical" (fixed replica count, memory scales between min_replica_memory_gb and max_replica_memory_gb) or "horizontal" (replica count scales between min_replicas and max_replicas at fixed per-replica memory, min_replica_memory_gb == max_replica_memory_gb). When omitted on create the mode is inferred from the scaling fields — a distinct min_replicas/max_replicas band is horizontal, otherwise vertical; on an existing service omitting it keeps the current mode. It is unset for development-tier services (which cannot set an autoscaling mode). Horizontal autoscaling must be enabled for your organization.
+                    description: 'Autoscaling mode for the service: "vertical" (fixed
+                      replica count, memory scales between min_replica_memory_gb and
+                      max_replica_memory_gb) or "horizontal" (replica count scales
+                      between min_replicas and max_replicas at fixed per-replica memory,
+                      min_replica_memory_gb == max_replica_memory_gb). When omitted
+                      on create the mode is inferred from the scaling fields — a distinct
+                      min_replicas/max_replicas band is horizontal, otherwise vertical;
+                      on an existing service omitting it keeps the current mode. It
+                      is unset for development-tier services (which cannot set an
+                      autoscaling mode). Horizontal autoscaling must be enabled for
+                      your organization.'
                     type: string
                   backupConfiguration:
                     description: Configuration of service backup settings.
-                      (see below for nested schema)
                     properties:
                       backupPeriodInHours:
-                        description: |-
-                          Interval in hours between each backup.
+                        description: Interval in hours between each backup.
                         type: number
                       backupRetentionPeriodInHours:
-                        description: |-
-                          How long in hours to keep a backup before deleting it.
+                        description: How long in hours to keep a backup before deleting
+                          it.
                         type: number
                       backupStartTime:
-                        description: |-
-                          Time of the day in UTC that indicates the start time of a 2 hours window to be used for backup. If set, backup_period_in_hours must be null and backups are created once a day.
+                        description: Time of the day in UTC that indicates the start
+                          time of a 2 hours window to be used for backup. If set,
+                          backup_period_in_hours must be null and backups are created
+                          once a day.
                         type: string
                     type: object
                   backupId:
-                    description: |-
-                      ID of the backup to restore when creating new service. If specified, the service will be created as a restore operation
+                    description: ID of the backup to restore when creating new service.
+                      If specified, the service will be created as a restore operation
                     type: string
                   byocId:
-                    description: |-
-                      BYOC ID related to the cloud provider account you want to create this service into. When set, the per-replica memory fields (min_replica_memory_gb and max_replica_memory_gb) are required on create — a BYOC service cannot be sized via the deprecated min_total_memory_gb/max_total_memory_gb fields that non-BYOC production services accept.
+                    description: BYOC ID related to the cloud provider account you
+                      want to create this service into. When set, the per-replica
+                      memory fields (min_replica_memory_gb and max_replica_memory_gb)
+                      are required on create — a BYOC service cannot be sized via
+                      the deprecated min_total_memory_gb/max_total_memory_gb fields
+                      that non-BYOC production services accept.
                     type: string
                   byocIdRef:
                     description: Reference to a Infrastructure in byoc to populate
@@ -737,16 +789,20 @@ spec:
                         type: object
                     type: object
                   cloudProvider:
-                    description: |-
-                      Cloud provider ('aws', 'gcp', or 'azure') in which the service is deployed in.
+                    description: Cloud provider ('aws', 'gcp', or 'azure') in which
+                      the service is deployed in.
                     type: string
                   complianceType:
-                    description: |-
-                      Compliance type of the service. Can be 'hipaa', 'pci'. Required for organizations that wish to deploy their services in the hipaa/pci compliant environment. NOTE: hipaa/pci compliance should be enabled for your ClickHouse organization before using this field.
+                    description: 'Compliance type of the service. Can be ''hipaa'',
+                      ''pci''. Required for organizations that wish to deploy their
+                      services in the hipaa/pci compliant environment. NOTE: hipaa/pci
+                      compliance should be enabled for your ClickHouse organization
+                      before using this field.'
                     type: string
                   doubleSha1PasswordHashSecretRef:
-                    description: |-
-                      Double SHA1 hash of password for connecting with the MySQL protocol. Cannot be specified if `password` or `password_wo` is specified.
+                    description: Double SHA1 hash of password for connecting with
+                      the MySQL protocol. Cannot be specified if `password` or `password_wo`
+                      is specified.
                     properties:
                       key:
                         description: The key to select.
@@ -763,95 +819,97 @@ spec:
                     - namespace
                     type: object
                   enableCoreDumps:
-                    description: |-
-                      Enable core dumps for the service.
+                    description: Enable core dumps for the service.
                     type: boolean
                   encryptionAssumedRoleIdentifier:
-                    description: |-
-                      Custom role identifier ARN.
+                    description: Custom role identifier ARN.
                     type: string
                   encryptionKey:
-                    description: |-
-                      Custom encryption key ARN.
+                    description: Custom encryption key ARN.
                     type: string
                   endpoints:
-                    description: Allow to enable and configure additional
-                      endpoints (read protocols) to expose on the ClickHouse service.
-                      (see below for nested schema)
+                    description: Allow to enable and configure additional endpoints
+                      (read protocols) to expose on the ClickHouse service.
                     properties:
                       https:
-                        description: (see below for nested schema)
                         type: object
                       mysql:
-                        description: (see below for nested schema)
                         properties:
                           enabled:
-                            description: |-
-                              Whether to enable the mysql endpoint or not.
+                            description: Whether to enable the mysql endpoint or not.
                             type: boolean
                         type: object
                       nativesecure:
-                        description: (see below for nested schema)
                         type: object
                     type: object
                   idleScaling:
-                    description: |-
-                      When set to true the service is allowed to scale down to zero when idle.
+                    description: When set to true the service is allowed to scale
+                      down to zero when idle.
                     type: boolean
                   idleTimeoutMinutes:
-                    description: |-
-                      Set minimum idling timeout (in minutes). Must be greater than or equal to 5 minutes. Must be set if idle_scaling is enabled.
+                    description: Set minimum idling timeout (in minutes). Must be
+                      greater than or equal to 5 minutes. Must be set if idle_scaling
+                      is enabled.
                     type: number
                   ipAccess:
-                    description: List of IP addresses allowed to
-                      access the service. (see below for nested schema)
+                    description: List of IP addresses allowed to access the service.
                     items:
                       properties:
                         description:
-                          description: |-
-                            Description of the IP address.
+                          description: Description of the IP address.
                           type: string
                         source:
-                          description: |-
-                            IP address allowed to access the service. In case you want to set the ip_access to anywhere you should set source to 0.0.0.0/0
+                          description: IP address allowed to access the service. In
+                            case you want to set the ip_access to anywhere you should
+                            set source to 0.0.0.0/0
                           type: string
                       type: object
                     type: array
                   maxReplicaMemoryGb:
-                    description: |-
-                      Maximum memory of a single replica in GiB. For vertical autoscaling this is the high end of the memory range; for horizontal the API requires it to equal min_replica_memory_gb (per-replica memory is fixed).
+                    description: Maximum memory of a single replica in GiB. For vertical
+                      autoscaling this is the high end of the memory range; for horizontal
+                      the API requires it to equal min_replica_memory_gb (per-replica
+                      memory is fixed).
                     type: number
                   maxReplicas:
-                    description: |-
-                      Maximum number of replicas. Horizontal autoscaling only — this is the high end of the replica band. For a vertical service set the replica count with num_replicas instead. Conflicts with num_replicas.
+                    description: Maximum number of replicas. Horizontal autoscaling
+                      only — this is the high end of the replica band. For a vertical
+                      service set the replica count with num_replicas instead. Conflicts
+                      with num_replicas.
                     type: number
                   maxTotalMemoryGb:
-                    description: |-
-                      Maximum total memory of all workers during auto-scaling in GiB.
+                    description: Deprecated. Maximum total memory of all workers during
+                      auto-scaling in GiB.
                     type: number
                   minReplicaMemoryGb:
-                    description: |-
-                      Minimum memory of a single replica in GiB. For vertical autoscaling this is the low end of the memory range; for horizontal the API requires it to equal max_replica_memory_gb (per-replica memory is fixed).
+                    description: Minimum memory of a single replica in GiB. For vertical
+                      autoscaling this is the low end of the memory range; for horizontal
+                      the API requires it to equal max_replica_memory_gb (per-replica
+                      memory is fixed).
                     type: number
                   minReplicas:
-                    description: |-
-                      Minimum number of replicas. Horizontal autoscaling only — this is the low end of the replica band. For a vertical service set the replica count with num_replicas instead (the API reports a vertical count as num_replicas, so a vertical min/max band cannot round-trip). Conflicts with num_replicas.
+                    description: Minimum number of replicas. Horizontal autoscaling
+                      only — this is the low end of the replica band. For a vertical
+                      service set the replica count with num_replicas instead (the
+                      API reports a vertical count as num_replicas, so a vertical
+                      min/max band cannot round-trip). Conflicts with num_replicas.
                     type: number
                   minTotalMemoryGb:
-                    description: |-
-                      Minimum total memory of all workers during auto-scaling in GiB.
+                    description: Deprecated. Minimum total memory of all workers during
+                      auto-scaling in GiB.
                     type: number
                   name:
-                    description: |-
-                      User defined identifier for the service.
+                    description: User defined identifier for the service.
                     type: string
                   numReplicas:
-                    description: |-
-                      Fixed replica count for a vertical service. Conflicts with min_replicas/max_replicas. Forbidden when autoscaling_mode is "horizontal".
+                    description: Fixed replica count for a vertical service. Conflicts
+                      with min_replicas/max_replicas. Forbidden when autoscaling_mode
+                      is "horizontal".
                     type: number
                   passwordHashSecretRef:
-                    description: |-
-                      SHA256 hash of password for the default user. One of either `password`, `password_wo`, or `password_hash` must be specified.
+                    description: SHA256 hash of password for the default user. One
+                      of either `password`, `password_wo`, or `password_hash` must
+                      be specified.
                     properties:
                       key:
                         description: The key to select.
@@ -869,6 +927,7 @@ spec:
                     type: object
                   passwordSecretRef:
                     description: |-
+                      Password for the default user. One of either password, password_wo, or password_hash must be specified.
                       Password for the default ClickHouse user.
                       When passwordSecretRef is set, that secret is used (Bring Your Own Password).
                       Otherwise a password is auto-generated and written to writeConnectionSecretToRef.
@@ -888,8 +947,8 @@ spec:
                     - namespace
                     type: object
                   passwordWoSecretRef:
-                    description: |-
-                      Password for the default user (write-only, not persisted to state).
+                    description: Password for the default user (write-only, not persisted
+                      to state).
                     properties:
                       key:
                         description: The key to select.
@@ -906,24 +965,35 @@ spec:
                     - namespace
                     type: object
                   passwordWoVersion:
-                    description: |-
-                      Version number for password_wo. Increment this to trigger a password update when using password_wo.
+                    description: Version number for password_wo. Increment this to
+                      trigger a password update when using password_wo.
                     type: number
                   profile:
-                    description: |-
-                      Custom instance profile for the service, only available for ENTERPRISE and BYOC organization tiers. BYOC services may use a dynamic BYOC profile configured for their infrastructure (e.g. 'v1-standard-byoc-4'); this requires 'byoc_id' to be set, and 'min_replica_memory_gb' and 'max_replica_memory_gb' must both equal the profile's per-replica memory size. Changing the profile updates the service in place: a BYOC profile change must keep 'min_replica_memory_gb' and 'max_replica_memory_gb' equal to the new profile's memory size, and a non-BYOC custom profile cannot be changed in the same apply as a memory change. Use the 'clickhouse_service_profiles' data source to list the profiles available to your organization.
+                    description: 'Custom instance profile for the service, only available
+                      for ENTERPRISE and BYOC organization tiers. BYOC services may
+                      use a dynamic BYOC profile configured for their infrastructure
+                      (e.g. ''v1-standard-byoc-4''); this requires ''byoc_id'' to
+                      be set, and ''min_replica_memory_gb'' and ''max_replica_memory_gb''
+                      must both equal the profile''s per-replica memory size. Changing
+                      the profile updates the service in place: a BYOC profile change
+                      must keep ''min_replica_memory_gb'' and ''max_replica_memory_gb''
+                      equal to the new profile''s memory size, and a non-BYOC custom
+                      profile cannot be changed in the same apply as a memory change.
+                      Use the ''clickhouse_service_profiles'' data source to list
+                      the profiles available to your organization.'
                     type: string
                   queryApiEndpoints:
-                    description: Configuration of the query API endpoints
-                      feature. (see below for nested schema)
+                    description: Configuration of the query API endpoints feature.
                     properties:
                       allowedOrigins:
-                        description: |-
-                          Comma separated list of domain names to be allowed cross-origin resource sharing (CORS) access to the query API. Leave this field empty to restrict access to backend servers only
+                        description: Comma separated list of domain names to be allowed
+                          cross-origin resource sharing (CORS) access to the query
+                          API. Leave this field empty to restrict access to backend
+                          servers only
                         type: string
                       apiKeyIds:
-                        description: |-
-                          The UUIDs of the API Keys to grant access to the query API.
+                        description: The UUIDs of the API Keys to grant access to
+                          the query API.
                         items:
                           type: string
                         type: array
@@ -1006,90 +1076,98 @@ spec:
                             type: object
                         type: object
                       roles:
-                        description: |-
-                          The Database role that will be used to run the query.
+                        description: The Database role that will be used to run the
+                          query.
                         items:
                           type: string
                         type: array
                     type: object
                   readonly:
                     description: |-
+                      flag set to true and then remove readonly flag completely, the provider won't detect the change. If you want to make a secondary service read write, explicitly set the readonly flag to false.
                       Indicates if this service should be read only. Only allowed for secondary services, those which share data with another service (i.e. when `warehouse_id` field is set).
                     type: boolean
                   region:
-                    description: |-
-                      Region within the cloud provider in which the service is deployed in.
+                    description: Region within the cloud provider in which the service
+                      is deployed in.
                     type: string
                   releaseChannel:
-                    description: |-
-                      Release channel to use for this service. Can be 'default', 'fast' or 'slow'.
+                    description: Release channel to use for this service. Can be 'default',
+                      'fast' or 'slow'.
                     type: string
                   replicaAwareRouting:
-                    description: Configuration of replica aware routing
-                      for this service. Routes later connections from the same client
-                      to the same replica. Omit this block to leave the setting unmanaged.
-                      Refresh of a managed block treats a missing feature (403) as
-                      unset. Applying this block without the feature fails. Requires
-                      an organization with the Enterprise plan. (see below for nested
-                      schema)
+                    description: Configuration of replica aware routing for this service.
+                      Routes later connections from the same client to the same replica.
+                      Omit this block to leave the setting unmanaged. Refresh of a
+                      managed block treats a missing feature (403) as unset. Applying
+                      this block without the feature fails. Requires an organization
+                      with the Enterprise plan.
                     properties:
                       httpEnabled:
-                        description: |-
-                          ClickHouse-Replica-Tag header.
-                          Whether replica aware routing is enabled for HTTP connections. When enabled, clients must send the X-ClickHouse-Replica-Tag header.
+                        description: Whether replica aware routing is enabled for
+                          HTTP connections. When enabled, clients must send the X-ClickHouse-Replica-Tag
+                          header.
                         type: boolean
                       nativeEnabled:
-                        description: |-
-                          Whether replica aware routing is enabled for native protocol connections.
+                        description: Whether replica aware routing is enabled for
+                          native protocol connections.
                         type: boolean
                     type: object
                   snapshotConfiguration:
-                    description: '(Attributes) Configuration of service snapshot settings.
-                      Snapshots are a beta feature that requires the snapshots feature
-                      enabled for your organization, a PPv2 tier, and the backups
-                      entitlement. When enabling snapshots, an ineligible organization
-                      is rejected at plan time (when the organization API reports
-                      eligibility); otherwise an ineligible organization can still
-                      fail at apply. When enabled, gap and time_frame must be supplied
-                      together as a supported preset: (gap 30, time_frame 1440) or
-                      (gap 60, time_frame 2880). (see below for nested schema)'
+                    description: 'Configuration of service snapshot settings. Snapshots
+                      are a beta feature that requires the snapshots feature enabled
+                      for your organization, a PPv2 tier, and the backups entitlement.
+                      When enabling snapshots, an ineligible organization is rejected
+                      at plan time (when the organization API reports eligibility);
+                      otherwise an ineligible organization can still fail at apply.
+                      When enabled, gap and time_frame must be supplied together as
+                      a supported preset: (gap 30, time_frame 1440) or (gap 60, time_frame
+                      2880).'
                     properties:
                       enabled:
                         description: |-
+                          Whether to enable the mysql endpoint or not.
                           Whether scheduled snapshots are enabled for the service. When true, gap and time_frame are required.
                         type: boolean
                       gap:
-                        description: |-
-                          Interval in minutes between snapshots. Required when enabled, and paired with time_frame: only the presets (gap 30, time_frame 1440) and (gap 60, time_frame 2880) are accepted.
+                        description: 'Interval in minutes between snapshots. Required
+                          when enabled, and paired with time_frame: only the presets
+                          (gap 30, time_frame 1440) and (gap 60, time_frame 2880)
+                          are accepted.'
                         type: number
                       timeFrame:
-                        description: |-
-                          Retention window in minutes the snapshots cover. Required when enabled, and paired with gap: only the presets (gap 30, time_frame 1440) and (gap 60, time_frame 2880) are accepted.
+                        description: 'Retention window in minutes the snapshots cover.
+                          Required when enabled, and paired with gap: only the presets
+                          (gap 30, time_frame 1440) and (gap 60, time_frame 2880)
+                          are accepted.'
                         type: number
                     type: object
                   tags:
                     additionalProperties:
                       type: string
-                    description: |-
-                      Tags associated with the service as key-value pairs.
+                    description: Tags associated with the service as key-value pairs.
                     type: object
                     x-kubernetes-map-type: granular
                   tier:
-                    description: |-
-                      Tier of the service: 'development', 'production'. Required for organizations using the Legacy ClickHouse Cloud Tiers, must be omitted for organizations using the new ClickHouse Cloud Tiers.
+                    description: 'Tier of the service: ''development'', ''production''.
+                      Required for organizations using the Legacy ClickHouse Cloud
+                      Tiers, must be omitted for organizations using the new ClickHouse
+                      Cloud Tiers.'
                     type: string
                   transparentDataEncryption:
-                    description: Configuration of the Transparent Data
-                      Encryption (TDE) feature. Requires an organization with the
-                      Enterprise plan. (see below for nested schema)
+                    description: Configuration of the Transparent Data Encryption
+                      (TDE) feature. Requires an organization with the Enterprise
+                      plan.
                     properties:
                       enabled:
                         description: |-
+                          Whether to enable the mysql endpoint or not.
                           If true, TDE is enabled for the service.
                         type: boolean
                     type: object
                   warehouseId:
                     description: |-
+                      set and then remove warehouse_id attribute completely, the provider won't detect the change. If you want to make a secondary service become primary, remove the warehouse_id and taint it before applying.
                       Set it to the 'warehouse_id' attribute of another service to share the data with it. The service must be in the same cloud and region.
                     type: string
                   warehouseIdRef:
@@ -1278,291 +1356,321 @@ spec:
               atProvider:
                 properties:
                   autoscalingMode:
-                    description: |-
-                      Autoscaling mode for the service: "vertical" (fixed replica count, memory scales between min_replica_memory_gb and max_replica_memory_gb) or "horizontal" (replica count scales between min_replicas and max_replicas at fixed per-replica memory, min_replica_memory_gb == max_replica_memory_gb). When omitted on create the mode is inferred from the scaling fields — a distinct min_replicas/max_replicas band is horizontal, otherwise vertical; on an existing service omitting it keeps the current mode. It is unset for development-tier services (which cannot set an autoscaling mode). Horizontal autoscaling must be enabled for your organization.
+                    description: 'Autoscaling mode for the service: "vertical" (fixed
+                      replica count, memory scales between min_replica_memory_gb and
+                      max_replica_memory_gb) or "horizontal" (replica count scales
+                      between min_replicas and max_replicas at fixed per-replica memory,
+                      min_replica_memory_gb == max_replica_memory_gb). When omitted
+                      on create the mode is inferred from the scaling fields — a distinct
+                      min_replicas/max_replicas band is horizontal, otherwise vertical;
+                      on an existing service omitting it keeps the current mode. It
+                      is unset for development-tier services (which cannot set an
+                      autoscaling mode). Horizontal autoscaling must be enabled for
+                      your organization.'
                     type: string
                   backupConfiguration:
                     description: Configuration of service backup settings.
-                      (see below for nested schema)
                     properties:
                       backupPeriodInHours:
-                        description: |-
-                          Interval in hours between each backup.
+                        description: Interval in hours between each backup.
                         type: number
                       backupRetentionPeriodInHours:
-                        description: |-
-                          How long in hours to keep a backup before deleting it.
+                        description: How long in hours to keep a backup before deleting
+                          it.
                         type: number
                       backupStartTime:
-                        description: |-
-                          Time of the day in UTC that indicates the start time of a 2 hours window to be used for backup. If set, backup_period_in_hours must be null and backups are created once a day.
+                        description: Time of the day in UTC that indicates the start
+                          time of a 2 hours window to be used for backup. If set,
+                          backup_period_in_hours must be null and backups are created
+                          once a day.
                         type: string
                     type: object
                   backupId:
-                    description: |-
-                      ID of the backup to restore when creating new service. If specified, the service will be created as a restore operation
+                    description: ID of the backup to restore when creating new service.
+                      If specified, the service will be created as a restore operation
                     type: string
                   byocId:
-                    description: |-
-                      BYOC ID related to the cloud provider account you want to create this service into. When set, the per-replica memory fields (min_replica_memory_gb and max_replica_memory_gb) are required on create — a BYOC service cannot be sized via the deprecated min_total_memory_gb/max_total_memory_gb fields that non-BYOC production services accept.
+                    description: BYOC ID related to the cloud provider account you
+                      want to create this service into. When set, the per-replica
+                      memory fields (min_replica_memory_gb and max_replica_memory_gb)
+                      are required on create — a BYOC service cannot be sized via
+                      the deprecated min_total_memory_gb/max_total_memory_gb fields
+                      that non-BYOC production services accept.
                     type: string
                   cloudProvider:
-                    description: |-
-                      Cloud provider ('aws', 'gcp', or 'azure') in which the service is deployed in.
+                    description: Cloud provider ('aws', 'gcp', or 'azure') in which
+                      the service is deployed in.
                     type: string
                   complianceType:
-                    description: |-
-                      Compliance type of the service. Can be 'hipaa', 'pci'. Required for organizations that wish to deploy their services in the hipaa/pci compliant environment. NOTE: hipaa/pci compliance should be enabled for your ClickHouse organization before using this field.
+                    description: 'Compliance type of the service. Can be ''hipaa'',
+                      ''pci''. Required for organizations that wish to deploy their
+                      services in the hipaa/pci compliant environment. NOTE: hipaa/pci
+                      compliance should be enabled for your ClickHouse organization
+                      before using this field.'
                     type: string
                   enableCoreDumps:
-                    description: |-
-                      Enable core dumps for the service.
+                    description: Enable core dumps for the service.
                     type: boolean
                   encryptionAssumedRoleIdentifier:
-                    description: |-
-                      Custom role identifier ARN.
+                    description: Custom role identifier ARN.
                     type: string
                   encryptionKey:
-                    description: |-
-                      Custom encryption key ARN.
+                    description: Custom encryption key ARN.
                     type: string
                   endpoints:
-                    description: Allow to enable and configure additional
-                      endpoints (read protocols) to expose on the ClickHouse service.
-                      (see below for nested schema)
+                    description: Allow to enable and configure additional endpoints
+                      (read protocols) to expose on the ClickHouse service.
                     properties:
                       https:
-                        description: (see below for nested schema)
                         properties:
                           host:
-                            description: |-
-                              Endpoint host.
+                            description: Endpoint host.
                             type: string
                           port:
-                            description: |-
-                              Endpoint port.
+                            description: Endpoint port.
                             type: number
                         type: object
                       mysql:
-                        description: (see below for nested schema)
                         properties:
                           enabled:
-                            description: |-
-                              Whether to enable the mysql endpoint or not.
+                            description: Whether to enable the mysql endpoint or not.
                             type: boolean
                           host:
-                            description: |-
-                              Endpoint host.
+                            description: Endpoint host.
                             type: string
                           port:
-                            description: |-
-                              Endpoint port.
+                            description: Endpoint port.
                             type: number
                         type: object
                       nativesecure:
-                        description: (see below for nested schema)
                         properties:
                           host:
-                            description: |-
-                              Endpoint host.
+                            description: Endpoint host.
                             type: string
                           port:
-                            description: |-
-                              Endpoint port.
+                            description: Endpoint port.
                             type: number
                         type: object
                     type: object
                   iamRole:
-                    description: |-
-                      IAM role used for accessing objects in s3.
+                    description: IAM role used for accessing objects in s3.
                     type: string
                   id:
-                    description: ID of the created service. Generated by
-                      ClickHouse Cloud.
+                    description: ID of the created service. Generated by ClickHouse
+                      Cloud.
                     type: string
                   idleScaling:
-                    description: |-
-                      When set to true the service is allowed to scale down to zero when idle.
+                    description: When set to true the service is allowed to scale
+                      down to zero when idle.
                     type: boolean
                   idleTimeoutMinutes:
-                    description: |-
-                      Set minimum idling timeout (in minutes). Must be greater than or equal to 5 minutes. Must be set if idle_scaling is enabled.
+                    description: Set minimum idling timeout (in minutes). Must be
+                      greater than or equal to 5 minutes. Must be set if idle_scaling
+                      is enabled.
                     type: number
                   ipAccess:
-                    description: List of IP addresses allowed to
-                      access the service. (see below for nested schema)
+                    description: List of IP addresses allowed to access the service.
                     items:
                       properties:
                         description:
-                          description: |-
-                            Description of the IP address.
+                          description: Description of the IP address.
                           type: string
                         source:
-                          description: |-
-                            IP address allowed to access the service. In case you want to set the ip_access to anywhere you should set source to 0.0.0.0/0
+                          description: IP address allowed to access the service. In
+                            case you want to set the ip_access to anywhere you should
+                            set source to 0.0.0.0/0
                           type: string
                       type: object
                     type: array
                   isPrimary:
-                    description: |-
-                      If true, it indicates this is a primary service using its own data. If false it means this service is a secondary service, thus using data from a warehouse.
+                    description: If true, it indicates this is a primary service using
+                      its own data. If false it means this service is a secondary
+                      service, thus using data from a warehouse.
                     type: boolean
                   maxReplicaMemoryGb:
-                    description: |-
-                      Maximum memory of a single replica in GiB. For vertical autoscaling this is the high end of the memory range; for horizontal the API requires it to equal min_replica_memory_gb (per-replica memory is fixed).
+                    description: Maximum memory of a single replica in GiB. For vertical
+                      autoscaling this is the high end of the memory range; for horizontal
+                      the API requires it to equal min_replica_memory_gb (per-replica
+                      memory is fixed).
                     type: number
                   maxReplicas:
-                    description: |-
-                      Maximum number of replicas. Horizontal autoscaling only — this is the high end of the replica band. For a vertical service set the replica count with num_replicas instead. Conflicts with num_replicas.
+                    description: Maximum number of replicas. Horizontal autoscaling
+                      only — this is the high end of the replica band. For a vertical
+                      service set the replica count with num_replicas instead. Conflicts
+                      with num_replicas.
                     type: number
                   maxTotalMemoryGb:
-                    description: |-
-                      Maximum total memory of all workers during auto-scaling in GiB.
+                    description: Deprecated. Maximum total memory of all workers during
+                      auto-scaling in GiB.
                     type: number
                   minReplicaMemoryGb:
-                    description: |-
-                      Minimum memory of a single replica in GiB. For vertical autoscaling this is the low end of the memory range; for horizontal the API requires it to equal max_replica_memory_gb (per-replica memory is fixed).
+                    description: Minimum memory of a single replica in GiB. For vertical
+                      autoscaling this is the low end of the memory range; for horizontal
+                      the API requires it to equal max_replica_memory_gb (per-replica
+                      memory is fixed).
                     type: number
                   minReplicas:
-                    description: |-
-                      Minimum number of replicas. Horizontal autoscaling only — this is the low end of the replica band. For a vertical service set the replica count with num_replicas instead (the API reports a vertical count as num_replicas, so a vertical min/max band cannot round-trip). Conflicts with num_replicas.
+                    description: Minimum number of replicas. Horizontal autoscaling
+                      only — this is the low end of the replica band. For a vertical
+                      service set the replica count with num_replicas instead (the
+                      API reports a vertical count as num_replicas, so a vertical
+                      min/max band cannot round-trip). Conflicts with num_replicas.
                     type: number
                   minTotalMemoryGb:
-                    description: |-
-                      Minimum total memory of all workers during auto-scaling in GiB.
+                    description: Deprecated. Minimum total memory of all workers during
+                      auto-scaling in GiB.
                     type: number
                   name:
-                    description: |-
-                      User defined identifier for the service.
+                    description: User defined identifier for the service.
                     type: string
                   numReplicas:
-                    description: |-
-                      Fixed replica count for a vertical service. Conflicts with min_replicas/max_replicas. Forbidden when autoscaling_mode is "horizontal".
+                    description: Fixed replica count for a vertical service. Conflicts
+                      with min_replicas/max_replicas. Forbidden when autoscaling_mode
+                      is "horizontal".
                     type: number
                   passwordWoVersion:
-                    description: |-
-                      Version number for password_wo. Increment this to trigger a password update when using password_wo.
+                    description: Version number for password_wo. Increment this to
+                      trigger a password update when using password_wo.
                     type: number
                   privateEndpointConfig:
                     description: Service config for private endpoints
-                      (see below for nested schema)
                     properties:
                       endpointServiceId:
-                        description: |-
-                          Unique identifier of the interface endpoint you created in your VPC with the AWS(Service Name) or GCP(Target Service) resource.
+                        description: Unique identifier of the interface endpoint you
+                          created in your VPC with the AWS(Service Name) or GCP(Target
+                          Service) resource.
                         type: string
                       privateDnsHostname:
-                        description: |-
-                          Private DNS Hostname of the VPC you created.
+                        description: Private DNS Hostname of the VPC you created.
                         type: string
                     type: object
                   profile:
-                    description: |-
-                      Custom instance profile for the service, only available for ENTERPRISE and BYOC organization tiers. BYOC services may use a dynamic BYOC profile configured for their infrastructure (e.g. 'v1-standard-byoc-4'); this requires 'byoc_id' to be set, and 'min_replica_memory_gb' and 'max_replica_memory_gb' must both equal the profile's per-replica memory size. Changing the profile updates the service in place: a BYOC profile change must keep 'min_replica_memory_gb' and 'max_replica_memory_gb' equal to the new profile's memory size, and a non-BYOC custom profile cannot be changed in the same apply as a memory change. Use the 'clickhouse_service_profiles' data source to list the profiles available to your organization.
+                    description: 'Custom instance profile for the service, only available
+                      for ENTERPRISE and BYOC organization tiers. BYOC services may
+                      use a dynamic BYOC profile configured for their infrastructure
+                      (e.g. ''v1-standard-byoc-4''); this requires ''byoc_id'' to
+                      be set, and ''min_replica_memory_gb'' and ''max_replica_memory_gb''
+                      must both equal the profile''s per-replica memory size. Changing
+                      the profile updates the service in place: a BYOC profile change
+                      must keep ''min_replica_memory_gb'' and ''max_replica_memory_gb''
+                      equal to the new profile''s memory size, and a non-BYOC custom
+                      profile cannot be changed in the same apply as a memory change.
+                      Use the ''clickhouse_service_profiles'' data source to list
+                      the profiles available to your organization.'
                     type: string
                   queryApiEndpoints:
-                    description: Configuration of the query API endpoints
-                      feature. (see below for nested schema)
+                    description: Configuration of the query API endpoints feature.
                     properties:
                       allowedOrigins:
-                        description: |-
-                          Comma separated list of domain names to be allowed cross-origin resource sharing (CORS) access to the query API. Leave this field empty to restrict access to backend servers only
+                        description: Comma separated list of domain names to be allowed
+                          cross-origin resource sharing (CORS) access to the query
+                          API. Leave this field empty to restrict access to backend
+                          servers only
                         type: string
                       apiKeyIds:
-                        description: |-
-                          The UUIDs of the API Keys to grant access to the query API.
+                        description: The UUIDs of the API Keys to grant access to
+                          the query API.
                         items:
                           type: string
                         type: array
                       roles:
-                        description: |-
-                          The Database role that will be used to run the query.
+                        description: The Database role that will be used to run the
+                          query.
                         items:
                           type: string
                         type: array
                     type: object
                   readonly:
                     description: |-
+                      flag set to true and then remove readonly flag completely, the provider won't detect the change. If you want to make a secondary service read write, explicitly set the readonly flag to false.
                       Indicates if this service should be read only. Only allowed for secondary services, those which share data with another service (i.e. when `warehouse_id` field is set).
                     type: boolean
                   region:
-                    description: |-
-                      Region within the cloud provider in which the service is deployed in.
+                    description: Region within the cloud provider in which the service
+                      is deployed in.
                     type: string
                   releaseChannel:
-                    description: |-
-                      Release channel to use for this service. Can be 'default', 'fast' or 'slow'.
+                    description: Release channel to use for this service. Can be 'default',
+                      'fast' or 'slow'.
                     type: string
                   replicaAwareRouting:
-                    description: Configuration of replica aware routing
-                      for this service. Routes later connections from the same client
-                      to the same replica. Omit this block to leave the setting unmanaged.
-                      Refresh of a managed block treats a missing feature (403) as
-                      unset. Applying this block without the feature fails. Requires
-                      an organization with the Enterprise plan. (see below for nested
-                      schema)
+                    description: Configuration of replica aware routing for this service.
+                      Routes later connections from the same client to the same replica.
+                      Omit this block to leave the setting unmanaged. Refresh of a
+                      managed block treats a missing feature (403) as unset. Applying
+                      this block without the feature fails. Requires an organization
+                      with the Enterprise plan.
                     properties:
                       httpEnabled:
-                        description: |-
-                          ClickHouse-Replica-Tag header.
-                          Whether replica aware routing is enabled for HTTP connections. When enabled, clients must send the X-ClickHouse-Replica-Tag header.
+                        description: Whether replica aware routing is enabled for
+                          HTTP connections. When enabled, clients must send the X-ClickHouse-Replica-Tag
+                          header.
                         type: boolean
                       nativeEnabled:
-                        description: |-
-                          Whether replica aware routing is enabled for native protocol connections.
+                        description: Whether replica aware routing is enabled for
+                          native protocol connections.
                         type: boolean
                     type: object
                   snapshotConfiguration:
-                    description: '(Attributes) Configuration of service snapshot settings.
-                      Snapshots are a beta feature that requires the snapshots feature
-                      enabled for your organization, a PPv2 tier, and the backups
-                      entitlement. When enabling snapshots, an ineligible organization
-                      is rejected at plan time (when the organization API reports
-                      eligibility); otherwise an ineligible organization can still
-                      fail at apply. When enabled, gap and time_frame must be supplied
-                      together as a supported preset: (gap 30, time_frame 1440) or
-                      (gap 60, time_frame 2880). (see below for nested schema)'
+                    description: 'Configuration of service snapshot settings. Snapshots
+                      are a beta feature that requires the snapshots feature enabled
+                      for your organization, a PPv2 tier, and the backups entitlement.
+                      When enabling snapshots, an ineligible organization is rejected
+                      at plan time (when the organization API reports eligibility);
+                      otherwise an ineligible organization can still fail at apply.
+                      When enabled, gap and time_frame must be supplied together as
+                      a supported preset: (gap 30, time_frame 1440) or (gap 60, time_frame
+                      2880).'
                     properties:
                       enabled:
                         description: |-
+                          Whether to enable the mysql endpoint or not.
                           Whether scheduled snapshots are enabled for the service. When true, gap and time_frame are required.
                         type: boolean
                       gap:
-                        description: |-
-                          Interval in minutes between snapshots. Required when enabled, and paired with time_frame: only the presets (gap 30, time_frame 1440) and (gap 60, time_frame 2880) are accepted.
+                        description: 'Interval in minutes between snapshots. Required
+                          when enabled, and paired with time_frame: only the presets
+                          (gap 30, time_frame 1440) and (gap 60, time_frame 2880)
+                          are accepted.'
                         type: number
                       timeFrame:
-                        description: |-
-                          Retention window in minutes the snapshots cover. Required when enabled, and paired with gap: only the presets (gap 30, time_frame 1440) and (gap 60, time_frame 2880) are accepted.
+                        description: 'Retention window in minutes the snapshots cover.
+                          Required when enabled, and paired with gap: only the presets
+                          (gap 30, time_frame 1440) and (gap 60, time_frame 2880)
+                          are accepted.'
                         type: number
                     type: object
                   tags:
                     additionalProperties:
                       type: string
-                    description: |-
-                      Tags associated with the service as key-value pairs.
+                    description: Tags associated with the service as key-value pairs.
                     type: object
                     x-kubernetes-map-type: granular
                   tier:
-                    description: |-
-                      Tier of the service: 'development', 'production'. Required for organizations using the Legacy ClickHouse Cloud Tiers, must be omitted for organizations using the new ClickHouse Cloud Tiers.
+                    description: 'Tier of the service: ''development'', ''production''.
+                      Required for organizations using the Legacy ClickHouse Cloud
+                      Tiers, must be omitted for organizations using the new ClickHouse
+                      Cloud Tiers.'
                     type: string
                   transparentDataEncryption:
-                    description: Configuration of the Transparent Data
-                      Encryption (TDE) feature. Requires an organization with the
-                      Enterprise plan. (see below for nested schema)
+                    description: Configuration of the Transparent Data Encryption
+                      (TDE) feature. Requires an organization with the Enterprise
+                      plan.
                     properties:
                       enabled:
                         description: |-
+                          Whether to enable the mysql endpoint or not.
                           If true, TDE is enabled for the service.
                         type: boolean
                       roleId:
-                        description: |-
-                          ID of Role to be used for granting access to the Encryption Key. This is an ARN for AWS services and a Service Account Identifier for GCP.
+                        description: ID of Role to be used for granting access to
+                          the Encryption Key. This is an ARN for AWS services and
+                          a Service Account Identifier for GCP.
                         type: string
                     type: object
                   warehouseId:
                     description: |-
+                      set and then remove warehouse_id attribute completely, the provider won't detect the change. If you want to make a secondary service become primary, remove the warehouse_id and taint it before applying.
                       Set it to the 'warehouse_id' attribute of another service to share the data with it. The service must be in the same cloud and region.
                     type: string
                 type: object

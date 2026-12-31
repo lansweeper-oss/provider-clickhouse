@@ -233,12 +233,12 @@ spec:
               atProvider:
                 properties:
                   duration:
-                    description: |-
-                      Length of the upgrade window in hours. Server-controlled; currently always 6.
+                    description: Length of the upgrade window in hours. Server-controlled;
+                      currently always 6.
                     type: number
                   id:
-                    description: Resource identifier. Equal to service_id
-                      (one window per service).
+                    description: Resource identifier. Equal to service_id (one window
+                      per service).
                     type: string
                   startHourUtc:
                     description: |-

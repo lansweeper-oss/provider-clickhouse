@@ -15,7 +15,6 @@ import (
 
 type AttachmentInitParameters struct {
 
-	// (String) Name of the UDF.
 	// Name of the UDF.
 	FunctionName *string `json:"functionName,omitempty" tf:"function_name,omitempty"`
 
@@ -26,13 +25,11 @@ type AttachmentInitParameters struct {
 
 type AttachmentObservation struct {
 
-	// (String) Name of the UDF.
 	// Name of the UDF.
 	FunctionName *string `json:"functionName,omitempty" tf:"function_name,omitempty"`
 
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (String) Current attachment lifecycle state.
 	// Current attachment lifecycle state.
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
@@ -43,7 +40,6 @@ type AttachmentObservation struct {
 
 type AttachmentParameters struct {
 
-	// (String) Name of the UDF.
 	// Name of the UDF.
 	// +kubebuilder:validation:Optional
 	FunctionName *string `json:"functionName,omitempty" tf:"function_name,omitempty"`

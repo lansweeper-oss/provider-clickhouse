@@ -77,8 +77,9 @@ spec:
               forProvider:
                 properties:
                   coreDumpsEnabled:
-                    description: |-
-                      Whether core dumps collection is enabled for services in the organization. Defaults to the organization's current setting if not specified.
+                    description: Whether core dumps collection is enabled for services
+                      in the organization. Defaults to the organization's current
+                      setting if not specified.
                     type: boolean
                 type: object
               initProvider:
@@ -95,8 +96,9 @@ spec:
                   autoscaler.
                 properties:
                   coreDumpsEnabled:
-                    description: |-
-                      Whether core dumps collection is enabled for services in the organization. Defaults to the organization's current setting if not specified.
+                    description: Whether core dumps collection is enabled for services
+                      in the organization. Defaults to the organization's current
+                      setting if not specified.
                     type: boolean
                 type: object
               managementPolicies:
@@ -191,8 +193,9 @@ spec:
               atProvider:
                 properties:
                   coreDumpsEnabled:
-                    description: |-
-                      Whether core dumps collection is enabled for services in the organization. Defaults to the organization's current setting if not specified.
+                    description: Whether core dumps collection is enabled for services
+                      in the organization. Defaults to the organization's current
+                      setting if not specified.
                     type: boolean
                   id:
                     description: ID of the organization. This is set automatically

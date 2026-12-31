@@ -15,15 +15,12 @@ import (
 
 type TeamMemberInitParameters struct {
 
-	// (String) Email address of the member. Changing this forces the member to be replaced.
 	// Email address of the member. Changing this forces the member to be replaced.
 	Email *string `json:"email,omitempty" tf:"email,omitempty"`
 
-	// (String) Display name used when creating a pending invitation. Changing this forces the member to be replaced.
 	// Display name used when creating a pending invitation. Changing this forces the member to be replaced.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) ID of the role to assign to the member. Use the clickstack_role resource or data source to obtain it. Omit on OSS deployments, which have no RBAC and ignore the role. When omitted, the role assigned by the server (e.g. the team's default role on RBAC deployments) is tracked in state.
 	// ID of the role to assign to the member. Use the `clickstack_role` resource or data source to obtain it. Omit on OSS deployments, which have no RBAC and ignore the role. When omitted, the role assigned by the server (e.g. the team's default role on RBAC deployments) is tracked in state.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickstack/v1alpha1.Role
 	RoleID *string `json:"roleId,omitempty" tf:"role_id,omitempty"`
@@ -36,7 +33,6 @@ type TeamMemberInitParameters struct {
 	// +kubebuilder:validation:Optional
 	RoleIDSelector *v2.Selector `json:"roleIdSelector,omitempty" tf:"-"`
 
-	// hdx-team header. Defaults to the API key's team. Changing this forces the member to be replaced.
 	// Team ID to manage this member under, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the member to be replaced.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickstack/v1alpha1.Team
 	Team *string `json:"team,omitempty" tf:"team,omitempty"`
@@ -52,43 +48,35 @@ type TeamMemberInitParameters struct {
 
 type TeamMemberObservation struct {
 
-	// (String) Email address of the member. Changing this forces the member to be replaced.
 	// Email address of the member. Changing this forces the member to be replaced.
 	Email *string `json:"email,omitempty" tf:"email,omitempty"`
 
-	// (String) Identifier of the member. For an active member this is their user ID; for a pending invitation this is the invitation ID.
+	// Identifier of the member. For an active member this is their user ID; for a pending invitation this is the invitation ID.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (String) Display name used when creating a pending invitation. Changing this forces the member to be replaced.
 	// Display name used when creating a pending invitation. Changing this forces the member to be replaced.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) ID of the role to assign to the member. Use the clickstack_role resource or data source to obtain it. Omit on OSS deployments, which have no RBAC and ignore the role. When omitted, the role assigned by the server (e.g. the team's default role on RBAC deployments) is tracked in state.
 	// ID of the role to assign to the member. Use the `clickstack_role` resource or data source to obtain it. Omit on OSS deployments, which have no RBAC and ignore the role. When omitted, the role assigned by the server (e.g. the team's default role on RBAC deployments) is tracked in state.
 	RoleID *string `json:"roleId,omitempty" tf:"role_id,omitempty"`
 
-	// (String) Membership status: active (account assigned the role) or pending (invitation outstanding).
 	// Membership status: `active` (account assigned the role) or `pending` (invitation outstanding).
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
-	// hdx-team header. Defaults to the API key's team. Changing this forces the member to be replaced.
 	// Team ID to manage this member under, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the member to be replaced.
 	Team *string `json:"team,omitempty" tf:"team,omitempty"`
 }
 
 type TeamMemberParameters struct {
 
-	// (String) Email address of the member. Changing this forces the member to be replaced.
 	// Email address of the member. Changing this forces the member to be replaced.
 	// +kubebuilder:validation:Optional
 	Email *string `json:"email,omitempty" tf:"email,omitempty"`
 
-	// (String) Display name used when creating a pending invitation. Changing this forces the member to be replaced.
 	// Display name used when creating a pending invitation. Changing this forces the member to be replaced.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) ID of the role to assign to the member. Use the clickstack_role resource or data source to obtain it. Omit on OSS deployments, which have no RBAC and ignore the role. When omitted, the role assigned by the server (e.g. the team's default role on RBAC deployments) is tracked in state.
 	// ID of the role to assign to the member. Use the `clickstack_role` resource or data source to obtain it. Omit on OSS deployments, which have no RBAC and ignore the role. When omitted, the role assigned by the server (e.g. the team's default role on RBAC deployments) is tracked in state.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickstack/v1alpha1.Role
 	// +kubebuilder:validation:Optional
@@ -102,7 +90,6 @@ type TeamMemberParameters struct {
 	// +kubebuilder:validation:Optional
 	RoleIDSelector *v2.Selector `json:"roleIdSelector,omitempty" tf:"-"`
 
-	// hdx-team header. Defaults to the API key's team. Changing this forces the member to be replaced.
 	// Team ID to manage this member under, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the member to be replaced.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickstack/v1alpha1.Team
 	// +kubebuilder:validation:Optional

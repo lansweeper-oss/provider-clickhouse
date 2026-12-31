@@ -16,11 +16,11 @@ import (
 
 type AccessKeyInitParameters struct {
 
-	// (String, Sensitive) The access key ID for the Kafka source. Use with IAM_USER authentication.
+	// The access key ID for the Kafka source. Use with IAM_USER authentication.
 	// The access key ID for the Kinesis source.
 	AccessKeyIDSecretRef v2.SecretKeySelector `json:"accessKeyIdSecretRef" tf:"-"`
 
-	// (String, Sensitive) The secret key for the Kafka source. Use with IAM_USER authentication.
+	// The secret key for the Kafka source. Use with IAM_USER authentication.
 	// The secret key for the Kinesis source.
 	SecretKeySecretRef v2.SecretKeySelector `json:"secretKeySecretRef" tf:"-"`
 }
@@ -30,12 +30,12 @@ type AccessKeyObservation struct {
 
 type AccessKeyParameters struct {
 
-	// (String, Sensitive) The access key ID for the Kafka source. Use with IAM_USER authentication.
+	// The access key ID for the Kafka source. Use with IAM_USER authentication.
 	// The access key ID for the Kinesis source.
 	// +kubebuilder:validation:Optional
 	AccessKeyIDSecretRef v2.SecretKeySelector `json:"accessKeyIdSecretRef" tf:"-"`
 
-	// (String, Sensitive) The secret key for the Kafka source. Use with IAM_USER authentication.
+	// The secret key for the Kafka source. Use with IAM_USER authentication.
 	// The secret key for the Kinesis source.
 	// +kubebuilder:validation:Optional
 	SecretKeySecretRef v2.SecretKeySelector `json:"secretKeySecretRef" tf:"-"`
@@ -43,98 +43,86 @@ type AccessKeyParameters struct {
 
 type BigqueryInitParameters struct {
 
-	// (String) Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
 	// Authentication method for the BigQuery source. (`SERVICE_ACCOUNT`, `SERVICE_ACCOUNT_WORKLOAD_IDENTITY`). `SERVICE_ACCOUNT_WORKLOAD_IDENTITY` is in Private Preview.
 	Authentication *string `json:"authentication,omitempty" tf:"authentication,omitempty"`
 
-	// (Attributes, Sensitive) The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY. (see below for nested schema)
+	// The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY.
 	Credentials *CredentialsInitParameters `json:"credentials,omitempty" tf:"credentials,omitempty"`
 
-	// (String) GCP project ID that owns the BigQuery resources. Required with SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication.
 	// GCP project ID that owns the BigQuery resources. Required with SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication.
 	ProjectID *string `json:"projectId,omitempty" tf:"project_id,omitempty"`
 
-	// (Dynamic) Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
+	// Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
 	Settings *SettingsInitParameters `json:"settings,omitempty" tf:"settings,omitempty"`
 
-	// bucket/staging/). Data will be automatically cleaned up after initial load.
 	// GCS bucket path for staging snapshot data (e.g., gs://my-bucket/staging/). Data will be automatically cleaned up after initial load.
 	SnapshotStagingPath *string `json:"snapshotStagingPath,omitempty" tf:"snapshot_staging_path,omitempty"`
 
-	// (Attributes List) Table mappings from BigQuery source to ClickHouse destination. (see below for nested schema)
+	// Table mappings from BigQuery source to ClickHouse destination.
 	TableMappings []TableMappingsInitParameters `json:"tableMappings,omitempty" tf:"table_mappings,omitempty"`
 }
 
 type BigqueryObservation struct {
 
-	// (String) Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
 	// Authentication method for the BigQuery source. (`SERVICE_ACCOUNT`, `SERVICE_ACCOUNT_WORKLOAD_IDENTITY`). `SERVICE_ACCOUNT_WORKLOAD_IDENTITY` is in Private Preview.
 	Authentication *string `json:"authentication,omitempty" tf:"authentication,omitempty"`
 
-	// (Attributes, Sensitive) The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY. (see below for nested schema)
+	// The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY.
 	Credentials *CredentialsParameters `json:"credentials,omitempty" tf:"credentials,omitempty"`
 
-	// (String) GCP project ID that owns the BigQuery resources. Required with SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication.
 	// GCP project ID that owns the BigQuery resources. Required with SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication.
 	ProjectID *string `json:"projectId,omitempty" tf:"project_id,omitempty"`
 
-	// (Dynamic) Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
+	// Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
 	Settings *SettingsObservation `json:"settings,omitempty" tf:"settings,omitempty"`
 
-	// bucket/staging/). Data will be automatically cleaned up after initial load.
 	// GCS bucket path for staging snapshot data (e.g., gs://my-bucket/staging/). Data will be automatically cleaned up after initial load.
 	SnapshotStagingPath *string `json:"snapshotStagingPath,omitempty" tf:"snapshot_staging_path,omitempty"`
 
-	// (Attributes List) Table mappings from BigQuery source to ClickHouse destination. (see below for nested schema)
+	// Table mappings from BigQuery source to ClickHouse destination.
 	TableMappings []TableMappingsObservation `json:"tableMappings,omitempty" tf:"table_mappings,omitempty"`
 }
 
 type BigqueryParameters struct {
 
-	// (String) Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
 	// Authentication method for the BigQuery source. (`SERVICE_ACCOUNT`, `SERVICE_ACCOUNT_WORKLOAD_IDENTITY`). `SERVICE_ACCOUNT_WORKLOAD_IDENTITY` is in Private Preview.
 	// +kubebuilder:validation:Optional
 	Authentication *string `json:"authentication,omitempty" tf:"authentication,omitempty"`
 
-	// (Attributes, Sensitive) The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY. (see below for nested schema)
+	// The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY.
 	// +kubebuilder:validation:Optional
 	Credentials *CredentialsParameters `json:"credentials,omitempty" tf:"credentials,omitempty"`
 
-	// (String) GCP project ID that owns the BigQuery resources. Required with SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication.
 	// GCP project ID that owns the BigQuery resources. Required with SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication.
 	// +kubebuilder:validation:Optional
 	ProjectID *string `json:"projectId,omitempty" tf:"project_id,omitempty"`
 
-	// (Dynamic) Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
+	// Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
 	// +kubebuilder:validation:Optional
 	Settings *SettingsParameters `json:"settings" tf:"settings,omitempty"`
 
-	// bucket/staging/). Data will be automatically cleaned up after initial load.
 	// GCS bucket path for staging snapshot data (e.g., gs://my-bucket/staging/). Data will be automatically cleaned up after initial load.
 	// +kubebuilder:validation:Optional
 	SnapshotStagingPath *string `json:"snapshotStagingPath" tf:"snapshot_staging_path,omitempty"`
 
-	// (Attributes List) Table mappings from BigQuery source to ClickHouse destination. (see below for nested schema)
+	// Table mappings from BigQuery source to ClickHouse destination.
 	// +kubebuilder:validation:Optional
 	TableMappings []TableMappingsParameters `json:"tableMappings" tf:"table_mappings,omitempty"`
 }
 
 type ClickpipeInitParameters struct {
 
-	// (Attributes) The destination for the ClickPipe. (see below for nested schema)
+	// The destination for the ClickPipe.
 	Destination *DestinationInitParameters `json:"destination,omitempty" tf:"destination,omitempty"`
 
-	// (Attributes List) Field mapping between source and destination table. (see below for nested schema)
+	// Field mapping between source and destination table.
 	FieldMappings []FieldMappingsInitParameters `json:"fieldMappings,omitempty" tf:"field_mappings,omitempty"`
 
-	// (String) The name of the ClickPipe.
 	// The name of the ClickPipe.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Scaling *ScalingInitParameters `json:"scaling,omitempty" tf:"scaling,omitempty"`
 
-	// (String) The ID of the service to which the ClickPipe belongs.
 	// The ID of the service to which the ClickPipe belongs.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickhouse/v1alpha1.Service
 	ServiceID *string `json:"serviceId,omitempty" tf:"service_id,omitempty"`
@@ -147,84 +135,73 @@ type ClickpipeInitParameters struct {
 	// +kubebuilder:validation:Optional
 	ServiceIDSelector *v2.Selector `json:"serviceIdSelector,omitempty" tf:"-"`
 
-	// (Dynamic) Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
 	// Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
 	Settings *v1.JSON `json:"settings,omitempty" tf:"settings,omitempty"`
 
-	// (Attributes) The data source for the ClickPipe. At least one source configuration must be provided. (see below for nested schema)
+	// The data source for the ClickPipe. At least one source configuration must be provided.
 	Source *SourceInitParameters `json:"source,omitempty" tf:"source,omitempty"`
 
-	// storage ClickPipes, set to true to create the pipe without starting ingestion, then set to false and apply to start it. Database ClickPipes cannot be created stopped. This is the configured intent; state reports the live status.
 	// Whether the ClickPipe should be stopped. Default is `false`. For streaming and object-storage ClickPipes, set to `true` to create the pipe without starting ingestion, then set to `false` and apply to start it. Database ClickPipes cannot be created stopped. This is the configured intent; `state` reports the live status.
 	Stopped *bool `json:"stopped,omitempty" tf:"stopped,omitempty"`
 
-	// (Boolean) Set to true to trigger a resync operation. Only applicable for Postgres pipes. Automatically resets to false after the resync is triggered.
+	// Set to true to trigger a resync operation. Only applicable for Postgres pipes. Automatically resets to false after the resync is triggered.
 	// Set to `true` to trigger a resync operation. Only applicable for Postgres pipes. Automatically resets to `false` after the resync is triggered.
 	TriggerResync *bool `json:"triggerResync,omitempty" tf:"trigger_resync,omitempty"`
 }
 
 type ClickpipeObservation struct {
 
-	// (Attributes) The destination for the ClickPipe. (see below for nested schema)
+	// The destination for the ClickPipe.
 	Destination *DestinationObservation `json:"destination,omitempty" tf:"destination,omitempty"`
 
-	// (Attributes List) Field mapping between source and destination table. (see below for nested schema)
+	// Field mapping between source and destination table.
 	FieldMappings []FieldMappingsObservation `json:"fieldMappings,omitempty" tf:"field_mappings,omitempty"`
 
-	// (String) The ID of the ClickPipe. Generated by the ClickHouse Cloud.
+	// The ID of the ClickPipe. Generated by the ClickHouse Cloud.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (String) The name of the ClickPipe.
 	// The name of the ClickPipe.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	Scaling *ScalingObservation `json:"scaling,omitempty" tf:"scaling,omitempty"`
 
-	// (String) The ID of the service to which the ClickPipe belongs.
 	// The ID of the service to which the ClickPipe belongs.
 	ServiceID *string `json:"serviceId,omitempty" tf:"service_id,omitempty"`
 
-	// (Dynamic) Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
 	// Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
 	Settings *v1.JSON `json:"settings,omitempty" tf:"settings,omitempty"`
 
-	// (Attributes) The data source for the ClickPipe. At least one source configuration must be provided. (see below for nested schema)
+	// The data source for the ClickPipe. At least one source configuration must be provided.
 	Source *SourceObservation `json:"source,omitempty" tf:"source,omitempty"`
 
-	// only field that reports the actual state from ClickHouse Cloud. Possible values include Running, Stopped, Paused, Provisioning, Failed, InternalError, etc.
 	// The current state of the ClickPipe. This is a read-only field that reports the actual state from ClickHouse Cloud. Possible values include `Running`, `Stopped`, `Paused`, `Provisioning`, `Failed`, `InternalError`, etc.
 	State *string `json:"state,omitempty" tf:"state,omitempty"`
 
-	// storage ClickPipes, set to true to create the pipe without starting ingestion, then set to false and apply to start it. Database ClickPipes cannot be created stopped. This is the configured intent; state reports the live status.
 	// Whether the ClickPipe should be stopped. Default is `false`. For streaming and object-storage ClickPipes, set to `true` to create the pipe without starting ingestion, then set to `false` and apply to start it. Database ClickPipes cannot be created stopped. This is the configured intent; `state` reports the live status.
 	Stopped *bool `json:"stopped,omitempty" tf:"stopped,omitempty"`
 
-	// (Boolean) Set to true to trigger a resync operation. Only applicable for Postgres pipes. Automatically resets to false after the resync is triggered.
+	// Set to true to trigger a resync operation. Only applicable for Postgres pipes. Automatically resets to false after the resync is triggered.
 	// Set to `true` to trigger a resync operation. Only applicable for Postgres pipes. Automatically resets to `false` after the resync is triggered.
 	TriggerResync *bool `json:"triggerResync,omitempty" tf:"trigger_resync,omitempty"`
 }
 
 type ClickpipeParameters struct {
 
-	// (Attributes) The destination for the ClickPipe. (see below for nested schema)
+	// The destination for the ClickPipe.
 	// +kubebuilder:validation:Optional
 	Destination *DestinationParameters `json:"destination,omitempty" tf:"destination,omitempty"`
 
-	// (Attributes List) Field mapping between source and destination table. (see below for nested schema)
+	// Field mapping between source and destination table.
 	// +kubebuilder:validation:Optional
 	FieldMappings []FieldMappingsParameters `json:"fieldMappings,omitempty" tf:"field_mappings,omitempty"`
 
-	// (String) The name of the ClickPipe.
 	// The name of the ClickPipe.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Attributes) (see below for nested schema)
 	// +kubebuilder:validation:Optional
 	Scaling *ScalingParameters `json:"scaling,omitempty" tf:"scaling,omitempty"`
 
-	// (String) The ID of the service to which the ClickPipe belongs.
 	// The ID of the service to which the ClickPipe belongs.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickhouse/v1alpha1.Service
 	// +kubebuilder:validation:Optional
@@ -238,21 +215,19 @@ type ClickpipeParameters struct {
 	// +kubebuilder:validation:Optional
 	ServiceIDSelector *v2.Selector `json:"serviceIdSelector,omitempty" tf:"-"`
 
-	// (Dynamic) Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
 	// Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
 	// +kubebuilder:validation:Optional
 	Settings *v1.JSON `json:"settings,omitempty" tf:"settings,omitempty"`
 
-	// (Attributes) The data source for the ClickPipe. At least one source configuration must be provided. (see below for nested schema)
+	// The data source for the ClickPipe. At least one source configuration must be provided.
 	// +kubebuilder:validation:Optional
 	Source *SourceParameters `json:"source,omitempty" tf:"source,omitempty"`
 
-	// storage ClickPipes, set to true to create the pipe without starting ingestion, then set to false and apply to start it. Database ClickPipes cannot be created stopped. This is the configured intent; state reports the live status.
 	// Whether the ClickPipe should be stopped. Default is `false`. For streaming and object-storage ClickPipes, set to `true` to create the pipe without starting ingestion, then set to `false` and apply to start it. Database ClickPipes cannot be created stopped. This is the configured intent; `state` reports the live status.
 	// +kubebuilder:validation:Optional
 	Stopped *bool `json:"stopped,omitempty" tf:"stopped,omitempty"`
 
-	// (Boolean) Set to true to trigger a resync operation. Only applicable for Postgres pipes. Automatically resets to false after the resync is triggered.
+	// Set to true to trigger a resync operation. Only applicable for Postgres pipes. Automatically resets to false after the resync is triggered.
 	// Set to `true` to trigger a resync operation. Only applicable for Postgres pipes. Automatically resets to `false` after the resync is triggered.
 	// +kubebuilder:validation:Optional
 	TriggerResync *bool `json:"triggerResync,omitempty" tf:"trigger_resync,omitempty"`
@@ -260,34 +235,31 @@ type ClickpipeParameters struct {
 
 type ColumnsInitParameters struct {
 
-	// (String) The name of the ClickPipe.
+	// The name of the ClickPipe.
 	// The name of the column.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) The type of the column.
 	// The type of the column.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
 type ColumnsObservation struct {
 
-	// (String) The name of the ClickPipe.
+	// The name of the ClickPipe.
 	// The name of the column.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) The type of the column.
 	// The type of the column.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
 type ColumnsParameters struct {
 
-	// (String) The name of the ClickPipe.
+	// The name of the ClickPipe.
 	// The name of the column.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name" tf:"name,omitempty"`
 
-	// (String) The type of the column.
 	// The type of the column.
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
@@ -295,7 +267,6 @@ type ColumnsParameters struct {
 
 type CredentialsInitParameters struct {
 
-	// (String, Sensitive) Google Cloud service account JSON key file content, base64 encoded.
 	// Google Cloud service account JSON key file content, base64 encoded.
 	ServiceAccountFileSecretRef v2.SecretKeySelector `json:"serviceAccountFileSecretRef" tf:"-"`
 }
@@ -305,7 +276,6 @@ type CredentialsObservation struct {
 
 type CredentialsParameters struct {
 
-	// (String, Sensitive) Google Cloud service account JSON key file content, base64 encoded.
 	// Google Cloud service account JSON key file content, base64 encoded.
 	// +kubebuilder:validation:Optional
 	ServiceAccountFileSecretRef v2.SecretKeySelector `json:"serviceAccountFileSecretRef" tf:"-"`
@@ -313,128 +283,113 @@ type CredentialsParameters struct {
 
 type DestinationInitParameters struct {
 
-	// (Attributes List) The list of columns for the ClickHouse table. Required for all sources except Postgres CDC (where columns are determined from source tables). (see below for nested schema)
+	// The list of columns for the ClickHouse table. Required for all sources except Postgres CDC (where columns are determined from source tables).
 	Columns []ColumnsInitParameters `json:"columns,omitempty" tf:"columns,omitempty"`
 
-	// (String) The name of the ClickHouse database. Default is default.
 	// The name of the ClickHouse database. Default is `default`.
 	Database *string `json:"database,omitempty" tf:"database,omitempty"`
 
-	// table via table_mappings, so this field is ignored and not sent to the API.
+	// Whether the table is managed by ClickHouse Cloud. If false, the table must exist in the database. Default is true. Not applicable to database/CDC pipes (Postgres, MySQL, BigQuery, MongoDB): for those sources destination tables are always managed per-table via table_mappings, so this field is ignored and not sent to the API.
 	// Whether the table is managed by ClickHouse Cloud. If `false`, the table must exist in the database. Default is `true`. **Not applicable to database/CDC pipes** (Postgres, MySQL, BigQuery, MongoDB): for those sources destination tables are always managed per-table via `table_mappings`, so this field is ignored and not sent to the API.
 	ManagedTable *bool `json:"managedTable,omitempty" tf:"managed_table,omitempty"`
 
-	// (List of String) ClickPipe will create a ClickHouse user with these roles. Add your custom roles here if required.
 	// ClickPipe will create a ClickHouse user with these roles. Add your custom roles here if required.
 	Roles []*string `json:"roles,omitempty" tf:"roles,omitempty"`
 
-	// (String) The name of the ClickHouse table. Required for all sources except Postgres CDC (where tables are created from table_mappings).
 	// The name of the ClickHouse table. Required for all sources except Postgres CDC (where tables are created from table_mappings).
 	Table *string `json:"table,omitempty" tf:"table,omitempty"`
 
-	// table via table_mappings (each mapping's target_table, table_engine, sorting_keys, etc.), so configuring this is rejected at plan time. (see below for nested schema)
+	// Definition of the destination table. Required for ClickPipes managed tables. Not supported for database/CDC pipes (Postgres, MySQL, BigQuery, MongoDB): for those sources destination tables are defined per-table via table_mappings (each mapping's target_table, table_engine, sorting_keys, etc.), so configuring this is rejected at plan time.
 	TableDefinition *TableDefinitionInitParameters `json:"tableDefinition,omitempty" tf:"table_definition,omitempty"`
 }
 
 type DestinationObservation struct {
 
-	// (Attributes List) The list of columns for the ClickHouse table. Required for all sources except Postgres CDC (where columns are determined from source tables). (see below for nested schema)
+	// The list of columns for the ClickHouse table. Required for all sources except Postgres CDC (where columns are determined from source tables).
 	Columns []ColumnsObservation `json:"columns,omitempty" tf:"columns,omitempty"`
 
-	// (String) The name of the ClickHouse database. Default is default.
 	// The name of the ClickHouse database. Default is `default`.
 	Database *string `json:"database,omitempty" tf:"database,omitempty"`
 
-	// table via table_mappings, so this field is ignored and not sent to the API.
+	// Whether the table is managed by ClickHouse Cloud. If false, the table must exist in the database. Default is true. Not applicable to database/CDC pipes (Postgres, MySQL, BigQuery, MongoDB): for those sources destination tables are always managed per-table via table_mappings, so this field is ignored and not sent to the API.
 	// Whether the table is managed by ClickHouse Cloud. If `false`, the table must exist in the database. Default is `true`. **Not applicable to database/CDC pipes** (Postgres, MySQL, BigQuery, MongoDB): for those sources destination tables are always managed per-table via `table_mappings`, so this field is ignored and not sent to the API.
 	ManagedTable *bool `json:"managedTable,omitempty" tf:"managed_table,omitempty"`
 
-	// (List of String) ClickPipe will create a ClickHouse user with these roles. Add your custom roles here if required.
 	// ClickPipe will create a ClickHouse user with these roles. Add your custom roles here if required.
 	Roles []*string `json:"roles,omitempty" tf:"roles,omitempty"`
 
-	// (String) The name of the ClickHouse table. Required for all sources except Postgres CDC (where tables are created from table_mappings).
 	// The name of the ClickHouse table. Required for all sources except Postgres CDC (where tables are created from table_mappings).
 	Table *string `json:"table,omitempty" tf:"table,omitempty"`
 
-	// table via table_mappings (each mapping's target_table, table_engine, sorting_keys, etc.), so configuring this is rejected at plan time. (see below for nested schema)
+	// Definition of the destination table. Required for ClickPipes managed tables. Not supported for database/CDC pipes (Postgres, MySQL, BigQuery, MongoDB): for those sources destination tables are defined per-table via table_mappings (each mapping's target_table, table_engine, sorting_keys, etc.), so configuring this is rejected at plan time.
 	TableDefinition *TableDefinitionObservation `json:"tableDefinition,omitempty" tf:"table_definition,omitempty"`
 }
 
 type DestinationParameters struct {
 
-	// (Attributes List) The list of columns for the ClickHouse table. Required for all sources except Postgres CDC (where columns are determined from source tables). (see below for nested schema)
+	// The list of columns for the ClickHouse table. Required for all sources except Postgres CDC (where columns are determined from source tables).
 	// +kubebuilder:validation:Optional
 	Columns []ColumnsParameters `json:"columns,omitempty" tf:"columns,omitempty"`
 
-	// (String) The name of the ClickHouse database. Default is default.
 	// The name of the ClickHouse database. Default is `default`.
 	// +kubebuilder:validation:Optional
 	Database *string `json:"database,omitempty" tf:"database,omitempty"`
 
-	// table via table_mappings, so this field is ignored and not sent to the API.
+	// Whether the table is managed by ClickHouse Cloud. If false, the table must exist in the database. Default is true. Not applicable to database/CDC pipes (Postgres, MySQL, BigQuery, MongoDB): for those sources destination tables are always managed per-table via table_mappings, so this field is ignored and not sent to the API.
 	// Whether the table is managed by ClickHouse Cloud. If `false`, the table must exist in the database. Default is `true`. **Not applicable to database/CDC pipes** (Postgres, MySQL, BigQuery, MongoDB): for those sources destination tables are always managed per-table via `table_mappings`, so this field is ignored and not sent to the API.
 	// +kubebuilder:validation:Optional
 	ManagedTable *bool `json:"managedTable,omitempty" tf:"managed_table,omitempty"`
 
-	// (List of String) ClickPipe will create a ClickHouse user with these roles. Add your custom roles here if required.
 	// ClickPipe will create a ClickHouse user with these roles. Add your custom roles here if required.
 	// +kubebuilder:validation:Optional
 	Roles []*string `json:"roles,omitempty" tf:"roles,omitempty"`
 
-	// (String) The name of the ClickHouse table. Required for all sources except Postgres CDC (where tables are created from table_mappings).
 	// The name of the ClickHouse table. Required for all sources except Postgres CDC (where tables are created from table_mappings).
 	// +kubebuilder:validation:Optional
 	Table *string `json:"table,omitempty" tf:"table,omitempty"`
 
-	// table via table_mappings (each mapping's target_table, table_engine, sorting_keys, etc.), so configuring this is rejected at plan time. (see below for nested schema)
+	// Definition of the destination table. Required for ClickPipes managed tables. Not supported for database/CDC pipes (Postgres, MySQL, BigQuery, MongoDB): for those sources destination tables are defined per-table via table_mappings (each mapping's target_table, table_engine, sorting_keys, etc.), so configuring this is rejected at plan time.
 	// +kubebuilder:validation:Optional
 	TableDefinition *TableDefinitionParameters `json:"tableDefinition,omitempty" tf:"table_definition,omitempty"`
 }
 
 type EngineInitParameters struct {
 
-	// (List of String) Column IDs to sum for SummingMergeTree engine. Required when engine type is SummingMergeTree.
 	// Column IDs to sum for SummingMergeTree engine. Required when engine type is `SummingMergeTree`.
 	ColumnIds []*string `json:"columnIds,omitempty" tf:"column_ids,omitempty"`
 
-	// (String) The type of the column.
+	// The type of the column.
 	// The type of the engine. Supported engines: `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree`, `Null`.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
-	// (String) Column ID to use as version for ReplacingMergeTree engine. Required when engine type is ReplacingMergeTree and the pipe is being created.
 	// Column ID to use as version for ReplacingMergeTree engine. Required when engine type is `ReplacingMergeTree` and the pipe is being created.
 	VersionColumnID *string `json:"versionColumnId,omitempty" tf:"version_column_id,omitempty"`
 }
 
 type EngineObservation struct {
 
-	// (List of String) Column IDs to sum for SummingMergeTree engine. Required when engine type is SummingMergeTree.
 	// Column IDs to sum for SummingMergeTree engine. Required when engine type is `SummingMergeTree`.
 	ColumnIds []*string `json:"columnIds,omitempty" tf:"column_ids,omitempty"`
 
-	// (String) The type of the column.
+	// The type of the column.
 	// The type of the engine. Supported engines: `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree`, `Null`.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
-	// (String) Column ID to use as version for ReplacingMergeTree engine. Required when engine type is ReplacingMergeTree and the pipe is being created.
 	// Column ID to use as version for ReplacingMergeTree engine. Required when engine type is `ReplacingMergeTree` and the pipe is being created.
 	VersionColumnID *string `json:"versionColumnId,omitempty" tf:"version_column_id,omitempty"`
 }
 
 type EngineParameters struct {
 
-	// (List of String) Column IDs to sum for SummingMergeTree engine. Required when engine type is SummingMergeTree.
 	// Column IDs to sum for SummingMergeTree engine. Required when engine type is `SummingMergeTree`.
 	// +kubebuilder:validation:Optional
 	ColumnIds []*string `json:"columnIds,omitempty" tf:"column_ids,omitempty"`
 
-	// (String) The type of the column.
+	// The type of the column.
 	// The type of the engine. Supported engines: `MergeTree`, `ReplacingMergeTree`, `SummingMergeTree`, `Null`.
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
 
-	// (String) Column ID to use as version for ReplacingMergeTree engine. Required when engine type is ReplacingMergeTree and the pipe is being created.
 	// Column ID to use as version for ReplacingMergeTree engine. Required when engine type is `ReplacingMergeTree` and the pipe is being created.
 	// +kubebuilder:validation:Optional
 	VersionColumnID *string `json:"versionColumnId,omitempty" tf:"version_column_id,omitempty"`
@@ -442,34 +397,28 @@ type EngineParameters struct {
 
 type FieldMappingsInitParameters struct {
 
-	// (String) The name of the column in destination table.
 	// The name of the column in destination table.
 	DestinationField *string `json:"destinationField,omitempty" tf:"destination_field,omitempty"`
 
-	// (String) The name of the source field.
 	// The name of the source field.
 	SourceField *string `json:"sourceField,omitempty" tf:"source_field,omitempty"`
 }
 
 type FieldMappingsObservation struct {
 
-	// (String) The name of the column in destination table.
 	// The name of the column in destination table.
 	DestinationField *string `json:"destinationField,omitempty" tf:"destination_field,omitempty"`
 
-	// (String) The name of the source field.
 	// The name of the source field.
 	SourceField *string `json:"sourceField,omitempty" tf:"source_field,omitempty"`
 }
 
 type FieldMappingsParameters struct {
 
-	// (String) The name of the column in destination table.
 	// The name of the column in destination table.
 	// +kubebuilder:validation:Optional
 	DestinationField *string `json:"destinationField" tf:"destination_field,omitempty"`
 
-	// (String) The name of the source field.
 	// The name of the source field.
 	// +kubebuilder:validation:Optional
 	SourceField *string `json:"sourceField" tf:"source_field,omitempty"`
@@ -477,47 +426,38 @@ type FieldMappingsParameters struct {
 
 type GlueInitParameters struct {
 
-	// (String) The AWS region of the Glue schema registry.
 	// The AWS region of the Glue schema registry.
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
-	// (String) The name of the Glue schema registry.
 	// The name of the Glue schema registry.
 	RegistryName *string `json:"registryName,omitempty" tf:"registry_name,omitempty"`
 
-	// (String) The IAM role to assume for Glue schema registry access. Defaults to the IAM identity of the Kafka source, so it is required unless the Kafka source uses IAM_ROLE or IAM_USER authentication.
 	// The IAM role to assume for Glue schema registry access. Defaults to the IAM identity of the Kafka source, so it is required unless the Kafka source uses `IAM_ROLE` or `IAM_USER` authentication.
 	RoleArn *string `json:"roleArn,omitempty" tf:"role_arn,omitempty"`
 }
 
 type GlueObservation struct {
 
-	// (String) The AWS region of the Glue schema registry.
 	// The AWS region of the Glue schema registry.
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
-	// (String) The name of the Glue schema registry.
 	// The name of the Glue schema registry.
 	RegistryName *string `json:"registryName,omitempty" tf:"registry_name,omitempty"`
 
-	// (String) The IAM role to assume for Glue schema registry access. Defaults to the IAM identity of the Kafka source, so it is required unless the Kafka source uses IAM_ROLE or IAM_USER authentication.
 	// The IAM role to assume for Glue schema registry access. Defaults to the IAM identity of the Kafka source, so it is required unless the Kafka source uses `IAM_ROLE` or `IAM_USER` authentication.
 	RoleArn *string `json:"roleArn,omitempty" tf:"role_arn,omitempty"`
 }
 
 type GlueParameters struct {
 
-	// (String) The AWS region of the Glue schema registry.
 	// The AWS region of the Glue schema registry.
 	// +kubebuilder:validation:Optional
 	Region *string `json:"region" tf:"region,omitempty"`
 
-	// (String) The name of the Glue schema registry.
 	// The name of the Glue schema registry.
 	// +kubebuilder:validation:Optional
 	RegistryName *string `json:"registryName" tf:"registry_name,omitempty"`
 
-	// (String) The IAM role to assume for Glue schema registry access. Defaults to the IAM identity of the Kafka source, so it is required unless the Kafka source uses IAM_ROLE or IAM_USER authentication.
 	// The IAM role to assume for Glue schema registry access. Defaults to the IAM identity of the Kafka source, so it is required unless the Kafka source uses `IAM_ROLE` or `IAM_USER` authentication.
 	// +kubebuilder:validation:Optional
 	RoleArn *string `json:"roleArn,omitempty" tf:"role_arn,omitempty"`
@@ -525,93 +465,74 @@ type GlueParameters struct {
 
 type KafkaCredentialsInitParameters struct {
 
-	// (String, Sensitive) The access key ID for the Kafka source. Use with IAM_USER authentication.
 	// The access key ID for the Kafka source. Use with `IAM_USER` authentication.
 	AccessKeyIDSecretRef *v2.SecretKeySelector `json:"accessKeyIdSecretRef,omitempty" tf:"-"`
 
-	// (String, Sensitive) PEM encoded client certificate for mTLS authentication. Use with MUTUAL_TLS authentication.
 	// PEM encoded client certificate for mTLS authentication. Use with `MUTUAL_TLS` authentication.
 	CertificateSecretRef *v2.SecretKeySelector `json:"certificateSecretRef,omitempty" tf:"-"`
 
-	// (String, Sensitive) The connection string for the Kafka source. Use with azureeventhub Kafka source type. Use with PLAIN authentication.
 	// The connection string for the Kafka source. Use with `azureeventhub` Kafka source type. Use with `PLAIN` authentication.
 	ConnectionStringSecretRef *v2.SecretKeySelector `json:"connectionStringSecretRef,omitempty" tf:"-"`
 
-	// (String, Sensitive) The password for the Kafka source. Use password_wo instead to keep the value out of state.
 	// The password for the Kafka source. Use `password_wo` instead to keep the value out of state.
 	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
-	// only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
 	// Write-only password for the Kafka source. Not persisted to state. Pair with `password_wo_version` to trigger updates.
 	PasswordWoSecretRef *v2.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
 
-	// (Number) Version trigger for password_wo. Increment to push a new password to the API.
 	// Version trigger for `password_wo`. Increment to push a new password to the API.
 	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
 
-	// (String, Sensitive) PEM encoded client private key for mTLS authentication. Use with MUTUAL_TLS authentication.
 	// PEM encoded client private key for mTLS authentication. Use with `MUTUAL_TLS` authentication.
 	PrivateKeySecretRef *v2.SecretKeySelector `json:"privateKeySecretRef,omitempty" tf:"-"`
 
-	// (String, Sensitive) The secret key for the Kafka source. Use with IAM_USER authentication.
 	// The secret key for the Kafka source. Use with `IAM_USER` authentication.
 	SecretKeySecretRef *v2.SecretKeySelector `json:"secretKeySecretRef,omitempty" tf:"-"`
 
-	// (String, Sensitive) The username for the Kafka source.
 	// The username for the Kafka source.
 	UsernameSecretRef *v2.SecretKeySelector `json:"usernameSecretRef,omitempty" tf:"-"`
 }
 
 type KafkaCredentialsObservation struct {
 
-	// (Number) Version trigger for password_wo. Increment to push a new password to the API.
 	// Version trigger for `password_wo`. Increment to push a new password to the API.
 	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
 }
 
 type KafkaCredentialsParameters struct {
 
-	// (String, Sensitive) The access key ID for the Kafka source. Use with IAM_USER authentication.
 	// The access key ID for the Kafka source. Use with `IAM_USER` authentication.
 	// +kubebuilder:validation:Optional
 	AccessKeyIDSecretRef *v2.SecretKeySelector `json:"accessKeyIdSecretRef,omitempty" tf:"-"`
 
-	// (String, Sensitive) PEM encoded client certificate for mTLS authentication. Use with MUTUAL_TLS authentication.
 	// PEM encoded client certificate for mTLS authentication. Use with `MUTUAL_TLS` authentication.
 	// +kubebuilder:validation:Optional
 	CertificateSecretRef *v2.SecretKeySelector `json:"certificateSecretRef,omitempty" tf:"-"`
 
-	// (String, Sensitive) The connection string for the Kafka source. Use with azureeventhub Kafka source type. Use with PLAIN authentication.
 	// The connection string for the Kafka source. Use with `azureeventhub` Kafka source type. Use with `PLAIN` authentication.
 	// +kubebuilder:validation:Optional
 	ConnectionStringSecretRef *v2.SecretKeySelector `json:"connectionStringSecretRef,omitempty" tf:"-"`
 
-	// (String, Sensitive) The password for the Kafka source. Use password_wo instead to keep the value out of state.
 	// The password for the Kafka source. Use `password_wo` instead to keep the value out of state.
 	// +kubebuilder:validation:Optional
 	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
-	// only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
 	// Write-only password for the Kafka source. Not persisted to state. Pair with `password_wo_version` to trigger updates.
 	// +kubebuilder:validation:Optional
 	PasswordWoSecretRef *v2.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
 
-	// (Number) Version trigger for password_wo. Increment to push a new password to the API.
 	// Version trigger for `password_wo`. Increment to push a new password to the API.
 	// +kubebuilder:validation:Optional
 	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
 
-	// (String, Sensitive) PEM encoded client private key for mTLS authentication. Use with MUTUAL_TLS authentication.
 	// PEM encoded client private key for mTLS authentication. Use with `MUTUAL_TLS` authentication.
 	// +kubebuilder:validation:Optional
 	PrivateKeySecretRef *v2.SecretKeySelector `json:"privateKeySecretRef,omitempty" tf:"-"`
 
-	// (String, Sensitive) The secret key for the Kafka source. Use with IAM_USER authentication.
 	// The secret key for the Kafka source. Use with `IAM_USER` authentication.
 	// +kubebuilder:validation:Optional
 	SecretKeySecretRef *v2.SecretKeySelector `json:"secretKeySecretRef,omitempty" tf:"-"`
 
-	// (String, Sensitive) The username for the Kafka source.
 	// The username for the Kafka source.
 	// +kubebuilder:validation:Optional
 	UsernameSecretRef *v2.SecretKeySelector `json:"usernameSecretRef,omitempty" tf:"-"`
@@ -619,45 +540,37 @@ type KafkaCredentialsParameters struct {
 
 type KafkaInitParameters struct {
 
-	// (String) Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
+	// Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
 	// The authentication method for the Kafka source. (`PLAIN`, `SCRAM-SHA-256`, `SCRAM-SHA-512`, `IAM_ROLE`, `IAM_USER`, `MUTUAL_TLS`, `SERVICE_ACCOUNT_WORKLOAD_IDENTITY`). Default is `PLAIN`. `SERVICE_ACCOUNT_WORKLOAD_IDENTITY` is in Private Preview and is supported only for GCMK.
 	Authentication *string `json:"authentication,omitempty" tf:"authentication,omitempty"`
 
-	// (String) The list of Kafka bootstrap brokers. (comma separated)
 	// The list of Kafka bootstrap brokers. (comma separated)
 	Brokers *string `json:"brokers,omitempty" tf:"brokers,omitempty"`
 
-	// (String) PEM encoded CA certificates to validate the broker's certificate.
 	// PEM encoded CA certificates to validate the broker's certificate.
 	CACertificate *string `json:"caCertificate,omitempty" tf:"ca_certificate,omitempty"`
 
-	// <ID> will be used.
 	// Consumer group of the Kafka source. If not provided `clickpipes-<ID>` will be used.
 	ConsumerGroup *string `json:"consumerGroup,omitempty" tf:"consumer_group,omitempty"`
 
-	// (Attributes, Sensitive) The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY. (see below for nested schema)
+	// The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY.
 	Credentials *KafkaCredentialsInitParameters `json:"credentials,omitempty" tf:"credentials,omitempty"`
 
-	// once delivery. Guarantees every Kafka record is inserted exactly once across restarts and rebalances.
 	// Enable exactly-once delivery. Guarantees every Kafka record is inserted exactly once across restarts and rebalances.
 	ExactlyOnce *bool `json:"exactlyOnce,omitempty" tf:"exactly_once,omitempty"`
 
-	// (String) The format of the Kafka source. (JSONEachRow, Avro, AvroConfluent, Protobuf)
 	// The format of the Kafka source. (`JSONEachRow`, `Avro`, `AvroConfluent`, `Protobuf`)
 	Format *string `json:"format,omitempty" tf:"format,omitempty"`
 
-	// (String) The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
 	// The IAM role for the Kafka source. Use with `IAM_ROLE` authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
 	IAMRole *string `json:"iamRole,omitempty" tf:"iam_role,omitempty"`
 
-	// (Attributes) The Kafka offset. (see below for nested schema)
+	// The Kafka offset.
 	Offset *OffsetInitParameters `json:"offset,omitempty" tf:"offset,omitempty"`
 
-	// encoded Protobuf schema used instead of schema_registry. Use filebase64() with a .proto or serialized FileDescriptorSet file up to 768 KiB. Requires format = "Protobuf" and forces replacement when changed.
 	// Base64-encoded Protobuf schema used instead of `schema_registry`. Use `filebase64()` with a `.proto` or serialized `FileDescriptorSet` file up to 768 KiB. Requires `format = "Protobuf"` and forces replacement when changed.
 	ProtobufSchemaSecretRef *v2.SecretKeySelector `json:"protobufSchemaSecretRef,omitempty" tf:"-"`
 
-	// (List of String) The list of reverse private endpoint IDs for the Kafka source. (comma separated)
 	// The list of reverse private endpoint IDs for the Kafka source. (comma separated)
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickpipes/v1alpha1.ReversePrivateEndpoint
 	ReversePrivateEndpointIds []*string `json:"reversePrivateEndpointIds,omitempty" tf:"reverse_private_endpoint_ids,omitempty"`
@@ -670,7 +583,6 @@ type KafkaInitParameters struct {
 	// +kubebuilder:validation:Optional
 	ReversePrivateEndpointIdsSelector *v2.Selector `json:"reversePrivateEndpointIdsSelector,omitempty" tf:"-"`
 
-	// (String) ID of a standalone SSH key resource (clickhouse_clickpipes_ssh_key) to tunnel the connection through. Mutually exclusive with inline SSH configuration. Immutable; changing it forces resource replacement.
 	// ID of a standalone SSH key resource (`clickhouse_clickpipes_ssh_key`) to tunnel the connection through. Mutually exclusive with inline SSH configuration. Immutable; changing it forces resource replacement.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickpipes/v1alpha1.SSHKey
 	SSHKeyResourceID *string `json:"sshKeyResourceId,omitempty" tf:"ssh_key_resource_id,omitempty"`
@@ -683,133 +595,113 @@ type KafkaInitParameters struct {
 	// +kubebuilder:validation:Optional
 	SSHKeyResourceIDSelector *v2.Selector `json:"sshKeyResourceIdSelector,omitempty" tf:"-"`
 
-	// compatible registry (url, authentication, credentials) or an AWS Glue schema registry (type = "glue" with a glue block). Immutable: any change forces pipe replacement. (see below for nested schema)
+	// The schema registry for the Kafka source: a Confluent-compatible registry (url, authentication, credentials) or an AWS Glue schema registry (type = "glue" with a glue block). Immutable: any change forces pipe replacement.
 	SchemaRegistry *SchemaRegistryInitParameters `json:"schemaRegistry,omitempty" tf:"schema_registry,omitempty"`
 
-	// once delivery is not required. This setting is create-only; changing it forces ClickPipe replacement.
 	// How Kafka tombstone records are handled. Set to `delete` to delete the matching destination row using field mappings sourced from `_key` or `_key.<field>`; this requires `exactly_once = true`. Set to `soft_delete` to write a row with the `_is_deleted` virtual column set to `true`; exactly-once delivery is not required. This setting is create-only; changing it forces ClickPipe replacement.
 	TombstoneMode *string `json:"tombstoneMode,omitempty" tf:"tombstone_mode,omitempty"`
 
-	// separated string (for example, topic1,topic2). All topics must have the same schema and are ingested into the same destination table by a single ClickPipe.
 	// One or more Kafka topics as a comma-separated string (for example, topic1,topic2). All topics must have the same schema and are ingested into the same destination table by a single ClickPipe.
 	Topics *string `json:"topics,omitempty" tf:"topics,omitempty"`
 
-	// (String) The type of the column.
+	// The type of the column.
 	// The type of the Kafka source. (`kafka`, `redpanda`, `confluent`, `msk`, `warpstream`, `azureeventhub`, `gcmk`). Default is `kafka`.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
 type KafkaObservation struct {
 
-	// (String) Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
+	// Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
 	// The authentication method for the Kafka source. (`PLAIN`, `SCRAM-SHA-256`, `SCRAM-SHA-512`, `IAM_ROLE`, `IAM_USER`, `MUTUAL_TLS`, `SERVICE_ACCOUNT_WORKLOAD_IDENTITY`). Default is `PLAIN`. `SERVICE_ACCOUNT_WORKLOAD_IDENTITY` is in Private Preview and is supported only for GCMK.
 	Authentication *string `json:"authentication,omitempty" tf:"authentication,omitempty"`
 
-	// (String) The list of Kafka bootstrap brokers. (comma separated)
 	// The list of Kafka bootstrap brokers. (comma separated)
 	Brokers *string `json:"brokers,omitempty" tf:"brokers,omitempty"`
 
-	// (String) PEM encoded CA certificates to validate the broker's certificate.
 	// PEM encoded CA certificates to validate the broker's certificate.
 	CACertificate *string `json:"caCertificate,omitempty" tf:"ca_certificate,omitempty"`
 
-	// <ID> will be used.
 	// Consumer group of the Kafka source. If not provided `clickpipes-<ID>` will be used.
 	ConsumerGroup *string `json:"consumerGroup,omitempty" tf:"consumer_group,omitempty"`
 
-	// (Attributes, Sensitive) The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY. (see below for nested schema)
+	// The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY.
 	Credentials *KafkaCredentialsObservation `json:"credentials,omitempty" tf:"credentials,omitempty"`
 
-	// once delivery. Guarantees every Kafka record is inserted exactly once across restarts and rebalances.
 	// Enable exactly-once delivery. Guarantees every Kafka record is inserted exactly once across restarts and rebalances.
 	ExactlyOnce *bool `json:"exactlyOnce,omitempty" tf:"exactly_once,omitempty"`
 
-	// (String) The format of the Kafka source. (JSONEachRow, Avro, AvroConfluent, Protobuf)
 	// The format of the Kafka source. (`JSONEachRow`, `Avro`, `AvroConfluent`, `Protobuf`)
 	Format *string `json:"format,omitempty" tf:"format,omitempty"`
 
-	// (String) The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
 	// The IAM role for the Kafka source. Use with `IAM_ROLE` authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
 	IAMRole *string `json:"iamRole,omitempty" tf:"iam_role,omitempty"`
 
-	// (Attributes) The Kafka offset. (see below for nested schema)
+	// The Kafka offset.
 	Offset *OffsetObservation `json:"offset,omitempty" tf:"offset,omitempty"`
 
-	// (List of String) The list of reverse private endpoint IDs for the Kafka source. (comma separated)
 	// The list of reverse private endpoint IDs for the Kafka source. (comma separated)
 	ReversePrivateEndpointIds []*string `json:"reversePrivateEndpointIds,omitempty" tf:"reverse_private_endpoint_ids,omitempty"`
 
-	// (String) ID of a standalone SSH key resource (clickhouse_clickpipes_ssh_key) to tunnel the connection through. Mutually exclusive with inline SSH configuration. Immutable; changing it forces resource replacement.
 	// ID of a standalone SSH key resource (`clickhouse_clickpipes_ssh_key`) to tunnel the connection through. Mutually exclusive with inline SSH configuration. Immutable; changing it forces resource replacement.
 	SSHKeyResourceID *string `json:"sshKeyResourceId,omitempty" tf:"ssh_key_resource_id,omitempty"`
 
-	// compatible registry (url, authentication, credentials) or an AWS Glue schema registry (type = "glue" with a glue block). Immutable: any change forces pipe replacement. (see below for nested schema)
+	// The schema registry for the Kafka source: a Confluent-compatible registry (url, authentication, credentials) or an AWS Glue schema registry (type = "glue" with a glue block). Immutable: any change forces pipe replacement.
 	SchemaRegistry *SchemaRegistryObservation `json:"schemaRegistry,omitempty" tf:"schema_registry,omitempty"`
 
-	// once delivery is not required. This setting is create-only; changing it forces ClickPipe replacement.
 	// How Kafka tombstone records are handled. Set to `delete` to delete the matching destination row using field mappings sourced from `_key` or `_key.<field>`; this requires `exactly_once = true`. Set to `soft_delete` to write a row with the `_is_deleted` virtual column set to `true`; exactly-once delivery is not required. This setting is create-only; changing it forces ClickPipe replacement.
 	TombstoneMode *string `json:"tombstoneMode,omitempty" tf:"tombstone_mode,omitempty"`
 
-	// separated string (for example, topic1,topic2). All topics must have the same schema and are ingested into the same destination table by a single ClickPipe.
 	// One or more Kafka topics as a comma-separated string (for example, topic1,topic2). All topics must have the same schema and are ingested into the same destination table by a single ClickPipe.
 	Topics *string `json:"topics,omitempty" tf:"topics,omitempty"`
 
-	// (String) The type of the column.
+	// The type of the column.
 	// The type of the Kafka source. (`kafka`, `redpanda`, `confluent`, `msk`, `warpstream`, `azureeventhub`, `gcmk`). Default is `kafka`.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
 type KafkaParameters struct {
 
-	// (String) Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
+	// Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
 	// The authentication method for the Kafka source. (`PLAIN`, `SCRAM-SHA-256`, `SCRAM-SHA-512`, `IAM_ROLE`, `IAM_USER`, `MUTUAL_TLS`, `SERVICE_ACCOUNT_WORKLOAD_IDENTITY`). Default is `PLAIN`. `SERVICE_ACCOUNT_WORKLOAD_IDENTITY` is in Private Preview and is supported only for GCMK.
 	// +kubebuilder:validation:Optional
 	Authentication *string `json:"authentication,omitempty" tf:"authentication,omitempty"`
 
-	// (String) The list of Kafka bootstrap brokers. (comma separated)
 	// The list of Kafka bootstrap brokers. (comma separated)
 	// +kubebuilder:validation:Optional
 	Brokers *string `json:"brokers" tf:"brokers,omitempty"`
 
-	// (String) PEM encoded CA certificates to validate the broker's certificate.
 	// PEM encoded CA certificates to validate the broker's certificate.
 	// +kubebuilder:validation:Optional
 	CACertificate *string `json:"caCertificate,omitempty" tf:"ca_certificate,omitempty"`
 
-	// <ID> will be used.
 	// Consumer group of the Kafka source. If not provided `clickpipes-<ID>` will be used.
 	// +kubebuilder:validation:Optional
 	ConsumerGroup *string `json:"consumerGroup,omitempty" tf:"consumer_group,omitempty"`
 
-	// (Attributes, Sensitive) The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY. (see below for nested schema)
+	// The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY.
 	// +kubebuilder:validation:Optional
 	Credentials *KafkaCredentialsParameters `json:"credentials,omitempty" tf:"credentials,omitempty"`
 
-	// once delivery. Guarantees every Kafka record is inserted exactly once across restarts and rebalances.
 	// Enable exactly-once delivery. Guarantees every Kafka record is inserted exactly once across restarts and rebalances.
 	// +kubebuilder:validation:Optional
 	ExactlyOnce *bool `json:"exactlyOnce,omitempty" tf:"exactly_once,omitempty"`
 
-	// (String) The format of the Kafka source. (JSONEachRow, Avro, AvroConfluent, Protobuf)
 	// The format of the Kafka source. (`JSONEachRow`, `Avro`, `AvroConfluent`, `Protobuf`)
 	// +kubebuilder:validation:Optional
 	Format *string `json:"format" tf:"format,omitempty"`
 
-	// (String) The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
 	// The IAM role for the Kafka source. Use with `IAM_ROLE` authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
 	// +kubebuilder:validation:Optional
 	IAMRole *string `json:"iamRole,omitempty" tf:"iam_role,omitempty"`
 
-	// (Attributes) The Kafka offset. (see below for nested schema)
+	// The Kafka offset.
 	// +kubebuilder:validation:Optional
 	Offset *OffsetParameters `json:"offset,omitempty" tf:"offset,omitempty"`
 
-	// encoded Protobuf schema used instead of schema_registry. Use filebase64() with a .proto or serialized FileDescriptorSet file up to 768 KiB. Requires format = "Protobuf" and forces replacement when changed.
 	// Base64-encoded Protobuf schema used instead of `schema_registry`. Use `filebase64()` with a `.proto` or serialized `FileDescriptorSet` file up to 768 KiB. Requires `format = "Protobuf"` and forces replacement when changed.
 	// +kubebuilder:validation:Optional
 	ProtobufSchemaSecretRef *v2.SecretKeySelector `json:"protobufSchemaSecretRef,omitempty" tf:"-"`
 
-	// (List of String) The list of reverse private endpoint IDs for the Kafka source. (comma separated)
 	// The list of reverse private endpoint IDs for the Kafka source. (comma separated)
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickpipes/v1alpha1.ReversePrivateEndpoint
 	// +kubebuilder:validation:Optional
@@ -823,7 +715,6 @@ type KafkaParameters struct {
 	// +kubebuilder:validation:Optional
 	ReversePrivateEndpointIdsSelector *v2.Selector `json:"reversePrivateEndpointIdsSelector,omitempty" tf:"-"`
 
-	// (String) ID of a standalone SSH key resource (clickhouse_clickpipes_ssh_key) to tunnel the connection through. Mutually exclusive with inline SSH configuration. Immutable; changing it forces resource replacement.
 	// ID of a standalone SSH key resource (`clickhouse_clickpipes_ssh_key`) to tunnel the connection through. Mutually exclusive with inline SSH configuration. Immutable; changing it forces resource replacement.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickpipes/v1alpha1.SSHKey
 	// +kubebuilder:validation:Optional
@@ -837,21 +728,19 @@ type KafkaParameters struct {
 	// +kubebuilder:validation:Optional
 	SSHKeyResourceIDSelector *v2.Selector `json:"sshKeyResourceIdSelector,omitempty" tf:"-"`
 
-	// compatible registry (url, authentication, credentials) or an AWS Glue schema registry (type = "glue" with a glue block). Immutable: any change forces pipe replacement. (see below for nested schema)
+	// The schema registry for the Kafka source: a Confluent-compatible registry (url, authentication, credentials) or an AWS Glue schema registry (type = "glue" with a glue block). Immutable: any change forces pipe replacement.
 	// +kubebuilder:validation:Optional
 	SchemaRegistry *SchemaRegistryParameters `json:"schemaRegistry,omitempty" tf:"schema_registry,omitempty"`
 
-	// once delivery is not required. This setting is create-only; changing it forces ClickPipe replacement.
 	// How Kafka tombstone records are handled. Set to `delete` to delete the matching destination row using field mappings sourced from `_key` or `_key.<field>`; this requires `exactly_once = true`. Set to `soft_delete` to write a row with the `_is_deleted` virtual column set to `true`; exactly-once delivery is not required. This setting is create-only; changing it forces ClickPipe replacement.
 	// +kubebuilder:validation:Optional
 	TombstoneMode *string `json:"tombstoneMode,omitempty" tf:"tombstone_mode,omitempty"`
 
-	// separated string (for example, topic1,topic2). All topics must have the same schema and are ingested into the same destination table by a single ClickPipe.
 	// One or more Kafka topics as a comma-separated string (for example, topic1,topic2). All topics must have the same schema and are ingested into the same destination table by a single ClickPipe.
 	// +kubebuilder:validation:Optional
 	Topics *string `json:"topics" tf:"topics,omitempty"`
 
-	// (String) The type of the column.
+	// The type of the column.
 	// The type of the Kafka source. (`kafka`, `redpanda`, `confluent`, `msk`, `warpstream`, `azureeventhub`, `gcmk`). Default is `kafka`.
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
@@ -859,145 +748,136 @@ type KafkaParameters struct {
 
 type KinesisInitParameters struct {
 
-	// (Attributes) The access key for the Kinesis source. Use with IAM_USER authentication. Can be rotated in place via an update. (see below for nested schema)
+	// The access key for the Kinesis source. Use with IAM_USER authentication. Can be rotated in place via an update.
 	AccessKey *AccessKeyInitParameters `json:"accessKey,omitempty" tf:"access_key,omitempty"`
 
-	// (String) Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
+	// Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
 	// The authentication method for the Kinesis source. (`IAM_ROLE`, `IAM_USER`).
 	Authentication *string `json:"authentication,omitempty" tf:"authentication,omitempty"`
 
-	// (String) The format of the Kafka source. (JSONEachRow, Avro, AvroConfluent, Protobuf)
+	// The format of the Kafka source. (JSONEachRow, Avro, AvroConfluent, Protobuf)
 	// The format of the Kinesis source. (`JSONEachRow`, `Avro`, `AvroConfluent`, `Protobuf`)
 	Format *string `json:"format,omitempty" tf:"format,omitempty"`
 
-	// (String) The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
+	// The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
 	// The IAM role for the Kinesis source. Use with `IAM_ROLE` authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kinesis.
 	IAMRole *string `json:"iamRole,omitempty" tf:"iam_role,omitempty"`
 
-	// (String) The iterator type for the Kinesis source. (TRIM_HORIZON, LATEST, AT_TIMESTAMP)
 	// The iterator type for the Kinesis source. (`TRIM_HORIZON`, `LATEST`, `AT_TIMESTAMP`)
 	IteratorType *string `json:"iteratorType,omitempty" tf:"iterator_type,omitempty"`
 
-	// encoded Protobuf schema used instead of schema_registry. Use filebase64() with a .proto or serialized FileDescriptorSet file up to 768 KiB. Requires format = "Protobuf" and forces replacement when changed.
+	// Base64-encoded Protobuf schema used instead of schema_registry. Use filebase64() with a .proto or serialized FileDescriptorSet file up to 768 KiB. Requires format = "Protobuf" and forces replacement when changed.
 	// Base64-encoded Protobuf schema. Use `filebase64()` with a `.proto` or serialized `FileDescriptorSet` file up to 768 KiB. Required with `format = "Protobuf"` unless `schema_registry` is set, and not supported with other formats. Changing it forces replacement.
 	ProtobufSchema *string `json:"protobufSchema,omitempty" tf:"protobuf_schema,omitempty"`
 
-	// (String) The AWS region of the Glue schema registry.
+	// The AWS region of the Glue schema registry.
 	// The AWS region of the Kinesis stream.
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
-	// compatible registry (url, authentication, credentials) or an AWS Glue schema registry (type = "glue" with a glue block). Immutable: any change forces pipe replacement. (see below for nested schema)
+	// The schema registry for the Kafka source: a Confluent-compatible registry (url, authentication, credentials) or an AWS Glue schema registry (type = "glue" with a glue block). Immutable: any change forces pipe replacement.
 	SchemaRegistry *KinesisSchemaRegistryInitParameters `json:"schemaRegistry,omitempty" tf:"schema_registry,omitempty"`
 
-	// (String) The name of the Kinesis stream.
 	// The name of the Kinesis stream.
 	StreamName *string `json:"streamName,omitempty" tf:"stream_name,omitempty"`
 
-	// 01-01T00:00)
+	// The timestamp for the Kafka offset. Use with from_timestamp offset strategy. (format 2021-01-01T00:00)
 	// The timestamp for the Kinesis source. Use with `AT_TIMESTAMP` iterator type. (format `2021-01-01T00:00`)
 	Timestamp *string `json:"timestamp,omitempty" tf:"timestamp,omitempty"`
 
-	// out consumer.
 	// Whether to use enhanced fan-out consumer.
 	UseEnhancedFanOut *bool `json:"useEnhancedFanOut,omitempty" tf:"use_enhanced_fan_out,omitempty"`
 }
 
 type KinesisObservation struct {
 
-	// (Attributes) The access key for the Kinesis source. Use with IAM_USER authentication. Can be rotated in place via an update. (see below for nested schema)
+	// The access key for the Kinesis source. Use with IAM_USER authentication. Can be rotated in place via an update.
 	AccessKey *AccessKeyParameters `json:"accessKey,omitempty" tf:"access_key,omitempty"`
 
-	// (String) Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
+	// Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
 	// The authentication method for the Kinesis source. (`IAM_ROLE`, `IAM_USER`).
 	Authentication *string `json:"authentication,omitempty" tf:"authentication,omitempty"`
 
-	// (String) The format of the Kafka source. (JSONEachRow, Avro, AvroConfluent, Protobuf)
+	// The format of the Kafka source. (JSONEachRow, Avro, AvroConfluent, Protobuf)
 	// The format of the Kinesis source. (`JSONEachRow`, `Avro`, `AvroConfluent`, `Protobuf`)
 	Format *string `json:"format,omitempty" tf:"format,omitempty"`
 
-	// (String) The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
+	// The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
 	// The IAM role for the Kinesis source. Use with `IAM_ROLE` authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kinesis.
 	IAMRole *string `json:"iamRole,omitempty" tf:"iam_role,omitempty"`
 
-	// (String) The iterator type for the Kinesis source. (TRIM_HORIZON, LATEST, AT_TIMESTAMP)
 	// The iterator type for the Kinesis source. (`TRIM_HORIZON`, `LATEST`, `AT_TIMESTAMP`)
 	IteratorType *string `json:"iteratorType,omitempty" tf:"iterator_type,omitempty"`
 
-	// encoded Protobuf schema used instead of schema_registry. Use filebase64() with a .proto or serialized FileDescriptorSet file up to 768 KiB. Requires format = "Protobuf" and forces replacement when changed.
+	// Base64-encoded Protobuf schema used instead of schema_registry. Use filebase64() with a .proto or serialized FileDescriptorSet file up to 768 KiB. Requires format = "Protobuf" and forces replacement when changed.
 	// Base64-encoded Protobuf schema. Use `filebase64()` with a `.proto` or serialized `FileDescriptorSet` file up to 768 KiB. Required with `format = "Protobuf"` unless `schema_registry` is set, and not supported with other formats. Changing it forces replacement.
 	ProtobufSchema *string `json:"protobufSchema,omitempty" tf:"protobuf_schema,omitempty"`
 
-	// (String) The AWS region of the Glue schema registry.
+	// The AWS region of the Glue schema registry.
 	// The AWS region of the Kinesis stream.
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
-	// compatible registry (url, authentication, credentials) or an AWS Glue schema registry (type = "glue" with a glue block). Immutable: any change forces pipe replacement. (see below for nested schema)
+	// The schema registry for the Kafka source: a Confluent-compatible registry (url, authentication, credentials) or an AWS Glue schema registry (type = "glue" with a glue block). Immutable: any change forces pipe replacement.
 	SchemaRegistry *KinesisSchemaRegistryObservation `json:"schemaRegistry,omitempty" tf:"schema_registry,omitempty"`
 
-	// (String) The name of the Kinesis stream.
 	// The name of the Kinesis stream.
 	StreamName *string `json:"streamName,omitempty" tf:"stream_name,omitempty"`
 
-	// 01-01T00:00)
+	// The timestamp for the Kafka offset. Use with from_timestamp offset strategy. (format 2021-01-01T00:00)
 	// The timestamp for the Kinesis source. Use with `AT_TIMESTAMP` iterator type. (format `2021-01-01T00:00`)
 	Timestamp *string `json:"timestamp,omitempty" tf:"timestamp,omitempty"`
 
-	// out consumer.
 	// Whether to use enhanced fan-out consumer.
 	UseEnhancedFanOut *bool `json:"useEnhancedFanOut,omitempty" tf:"use_enhanced_fan_out,omitempty"`
 }
 
 type KinesisParameters struct {
 
-	// (Attributes) The access key for the Kinesis source. Use with IAM_USER authentication. Can be rotated in place via an update. (see below for nested schema)
+	// The access key for the Kinesis source. Use with IAM_USER authentication. Can be rotated in place via an update.
 	// +kubebuilder:validation:Optional
 	AccessKey *AccessKeyParameters `json:"accessKey,omitempty" tf:"access_key,omitempty"`
 
-	// (String) Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
+	// Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
 	// The authentication method for the Kinesis source. (`IAM_ROLE`, `IAM_USER`).
 	// +kubebuilder:validation:Optional
 	Authentication *string `json:"authentication" tf:"authentication,omitempty"`
 
-	// (String) The format of the Kafka source. (JSONEachRow, Avro, AvroConfluent, Protobuf)
+	// The format of the Kafka source. (JSONEachRow, Avro, AvroConfluent, Protobuf)
 	// The format of the Kinesis source. (`JSONEachRow`, `Avro`, `AvroConfluent`, `Protobuf`)
 	// +kubebuilder:validation:Optional
 	Format *string `json:"format" tf:"format,omitempty"`
 
-	// (String) The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
+	// The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
 	// The IAM role for the Kinesis source. Use with `IAM_ROLE` authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kinesis.
 	// +kubebuilder:validation:Optional
 	IAMRole *string `json:"iamRole,omitempty" tf:"iam_role,omitempty"`
 
-	// (String) The iterator type for the Kinesis source. (TRIM_HORIZON, LATEST, AT_TIMESTAMP)
 	// The iterator type for the Kinesis source. (`TRIM_HORIZON`, `LATEST`, `AT_TIMESTAMP`)
 	// +kubebuilder:validation:Optional
 	IteratorType *string `json:"iteratorType" tf:"iterator_type,omitempty"`
 
-	// encoded Protobuf schema used instead of schema_registry. Use filebase64() with a .proto or serialized FileDescriptorSet file up to 768 KiB. Requires format = "Protobuf" and forces replacement when changed.
+	// Base64-encoded Protobuf schema used instead of schema_registry. Use filebase64() with a .proto or serialized FileDescriptorSet file up to 768 KiB. Requires format = "Protobuf" and forces replacement when changed.
 	// Base64-encoded Protobuf schema. Use `filebase64()` with a `.proto` or serialized `FileDescriptorSet` file up to 768 KiB. Required with `format = "Protobuf"` unless `schema_registry` is set, and not supported with other formats. Changing it forces replacement.
 	// +kubebuilder:validation:Optional
 	ProtobufSchema *string `json:"protobufSchema,omitempty" tf:"protobuf_schema,omitempty"`
 
-	// (String) The AWS region of the Glue schema registry.
+	// The AWS region of the Glue schema registry.
 	// The AWS region of the Kinesis stream.
 	// +kubebuilder:validation:Optional
 	Region *string `json:"region" tf:"region,omitempty"`
 
-	// compatible registry (url, authentication, credentials) or an AWS Glue schema registry (type = "glue" with a glue block). Immutable: any change forces pipe replacement. (see below for nested schema)
+	// The schema registry for the Kafka source: a Confluent-compatible registry (url, authentication, credentials) or an AWS Glue schema registry (type = "glue" with a glue block). Immutable: any change forces pipe replacement.
 	// +kubebuilder:validation:Optional
 	SchemaRegistry *KinesisSchemaRegistryParameters `json:"schemaRegistry,omitempty" tf:"schema_registry,omitempty"`
 
-	// (String) The name of the Kinesis stream.
 	// The name of the Kinesis stream.
 	// +kubebuilder:validation:Optional
 	StreamName *string `json:"streamName" tf:"stream_name,omitempty"`
 
-	// 01-01T00:00)
+	// The timestamp for the Kafka offset. Use with from_timestamp offset strategy. (format 2021-01-01T00:00)
 	// The timestamp for the Kinesis source. Use with `AT_TIMESTAMP` iterator type. (format `2021-01-01T00:00`)
 	// +kubebuilder:validation:Optional
 	Timestamp *string `json:"timestamp,omitempty" tf:"timestamp,omitempty"`
 
-	// out consumer.
 	// Whether to use enhanced fan-out consumer.
 	// +kubebuilder:validation:Optional
 	UseEnhancedFanOut *bool `json:"useEnhancedFanOut,omitempty" tf:"use_enhanced_fan_out,omitempty"`
@@ -1005,60 +885,51 @@ type KinesisParameters struct {
 
 type KinesisSchemaRegistryInitParameters struct {
 
-	// (String) The AWS region of the Glue schema registry.
 	// The AWS region of the Glue schema registry.
 	GlueRegion *string `json:"glueRegion,omitempty" tf:"glue_region,omitempty"`
 
-	// (String) The name of the Glue schema registry.
 	// The name of the Glue schema registry.
 	GlueRegistryName *string `json:"glueRegistryName,omitempty" tf:"glue_registry_name,omitempty"`
 
-	// (String) The IAM role to assume for Glue schema registry access. Defaults to the IAM identity of the Kinesis source.
 	// The IAM role to assume for Glue schema registry access. Defaults to the IAM identity of the Kinesis source.
 	GlueRoleArn *string `json:"glueRoleArn,omitempty" tf:"glue_role_arn,omitempty"`
 
-	// (String) The type of the column.
+	// The type of the column.
 	// The type of the schema registry. (`glue`)
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
 type KinesisSchemaRegistryObservation struct {
 
-	// (String) The AWS region of the Glue schema registry.
 	// The AWS region of the Glue schema registry.
 	GlueRegion *string `json:"glueRegion,omitempty" tf:"glue_region,omitempty"`
 
-	// (String) The name of the Glue schema registry.
 	// The name of the Glue schema registry.
 	GlueRegistryName *string `json:"glueRegistryName,omitempty" tf:"glue_registry_name,omitempty"`
 
-	// (String) The IAM role to assume for Glue schema registry access. Defaults to the IAM identity of the Kinesis source.
 	// The IAM role to assume for Glue schema registry access. Defaults to the IAM identity of the Kinesis source.
 	GlueRoleArn *string `json:"glueRoleArn,omitempty" tf:"glue_role_arn,omitempty"`
 
-	// (String) The type of the column.
+	// The type of the column.
 	// The type of the schema registry. (`glue`)
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
 type KinesisSchemaRegistryParameters struct {
 
-	// (String) The AWS region of the Glue schema registry.
 	// The AWS region of the Glue schema registry.
 	// +kubebuilder:validation:Optional
 	GlueRegion *string `json:"glueRegion" tf:"glue_region,omitempty"`
 
-	// (String) The name of the Glue schema registry.
 	// The name of the Glue schema registry.
 	// +kubebuilder:validation:Optional
 	GlueRegistryName *string `json:"glueRegistryName" tf:"glue_registry_name,omitempty"`
 
-	// (String) The IAM role to assume for Glue schema registry access. Defaults to the IAM identity of the Kinesis source.
 	// The IAM role to assume for Glue schema registry access. Defaults to the IAM identity of the Kinesis source.
 	// +kubebuilder:validation:Optional
 	GlueRoleArn *string `json:"glueRoleArn,omitempty" tf:"glue_role_arn,omitempty"`
 
-	// (String) The type of the column.
+	// The type of the column.
 	// The type of the schema registry. (`glue`)
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
@@ -1066,52 +937,49 @@ type KinesisSchemaRegistryParameters struct {
 
 type MongodbCredentialsInitParameters struct {
 
-	// (String, Sensitive) The password for the Kafka source. Use password_wo instead to keep the value out of state.
+	// The password for the Kafka source. Use password_wo instead to keep the value out of state.
 	// The password for the MongoDB instance. Use `password_wo` instead to keep the value out of state.
 	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
-	// only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
+	// Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
 	// Write-only password for the MongoDB instance. Not persisted to state. Pair with `password_wo_version` to trigger updates.
 	PasswordWoSecretRef *v2.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
 
-	// (Number) Version trigger for password_wo. Increment to push a new password to the API.
 	// Version trigger for `password_wo`. Increment to push a new password to the API.
 	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
 
-	// (String, Sensitive) The username for the Kafka source.
+	// The username for the Kafka source.
 	// The username for the MongoDB instance.
 	Username *string `json:"username,omitempty" tf:"username,omitempty"`
 }
 
 type MongodbCredentialsObservation struct {
 
-	// (Number) Version trigger for password_wo. Increment to push a new password to the API.
 	// Version trigger for `password_wo`. Increment to push a new password to the API.
 	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
 
-	// (String, Sensitive) The username for the Kafka source.
+	// The username for the Kafka source.
 	// The username for the MongoDB instance.
 	Username *string `json:"username,omitempty" tf:"username,omitempty"`
 }
 
 type MongodbCredentialsParameters struct {
 
-	// (String, Sensitive) The password for the Kafka source. Use password_wo instead to keep the value out of state.
+	// The password for the Kafka source. Use password_wo instead to keep the value out of state.
 	// The password for the MongoDB instance. Use `password_wo` instead to keep the value out of state.
 	// +kubebuilder:validation:Optional
 	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
-	// only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
+	// Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
 	// Write-only password for the MongoDB instance. Not persisted to state. Pair with `password_wo_version` to trigger updates.
 	// +kubebuilder:validation:Optional
 	PasswordWoSecretRef *v2.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
 
-	// (Number) Version trigger for password_wo. Increment to push a new password to the API.
 	// Version trigger for `password_wo`. Increment to push a new password to the API.
 	// +kubebuilder:validation:Optional
 	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
 
-	// (String, Sensitive) The username for the Kafka source.
+	// The username for the Kafka source.
 	// The username for the MongoDB instance.
 	// +kubebuilder:validation:Optional
 	Username *string `json:"username" tf:"username,omitempty"`
@@ -1119,22 +987,19 @@ type MongodbCredentialsParameters struct {
 
 type MongodbInitParameters struct {
 
-	// (String) PEM encoded CA certificates to validate the broker's certificate.
+	// PEM encoded CA certificates to validate the broker's certificate.
 	// PEM encoded CA certificate to validate the MongoDB server certificate.
 	CACertificate *string `json:"caCertificate,omitempty" tf:"ca_certificate,omitempty"`
 
-	// (Attributes, Sensitive) The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY. (see below for nested schema)
+	// The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY.
 	Credentials *MongodbCredentialsInitParameters `json:"credentials,omitempty" tf:"credentials,omitempty"`
 
-	// (Boolean) Disable TLS for the MongoDB connection. Defaults to false (TLS enabled).
 	// Disable TLS for the MongoDB connection. Defaults to false (TLS enabled).
 	DisableTLS *bool `json:"disableTls,omitempty" tf:"disable_tls,omitempty"`
 
-	// (String) MongoDB read preference for replica set reads. (primary, primaryPreferred, secondary, secondaryPreferred, nearest)
 	// MongoDB read preference for replica set reads. (`primary`, `primaryPreferred`, `secondary`, `secondaryPreferred`, `nearest`)
 	ReadPreference *string `json:"readPreference,omitempty" tf:"read_preference,omitempty"`
 
-	// (String) ID of a standalone SSH key resource (clickhouse_clickpipes_ssh_key) to tunnel the connection through. Mutually exclusive with inline SSH configuration. Immutable; changing it forces resource replacement.
 	// ID of a standalone SSH key resource (`clickhouse_clickpipes_ssh_key`) to tunnel the connection through. Mutually exclusive with inline SSH configuration. Immutable; changing it forces resource replacement.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickpipes/v1alpha1.SSHKey
 	SSHKeyResourceID *string `json:"sshKeyResourceId,omitempty" tf:"ssh_key_resource_id,omitempty"`
@@ -1147,87 +1012,75 @@ type MongodbInitParameters struct {
 	// +kubebuilder:validation:Optional
 	SSHKeyResourceIDSelector *v2.Selector `json:"sshKeyResourceIdSelector,omitempty" tf:"-"`
 
-	// (Dynamic) Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
+	// Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
 	Settings *MongodbSettingsInitParameters `json:"settings,omitempty" tf:"settings,omitempty"`
 
-	// (Boolean) Skip certificate verification for the MongoDB connection.
 	// Skip certificate verification for the MongoDB connection.
 	SkipCertVerification *bool `json:"skipCertVerification,omitempty" tf:"skip_cert_verification,omitempty"`
 
-	// (String) TLS/SSL host for secure connections.
 	// TLS/SSL host for secure connections.
 	TLSHost *string `json:"tlsHost,omitempty" tf:"tls_host,omitempty"`
 
-	// (Attributes List) Table mappings from BigQuery source to ClickHouse destination. (see below for nested schema)
+	// Table mappings from BigQuery source to ClickHouse destination.
 	TableMappings []MongodbTableMappingsInitParameters `json:"tableMappings,omitempty" tf:"table_mappings,omitempty"`
 
-	// (String) MongoDB connection URI. Supports both standard URIs (mongodb://...) and SRV URIs (mongodb+srv://...).
 	// MongoDB connection URI. Supports both standard URIs (mongodb://...) and SRV URIs (mongodb+srv://...).
 	URI *string `json:"uri,omitempty" tf:"uri,omitempty"`
 }
 
 type MongodbObservation struct {
 
-	// (String) PEM encoded CA certificates to validate the broker's certificate.
+	// PEM encoded CA certificates to validate the broker's certificate.
 	// PEM encoded CA certificate to validate the MongoDB server certificate.
 	CACertificate *string `json:"caCertificate,omitempty" tf:"ca_certificate,omitempty"`
 
-	// (Attributes, Sensitive) The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY. (see below for nested schema)
+	// The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY.
 	Credentials *MongodbCredentialsObservation `json:"credentials,omitempty" tf:"credentials,omitempty"`
 
-	// (Boolean) Disable TLS for the MongoDB connection. Defaults to false (TLS enabled).
 	// Disable TLS for the MongoDB connection. Defaults to false (TLS enabled).
 	DisableTLS *bool `json:"disableTls,omitempty" tf:"disable_tls,omitempty"`
 
-	// (String) MongoDB read preference for replica set reads. (primary, primaryPreferred, secondary, secondaryPreferred, nearest)
 	// MongoDB read preference for replica set reads. (`primary`, `primaryPreferred`, `secondary`, `secondaryPreferred`, `nearest`)
 	ReadPreference *string `json:"readPreference,omitempty" tf:"read_preference,omitempty"`
 
-	// (String) ID of a standalone SSH key resource (clickhouse_clickpipes_ssh_key) to tunnel the connection through. Mutually exclusive with inline SSH configuration. Immutable; changing it forces resource replacement.
 	// ID of a standalone SSH key resource (`clickhouse_clickpipes_ssh_key`) to tunnel the connection through. Mutually exclusive with inline SSH configuration. Immutable; changing it forces resource replacement.
 	SSHKeyResourceID *string `json:"sshKeyResourceId,omitempty" tf:"ssh_key_resource_id,omitempty"`
 
-	// (Dynamic) Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
+	// Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
 	Settings *MongodbSettingsObservation `json:"settings,omitempty" tf:"settings,omitempty"`
 
-	// (Boolean) Skip certificate verification for the MongoDB connection.
 	// Skip certificate verification for the MongoDB connection.
 	SkipCertVerification *bool `json:"skipCertVerification,omitempty" tf:"skip_cert_verification,omitempty"`
 
-	// (String) TLS/SSL host for secure connections.
 	// TLS/SSL host for secure connections.
 	TLSHost *string `json:"tlsHost,omitempty" tf:"tls_host,omitempty"`
 
-	// (Attributes List) Table mappings from BigQuery source to ClickHouse destination. (see below for nested schema)
+	// Table mappings from BigQuery source to ClickHouse destination.
 	TableMappings []MongodbTableMappingsObservation `json:"tableMappings,omitempty" tf:"table_mappings,omitempty"`
 
-	// (String) MongoDB connection URI. Supports both standard URIs (mongodb://...) and SRV URIs (mongodb+srv://...).
 	// MongoDB connection URI. Supports both standard URIs (mongodb://...) and SRV URIs (mongodb+srv://...).
 	URI *string `json:"uri,omitempty" tf:"uri,omitempty"`
 }
 
 type MongodbParameters struct {
 
-	// (String) PEM encoded CA certificates to validate the broker's certificate.
+	// PEM encoded CA certificates to validate the broker's certificate.
 	// PEM encoded CA certificate to validate the MongoDB server certificate.
 	// +kubebuilder:validation:Optional
 	CACertificate *string `json:"caCertificate,omitempty" tf:"ca_certificate,omitempty"`
 
-	// (Attributes, Sensitive) The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY. (see below for nested schema)
+	// The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY.
 	// +kubebuilder:validation:Optional
 	Credentials *MongodbCredentialsParameters `json:"credentials,omitempty" tf:"credentials,omitempty"`
 
-	// (Boolean) Disable TLS for the MongoDB connection. Defaults to false (TLS enabled).
 	// Disable TLS for the MongoDB connection. Defaults to false (TLS enabled).
 	// +kubebuilder:validation:Optional
 	DisableTLS *bool `json:"disableTls,omitempty" tf:"disable_tls,omitempty"`
 
-	// (String) MongoDB read preference for replica set reads. (primary, primaryPreferred, secondary, secondaryPreferred, nearest)
 	// MongoDB read preference for replica set reads. (`primary`, `primaryPreferred`, `secondary`, `secondaryPreferred`, `nearest`)
 	// +kubebuilder:validation:Optional
 	ReadPreference *string `json:"readPreference" tf:"read_preference,omitempty"`
 
-	// (String) ID of a standalone SSH key resource (clickhouse_clickpipes_ssh_key) to tunnel the connection through. Mutually exclusive with inline SSH configuration. Immutable; changing it forces resource replacement.
 	// ID of a standalone SSH key resource (`clickhouse_clickpipes_ssh_key`) to tunnel the connection through. Mutually exclusive with inline SSH configuration. Immutable; changing it forces resource replacement.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickpipes/v1alpha1.SSHKey
 	// +kubebuilder:validation:Optional
@@ -1241,25 +1094,22 @@ type MongodbParameters struct {
 	// +kubebuilder:validation:Optional
 	SSHKeyResourceIDSelector *v2.Selector `json:"sshKeyResourceIdSelector,omitempty" tf:"-"`
 
-	// (Dynamic) Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
+	// Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
 	// +kubebuilder:validation:Optional
 	Settings *MongodbSettingsParameters `json:"settings" tf:"settings,omitempty"`
 
-	// (Boolean) Skip certificate verification for the MongoDB connection.
 	// Skip certificate verification for the MongoDB connection.
 	// +kubebuilder:validation:Optional
 	SkipCertVerification *bool `json:"skipCertVerification,omitempty" tf:"skip_cert_verification,omitempty"`
 
-	// (String) TLS/SSL host for secure connections.
 	// TLS/SSL host for secure connections.
 	// +kubebuilder:validation:Optional
 	TLSHost *string `json:"tlsHost,omitempty" tf:"tls_host,omitempty"`
 
-	// (Attributes List) Table mappings from BigQuery source to ClickHouse destination. (see below for nested schema)
+	// Table mappings from BigQuery source to ClickHouse destination.
 	// +kubebuilder:validation:Optional
 	TableMappings []MongodbTableMappingsParameters `json:"tableMappings" tf:"table_mappings,omitempty"`
 
-	// (String) MongoDB connection URI. Supports both standard URIs (mongodb://...) and SRV URIs (mongodb+srv://...).
 	// MongoDB connection URI. Supports both standard URIs (mongodb://...) and SRV URIs (mongodb+srv://...).
 	// +kubebuilder:validation:Optional
 	URI *string `json:"uri" tf:"uri,omitempty"`
@@ -1267,112 +1117,103 @@ type MongodbParameters struct {
 
 type MongodbSettingsInitParameters struct {
 
-	// (Boolean) Enable hard delete behavior in ReplacingMergeTree for MongoDB DELETE operations.
 	// Enable hard delete behavior in ReplacingMergeTree for MongoDB DELETE operations.
 	DeleteOnMerge *bool `json:"deleteOnMerge,omitempty" tf:"delete_on_merge,omitempty"`
 
-	// (Number) Number of parallel workers during initial load.
+	// Number of parallel workers during initial load.
 	// Number of parallel workers to use per collection during the initial snapshot phase. Can only be set at creation time; changing it forces pipe replacement.
 	InitialLoadParallelism *float64 `json:"initialLoadParallelism,omitempty" tf:"initial_load_parallelism,omitempty"`
 
-	// (Number) Number of rows to pull in each batch during CDC replication.
 	// Number of rows to pull in each batch during CDC replication.
 	PullBatchSize *float64 `json:"pullBatchSize,omitempty" tf:"pull_batch_size,omitempty"`
 
-	// (String) Replication mode for the BigQuery pipe. (cdc, snapshot, cdc_only)
+	// Replication mode for the BigQuery pipe. (cdc, snapshot, cdc_only)
 	// Replication mode for the MongoDB pipe. (`cdc`, `snapshot`, `cdc_only`)
 	ReplicationMode *string `json:"replicationMode,omitempty" tf:"replication_mode,omitempty"`
 
-	// (Number) Number of rows to snapshot per partition.
+	// Number of rows to snapshot per partition.
 	// Number of rows per partition during the snapshot phase.
 	SnapshotNumRowsPerPartition *float64 `json:"snapshotNumRowsPerPartition,omitempty" tf:"snapshot_num_rows_per_partition,omitempty"`
 
-	// (Number) Number of parallel tables to snapshot.
+	// Number of parallel tables to snapshot.
 	// Number of collections to snapshot in parallel during the initial load phase.
 	SnapshotNumberOfParallelTables *float64 `json:"snapshotNumberOfParallelTables,omitempty" tf:"snapshot_number_of_parallel_tables,omitempty"`
 
-	// (Number) Interval in seconds between CDC syncs. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
+	// Interval in seconds between CDC syncs. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
 	// Interval in seconds to sync data from MongoDB during CDC replication.
 	SyncIntervalSeconds *float64 `json:"syncIntervalSeconds,omitempty" tf:"sync_interval_seconds,omitempty"`
 
-	// (Boolean) Store JSON values in native ClickHouse JSON format. When disabled, JSON data is stored as String.
 	// Store JSON values in native ClickHouse JSON format. When disabled, JSON data is stored as String.
 	UseJSONNativeFormat *bool `json:"useJsonNativeFormat,omitempty" tf:"use_json_native_format,omitempty"`
 }
 
 type MongodbSettingsObservation struct {
 
-	// (Boolean) Enable hard delete behavior in ReplacingMergeTree for MongoDB DELETE operations.
 	// Enable hard delete behavior in ReplacingMergeTree for MongoDB DELETE operations.
 	DeleteOnMerge *bool `json:"deleteOnMerge,omitempty" tf:"delete_on_merge,omitempty"`
 
-	// (Number) Number of parallel workers during initial load.
+	// Number of parallel workers during initial load.
 	// Number of parallel workers to use per collection during the initial snapshot phase. Can only be set at creation time; changing it forces pipe replacement.
 	InitialLoadParallelism *float64 `json:"initialLoadParallelism,omitempty" tf:"initial_load_parallelism,omitempty"`
 
-	// (Number) Number of rows to pull in each batch during CDC replication.
 	// Number of rows to pull in each batch during CDC replication.
 	PullBatchSize *float64 `json:"pullBatchSize,omitempty" tf:"pull_batch_size,omitempty"`
 
-	// (String) Replication mode for the BigQuery pipe. (cdc, snapshot, cdc_only)
+	// Replication mode for the BigQuery pipe. (cdc, snapshot, cdc_only)
 	// Replication mode for the MongoDB pipe. (`cdc`, `snapshot`, `cdc_only`)
 	ReplicationMode *string `json:"replicationMode,omitempty" tf:"replication_mode,omitempty"`
 
-	// (Number) Number of rows to snapshot per partition.
+	// Number of rows to snapshot per partition.
 	// Number of rows per partition during the snapshot phase.
 	SnapshotNumRowsPerPartition *float64 `json:"snapshotNumRowsPerPartition,omitempty" tf:"snapshot_num_rows_per_partition,omitempty"`
 
-	// (Number) Number of parallel tables to snapshot.
+	// Number of parallel tables to snapshot.
 	// Number of collections to snapshot in parallel during the initial load phase.
 	SnapshotNumberOfParallelTables *float64 `json:"snapshotNumberOfParallelTables,omitempty" tf:"snapshot_number_of_parallel_tables,omitempty"`
 
-	// (Number) Interval in seconds between CDC syncs. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
+	// Interval in seconds between CDC syncs. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
 	// Interval in seconds to sync data from MongoDB during CDC replication.
 	SyncIntervalSeconds *float64 `json:"syncIntervalSeconds,omitempty" tf:"sync_interval_seconds,omitempty"`
 
-	// (Boolean) Store JSON values in native ClickHouse JSON format. When disabled, JSON data is stored as String.
 	// Store JSON values in native ClickHouse JSON format. When disabled, JSON data is stored as String.
 	UseJSONNativeFormat *bool `json:"useJsonNativeFormat,omitempty" tf:"use_json_native_format,omitempty"`
 }
 
 type MongodbSettingsParameters struct {
 
-	// (Boolean) Enable hard delete behavior in ReplacingMergeTree for MongoDB DELETE operations.
 	// Enable hard delete behavior in ReplacingMergeTree for MongoDB DELETE operations.
 	// +kubebuilder:validation:Optional
 	DeleteOnMerge *bool `json:"deleteOnMerge,omitempty" tf:"delete_on_merge,omitempty"`
 
-	// (Number) Number of parallel workers during initial load.
+	// Number of parallel workers during initial load.
 	// Number of parallel workers to use per collection during the initial snapshot phase. Can only be set at creation time; changing it forces pipe replacement.
 	// +kubebuilder:validation:Optional
 	InitialLoadParallelism *float64 `json:"initialLoadParallelism,omitempty" tf:"initial_load_parallelism,omitempty"`
 
-	// (Number) Number of rows to pull in each batch during CDC replication.
 	// Number of rows to pull in each batch during CDC replication.
 	// +kubebuilder:validation:Optional
 	PullBatchSize *float64 `json:"pullBatchSize,omitempty" tf:"pull_batch_size,omitempty"`
 
-	// (String) Replication mode for the BigQuery pipe. (cdc, snapshot, cdc_only)
+	// Replication mode for the BigQuery pipe. (cdc, snapshot, cdc_only)
 	// Replication mode for the MongoDB pipe. (`cdc`, `snapshot`, `cdc_only`)
 	// +kubebuilder:validation:Optional
 	ReplicationMode *string `json:"replicationMode" tf:"replication_mode,omitempty"`
 
-	// (Number) Number of rows to snapshot per partition.
+	// Number of rows to snapshot per partition.
 	// Number of rows per partition during the snapshot phase.
 	// +kubebuilder:validation:Optional
 	SnapshotNumRowsPerPartition *float64 `json:"snapshotNumRowsPerPartition,omitempty" tf:"snapshot_num_rows_per_partition,omitempty"`
 
-	// (Number) Number of parallel tables to snapshot.
+	// Number of parallel tables to snapshot.
 	// Number of collections to snapshot in parallel during the initial load phase.
 	// +kubebuilder:validation:Optional
 	SnapshotNumberOfParallelTables *float64 `json:"snapshotNumberOfParallelTables,omitempty" tf:"snapshot_number_of_parallel_tables,omitempty"`
 
-	// (Number) Interval in seconds between CDC syncs. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
+	// Interval in seconds between CDC syncs. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
 	// Interval in seconds to sync data from MongoDB during CDC replication.
 	// +kubebuilder:validation:Optional
 	SyncIntervalSeconds *float64 `json:"syncIntervalSeconds,omitempty" tf:"sync_interval_seconds,omitempty"`
 
-	// (Boolean) Store JSON values in native ClickHouse JSON format. When disabled, JSON data is stored as String.
 	// Store JSON values in native ClickHouse JSON format. When disabled, JSON data is stored as String.
 	// +kubebuilder:validation:Optional
 	UseJSONNativeFormat *bool `json:"useJsonNativeFormat,omitempty" tf:"use_json_native_format,omitempty"`
@@ -1380,83 +1221,71 @@ type MongodbSettingsParameters struct {
 
 type MongodbTableMappingsInitParameters struct {
 
-	// (Boolean) Persist the full document as it was right before it was deleted, instead of just its _id, when MongoDB delete events are ingested. Requires changeStreamPreAndPostImages to be enabled on the source collection. Has no effect on snapshot only pipes.
 	// Persist the full document as it was right before it was deleted, instead of just its `_id`, when MongoDB delete events are ingested. Requires `changeStreamPreAndPostImages` to be enabled on the source collection. Has no effect on `snapshot` only pipes.
 	PersistDeletedDocuments *bool `json:"persistDeletedDocuments,omitempty" tf:"persist_deleted_documents,omitempty"`
 
-	// (String) MongoDB source collection name.
 	// MongoDB source collection name.
 	SourceCollection *string `json:"sourceCollection,omitempty" tf:"source_collection,omitempty"`
 
-	// (String) MongoDB source database name.
 	// MongoDB source database name.
 	SourceDatabaseName *string `json:"sourceDatabaseName,omitempty" tf:"source_database_name,omitempty"`
 
-	// (Attributes) Replicate the collection into typed ClickHouse columns instead of a single JSON document column. Setting this block enables structured ingestion. When columns is omitted, they are inferred from a sample of the collection documents, however inference is not available for pipes using ssh_key_resource_id. Cannot be changed on an existing table mapping: remove the mapping and add it again instead. (see below for nested schema)
+	// Replicate the collection into typed ClickHouse columns instead of a single JSON document column. Setting this block enables structured ingestion. When columns is omitted, they are inferred from a sample of the collection documents, however inference is not available for pipes using ssh_key_resource_id. Cannot be changed on an existing table mapping: remove the mapping and add it again instead.
 	StructuredIngestion *StructuredIngestionInitParameters `json:"structuredIngestion,omitempty" tf:"structured_ingestion,omitempty"`
 
-	// (String) Table engine to use for the target table. (MergeTree, ReplacingMergeTree, Null)
 	// Table engine to use for the target table. (`MergeTree`, `ReplacingMergeTree`, `Null`)
 	TableEngine *string `json:"tableEngine,omitempty" tf:"table_engine,omitempty"`
 
-	// (String) Target table name in ClickHouse.
+	// Target table name in ClickHouse.
 	// ClickHouse target table name. The table will be created automatically if it does not exist.
 	TargetTable *string `json:"targetTable,omitempty" tf:"target_table,omitempty"`
 }
 
 type MongodbTableMappingsObservation struct {
 
-	// (Boolean) Persist the full document as it was right before it was deleted, instead of just its _id, when MongoDB delete events are ingested. Requires changeStreamPreAndPostImages to be enabled on the source collection. Has no effect on snapshot only pipes.
 	// Persist the full document as it was right before it was deleted, instead of just its `_id`, when MongoDB delete events are ingested. Requires `changeStreamPreAndPostImages` to be enabled on the source collection. Has no effect on `snapshot` only pipes.
 	PersistDeletedDocuments *bool `json:"persistDeletedDocuments,omitempty" tf:"persist_deleted_documents,omitempty"`
 
-	// (String) MongoDB source collection name.
 	// MongoDB source collection name.
 	SourceCollection *string `json:"sourceCollection,omitempty" tf:"source_collection,omitempty"`
 
-	// (String) MongoDB source database name.
 	// MongoDB source database name.
 	SourceDatabaseName *string `json:"sourceDatabaseName,omitempty" tf:"source_database_name,omitempty"`
 
-	// (Attributes) Replicate the collection into typed ClickHouse columns instead of a single JSON document column. Setting this block enables structured ingestion. When columns is omitted, they are inferred from a sample of the collection documents, however inference is not available for pipes using ssh_key_resource_id. Cannot be changed on an existing table mapping: remove the mapping and add it again instead. (see below for nested schema)
+	// Replicate the collection into typed ClickHouse columns instead of a single JSON document column. Setting this block enables structured ingestion. When columns is omitted, they are inferred from a sample of the collection documents, however inference is not available for pipes using ssh_key_resource_id. Cannot be changed on an existing table mapping: remove the mapping and add it again instead.
 	StructuredIngestion *StructuredIngestionObservation `json:"structuredIngestion,omitempty" tf:"structured_ingestion,omitempty"`
 
-	// (String) Table engine to use for the target table. (MergeTree, ReplacingMergeTree, Null)
 	// Table engine to use for the target table. (`MergeTree`, `ReplacingMergeTree`, `Null`)
 	TableEngine *string `json:"tableEngine,omitempty" tf:"table_engine,omitempty"`
 
-	// (String) Target table name in ClickHouse.
+	// Target table name in ClickHouse.
 	// ClickHouse target table name. The table will be created automatically if it does not exist.
 	TargetTable *string `json:"targetTable,omitempty" tf:"target_table,omitempty"`
 }
 
 type MongodbTableMappingsParameters struct {
 
-	// (Boolean) Persist the full document as it was right before it was deleted, instead of just its _id, when MongoDB delete events are ingested. Requires changeStreamPreAndPostImages to be enabled on the source collection. Has no effect on snapshot only pipes.
 	// Persist the full document as it was right before it was deleted, instead of just its `_id`, when MongoDB delete events are ingested. Requires `changeStreamPreAndPostImages` to be enabled on the source collection. Has no effect on `snapshot` only pipes.
 	// +kubebuilder:validation:Optional
 	PersistDeletedDocuments *bool `json:"persistDeletedDocuments,omitempty" tf:"persist_deleted_documents,omitempty"`
 
-	// (String) MongoDB source collection name.
 	// MongoDB source collection name.
 	// +kubebuilder:validation:Optional
 	SourceCollection *string `json:"sourceCollection" tf:"source_collection,omitempty"`
 
-	// (String) MongoDB source database name.
 	// MongoDB source database name.
 	// +kubebuilder:validation:Optional
 	SourceDatabaseName *string `json:"sourceDatabaseName" tf:"source_database_name,omitempty"`
 
-	// (Attributes) Replicate the collection into typed ClickHouse columns instead of a single JSON document column. Setting this block enables structured ingestion. When columns is omitted, they are inferred from a sample of the collection documents, however inference is not available for pipes using ssh_key_resource_id. Cannot be changed on an existing table mapping: remove the mapping and add it again instead. (see below for nested schema)
+	// Replicate the collection into typed ClickHouse columns instead of a single JSON document column. Setting this block enables structured ingestion. When columns is omitted, they are inferred from a sample of the collection documents, however inference is not available for pipes using ssh_key_resource_id. Cannot be changed on an existing table mapping: remove the mapping and add it again instead.
 	// +kubebuilder:validation:Optional
 	StructuredIngestion *StructuredIngestionParameters `json:"structuredIngestion,omitempty" tf:"structured_ingestion,omitempty"`
 
-	// (String) Table engine to use for the target table. (MergeTree, ReplacingMergeTree, Null)
 	// Table engine to use for the target table. (`MergeTree`, `ReplacingMergeTree`, `Null`)
 	// +kubebuilder:validation:Optional
 	TableEngine *string `json:"tableEngine,omitempty" tf:"table_engine,omitempty"`
 
-	// (String) Target table name in ClickHouse.
+	// Target table name in ClickHouse.
 	// ClickHouse target table name. The table will be created automatically if it does not exist.
 	// +kubebuilder:validation:Optional
 	TargetTable *string `json:"targetTable" tf:"target_table,omitempty"`
@@ -1464,48 +1293,45 @@ type MongodbTableMappingsParameters struct {
 
 type MySQLCredentialsInitParameters struct {
 
-	// (String, Sensitive) The password for the Kafka source. Use password_wo instead to keep the value out of state.
+	// The password for the Kafka source. Use password_wo instead to keep the value out of state.
 	// The password for the MySQL instance. Use `password_wo` instead to keep the value out of state.
 	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
-	// only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
+	// Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
 	// Write-only password for the MySQL instance. Not persisted to state. Pair with `password_wo_version` to trigger updates.
 	PasswordWoSecretRef *v2.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
 
-	// (Number) Version trigger for password_wo. Increment to push a new password to the API.
 	// Version trigger for `password_wo`. Increment to push a new password to the API.
 	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
 
-	// (String, Sensitive) The username for the Kafka source.
+	// The username for the Kafka source.
 	// The username for the MySQL instance.
 	UsernameSecretRef v2.SecretKeySelector `json:"usernameSecretRef" tf:"-"`
 }
 
 type MySQLCredentialsObservation struct {
 
-	// (Number) Version trigger for password_wo. Increment to push a new password to the API.
 	// Version trigger for `password_wo`. Increment to push a new password to the API.
 	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
 }
 
 type MySQLCredentialsParameters struct {
 
-	// (String, Sensitive) The password for the Kafka source. Use password_wo instead to keep the value out of state.
+	// The password for the Kafka source. Use password_wo instead to keep the value out of state.
 	// The password for the MySQL instance. Use `password_wo` instead to keep the value out of state.
 	// +kubebuilder:validation:Optional
 	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
-	// only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
+	// Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
 	// Write-only password for the MySQL instance. Not persisted to state. Pair with `password_wo_version` to trigger updates.
 	// +kubebuilder:validation:Optional
 	PasswordWoSecretRef *v2.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
 
-	// (Number) Version trigger for password_wo. Increment to push a new password to the API.
 	// Version trigger for `password_wo`. Increment to push a new password to the API.
 	// +kubebuilder:validation:Optional
 	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
 
-	// (String, Sensitive) The username for the Kafka source.
+	// The username for the Kafka source.
 	// The username for the MySQL instance.
 	// +kubebuilder:validation:Optional
 	UsernameSecretRef v2.SecretKeySelector `json:"usernameSecretRef" tf:"-"`
@@ -1513,34 +1339,31 @@ type MySQLCredentialsParameters struct {
 
 type MySQLInitParameters struct {
 
-	// (String) Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
+	// Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
 	// Authentication method for MySQL connection. Supported values: `basic`, `IAM_ROLE`, `SERVICE_ACCOUNT_WORKLOAD_IDENTITY`. Default is `basic`.
 	Authentication *string `json:"authentication,omitempty" tf:"authentication,omitempty"`
 
-	// (String) PEM encoded CA certificates to validate the broker's certificate.
+	// PEM encoded CA certificates to validate the broker's certificate.
 	// PEM encoded CA certificate to validate the MySQL server certificate.
 	CACertificate *string `json:"caCertificate,omitempty" tf:"ca_certificate,omitempty"`
 
-	// (Attributes, Sensitive) The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY. (see below for nested schema)
+	// The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY.
 	Credentials *MySQLCredentialsInitParameters `json:"credentials,omitempty" tf:"credentials,omitempty"`
 
-	// (Boolean) Disable TLS for the MongoDB connection. Defaults to false (TLS enabled).
+	// Disable TLS for the MongoDB connection. Defaults to false (TLS enabled).
 	// Disable TLS for the MySQL connection.
 	DisableTLS *bool `json:"disableTls,omitempty" tf:"disable_tls,omitempty"`
 
-	// (String) The hostname of the MySQL instance. For SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication, use the Cloud SQL instance connection name (project:region:instance).
 	// The hostname of the MySQL instance. For `SERVICE_ACCOUNT_WORKLOAD_IDENTITY` authentication, use the Cloud SQL instance connection name (`project:region:instance`).
 	Host *string `json:"host,omitempty" tf:"host,omitempty"`
 
-	// (String) The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
+	// The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
 	// IAM role ARN for IAM authentication. Required when authentication is set to `IAM_ROLE`.
 	IAMRole *string `json:"iamRole,omitempty" tf:"iam_role,omitempty"`
 
-	// (Number) The port of the MySQL instance. Default is 3306.
 	// The port of the MySQL instance. Default is 3306.
 	Port *float64 `json:"port,omitempty" tf:"port,omitempty"`
 
-	// (String) ID of a standalone SSH key resource (clickhouse_clickpipes_ssh_key) to tunnel the connection through. Mutually exclusive with inline SSH configuration. Immutable; changing it forces resource replacement.
 	// ID of a standalone SSH key resource (`clickhouse_clickpipes_ssh_key`) to tunnel the connection through. Mutually exclusive with inline SSH configuration. Immutable; changing it forces resource replacement.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickpipes/v1alpha1.SSHKey
 	SSHKeyResourceID *string `json:"sshKeyResourceId,omitempty" tf:"ssh_key_resource_id,omitempty"`
@@ -1553,122 +1376,114 @@ type MySQLInitParameters struct {
 	// +kubebuilder:validation:Optional
 	SSHKeyResourceIDSelector *v2.Selector `json:"sshKeyResourceIdSelector,omitempty" tf:"-"`
 
-	// zero unsigned 32-bit integer (1 to 4294967295).
 	// Optional MySQL `server_id` the pipe declares itself as in the MySQL replication topology. Must be unique across replicas connected to the source. If omitted, one is assigned randomly. Must be a non-zero unsigned 32-bit integer (1 to 4294967295).
 	ServerID *float64 `json:"serverId,omitempty" tf:"server_id,omitempty"`
 
-	// (Dynamic) Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
+	// Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
 	Settings *MySQLSettingsInitParameters `json:"settings,omitempty" tf:"settings,omitempty"`
 
-	// (Boolean) Skip certificate verification for the MongoDB connection.
+	// Skip certificate verification for the MongoDB connection.
 	// Skip certificate verification for the MySQL connection.
 	SkipCertVerification *bool `json:"skipCertVerification,omitempty" tf:"skip_cert_verification,omitempty"`
 
-	// (String) TLS/SSL host for secure connections.
+	// TLS/SSL host for secure connections.
 	// TLS/SSL host for secure connections. Used to verify the server certificate.
 	TLSHost *string `json:"tlsHost,omitempty" tf:"tls_host,omitempty"`
 
-	// (Attributes List) Table mappings from BigQuery source to ClickHouse destination. (see below for nested schema)
+	// Table mappings from BigQuery source to ClickHouse destination.
 	TableMappings []MySQLTableMappingsInitParameters `json:"tableMappings,omitempty" tf:"table_mappings,omitempty"`
 
-	// (String) The type of the column.
+	// The type of the column.
 	// The type of MySQL-compatible source. (`mysql`, `rdsmysql`, `auroramysql`, `cloudsqlmysql`, `planetscalevitess`, `mariadb`, `rdsmariadb`). Default is `mysql`.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
 type MySQLObservation struct {
 
-	// (String) Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
+	// Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
 	// Authentication method for MySQL connection. Supported values: `basic`, `IAM_ROLE`, `SERVICE_ACCOUNT_WORKLOAD_IDENTITY`. Default is `basic`.
 	Authentication *string `json:"authentication,omitempty" tf:"authentication,omitempty"`
 
-	// (String) PEM encoded CA certificates to validate the broker's certificate.
+	// PEM encoded CA certificates to validate the broker's certificate.
 	// PEM encoded CA certificate to validate the MySQL server certificate.
 	CACertificate *string `json:"caCertificate,omitempty" tf:"ca_certificate,omitempty"`
 
-	// (Attributes, Sensitive) The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY. (see below for nested schema)
+	// The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY.
 	Credentials *MySQLCredentialsObservation `json:"credentials,omitempty" tf:"credentials,omitempty"`
 
-	// (Boolean) Disable TLS for the MongoDB connection. Defaults to false (TLS enabled).
+	// Disable TLS for the MongoDB connection. Defaults to false (TLS enabled).
 	// Disable TLS for the MySQL connection.
 	DisableTLS *bool `json:"disableTls,omitempty" tf:"disable_tls,omitempty"`
 
-	// (String) The hostname of the MySQL instance. For SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication, use the Cloud SQL instance connection name (project:region:instance).
 	// The hostname of the MySQL instance. For `SERVICE_ACCOUNT_WORKLOAD_IDENTITY` authentication, use the Cloud SQL instance connection name (`project:region:instance`).
 	Host *string `json:"host,omitempty" tf:"host,omitempty"`
 
-	// (String) The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
+	// The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
 	// IAM role ARN for IAM authentication. Required when authentication is set to `IAM_ROLE`.
 	IAMRole *string `json:"iamRole,omitempty" tf:"iam_role,omitempty"`
 
-	// (Number) The port of the MySQL instance. Default is 3306.
 	// The port of the MySQL instance. Default is 3306.
 	Port *float64 `json:"port,omitempty" tf:"port,omitempty"`
 
-	// (String) ID of a standalone SSH key resource (clickhouse_clickpipes_ssh_key) to tunnel the connection through. Mutually exclusive with inline SSH configuration. Immutable; changing it forces resource replacement.
 	// ID of a standalone SSH key resource (`clickhouse_clickpipes_ssh_key`) to tunnel the connection through. Mutually exclusive with inline SSH configuration. Immutable; changing it forces resource replacement.
 	SSHKeyResourceID *string `json:"sshKeyResourceId,omitempty" tf:"ssh_key_resource_id,omitempty"`
 
-	// zero unsigned 32-bit integer (1 to 4294967295).
 	// Optional MySQL `server_id` the pipe declares itself as in the MySQL replication topology. Must be unique across replicas connected to the source. If omitted, one is assigned randomly. Must be a non-zero unsigned 32-bit integer (1 to 4294967295).
 	ServerID *float64 `json:"serverId,omitempty" tf:"server_id,omitempty"`
 
-	// (Dynamic) Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
+	// Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
 	Settings *MySQLSettingsObservation `json:"settings,omitempty" tf:"settings,omitempty"`
 
-	// (Boolean) Skip certificate verification for the MongoDB connection.
+	// Skip certificate verification for the MongoDB connection.
 	// Skip certificate verification for the MySQL connection.
 	SkipCertVerification *bool `json:"skipCertVerification,omitempty" tf:"skip_cert_verification,omitempty"`
 
-	// (String) TLS/SSL host for secure connections.
+	// TLS/SSL host for secure connections.
 	// TLS/SSL host for secure connections. Used to verify the server certificate.
 	TLSHost *string `json:"tlsHost,omitempty" tf:"tls_host,omitempty"`
 
-	// (Attributes List) Table mappings from BigQuery source to ClickHouse destination. (see below for nested schema)
+	// Table mappings from BigQuery source to ClickHouse destination.
 	TableMappings []MySQLTableMappingsObservation `json:"tableMappings,omitempty" tf:"table_mappings,omitempty"`
 
-	// (String) The type of the column.
+	// The type of the column.
 	// The type of MySQL-compatible source. (`mysql`, `rdsmysql`, `auroramysql`, `cloudsqlmysql`, `planetscalevitess`, `mariadb`, `rdsmariadb`). Default is `mysql`.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
 type MySQLParameters struct {
 
-	// (String) Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
+	// Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
 	// Authentication method for MySQL connection. Supported values: `basic`, `IAM_ROLE`, `SERVICE_ACCOUNT_WORKLOAD_IDENTITY`. Default is `basic`.
 	// +kubebuilder:validation:Optional
 	Authentication *string `json:"authentication,omitempty" tf:"authentication,omitempty"`
 
-	// (String) PEM encoded CA certificates to validate the broker's certificate.
+	// PEM encoded CA certificates to validate the broker's certificate.
 	// PEM encoded CA certificate to validate the MySQL server certificate.
 	// +kubebuilder:validation:Optional
 	CACertificate *string `json:"caCertificate,omitempty" tf:"ca_certificate,omitempty"`
 
-	// (Attributes, Sensitive) The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY. (see below for nested schema)
+	// The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY.
 	// +kubebuilder:validation:Optional
 	Credentials *MySQLCredentialsParameters `json:"credentials,omitempty" tf:"credentials,omitempty"`
 
-	// (Boolean) Disable TLS for the MongoDB connection. Defaults to false (TLS enabled).
+	// Disable TLS for the MongoDB connection. Defaults to false (TLS enabled).
 	// Disable TLS for the MySQL connection.
 	// +kubebuilder:validation:Optional
 	DisableTLS *bool `json:"disableTls,omitempty" tf:"disable_tls,omitempty"`
 
-	// (String) The hostname of the MySQL instance. For SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication, use the Cloud SQL instance connection name (project:region:instance).
 	// The hostname of the MySQL instance. For `SERVICE_ACCOUNT_WORKLOAD_IDENTITY` authentication, use the Cloud SQL instance connection name (`project:region:instance`).
 	// +kubebuilder:validation:Optional
 	Host *string `json:"host" tf:"host,omitempty"`
 
-	// (String) The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
+	// The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
 	// IAM role ARN for IAM authentication. Required when authentication is set to `IAM_ROLE`.
 	// +kubebuilder:validation:Optional
 	IAMRole *string `json:"iamRole,omitempty" tf:"iam_role,omitempty"`
 
-	// (Number) The port of the MySQL instance. Default is 3306.
 	// The port of the MySQL instance. Default is 3306.
 	// +kubebuilder:validation:Optional
 	Port *float64 `json:"port,omitempty" tf:"port,omitempty"`
 
-	// (String) ID of a standalone SSH key resource (clickhouse_clickpipes_ssh_key) to tunnel the connection through. Mutually exclusive with inline SSH configuration. Immutable; changing it forces resource replacement.
 	// ID of a standalone SSH key resource (`clickhouse_clickpipes_ssh_key`) to tunnel the connection through. Mutually exclusive with inline SSH configuration. Immutable; changing it forces resource replacement.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickpipes/v1alpha1.SSHKey
 	// +kubebuilder:validation:Optional
@@ -1682,30 +1497,29 @@ type MySQLParameters struct {
 	// +kubebuilder:validation:Optional
 	SSHKeyResourceIDSelector *v2.Selector `json:"sshKeyResourceIdSelector,omitempty" tf:"-"`
 
-	// zero unsigned 32-bit integer (1 to 4294967295).
 	// Optional MySQL `server_id` the pipe declares itself as in the MySQL replication topology. Must be unique across replicas connected to the source. If omitted, one is assigned randomly. Must be a non-zero unsigned 32-bit integer (1 to 4294967295).
 	// +kubebuilder:validation:Optional
 	ServerID *float64 `json:"serverId,omitempty" tf:"server_id,omitempty"`
 
-	// (Dynamic) Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
+	// Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
 	// +kubebuilder:validation:Optional
 	Settings *MySQLSettingsParameters `json:"settings" tf:"settings,omitempty"`
 
-	// (Boolean) Skip certificate verification for the MongoDB connection.
+	// Skip certificate verification for the MongoDB connection.
 	// Skip certificate verification for the MySQL connection.
 	// +kubebuilder:validation:Optional
 	SkipCertVerification *bool `json:"skipCertVerification,omitempty" tf:"skip_cert_verification,omitempty"`
 
-	// (String) TLS/SSL host for secure connections.
+	// TLS/SSL host for secure connections.
 	// TLS/SSL host for secure connections. Used to verify the server certificate.
 	// +kubebuilder:validation:Optional
 	TLSHost *string `json:"tlsHost,omitempty" tf:"tls_host,omitempty"`
 
-	// (Attributes List) Table mappings from BigQuery source to ClickHouse destination. (see below for nested schema)
+	// Table mappings from BigQuery source to ClickHouse destination.
 	// +kubebuilder:validation:Optional
 	TableMappings []MySQLTableMappingsParameters `json:"tableMappings" tf:"table_mappings,omitempty"`
 
-	// (String) The type of the column.
+	// The type of the column.
 	// The type of MySQL-compatible source. (`mysql`, `rdsmysql`, `auroramysql`, `cloudsqlmysql`, `planetscalevitess`, `mariadb`, `rdsmariadb`). Default is `mysql`.
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
@@ -1713,138 +1527,123 @@ type MySQLParameters struct {
 
 type MySQLSettingsInitParameters struct {
 
-	// (Boolean) Allow nullable columns in the destination table.
 	// Allow nullable columns in the destination table.
 	AllowNullableColumns *bool `json:"allowNullableColumns,omitempty" tf:"allow_nullable_columns,omitempty"`
 
-	// (Boolean) Enable hard delete behavior in ReplacingMergeTree for MongoDB DELETE operations.
+	// Enable hard delete behavior in ReplacingMergeTree for MongoDB DELETE operations.
 	// Enable hard delete behavior in ReplacingMergeTree for MySQL DELETE operations.
 	DeleteOnMerge *bool `json:"deleteOnMerge,omitempty" tf:"delete_on_merge,omitempty"`
 
-	// (Number) Number of parallel workers during initial load.
+	// Number of parallel workers during initial load.
 	// Number of parallel connections to use during initial load.
 	InitialLoadParallelism *float64 `json:"initialLoadParallelism,omitempty" tf:"initial_load_parallelism,omitempty"`
 
-	// (Number) Number of rows to pull in each batch during CDC replication.
+	// Number of rows to pull in each batch during CDC replication.
 	// Number of rows to pull in each batch.
 	PullBatchSize *float64 `json:"pullBatchSize,omitempty" tf:"pull_batch_size,omitempty"`
 
-	// (String) Replication mechanism for the MySQL pipe. (GTID, FILE_POS). Default is GTID. Mechanisms other than GTID (e.g. FILE_POS) must be enabled for your organization; contact ClickHouse support to enable this feature.
 	// Replication mechanism for the MySQL pipe. (`GTID`, `FILE_POS`). Default is `GTID`. Mechanisms other than `GTID` (e.g. `FILE_POS`) must be enabled for your organization; contact ClickHouse support to enable this feature.
 	ReplicationMechanism *string `json:"replicationMechanism,omitempty" tf:"replication_mechanism,omitempty"`
 
-	// (String) Replication mode for the BigQuery pipe. (cdc, snapshot, cdc_only)
+	// Replication mode for the BigQuery pipe. (cdc, snapshot, cdc_only)
 	// Replication mode for the MySQL pipe. (`cdc`, `snapshot`, `cdc_only`)
 	ReplicationMode *string `json:"replicationMode,omitempty" tf:"replication_mode,omitempty"`
 
-	// (Number) Number of rows to snapshot per partition.
 	// Number of rows to snapshot per partition.
 	SnapshotNumRowsPerPartition *float64 `json:"snapshotNumRowsPerPartition,omitempty" tf:"snapshot_num_rows_per_partition,omitempty"`
 
-	// (Number) Number of parallel tables to snapshot.
 	// Number of parallel tables to snapshot.
 	SnapshotNumberOfParallelTables *float64 `json:"snapshotNumberOfParallelTables,omitempty" tf:"snapshot_number_of_parallel_tables,omitempty"`
 
-	// (Number) Interval in seconds between CDC syncs. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
+	// Interval in seconds between CDC syncs. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
 	// Interval in seconds to sync data from MySQL.
 	SyncIntervalSeconds *float64 `json:"syncIntervalSeconds,omitempty" tf:"sync_interval_seconds,omitempty"`
 
-	// (Boolean) Enable compression for the MySQL replication connection.
 	// Enable compression for the MySQL replication connection.
 	UseCompression *bool `json:"useCompression,omitempty" tf:"use_compression,omitempty"`
 }
 
 type MySQLSettingsObservation struct {
 
-	// (Boolean) Allow nullable columns in the destination table.
 	// Allow nullable columns in the destination table.
 	AllowNullableColumns *bool `json:"allowNullableColumns,omitempty" tf:"allow_nullable_columns,omitempty"`
 
-	// (Boolean) Enable hard delete behavior in ReplacingMergeTree for MongoDB DELETE operations.
+	// Enable hard delete behavior in ReplacingMergeTree for MongoDB DELETE operations.
 	// Enable hard delete behavior in ReplacingMergeTree for MySQL DELETE operations.
 	DeleteOnMerge *bool `json:"deleteOnMerge,omitempty" tf:"delete_on_merge,omitempty"`
 
-	// (Number) Number of parallel workers during initial load.
+	// Number of parallel workers during initial load.
 	// Number of parallel connections to use during initial load.
 	InitialLoadParallelism *float64 `json:"initialLoadParallelism,omitempty" tf:"initial_load_parallelism,omitempty"`
 
-	// (Number) Number of rows to pull in each batch during CDC replication.
+	// Number of rows to pull in each batch during CDC replication.
 	// Number of rows to pull in each batch.
 	PullBatchSize *float64 `json:"pullBatchSize,omitempty" tf:"pull_batch_size,omitempty"`
 
-	// (String) Replication mechanism for the MySQL pipe. (GTID, FILE_POS). Default is GTID. Mechanisms other than GTID (e.g. FILE_POS) must be enabled for your organization; contact ClickHouse support to enable this feature.
 	// Replication mechanism for the MySQL pipe. (`GTID`, `FILE_POS`). Default is `GTID`. Mechanisms other than `GTID` (e.g. `FILE_POS`) must be enabled for your organization; contact ClickHouse support to enable this feature.
 	ReplicationMechanism *string `json:"replicationMechanism,omitempty" tf:"replication_mechanism,omitempty"`
 
-	// (String) Replication mode for the BigQuery pipe. (cdc, snapshot, cdc_only)
+	// Replication mode for the BigQuery pipe. (cdc, snapshot, cdc_only)
 	// Replication mode for the MySQL pipe. (`cdc`, `snapshot`, `cdc_only`)
 	ReplicationMode *string `json:"replicationMode,omitempty" tf:"replication_mode,omitempty"`
 
-	// (Number) Number of rows to snapshot per partition.
 	// Number of rows to snapshot per partition.
 	SnapshotNumRowsPerPartition *float64 `json:"snapshotNumRowsPerPartition,omitempty" tf:"snapshot_num_rows_per_partition,omitempty"`
 
-	// (Number) Number of parallel tables to snapshot.
 	// Number of parallel tables to snapshot.
 	SnapshotNumberOfParallelTables *float64 `json:"snapshotNumberOfParallelTables,omitempty" tf:"snapshot_number_of_parallel_tables,omitempty"`
 
-	// (Number) Interval in seconds between CDC syncs. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
+	// Interval in seconds between CDC syncs. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
 	// Interval in seconds to sync data from MySQL.
 	SyncIntervalSeconds *float64 `json:"syncIntervalSeconds,omitempty" tf:"sync_interval_seconds,omitempty"`
 
-	// (Boolean) Enable compression for the MySQL replication connection.
 	// Enable compression for the MySQL replication connection.
 	UseCompression *bool `json:"useCompression,omitempty" tf:"use_compression,omitempty"`
 }
 
 type MySQLSettingsParameters struct {
 
-	// (Boolean) Allow nullable columns in the destination table.
 	// Allow nullable columns in the destination table.
 	// +kubebuilder:validation:Optional
 	AllowNullableColumns *bool `json:"allowNullableColumns,omitempty" tf:"allow_nullable_columns,omitempty"`
 
-	// (Boolean) Enable hard delete behavior in ReplacingMergeTree for MongoDB DELETE operations.
+	// Enable hard delete behavior in ReplacingMergeTree for MongoDB DELETE operations.
 	// Enable hard delete behavior in ReplacingMergeTree for MySQL DELETE operations.
 	// +kubebuilder:validation:Optional
 	DeleteOnMerge *bool `json:"deleteOnMerge,omitempty" tf:"delete_on_merge,omitempty"`
 
-	// (Number) Number of parallel workers during initial load.
+	// Number of parallel workers during initial load.
 	// Number of parallel connections to use during initial load.
 	// +kubebuilder:validation:Optional
 	InitialLoadParallelism *float64 `json:"initialLoadParallelism,omitempty" tf:"initial_load_parallelism,omitempty"`
 
-	// (Number) Number of rows to pull in each batch during CDC replication.
+	// Number of rows to pull in each batch during CDC replication.
 	// Number of rows to pull in each batch.
 	// +kubebuilder:validation:Optional
 	PullBatchSize *float64 `json:"pullBatchSize,omitempty" tf:"pull_batch_size,omitempty"`
 
-	// (String) Replication mechanism for the MySQL pipe. (GTID, FILE_POS). Default is GTID. Mechanisms other than GTID (e.g. FILE_POS) must be enabled for your organization; contact ClickHouse support to enable this feature.
 	// Replication mechanism for the MySQL pipe. (`GTID`, `FILE_POS`). Default is `GTID`. Mechanisms other than `GTID` (e.g. `FILE_POS`) must be enabled for your organization; contact ClickHouse support to enable this feature.
 	// +kubebuilder:validation:Optional
 	ReplicationMechanism *string `json:"replicationMechanism,omitempty" tf:"replication_mechanism,omitempty"`
 
-	// (String) Replication mode for the BigQuery pipe. (cdc, snapshot, cdc_only)
+	// Replication mode for the BigQuery pipe. (cdc, snapshot, cdc_only)
 	// Replication mode for the MySQL pipe. (`cdc`, `snapshot`, `cdc_only`)
 	// +kubebuilder:validation:Optional
 	ReplicationMode *string `json:"replicationMode" tf:"replication_mode,omitempty"`
 
-	// (Number) Number of rows to snapshot per partition.
 	// Number of rows to snapshot per partition.
 	// +kubebuilder:validation:Optional
 	SnapshotNumRowsPerPartition *float64 `json:"snapshotNumRowsPerPartition,omitempty" tf:"snapshot_num_rows_per_partition,omitempty"`
 
-	// (Number) Number of parallel tables to snapshot.
 	// Number of parallel tables to snapshot.
 	// +kubebuilder:validation:Optional
 	SnapshotNumberOfParallelTables *float64 `json:"snapshotNumberOfParallelTables,omitempty" tf:"snapshot_number_of_parallel_tables,omitempty"`
 
-	// (Number) Interval in seconds between CDC syncs. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
+	// Interval in seconds between CDC syncs. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
 	// Interval in seconds to sync data from MySQL.
 	// +kubebuilder:validation:Optional
 	SyncIntervalSeconds *float64 `json:"syncIntervalSeconds,omitempty" tf:"sync_interval_seconds,omitempty"`
 
-	// (Boolean) Enable compression for the MySQL replication connection.
 	// Enable compression for the MySQL replication connection.
 	// +kubebuilder:validation:Optional
 	UseCompression *bool `json:"useCompression,omitempty" tf:"use_compression,omitempty"`
@@ -1852,128 +1651,107 @@ type MySQLSettingsParameters struct {
 
 type MySQLTableMappingsInitParameters struct {
 
-	// (Set of String) Columns to exclude from replication.
 	// Columns to exclude from replication.
 	// +listType=set
 	ExcludedColumns []*string `json:"excludedColumns,omitempty" tf:"excluded_columns,omitempty"`
 
-	// (String) ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it, e.g. toYYYYMM(created_at).
+	// ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it, e.g. toYYYYMM(created_at).
 	// ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it. Cannot be changed on an existing table mapping.
 	PartitionByExpr *string `json:"partitionByExpr,omitempty" tf:"partition_by_expr,omitempty"`
 
-	// (String) Custom partitioning column used for parallel snapshotting. Must be an indexed column of integer, date, datetime, or timestamp type.
 	// Custom partitioning column used for parallel snapshotting. Must be an indexed column of integer, date, datetime, or timestamp type.
 	PartitionKey *string `json:"partitionKey,omitempty" tf:"partition_key,omitempty"`
 
-	// (List of String) Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	// Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	SortingKeys []*string `json:"sortingKeys,omitempty" tf:"sorting_keys,omitempty"`
 
-	// (String) Source schema (database) name in MySQL.
 	// Source schema (database) name in MySQL.
 	SourceSchemaName *string `json:"sourceSchemaName,omitempty" tf:"source_schema_name,omitempty"`
 
-	// (String) Source table name in BigQuery.
+	// Source table name in BigQuery.
 	// Source table name in MySQL.
 	SourceTable *string `json:"sourceTable,omitempty" tf:"source_table,omitempty"`
 
-	// (String) Table engine to use for the target table. (MergeTree, ReplacingMergeTree, Null)
 	// Table engine to use for the target table. (`MergeTree`, `ReplacingMergeTree`, `Null`)
 	TableEngine *string `json:"tableEngine,omitempty" tf:"table_engine,omitempty"`
 
-	// (String) Target table name in ClickHouse.
 	// Target table name in ClickHouse.
 	TargetTable *string `json:"targetTable,omitempty" tf:"target_table,omitempty"`
 
-	// (Boolean) Whether to use a custom sorting key for the target table.
 	// Whether to use a custom sorting key for the target table.
 	UseCustomSortingKey *bool `json:"useCustomSortingKey,omitempty" tf:"use_custom_sorting_key,omitempty"`
 }
 
 type MySQLTableMappingsObservation struct {
 
-	// (Set of String) Columns to exclude from replication.
 	// Columns to exclude from replication.
 	// +listType=set
 	ExcludedColumns []*string `json:"excludedColumns,omitempty" tf:"excluded_columns,omitempty"`
 
-	// (String) ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it, e.g. toYYYYMM(created_at).
+	// ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it, e.g. toYYYYMM(created_at).
 	// ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it. Cannot be changed on an existing table mapping.
 	PartitionByExpr *string `json:"partitionByExpr,omitempty" tf:"partition_by_expr,omitempty"`
 
-	// (String) Custom partitioning column used for parallel snapshotting. Must be an indexed column of integer, date, datetime, or timestamp type.
 	// Custom partitioning column used for parallel snapshotting. Must be an indexed column of integer, date, datetime, or timestamp type.
 	PartitionKey *string `json:"partitionKey,omitempty" tf:"partition_key,omitempty"`
 
-	// (List of String) Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	// Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	SortingKeys []*string `json:"sortingKeys,omitempty" tf:"sorting_keys,omitempty"`
 
-	// (String) Source schema (database) name in MySQL.
 	// Source schema (database) name in MySQL.
 	SourceSchemaName *string `json:"sourceSchemaName,omitempty" tf:"source_schema_name,omitempty"`
 
-	// (String) Source table name in BigQuery.
+	// Source table name in BigQuery.
 	// Source table name in MySQL.
 	SourceTable *string `json:"sourceTable,omitempty" tf:"source_table,omitempty"`
 
-	// (String) Table engine to use for the target table. (MergeTree, ReplacingMergeTree, Null)
 	// Table engine to use for the target table. (`MergeTree`, `ReplacingMergeTree`, `Null`)
 	TableEngine *string `json:"tableEngine,omitempty" tf:"table_engine,omitempty"`
 
-	// (String) Target table name in ClickHouse.
 	// Target table name in ClickHouse.
 	TargetTable *string `json:"targetTable,omitempty" tf:"target_table,omitempty"`
 
-	// (Boolean) Whether to use a custom sorting key for the target table.
 	// Whether to use a custom sorting key for the target table.
 	UseCustomSortingKey *bool `json:"useCustomSortingKey,omitempty" tf:"use_custom_sorting_key,omitempty"`
 }
 
 type MySQLTableMappingsParameters struct {
 
-	// (Set of String) Columns to exclude from replication.
 	// Columns to exclude from replication.
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	ExcludedColumns []*string `json:"excludedColumns,omitempty" tf:"excluded_columns,omitempty"`
 
-	// (String) ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it, e.g. toYYYYMM(created_at).
+	// ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it, e.g. toYYYYMM(created_at).
 	// ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it. Cannot be changed on an existing table mapping.
 	// +kubebuilder:validation:Optional
 	PartitionByExpr *string `json:"partitionByExpr,omitempty" tf:"partition_by_expr,omitempty"`
 
-	// (String) Custom partitioning column used for parallel snapshotting. Must be an indexed column of integer, date, datetime, or timestamp type.
 	// Custom partitioning column used for parallel snapshotting. Must be an indexed column of integer, date, datetime, or timestamp type.
 	// +kubebuilder:validation:Optional
 	PartitionKey *string `json:"partitionKey,omitempty" tf:"partition_key,omitempty"`
 
-	// (List of String) Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	// Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	// +kubebuilder:validation:Optional
 	SortingKeys []*string `json:"sortingKeys,omitempty" tf:"sorting_keys,omitempty"`
 
-	// (String) Source schema (database) name in MySQL.
 	// Source schema (database) name in MySQL.
 	// +kubebuilder:validation:Optional
 	SourceSchemaName *string `json:"sourceSchemaName" tf:"source_schema_name,omitempty"`
 
-	// (String) Source table name in BigQuery.
+	// Source table name in BigQuery.
 	// Source table name in MySQL.
 	// +kubebuilder:validation:Optional
 	SourceTable *string `json:"sourceTable" tf:"source_table,omitempty"`
 
-	// (String) Table engine to use for the target table. (MergeTree, ReplacingMergeTree, Null)
 	// Table engine to use for the target table. (`MergeTree`, `ReplacingMergeTree`, `Null`)
 	// +kubebuilder:validation:Optional
 	TableEngine *string `json:"tableEngine,omitempty" tf:"table_engine,omitempty"`
 
-	// (String) Target table name in ClickHouse.
 	// Target table name in ClickHouse.
 	// +kubebuilder:validation:Optional
 	TargetTable *string `json:"targetTable" tf:"target_table,omitempty"`
 
-	// (Boolean) Whether to use a custom sorting key for the target table.
 	// Whether to use a custom sorting key for the target table.
 	// +kubebuilder:validation:Optional
 	UseCustomSortingKey *bool `json:"useCustomSortingKey,omitempty" tf:"use_custom_sorting_key,omitempty"`
@@ -1981,11 +1759,11 @@ type MySQLTableMappingsParameters struct {
 
 type ObjectStorageAccessKeyInitParameters struct {
 
-	// (String, Sensitive) The access key ID for the Kafka source. Use with IAM_USER authentication.
+	// The access key ID for the Kafka source. Use with IAM_USER authentication.
 	// The access key ID for the S3 source. Use with `IAM_USER` authentication.
 	AccessKeyIDSecretRef *v2.SecretKeySelector `json:"accessKeyIdSecretRef,omitempty" tf:"-"`
 
-	// (String, Sensitive) The secret key for the Kafka source. Use with IAM_USER authentication.
+	// The secret key for the Kafka source. Use with IAM_USER authentication.
 	// The secret key for the S3 source. Use with `IAM_USER` authentication.
 	SecretKeySecretRef *v2.SecretKeySelector `json:"secretKeySecretRef,omitempty" tf:"-"`
 }
@@ -1995,12 +1773,12 @@ type ObjectStorageAccessKeyObservation struct {
 
 type ObjectStorageAccessKeyParameters struct {
 
-	// (String, Sensitive) The access key ID for the Kafka source. Use with IAM_USER authentication.
+	// The access key ID for the Kafka source. Use with IAM_USER authentication.
 	// The access key ID for the S3 source. Use with `IAM_USER` authentication.
 	// +kubebuilder:validation:Optional
 	AccessKeyIDSecretRef *v2.SecretKeySelector `json:"accessKeyIdSecretRef,omitempty" tf:"-"`
 
-	// (String, Sensitive) The secret key for the Kafka source. Use with IAM_USER authentication.
+	// The secret key for the Kafka source. Use with IAM_USER authentication.
 	// The secret key for the S3 source. Use with `IAM_USER` authentication.
 	// +kubebuilder:validation:Optional
 	SecretKeySecretRef *v2.SecretKeySelector `json:"secretKeySecretRef,omitempty" tf:"-"`
@@ -2008,205 +1786,179 @@ type ObjectStorageAccessKeyParameters struct {
 
 type ObjectStorageInitParameters struct {
 
-	// (Attributes) The access key for the Kinesis source. Use with IAM_USER authentication. Can be rotated in place via an update. (see below for nested schema)
+	// The access key for the Kinesis source. Use with IAM_USER authentication. Can be rotated in place via an update.
 	AccessKey *ObjectStorageAccessKeyInitParameters `json:"accessKey,omitempty" tf:"access_key,omitempty"`
 
-	// (String) Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
+	// Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
 	// CONNECTION_STRING is for Azure Blob Storage. IAM_ROLE and IAM_USER are for AWS S3. IAM_USER, SERVICE_ACCOUNT, and the Private Preview SERVICE_ACCOUNT_WORKLOAD_IDENTITY are for GCS. If not provided, no authentication is used.
 	Authentication *string `json:"authentication,omitempty" tf:"authentication,omitempty"`
 
-	// (String) Container name for Azure Blob Storage. Required when type is azureblobstorage. Example: mycontainer
 	// Container name for Azure Blob Storage. Required when type is azureblobstorage. Example: `mycontainer`
 	AzureContainerName *string `json:"azureContainerName,omitempty" tf:"azure_container_name,omitempty"`
 
-	// (String) Compression algorithm used for the files.. (none, auto, gzip, brotli, br, xz, LZMA, zstd)
 	// Compression algorithm used for the files.. (`none`, `auto`, `gzip`, `brotli`, `br`, `xz`, `LZMA`, `zstd`)
 	Compression *string `json:"compression,omitempty" tf:"compression,omitempty"`
 
-	// (String, Sensitive) The connection string for the Kafka source. Use with azureeventhub Kafka source type. Use with PLAIN authentication.
+	// The connection string for the Kafka source. Use with azureeventhub Kafka source type. Use with PLAIN authentication.
 	// Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING. Example: `DefaultEndpointsProtocol=https;AccountName=myaccount;AccountKey=mykey;EndpointSuffix=core.windows.net`
 	ConnectionStringSecretRef *v2.SecretKeySelector `json:"connectionStringSecretRef,omitempty" tf:"-"`
 
-	// (String) The delimiter for the S3 source. Default is ,.
 	// The delimiter for the S3 source. Default is `,`.
 	Delimiter *string `json:"delimiter,omitempty" tf:"delimiter,omitempty"`
 
-	// (String) The format of the Kafka source. (JSONEachRow, Avro, AvroConfluent, Protobuf)
+	// The format of the Kafka source. (JSONEachRow, Avro, AvroConfluent, Protobuf)
 	// The format of the S3 objects. (`JSONEachRow`, `CSV`, `CSVWithNames`, `Parquet`, `Avro`)
 	Format *string `json:"format,omitempty" tf:"format,omitempty"`
 
-	// (String) The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
+	// The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
 	// The IAM role for the S3 source. Use with `IAM_ROLE` authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#authentication
 	IAMRole *string `json:"iamRole,omitempty" tf:"iam_role,omitempty"`
 
-	// (Boolean) If set to true, the pipe will continuously read new files from the source. If set to false, the pipe will read the files only once. New files have to be uploaded lexically order.
 	// If set to true, the pipe will continuously read new files from the source. If set to false, the pipe will read the files only once. New files have to be uploaded lexically order.
 	IsContinuous *bool `json:"isContinuous,omitempty" tf:"is_continuous,omitempty"`
 
-	// like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations. Example: data/logs/*.json
 	// Path to the file(s) within the Azure container. Used for Azure Blob Storage sources. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations. Example: `data/logs/*.json`
 	Path *string `json:"path,omitempty" tf:"path,omitempty"`
 
-	// based continuous ingestion. When provided, files are ingested based on event notifications rather than lexicographical order. Only applicable when is_continuous is true and authentication is provided. For S3: SQS URL in the format https://sqs.{region}.amazonaws.com/{account-id}/{queue-name}. For GCS: Pub/Sub subscription in the format projects/{project}/subscriptions/{subscription}.
 	// Queue URL for event-based continuous ingestion. When provided, files are ingested based on event notifications rather than lexicographical order. Only applicable when `is_continuous` is `true` and authentication is provided. For S3: SQS URL in the format `https://sqs.{region}.amazonaws.com/{account-id}/{queue-name}`. For GCS: Pub/Sub subscription in the format `projects/{project}/subscriptions/{subscription}`.
 	QueueURL *string `json:"queueUrl,omitempty" tf:"queue_url,omitempty"`
 
-	// encoded GCP service account JSON key for GCS authentication. Required when authentication is SERVICE_ACCOUNT.
 	// Base64-encoded GCP service account JSON key for GCS authentication. Required when authentication is `SERVICE_ACCOUNT`.
 	ServiceAccountKeySecretRef *v2.SecretKeySelector `json:"serviceAccountKeySecretRef,omitempty" tf:"-"`
 
-	// (Boolean) If set to true, skips the initial load and only ingests files delivered by queue notifications. Only applicable when queue_url is provided.
 	// If set to true, skips the initial load and only ingests files delivered by queue notifications. Only applicable when `queue_url` is provided.
 	SkipInitialLoad *bool `json:"skipInitialLoad,omitempty" tf:"skip_initial_load,omitempty"`
 
-	// 06-01/). Cannot be provided when skip_initial_load is true.
 	// Skip all files up to and including this object key during the initial load (e.g. `events/2026-06-01/`). Cannot be provided when `skip_initial_load` is true.
 	StartAfter *string `json:"startAfter,omitempty" tf:"start_after,omitempty"`
 
-	// (String) The type of the column.
+	// The type of the column.
 	// The type of the S3-compatible source (`s3`, `gcs`, `azureblobstorage`). Default is `s3`.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
-	// (String) The URL of the schema registry. Required for confluent registries.
+	// The URL of the schema registry. Required for confluent registries.
 	// The URL of the S3/GCS bucket. Required for S3 and GCS types. Not used for Azure Blob Storage (use path and azure_container_name instead). You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 }
 
 type ObjectStorageObservation struct {
 
-	// (Attributes) The access key for the Kinesis source. Use with IAM_USER authentication. Can be rotated in place via an update. (see below for nested schema)
+	// The access key for the Kinesis source. Use with IAM_USER authentication. Can be rotated in place via an update.
 	AccessKey *ObjectStorageAccessKeyParameters `json:"accessKey,omitempty" tf:"access_key,omitempty"`
 
-	// (String) Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
+	// Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
 	// CONNECTION_STRING is for Azure Blob Storage. IAM_ROLE and IAM_USER are for AWS S3. IAM_USER, SERVICE_ACCOUNT, and the Private Preview SERVICE_ACCOUNT_WORKLOAD_IDENTITY are for GCS. If not provided, no authentication is used.
 	Authentication *string `json:"authentication,omitempty" tf:"authentication,omitempty"`
 
-	// (String) Container name for Azure Blob Storage. Required when type is azureblobstorage. Example: mycontainer
 	// Container name for Azure Blob Storage. Required when type is azureblobstorage. Example: `mycontainer`
 	AzureContainerName *string `json:"azureContainerName,omitempty" tf:"azure_container_name,omitempty"`
 
-	// (String) Compression algorithm used for the files.. (none, auto, gzip, brotli, br, xz, LZMA, zstd)
 	// Compression algorithm used for the files.. (`none`, `auto`, `gzip`, `brotli`, `br`, `xz`, `LZMA`, `zstd`)
 	Compression *string `json:"compression,omitempty" tf:"compression,omitempty"`
 
-	// (String) The delimiter for the S3 source. Default is ,.
 	// The delimiter for the S3 source. Default is `,`.
 	Delimiter *string `json:"delimiter,omitempty" tf:"delimiter,omitempty"`
 
-	// (String) The format of the Kafka source. (JSONEachRow, Avro, AvroConfluent, Protobuf)
+	// The format of the Kafka source. (JSONEachRow, Avro, AvroConfluent, Protobuf)
 	// The format of the S3 objects. (`JSONEachRow`, `CSV`, `CSVWithNames`, `Parquet`, `Avro`)
 	Format *string `json:"format,omitempty" tf:"format,omitempty"`
 
-	// (String) The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
+	// The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
 	// The IAM role for the S3 source. Use with `IAM_ROLE` authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#authentication
 	IAMRole *string `json:"iamRole,omitempty" tf:"iam_role,omitempty"`
 
-	// (Boolean) If set to true, the pipe will continuously read new files from the source. If set to false, the pipe will read the files only once. New files have to be uploaded lexically order.
 	// If set to true, the pipe will continuously read new files from the source. If set to false, the pipe will read the files only once. New files have to be uploaded lexically order.
 	IsContinuous *bool `json:"isContinuous,omitempty" tf:"is_continuous,omitempty"`
 
-	// like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations. Example: data/logs/*.json
 	// Path to the file(s) within the Azure container. Used for Azure Blob Storage sources. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations. Example: `data/logs/*.json`
 	Path *string `json:"path,omitempty" tf:"path,omitempty"`
 
-	// based continuous ingestion. When provided, files are ingested based on event notifications rather than lexicographical order. Only applicable when is_continuous is true and authentication is provided. For S3: SQS URL in the format https://sqs.{region}.amazonaws.com/{account-id}/{queue-name}. For GCS: Pub/Sub subscription in the format projects/{project}/subscriptions/{subscription}.
 	// Queue URL for event-based continuous ingestion. When provided, files are ingested based on event notifications rather than lexicographical order. Only applicable when `is_continuous` is `true` and authentication is provided. For S3: SQS URL in the format `https://sqs.{region}.amazonaws.com/{account-id}/{queue-name}`. For GCS: Pub/Sub subscription in the format `projects/{project}/subscriptions/{subscription}`.
 	QueueURL *string `json:"queueUrl,omitempty" tf:"queue_url,omitempty"`
 
-	// (Boolean) If set to true, skips the initial load and only ingests files delivered by queue notifications. Only applicable when queue_url is provided.
 	// If set to true, skips the initial load and only ingests files delivered by queue notifications. Only applicable when `queue_url` is provided.
 	SkipInitialLoad *bool `json:"skipInitialLoad,omitempty" tf:"skip_initial_load,omitempty"`
 
-	// 06-01/). Cannot be provided when skip_initial_load is true.
 	// Skip all files up to and including this object key during the initial load (e.g. `events/2026-06-01/`). Cannot be provided when `skip_initial_load` is true.
 	StartAfter *string `json:"startAfter,omitempty" tf:"start_after,omitempty"`
 
-	// (String) The type of the column.
+	// The type of the column.
 	// The type of the S3-compatible source (`s3`, `gcs`, `azureblobstorage`). Default is `s3`.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
-	// (String) The URL of the schema registry. Required for confluent registries.
+	// The URL of the schema registry. Required for confluent registries.
 	// The URL of the S3/GCS bucket. Required for S3 and GCS types. Not used for Azure Blob Storage (use path and azure_container_name instead). You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 }
 
 type ObjectStorageParameters struct {
 
-	// (Attributes) The access key for the Kinesis source. Use with IAM_USER authentication. Can be rotated in place via an update. (see below for nested schema)
+	// The access key for the Kinesis source. Use with IAM_USER authentication. Can be rotated in place via an update.
 	// +kubebuilder:validation:Optional
 	AccessKey *ObjectStorageAccessKeyParameters `json:"accessKey,omitempty" tf:"access_key,omitempty"`
 
-	// (String) Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
+	// Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
 	// CONNECTION_STRING is for Azure Blob Storage. IAM_ROLE and IAM_USER are for AWS S3. IAM_USER, SERVICE_ACCOUNT, and the Private Preview SERVICE_ACCOUNT_WORKLOAD_IDENTITY are for GCS. If not provided, no authentication is used.
 	// +kubebuilder:validation:Optional
 	Authentication *string `json:"authentication,omitempty" tf:"authentication,omitempty"`
 
-	// (String) Container name for Azure Blob Storage. Required when type is azureblobstorage. Example: mycontainer
 	// Container name for Azure Blob Storage. Required when type is azureblobstorage. Example: `mycontainer`
 	// +kubebuilder:validation:Optional
 	AzureContainerName *string `json:"azureContainerName,omitempty" tf:"azure_container_name,omitempty"`
 
-	// (String) Compression algorithm used for the files.. (none, auto, gzip, brotli, br, xz, LZMA, zstd)
 	// Compression algorithm used for the files.. (`none`, `auto`, `gzip`, `brotli`, `br`, `xz`, `LZMA`, `zstd`)
 	// +kubebuilder:validation:Optional
 	Compression *string `json:"compression,omitempty" tf:"compression,omitempty"`
 
-	// (String, Sensitive) The connection string for the Kafka source. Use with azureeventhub Kafka source type. Use with PLAIN authentication.
+	// The connection string for the Kafka source. Use with azureeventhub Kafka source type. Use with PLAIN authentication.
 	// Connection string for Azure Blob Storage authentication. Required when authentication is CONNECTION_STRING. Example: `DefaultEndpointsProtocol=https;AccountName=myaccount;AccountKey=mykey;EndpointSuffix=core.windows.net`
 	// +kubebuilder:validation:Optional
 	ConnectionStringSecretRef *v2.SecretKeySelector `json:"connectionStringSecretRef,omitempty" tf:"-"`
 
-	// (String) The delimiter for the S3 source. Default is ,.
 	// The delimiter for the S3 source. Default is `,`.
 	// +kubebuilder:validation:Optional
 	Delimiter *string `json:"delimiter,omitempty" tf:"delimiter,omitempty"`
 
-	// (String) The format of the Kafka source. (JSONEachRow, Avro, AvroConfluent, Protobuf)
+	// The format of the Kafka source. (JSONEachRow, Avro, AvroConfluent, Protobuf)
 	// The format of the S3 objects. (`JSONEachRow`, `CSV`, `CSVWithNames`, `Parquet`, `Avro`)
 	// +kubebuilder:validation:Optional
 	Format *string `json:"format" tf:"format,omitempty"`
 
-	// (String) The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
+	// The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
 	// The IAM role for the S3 source. Use with `IAM_ROLE` authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#authentication
 	// +kubebuilder:validation:Optional
 	IAMRole *string `json:"iamRole,omitempty" tf:"iam_role,omitempty"`
 
-	// (Boolean) If set to true, the pipe will continuously read new files from the source. If set to false, the pipe will read the files only once. New files have to be uploaded lexically order.
 	// If set to true, the pipe will continuously read new files from the source. If set to false, the pipe will read the files only once. New files have to be uploaded lexically order.
 	// +kubebuilder:validation:Optional
 	IsContinuous *bool `json:"isContinuous,omitempty" tf:"is_continuous,omitempty"`
 
-	// like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations. Example: data/logs/*.json
 	// Path to the file(s) within the Azure container. Used for Azure Blob Storage sources. You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations. Example: `data/logs/*.json`
 	// +kubebuilder:validation:Optional
 	Path *string `json:"path,omitempty" tf:"path,omitempty"`
 
-	// based continuous ingestion. When provided, files are ingested based on event notifications rather than lexicographical order. Only applicable when is_continuous is true and authentication is provided. For S3: SQS URL in the format https://sqs.{region}.amazonaws.com/{account-id}/{queue-name}. For GCS: Pub/Sub subscription in the format projects/{project}/subscriptions/{subscription}.
 	// Queue URL for event-based continuous ingestion. When provided, files are ingested based on event notifications rather than lexicographical order. Only applicable when `is_continuous` is `true` and authentication is provided. For S3: SQS URL in the format `https://sqs.{region}.amazonaws.com/{account-id}/{queue-name}`. For GCS: Pub/Sub subscription in the format `projects/{project}/subscriptions/{subscription}`.
 	// +kubebuilder:validation:Optional
 	QueueURL *string `json:"queueUrl,omitempty" tf:"queue_url,omitempty"`
 
-	// encoded GCP service account JSON key for GCS authentication. Required when authentication is SERVICE_ACCOUNT.
 	// Base64-encoded GCP service account JSON key for GCS authentication. Required when authentication is `SERVICE_ACCOUNT`.
 	// +kubebuilder:validation:Optional
 	ServiceAccountKeySecretRef *v2.SecretKeySelector `json:"serviceAccountKeySecretRef,omitempty" tf:"-"`
 
-	// (Boolean) If set to true, skips the initial load and only ingests files delivered by queue notifications. Only applicable when queue_url is provided.
 	// If set to true, skips the initial load and only ingests files delivered by queue notifications. Only applicable when `queue_url` is provided.
 	// +kubebuilder:validation:Optional
 	SkipInitialLoad *bool `json:"skipInitialLoad,omitempty" tf:"skip_initial_load,omitempty"`
 
-	// 06-01/). Cannot be provided when skip_initial_load is true.
 	// Skip all files up to and including this object key during the initial load (e.g. `events/2026-06-01/`). Cannot be provided when `skip_initial_load` is true.
 	// +kubebuilder:validation:Optional
 	StartAfter *string `json:"startAfter,omitempty" tf:"start_after,omitempty"`
 
-	// (String) The type of the column.
+	// The type of the column.
 	// The type of the S3-compatible source (`s3`, `gcs`, `azureblobstorage`). Default is `s3`.
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
-	// (String) The URL of the schema registry. Required for confluent registries.
+	// The URL of the schema registry. Required for confluent registries.
 	// The URL of the S3/GCS bucket. Required for S3 and GCS types. Not used for Azure Blob Storage (use path and azure_container_name instead). You can specify multiple files using bash-like wildcards. For more information, see the documentation on using wildcards in path: https://clickhouse.com/docs/en/integrations/clickpipes/object-storage#limitations
 	// +kubebuilder:validation:Optional
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
@@ -2214,34 +1966,28 @@ type ObjectStorageParameters struct {
 
 type OffsetInitParameters struct {
 
-	// (String) The offset strategy for the Kafka source. (from_beginning, from_latest, from_timestamp)
 	// The offset strategy for the Kafka source. (`from_beginning`, `from_latest`, `from_timestamp`)
 	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 
-	// 01-01T00:00)
 	// The timestamp for the Kafka offset. Use with `from_timestamp` offset strategy. (format `2021-01-01T00:00`)
 	Timestamp *string `json:"timestamp,omitempty" tf:"timestamp,omitempty"`
 }
 
 type OffsetObservation struct {
 
-	// (String) The offset strategy for the Kafka source. (from_beginning, from_latest, from_timestamp)
 	// The offset strategy for the Kafka source. (`from_beginning`, `from_latest`, `from_timestamp`)
 	Strategy *string `json:"strategy,omitempty" tf:"strategy,omitempty"`
 
-	// 01-01T00:00)
 	// The timestamp for the Kafka offset. Use with `from_timestamp` offset strategy. (format `2021-01-01T00:00`)
 	Timestamp *string `json:"timestamp,omitempty" tf:"timestamp,omitempty"`
 }
 
 type OffsetParameters struct {
 
-	// (String) The offset strategy for the Kafka source. (from_beginning, from_latest, from_timestamp)
 	// The offset strategy for the Kafka source. (`from_beginning`, `from_latest`, `from_timestamp`)
 	// +kubebuilder:validation:Optional
 	Strategy *string `json:"strategy" tf:"strategy,omitempty"`
 
-	// 01-01T00:00)
 	// The timestamp for the Kafka offset. Use with `from_timestamp` offset strategy. (format `2021-01-01T00:00`)
 	// +kubebuilder:validation:Optional
 	Timestamp *string `json:"timestamp,omitempty" tf:"timestamp,omitempty"`
@@ -2249,48 +1995,45 @@ type OffsetParameters struct {
 
 type PostgresCredentialsInitParameters struct {
 
-	// (String, Sensitive) The password for the Kafka source. Use password_wo instead to keep the value out of state.
+	// The password for the Kafka source. Use password_wo instead to keep the value out of state.
 	// The password for the Postgres instance. Use `password_wo` instead to keep the value out of state.
 	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
-	// only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
+	// Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
 	// Write-only password for the Postgres instance. Not persisted to state. Pair with `password_wo_version` to trigger updates.
 	PasswordWoSecretRef *v2.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
 
-	// (Number) Version trigger for password_wo. Increment to push a new password to the API.
 	// Version trigger for `password_wo`. Increment to push a new password to the API.
 	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
 
-	// (String, Sensitive) The username for the Kafka source.
+	// The username for the Kafka source.
 	// The username for the Postgres instance.
 	UsernameSecretRef v2.SecretKeySelector `json:"usernameSecretRef" tf:"-"`
 }
 
 type PostgresCredentialsObservation struct {
 
-	// (Number) Version trigger for password_wo. Increment to push a new password to the API.
 	// Version trigger for `password_wo`. Increment to push a new password to the API.
 	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
 }
 
 type PostgresCredentialsParameters struct {
 
-	// (String, Sensitive) The password for the Kafka source. Use password_wo instead to keep the value out of state.
+	// The password for the Kafka source. Use password_wo instead to keep the value out of state.
 	// The password for the Postgres instance. Use `password_wo` instead to keep the value out of state.
 	// +kubebuilder:validation:Optional
 	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
-	// only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
+	// Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
 	// Write-only password for the Postgres instance. Not persisted to state. Pair with `password_wo_version` to trigger updates.
 	// +kubebuilder:validation:Optional
 	PasswordWoSecretRef *v2.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
 
-	// (Number) Version trigger for password_wo. Increment to push a new password to the API.
 	// Version trigger for `password_wo`. Increment to push a new password to the API.
 	// +kubebuilder:validation:Optional
 	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
 
-	// (String, Sensitive) The username for the Kafka source.
+	// The username for the Kafka source.
 	// The username for the Postgres instance.
 	// +kubebuilder:validation:Optional
 	UsernameSecretRef v2.SecretKeySelector `json:"usernameSecretRef" tf:"-"`
@@ -2298,38 +2041,37 @@ type PostgresCredentialsParameters struct {
 
 type PostgresInitParameters struct {
 
-	// (String) Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
+	// Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
 	// Authentication method for Postgres connection. Supported values: `basic`, `IAM_ROLE`, `SERVICE_ACCOUNT_WORKLOAD_IDENTITY`. Default is `basic`.
 	Authentication *string `json:"authentication,omitempty" tf:"authentication,omitempty"`
 
-	// (String) PEM encoded CA certificates to validate the broker's certificate.
+	// PEM encoded CA certificates to validate the broker's certificate.
 	// PEM encoded CA certificate to validate the Postgres server certificate.
 	CACertificate *string `json:"caCertificate,omitempty" tf:"ca_certificate,omitempty"`
 
-	// (Attributes, Sensitive) The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY. (see below for nested schema)
+	// The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY.
 	Credentials *PostgresCredentialsInitParameters `json:"credentials,omitempty" tf:"credentials,omitempty"`
 
-	// (String) The name of the ClickHouse database. Default is default.
+	// The name of the ClickHouse database. Default is default.
 	// The database name of the Postgres instance.
 	Database *string `json:"database,omitempty" tf:"database,omitempty"`
 
-	// (Boolean) Disable TLS for the MongoDB connection. Defaults to false (TLS enabled).
+	// Disable TLS for the MongoDB connection. Defaults to false (TLS enabled).
 	// Disable TLS for the Postgres connection.
 	DisableTLS *bool `json:"disableTls,omitempty" tf:"disable_tls,omitempty"`
 
-	// (String) The hostname of the MySQL instance. For SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication, use the Cloud SQL instance connection name (project:region:instance).
+	// The hostname of the MySQL instance. For SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication, use the Cloud SQL instance connection name (project:region:instance).
 	// The hostname of the Postgres instance. For `SERVICE_ACCOUNT_WORKLOAD_IDENTITY` authentication, use the Cloud SQL instance connection name (`project:region:instance`).
 	Host *string `json:"host,omitempty" tf:"host,omitempty"`
 
-	// (String) The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
+	// The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
 	// IAM role ARN for IAM authentication. Required when authentication is set to `IAM_ROLE`.
 	IAMRole *string `json:"iamRole,omitempty" tf:"iam_role,omitempty"`
 
-	// (Number) The port of the MySQL instance. Default is 3306.
+	// The port of the MySQL instance. Default is 3306.
 	// The port of the Postgres instance. Default is 5432.
 	Port *float64 `json:"port,omitempty" tf:"port,omitempty"`
 
-	// (String) ID of a standalone SSH key resource (clickhouse_clickpipes_ssh_key) to tunnel the connection through. Mutually exclusive with inline SSH configuration. Immutable; changing it forces resource replacement.
 	// ID of a standalone SSH key resource (`clickhouse_clickpipes_ssh_key`) to tunnel the connection through. Mutually exclusive with inline SSH configuration. Immutable; changing it forces resource replacement.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickpipes/v1alpha1.SSHKey
 	SSHKeyResourceID *string `json:"sshKeyResourceId,omitempty" tf:"ssh_key_resource_id,omitempty"`
@@ -2342,123 +2084,121 @@ type PostgresInitParameters struct {
 	// +kubebuilder:validation:Optional
 	SSHKeyResourceIDSelector *v2.Selector `json:"sshKeyResourceIdSelector,omitempty" tf:"-"`
 
-	// (Dynamic) Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
+	// Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
 	Settings *PostgresSettingsInitParameters `json:"settings,omitempty" tf:"settings,omitempty"`
 
-	// (Boolean) Skip certificate verification for the MongoDB connection.
+	// Skip certificate verification for the MongoDB connection.
 	// Skip certificate verification for the Postgres connection.
 	SkipCertVerification *bool `json:"skipCertVerification,omitempty" tf:"skip_cert_verification,omitempty"`
 
-	// (String) TLS/SSL host for secure connections.
+	// TLS/SSL host for secure connections.
 	// TLS/SSL host for secure connections. Used to verify the server certificate.
 	TLSHost *string `json:"tlsHost,omitempty" tf:"tls_host,omitempty"`
 
-	// (Attributes List) Table mappings from BigQuery source to ClickHouse destination. (see below for nested schema)
+	// Table mappings from BigQuery source to ClickHouse destination.
 	TableMappings []PostgresTableMappingsInitParameters `json:"tableMappings,omitempty" tf:"table_mappings,omitempty"`
 
-	// (String) The type of the column.
+	// The type of the column.
 	// The type of the Postgres source. (`postgres`, `supabase`, `neon`, `alloydb`, `planetscale`, `rdspostgres`, `aurorapostgres`, `cloudsqlpostgres`, `azurepostgres`, `crunchybridge`, `tigerdata`). Default is `postgres`.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
 type PostgresObservation struct {
 
-	// (String) Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
+	// Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
 	// Authentication method for Postgres connection. Supported values: `basic`, `IAM_ROLE`, `SERVICE_ACCOUNT_WORKLOAD_IDENTITY`. Default is `basic`.
 	Authentication *string `json:"authentication,omitempty" tf:"authentication,omitempty"`
 
-	// (String) PEM encoded CA certificates to validate the broker's certificate.
+	// PEM encoded CA certificates to validate the broker's certificate.
 	// PEM encoded CA certificate to validate the Postgres server certificate.
 	CACertificate *string `json:"caCertificate,omitempty" tf:"ca_certificate,omitempty"`
 
-	// (Attributes, Sensitive) The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY. (see below for nested schema)
+	// The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY.
 	Credentials *PostgresCredentialsObservation `json:"credentials,omitempty" tf:"credentials,omitempty"`
 
-	// (String) The name of the ClickHouse database. Default is default.
+	// The name of the ClickHouse database. Default is default.
 	// The database name of the Postgres instance.
 	Database *string `json:"database,omitempty" tf:"database,omitempty"`
 
-	// (Boolean) Disable TLS for the MongoDB connection. Defaults to false (TLS enabled).
+	// Disable TLS for the MongoDB connection. Defaults to false (TLS enabled).
 	// Disable TLS for the Postgres connection.
 	DisableTLS *bool `json:"disableTls,omitempty" tf:"disable_tls,omitempty"`
 
-	// (String) The hostname of the MySQL instance. For SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication, use the Cloud SQL instance connection name (project:region:instance).
+	// The hostname of the MySQL instance. For SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication, use the Cloud SQL instance connection name (project:region:instance).
 	// The hostname of the Postgres instance. For `SERVICE_ACCOUNT_WORKLOAD_IDENTITY` authentication, use the Cloud SQL instance connection name (`project:region:instance`).
 	Host *string `json:"host,omitempty" tf:"host,omitempty"`
 
-	// (String) The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
+	// The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
 	// IAM role ARN for IAM authentication. Required when authentication is set to `IAM_ROLE`.
 	IAMRole *string `json:"iamRole,omitempty" tf:"iam_role,omitempty"`
 
-	// (Number) The port of the MySQL instance. Default is 3306.
+	// The port of the MySQL instance. Default is 3306.
 	// The port of the Postgres instance. Default is 5432.
 	Port *float64 `json:"port,omitempty" tf:"port,omitempty"`
 
-	// (String) ID of a standalone SSH key resource (clickhouse_clickpipes_ssh_key) to tunnel the connection through. Mutually exclusive with inline SSH configuration. Immutable; changing it forces resource replacement.
 	// ID of a standalone SSH key resource (`clickhouse_clickpipes_ssh_key`) to tunnel the connection through. Mutually exclusive with inline SSH configuration. Immutable; changing it forces resource replacement.
 	SSHKeyResourceID *string `json:"sshKeyResourceId,omitempty" tf:"ssh_key_resource_id,omitempty"`
 
-	// (Dynamic) Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
+	// Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
 	Settings *PostgresSettingsObservation `json:"settings,omitempty" tf:"settings,omitempty"`
 
-	// (Boolean) Skip certificate verification for the MongoDB connection.
+	// Skip certificate verification for the MongoDB connection.
 	// Skip certificate verification for the Postgres connection.
 	SkipCertVerification *bool `json:"skipCertVerification,omitempty" tf:"skip_cert_verification,omitempty"`
 
-	// (String) TLS/SSL host for secure connections.
+	// TLS/SSL host for secure connections.
 	// TLS/SSL host for secure connections. Used to verify the server certificate.
 	TLSHost *string `json:"tlsHost,omitempty" tf:"tls_host,omitempty"`
 
-	// (Attributes List) Table mappings from BigQuery source to ClickHouse destination. (see below for nested schema)
+	// Table mappings from BigQuery source to ClickHouse destination.
 	TableMappings []PostgresTableMappingsObservation `json:"tableMappings,omitempty" tf:"table_mappings,omitempty"`
 
-	// (String) The type of the column.
+	// The type of the column.
 	// The type of the Postgres source. (`postgres`, `supabase`, `neon`, `alloydb`, `planetscale`, `rdspostgres`, `aurorapostgres`, `cloudsqlpostgres`, `azurepostgres`, `crunchybridge`, `tigerdata`). Default is `postgres`.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
 type PostgresParameters struct {
 
-	// (String) Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
+	// Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
 	// Authentication method for Postgres connection. Supported values: `basic`, `IAM_ROLE`, `SERVICE_ACCOUNT_WORKLOAD_IDENTITY`. Default is `basic`.
 	// +kubebuilder:validation:Optional
 	Authentication *string `json:"authentication,omitempty" tf:"authentication,omitempty"`
 
-	// (String) PEM encoded CA certificates to validate the broker's certificate.
+	// PEM encoded CA certificates to validate the broker's certificate.
 	// PEM encoded CA certificate to validate the Postgres server certificate.
 	// +kubebuilder:validation:Optional
 	CACertificate *string `json:"caCertificate,omitempty" tf:"ca_certificate,omitempty"`
 
-	// (Attributes, Sensitive) The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY. (see below for nested schema)
+	// The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY.
 	// +kubebuilder:validation:Optional
 	Credentials *PostgresCredentialsParameters `json:"credentials,omitempty" tf:"credentials,omitempty"`
 
-	// (String) The name of the ClickHouse database. Default is default.
+	// The name of the ClickHouse database. Default is default.
 	// The database name of the Postgres instance.
 	// +kubebuilder:validation:Optional
 	Database *string `json:"database" tf:"database,omitempty"`
 
-	// (Boolean) Disable TLS for the MongoDB connection. Defaults to false (TLS enabled).
+	// Disable TLS for the MongoDB connection. Defaults to false (TLS enabled).
 	// Disable TLS for the Postgres connection.
 	// +kubebuilder:validation:Optional
 	DisableTLS *bool `json:"disableTls,omitempty" tf:"disable_tls,omitempty"`
 
-	// (String) The hostname of the MySQL instance. For SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication, use the Cloud SQL instance connection name (project:region:instance).
+	// The hostname of the MySQL instance. For SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication, use the Cloud SQL instance connection name (project:region:instance).
 	// The hostname of the Postgres instance. For `SERVICE_ACCOUNT_WORKLOAD_IDENTITY` authentication, use the Cloud SQL instance connection name (`project:region:instance`).
 	// +kubebuilder:validation:Optional
 	Host *string `json:"host" tf:"host,omitempty"`
 
-	// (String) The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
+	// The IAM role for the Kafka source. Use with IAM_ROLE authentication. It can be used with AWS ClickHouse service only. Read more at https://clickhouse.com/docs/en/integrations/clickpipes/kafka#iam
 	// IAM role ARN for IAM authentication. Required when authentication is set to `IAM_ROLE`.
 	// +kubebuilder:validation:Optional
 	IAMRole *string `json:"iamRole,omitempty" tf:"iam_role,omitempty"`
 
-	// (Number) The port of the MySQL instance. Default is 3306.
+	// The port of the MySQL instance. Default is 3306.
 	// The port of the Postgres instance. Default is 5432.
 	// +kubebuilder:validation:Optional
 	Port *float64 `json:"port,omitempty" tf:"port,omitempty"`
 
-	// (String) ID of a standalone SSH key resource (clickhouse_clickpipes_ssh_key) to tunnel the connection through. Mutually exclusive with inline SSH configuration. Immutable; changing it forces resource replacement.
 	// ID of a standalone SSH key resource (`clickhouse_clickpipes_ssh_key`) to tunnel the connection through. Mutually exclusive with inline SSH configuration. Immutable; changing it forces resource replacement.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickpipes/v1alpha1.SSHKey
 	// +kubebuilder:validation:Optional
@@ -2472,25 +2212,25 @@ type PostgresParameters struct {
 	// +kubebuilder:validation:Optional
 	SSHKeyResourceIDSelector *v2.Selector `json:"sshKeyResourceIdSelector,omitempty" tf:"-"`
 
-	// (Dynamic) Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
+	// Advanced configuration options for the ClickPipe. These settings are specific to each pipe. For the complete list of available options, see the OpenAPI documentation at https://clickhouse.com/docs/cloud/manage/api/swagger (search for the ClickPipes settings endpoint).
 	// +kubebuilder:validation:Optional
 	Settings *PostgresSettingsParameters `json:"settings" tf:"settings,omitempty"`
 
-	// (Boolean) Skip certificate verification for the MongoDB connection.
+	// Skip certificate verification for the MongoDB connection.
 	// Skip certificate verification for the Postgres connection.
 	// +kubebuilder:validation:Optional
 	SkipCertVerification *bool `json:"skipCertVerification,omitempty" tf:"skip_cert_verification,omitempty"`
 
-	// (String) TLS/SSL host for secure connections.
+	// TLS/SSL host for secure connections.
 	// TLS/SSL host for secure connections. Used to verify the server certificate.
 	// +kubebuilder:validation:Optional
 	TLSHost *string `json:"tlsHost,omitempty" tf:"tls_host,omitempty"`
 
-	// (Attributes List) Table mappings from BigQuery source to ClickHouse destination. (see below for nested schema)
+	// Table mappings from BigQuery source to ClickHouse destination.
 	// +kubebuilder:validation:Optional
 	TableMappings []PostgresTableMappingsParameters `json:"tableMappings" tf:"table_mappings,omitempty"`
 
-	// (String) The type of the column.
+	// The type of the column.
 	// The type of the Postgres source. (`postgres`, `supabase`, `neon`, `alloydb`, `planetscale`, `rdspostgres`, `aurorapostgres`, `cloudsqlpostgres`, `azurepostgres`, `crunchybridge`, `tigerdata`). Default is `postgres`.
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
@@ -2498,151 +2238,133 @@ type PostgresParameters struct {
 
 type PostgresSettingsInitParameters struct {
 
-	// (Boolean) Allow nullable columns in the destination table.
 	// Allow nullable columns in the destination table.
 	AllowNullableColumns *bool `json:"allowNullableColumns,omitempty" tf:"allow_nullable_columns,omitempty"`
 
-	// (Boolean) Enable hard delete behavior in ReplacingMergeTree for MongoDB DELETE operations.
+	// Enable hard delete behavior in ReplacingMergeTree for MongoDB DELETE operations.
 	// Enable hard delete behavior in ReplacingMergeTree for PostgreSQL DELETE operations.
 	DeleteOnMerge *bool `json:"deleteOnMerge,omitempty" tf:"delete_on_merge,omitempty"`
 
-	// (Boolean) Enable failover for created replication slot. Requires a replication slot to NOT be set.
 	// Enable failover for created replication slot. Requires a replication slot to NOT be set.
 	EnableFailoverSlots *bool `json:"enableFailoverSlots,omitempty" tf:"enable_failover_slots,omitempty"`
 
-	// (Number) Number of parallel workers during initial load.
+	// Number of parallel workers during initial load.
 	// Number of parallel connections to use during initial load.
 	InitialLoadParallelism *float64 `json:"initialLoadParallelism,omitempty" tf:"initial_load_parallelism,omitempty"`
 
-	// (String) Publication name to use for replication. If not provided, ClickPipes will create one.
 	// Publication name to use for replication. If not provided, ClickPipes will create one.
 	PublicationName *string `json:"publicationName,omitempty" tf:"publication_name,omitempty"`
 
-	// (Number) Number of rows to pull in each batch during CDC replication.
+	// Number of rows to pull in each batch during CDC replication.
 	// Number of rows to pull in each batch.
 	PullBatchSize *float64 `json:"pullBatchSize,omitempty" tf:"pull_batch_size,omitempty"`
 
-	// (String) Replication mode for the BigQuery pipe. (cdc, snapshot, cdc_only)
+	// Replication mode for the BigQuery pipe. (cdc, snapshot, cdc_only)
 	// Replication mode for the Postgres pipe. (`cdc`, `snapshot`, `cdc_only`)
 	ReplicationMode *string `json:"replicationMode,omitempty" tf:"replication_mode,omitempty"`
 
-	// (String) Replication slot name to use for replication. Only applicable when replication_mode is cdc_only.
 	// Replication slot name to use for replication. Only applicable when replication_mode is `cdc_only`.
 	ReplicationSlotName *string `json:"replicationSlotName,omitempty" tf:"replication_slot_name,omitempty"`
 
-	// (Number) Number of rows to snapshot per partition.
 	// Number of rows to snapshot per partition.
 	SnapshotNumRowsPerPartition *float64 `json:"snapshotNumRowsPerPartition,omitempty" tf:"snapshot_num_rows_per_partition,omitempty"`
 
-	// (Number) Number of parallel tables to snapshot.
 	// Number of parallel tables to snapshot.
 	SnapshotNumberOfParallelTables *float64 `json:"snapshotNumberOfParallelTables,omitempty" tf:"snapshot_number_of_parallel_tables,omitempty"`
 
-	// (Number) Interval in seconds between CDC syncs. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
+	// Interval in seconds between CDC syncs. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
 	// Interval in seconds to sync data from Postgres.
 	SyncIntervalSeconds *float64 `json:"syncIntervalSeconds,omitempty" tf:"sync_interval_seconds,omitempty"`
 }
 
 type PostgresSettingsObservation struct {
 
-	// (Boolean) Allow nullable columns in the destination table.
 	// Allow nullable columns in the destination table.
 	AllowNullableColumns *bool `json:"allowNullableColumns,omitempty" tf:"allow_nullable_columns,omitempty"`
 
-	// (Boolean) Enable hard delete behavior in ReplacingMergeTree for MongoDB DELETE operations.
+	// Enable hard delete behavior in ReplacingMergeTree for MongoDB DELETE operations.
 	// Enable hard delete behavior in ReplacingMergeTree for PostgreSQL DELETE operations.
 	DeleteOnMerge *bool `json:"deleteOnMerge,omitempty" tf:"delete_on_merge,omitempty"`
 
-	// (Boolean) Enable failover for created replication slot. Requires a replication slot to NOT be set.
 	// Enable failover for created replication slot. Requires a replication slot to NOT be set.
 	EnableFailoverSlots *bool `json:"enableFailoverSlots,omitempty" tf:"enable_failover_slots,omitempty"`
 
-	// (Number) Number of parallel workers during initial load.
+	// Number of parallel workers during initial load.
 	// Number of parallel connections to use during initial load.
 	InitialLoadParallelism *float64 `json:"initialLoadParallelism,omitempty" tf:"initial_load_parallelism,omitempty"`
 
-	// (String) Publication name to use for replication. If not provided, ClickPipes will create one.
 	// Publication name to use for replication. If not provided, ClickPipes will create one.
 	PublicationName *string `json:"publicationName,omitempty" tf:"publication_name,omitempty"`
 
-	// (Number) Number of rows to pull in each batch during CDC replication.
+	// Number of rows to pull in each batch during CDC replication.
 	// Number of rows to pull in each batch.
 	PullBatchSize *float64 `json:"pullBatchSize,omitempty" tf:"pull_batch_size,omitempty"`
 
-	// (String) Replication mode for the BigQuery pipe. (cdc, snapshot, cdc_only)
+	// Replication mode for the BigQuery pipe. (cdc, snapshot, cdc_only)
 	// Replication mode for the Postgres pipe. (`cdc`, `snapshot`, `cdc_only`)
 	ReplicationMode *string `json:"replicationMode,omitempty" tf:"replication_mode,omitempty"`
 
-	// (String) Replication slot name to use for replication. Only applicable when replication_mode is cdc_only.
 	// Replication slot name to use for replication. Only applicable when replication_mode is `cdc_only`.
 	ReplicationSlotName *string `json:"replicationSlotName,omitempty" tf:"replication_slot_name,omitempty"`
 
-	// (Number) Number of rows to snapshot per partition.
 	// Number of rows to snapshot per partition.
 	SnapshotNumRowsPerPartition *float64 `json:"snapshotNumRowsPerPartition,omitempty" tf:"snapshot_num_rows_per_partition,omitempty"`
 
-	// (Number) Number of parallel tables to snapshot.
 	// Number of parallel tables to snapshot.
 	SnapshotNumberOfParallelTables *float64 `json:"snapshotNumberOfParallelTables,omitempty" tf:"snapshot_number_of_parallel_tables,omitempty"`
 
-	// (Number) Interval in seconds between CDC syncs. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
+	// Interval in seconds between CDC syncs. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
 	// Interval in seconds to sync data from Postgres.
 	SyncIntervalSeconds *float64 `json:"syncIntervalSeconds,omitempty" tf:"sync_interval_seconds,omitempty"`
 }
 
 type PostgresSettingsParameters struct {
 
-	// (Boolean) Allow nullable columns in the destination table.
 	// Allow nullable columns in the destination table.
 	// +kubebuilder:validation:Optional
 	AllowNullableColumns *bool `json:"allowNullableColumns,omitempty" tf:"allow_nullable_columns,omitempty"`
 
-	// (Boolean) Enable hard delete behavior in ReplacingMergeTree for MongoDB DELETE operations.
+	// Enable hard delete behavior in ReplacingMergeTree for MongoDB DELETE operations.
 	// Enable hard delete behavior in ReplacingMergeTree for PostgreSQL DELETE operations.
 	// +kubebuilder:validation:Optional
 	DeleteOnMerge *bool `json:"deleteOnMerge,omitempty" tf:"delete_on_merge,omitempty"`
 
-	// (Boolean) Enable failover for created replication slot. Requires a replication slot to NOT be set.
 	// Enable failover for created replication slot. Requires a replication slot to NOT be set.
 	// +kubebuilder:validation:Optional
 	EnableFailoverSlots *bool `json:"enableFailoverSlots,omitempty" tf:"enable_failover_slots,omitempty"`
 
-	// (Number) Number of parallel workers during initial load.
+	// Number of parallel workers during initial load.
 	// Number of parallel connections to use during initial load.
 	// +kubebuilder:validation:Optional
 	InitialLoadParallelism *float64 `json:"initialLoadParallelism,omitempty" tf:"initial_load_parallelism,omitempty"`
 
-	// (String) Publication name to use for replication. If not provided, ClickPipes will create one.
 	// Publication name to use for replication. If not provided, ClickPipes will create one.
 	// +kubebuilder:validation:Optional
 	PublicationName *string `json:"publicationName,omitempty" tf:"publication_name,omitempty"`
 
-	// (Number) Number of rows to pull in each batch during CDC replication.
+	// Number of rows to pull in each batch during CDC replication.
 	// Number of rows to pull in each batch.
 	// +kubebuilder:validation:Optional
 	PullBatchSize *float64 `json:"pullBatchSize,omitempty" tf:"pull_batch_size,omitempty"`
 
-	// (String) Replication mode for the BigQuery pipe. (cdc, snapshot, cdc_only)
+	// Replication mode for the BigQuery pipe. (cdc, snapshot, cdc_only)
 	// Replication mode for the Postgres pipe. (`cdc`, `snapshot`, `cdc_only`)
 	// +kubebuilder:validation:Optional
 	ReplicationMode *string `json:"replicationMode" tf:"replication_mode,omitempty"`
 
-	// (String) Replication slot name to use for replication. Only applicable when replication_mode is cdc_only.
 	// Replication slot name to use for replication. Only applicable when replication_mode is `cdc_only`.
 	// +kubebuilder:validation:Optional
 	ReplicationSlotName *string `json:"replicationSlotName,omitempty" tf:"replication_slot_name,omitempty"`
 
-	// (Number) Number of rows to snapshot per partition.
 	// Number of rows to snapshot per partition.
 	// +kubebuilder:validation:Optional
 	SnapshotNumRowsPerPartition *float64 `json:"snapshotNumRowsPerPartition,omitempty" tf:"snapshot_num_rows_per_partition,omitempty"`
 
-	// (Number) Number of parallel tables to snapshot.
 	// Number of parallel tables to snapshot.
 	// +kubebuilder:validation:Optional
 	SnapshotNumberOfParallelTables *float64 `json:"snapshotNumberOfParallelTables,omitempty" tf:"snapshot_number_of_parallel_tables,omitempty"`
 
-	// (Number) Interval in seconds between CDC syncs. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
+	// Interval in seconds between CDC syncs. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
 	// Interval in seconds to sync data from Postgres.
 	// +kubebuilder:validation:Optional
 	SyncIntervalSeconds *float64 `json:"syncIntervalSeconds,omitempty" tf:"sync_interval_seconds,omitempty"`
@@ -2650,128 +2372,113 @@ type PostgresSettingsParameters struct {
 
 type PostgresTableMappingsInitParameters struct {
 
-	// (Set of String) Columns to exclude from replication.
 	// Columns to exclude from replication.
 	// +listType=set
 	ExcludedColumns []*string `json:"excludedColumns,omitempty" tf:"excluded_columns,omitempty"`
 
-	// (String) ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it, e.g. toYYYYMM(created_at).
+	// ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it, e.g. toYYYYMM(created_at).
 	// ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it. Cannot be changed on an existing table mapping: remove the mapping in one apply, then re-add it with the new value in a subsequent apply (re-adding re-snapshots the table).
 	PartitionByExpr *string `json:"partitionByExpr,omitempty" tf:"partition_by_expr,omitempty"`
 
-	// (String) Custom partitioning column used for parallel snapshotting. Must be an indexed column of integer, date, datetime, or timestamp type.
+	// Custom partitioning column used for parallel snapshotting. Must be an indexed column of integer, date, datetime, or timestamp type.
 	// Custom partitioning column used for parallel snapshotting. Only beneficial for PostgreSQL 13 (no benefit for PG14+, which supports indexed ctid scans). Must be an indexed column of type: `smallint`, `integer`, `bigint`, `timestamp without time zone`, or `timestamp with time zone`. Unrelated to ClickHouse partitioning.
 	PartitionKey *string `json:"partitionKey,omitempty" tf:"partition_key,omitempty"`
 
-	// (List of String) Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	// Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	SortingKeys []*string `json:"sortingKeys,omitempty" tf:"sorting_keys,omitempty"`
 
-	// (String) Source schema (database) name in MySQL.
+	// Source schema (database) name in MySQL.
 	// Source schema name in Postgres.
 	SourceSchemaName *string `json:"sourceSchemaName,omitempty" tf:"source_schema_name,omitempty"`
 
-	// (String) Source table name in BigQuery.
+	// Source table name in BigQuery.
 	// Source table name in Postgres.
 	SourceTable *string `json:"sourceTable,omitempty" tf:"source_table,omitempty"`
 
-	// (String) Table engine to use for the target table. (MergeTree, ReplacingMergeTree, Null)
 	// Table engine to use for the target table. (`MergeTree`, `ReplacingMergeTree`, `Null`)
 	TableEngine *string `json:"tableEngine,omitempty" tf:"table_engine,omitempty"`
 
-	// (String) Target table name in ClickHouse.
 	// Target table name in ClickHouse.
 	TargetTable *string `json:"targetTable,omitempty" tf:"target_table,omitempty"`
 
-	// (Boolean) Whether to use a custom sorting key for the target table.
 	// Whether to use a custom sorting key for the target table.
 	UseCustomSortingKey *bool `json:"useCustomSortingKey,omitempty" tf:"use_custom_sorting_key,omitempty"`
 }
 
 type PostgresTableMappingsObservation struct {
 
-	// (Set of String) Columns to exclude from replication.
 	// Columns to exclude from replication.
 	// +listType=set
 	ExcludedColumns []*string `json:"excludedColumns,omitempty" tf:"excluded_columns,omitempty"`
 
-	// (String) ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it, e.g. toYYYYMM(created_at).
+	// ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it, e.g. toYYYYMM(created_at).
 	// ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it. Cannot be changed on an existing table mapping: remove the mapping in one apply, then re-add it with the new value in a subsequent apply (re-adding re-snapshots the table).
 	PartitionByExpr *string `json:"partitionByExpr,omitempty" tf:"partition_by_expr,omitempty"`
 
-	// (String) Custom partitioning column used for parallel snapshotting. Must be an indexed column of integer, date, datetime, or timestamp type.
+	// Custom partitioning column used for parallel snapshotting. Must be an indexed column of integer, date, datetime, or timestamp type.
 	// Custom partitioning column used for parallel snapshotting. Only beneficial for PostgreSQL 13 (no benefit for PG14+, which supports indexed ctid scans). Must be an indexed column of type: `smallint`, `integer`, `bigint`, `timestamp without time zone`, or `timestamp with time zone`. Unrelated to ClickHouse partitioning.
 	PartitionKey *string `json:"partitionKey,omitempty" tf:"partition_key,omitempty"`
 
-	// (List of String) Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	// Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	SortingKeys []*string `json:"sortingKeys,omitempty" tf:"sorting_keys,omitempty"`
 
-	// (String) Source schema (database) name in MySQL.
+	// Source schema (database) name in MySQL.
 	// Source schema name in Postgres.
 	SourceSchemaName *string `json:"sourceSchemaName,omitempty" tf:"source_schema_name,omitempty"`
 
-	// (String) Source table name in BigQuery.
+	// Source table name in BigQuery.
 	// Source table name in Postgres.
 	SourceTable *string `json:"sourceTable,omitempty" tf:"source_table,omitempty"`
 
-	// (String) Table engine to use for the target table. (MergeTree, ReplacingMergeTree, Null)
 	// Table engine to use for the target table. (`MergeTree`, `ReplacingMergeTree`, `Null`)
 	TableEngine *string `json:"tableEngine,omitempty" tf:"table_engine,omitempty"`
 
-	// (String) Target table name in ClickHouse.
 	// Target table name in ClickHouse.
 	TargetTable *string `json:"targetTable,omitempty" tf:"target_table,omitempty"`
 
-	// (Boolean) Whether to use a custom sorting key for the target table.
 	// Whether to use a custom sorting key for the target table.
 	UseCustomSortingKey *bool `json:"useCustomSortingKey,omitempty" tf:"use_custom_sorting_key,omitempty"`
 }
 
 type PostgresTableMappingsParameters struct {
 
-	// (Set of String) Columns to exclude from replication.
 	// Columns to exclude from replication.
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	ExcludedColumns []*string `json:"excludedColumns,omitempty" tf:"excluded_columns,omitempty"`
 
-	// (String) ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it, e.g. toYYYYMM(created_at).
+	// ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it, e.g. toYYYYMM(created_at).
 	// ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it. Cannot be changed on an existing table mapping: remove the mapping in one apply, then re-add it with the new value in a subsequent apply (re-adding re-snapshots the table).
 	// +kubebuilder:validation:Optional
 	PartitionByExpr *string `json:"partitionByExpr,omitempty" tf:"partition_by_expr,omitempty"`
 
-	// (String) Custom partitioning column used for parallel snapshotting. Must be an indexed column of integer, date, datetime, or timestamp type.
+	// Custom partitioning column used for parallel snapshotting. Must be an indexed column of integer, date, datetime, or timestamp type.
 	// Custom partitioning column used for parallel snapshotting. Only beneficial for PostgreSQL 13 (no benefit for PG14+, which supports indexed ctid scans). Must be an indexed column of type: `smallint`, `integer`, `bigint`, `timestamp without time zone`, or `timestamp with time zone`. Unrelated to ClickHouse partitioning.
 	// +kubebuilder:validation:Optional
 	PartitionKey *string `json:"partitionKey,omitempty" tf:"partition_key,omitempty"`
 
-	// (List of String) Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	// Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	// +kubebuilder:validation:Optional
 	SortingKeys []*string `json:"sortingKeys,omitempty" tf:"sorting_keys,omitempty"`
 
-	// (String) Source schema (database) name in MySQL.
+	// Source schema (database) name in MySQL.
 	// Source schema name in Postgres.
 	// +kubebuilder:validation:Optional
 	SourceSchemaName *string `json:"sourceSchemaName" tf:"source_schema_name,omitempty"`
 
-	// (String) Source table name in BigQuery.
+	// Source table name in BigQuery.
 	// Source table name in Postgres.
 	// +kubebuilder:validation:Optional
 	SourceTable *string `json:"sourceTable" tf:"source_table,omitempty"`
 
-	// (String) Table engine to use for the target table. (MergeTree, ReplacingMergeTree, Null)
 	// Table engine to use for the target table. (`MergeTree`, `ReplacingMergeTree`, `Null`)
 	// +kubebuilder:validation:Optional
 	TableEngine *string `json:"tableEngine,omitempty" tf:"table_engine,omitempty"`
 
-	// (String) Target table name in ClickHouse.
 	// Target table name in ClickHouse.
 	// +kubebuilder:validation:Optional
 	TargetTable *string `json:"targetTable" tf:"target_table,omitempty"`
 
-	// (Boolean) Whether to use a custom sorting key for the target table.
 	// Whether to use a custom sorting key for the target table.
 	// +kubebuilder:validation:Optional
 	UseCustomSortingKey *bool `json:"useCustomSortingKey,omitempty" tf:"use_custom_sorting_key,omitempty"`
@@ -2779,135 +2486,117 @@ type PostgresTableMappingsParameters struct {
 
 type PubsubInitParameters struct {
 
-	// (Number) Acknowledgement deadline in seconds (10–600).
 	// Acknowledgement deadline in seconds (10–600).
 	AckDeadline *float64 `json:"ackDeadline,omitempty" tf:"ack_deadline,omitempty"`
 
-	// (String) Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
+	// Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
 	// The authentication method for the Pub/Sub source. (`SERVICE_ACCOUNT`, `SERVICE_ACCOUNT_WORKLOAD_IDENTITY`). `SERVICE_ACCOUNT_WORKLOAD_IDENTITY` is in Private Preview.
 	Authentication *string `json:"authentication,omitempty" tf:"authentication,omitempty"`
 
-	// (Boolean) Whether to enable ordered message delivery. Immutable — changing it requires destroy+create because ordered delivery is a property of the subscription at creation time.
 	// Whether to enable ordered message delivery. Immutable — changing it requires destroy+create because ordered delivery is a property of the subscription at creation time.
 	EnableOrdering *bool `json:"enableOrdering,omitempty" tf:"enable_ordering,omitempty"`
 
-	// (String) Optional Pub/Sub subscription filter expression (CEL). Max 256 characters. Immutable — changing it requires destroy+create because the underlying subscription filter cannot be edited in place.
 	// Optional Pub/Sub subscription filter expression (CEL). Max 256 characters. Immutable — changing it requires destroy+create because the underlying subscription filter cannot be edited in place.
 	Filter *string `json:"filter,omitempty" tf:"filter,omitempty"`
 
-	// (String) The format of the Kafka source. (JSONEachRow, Avro, AvroConfluent, Protobuf)
+	// The format of the Kafka source. (JSONEachRow, Avro, AvroConfluent, Protobuf)
 	// The message format of the Pub/Sub topic. (`JSONEachRow`, `Avro`, `Protobuf`)
 	Format *string `json:"format,omitempty" tf:"format,omitempty"`
 
-	// (String) GCP project ID that owns the BigQuery resources. Required with SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication.
+	// GCP project ID that owns the BigQuery resources. Required with SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication.
 	// The GCP project ID that owns the Pub/Sub topic.
 	ProjectID *string `json:"projectId,omitempty" tf:"project_id,omitempty"`
 
-	// 04-10T12:00:00Z). Required when seek_type = "timestamp"; must be omitted otherwise.
 	// RFC 3339 timestamp (e.g. `2026-04-10T12:00:00Z`). Required when `seek_type = "timestamp"`; must be omitted otherwise.
 	SeekTimestamp *string `json:"seekTimestamp,omitempty" tf:"seek_timestamp,omitempty"`
 
-	// (String) The starting position for consuming the subscription. (latest, earliest, timestamp)
 	// The starting position for consuming the subscription. (`latest`, `earliest`, `timestamp`)
 	SeekType *string `json:"seekType,omitempty" tf:"seek_type,omitempty"`
 
-	// encoded GCP service account JSON key for GCS authentication. Required when authentication is SERVICE_ACCOUNT.
+	// Base64-encoded GCP service account JSON key for GCS authentication. Required when authentication is SERVICE_ACCOUNT.
 	ServiceAccountKey *ServiceAccountKeyInitParameters `json:"serviceAccountKey,omitempty" tf:"service_account_key,omitempty"`
 
-	// qualified path).
 	// The Pub/Sub topic name (not the fully-qualified path).
 	Topic *string `json:"topic,omitempty" tf:"topic,omitempty"`
 }
 
 type PubsubObservation struct {
 
-	// (Number) Acknowledgement deadline in seconds (10–600).
 	// Acknowledgement deadline in seconds (10–600).
 	AckDeadline *float64 `json:"ackDeadline,omitempty" tf:"ack_deadline,omitempty"`
 
-	// (String) Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
+	// Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
 	// The authentication method for the Pub/Sub source. (`SERVICE_ACCOUNT`, `SERVICE_ACCOUNT_WORKLOAD_IDENTITY`). `SERVICE_ACCOUNT_WORKLOAD_IDENTITY` is in Private Preview.
 	Authentication *string `json:"authentication,omitempty" tf:"authentication,omitempty"`
 
-	// (Boolean) Whether to enable ordered message delivery. Immutable — changing it requires destroy+create because ordered delivery is a property of the subscription at creation time.
 	// Whether to enable ordered message delivery. Immutable — changing it requires destroy+create because ordered delivery is a property of the subscription at creation time.
 	EnableOrdering *bool `json:"enableOrdering,omitempty" tf:"enable_ordering,omitempty"`
 
-	// (String) Optional Pub/Sub subscription filter expression (CEL). Max 256 characters. Immutable — changing it requires destroy+create because the underlying subscription filter cannot be edited in place.
 	// Optional Pub/Sub subscription filter expression (CEL). Max 256 characters. Immutable — changing it requires destroy+create because the underlying subscription filter cannot be edited in place.
 	Filter *string `json:"filter,omitempty" tf:"filter,omitempty"`
 
-	// (String) The format of the Kafka source. (JSONEachRow, Avro, AvroConfluent, Protobuf)
+	// The format of the Kafka source. (JSONEachRow, Avro, AvroConfluent, Protobuf)
 	// The message format of the Pub/Sub topic. (`JSONEachRow`, `Avro`, `Protobuf`)
 	Format *string `json:"format,omitempty" tf:"format,omitempty"`
 
-	// (String) GCP project ID that owns the BigQuery resources. Required with SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication.
+	// GCP project ID that owns the BigQuery resources. Required with SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication.
 	// The GCP project ID that owns the Pub/Sub topic.
 	ProjectID *string `json:"projectId,omitempty" tf:"project_id,omitempty"`
 
-	// 04-10T12:00:00Z). Required when seek_type = "timestamp"; must be omitted otherwise.
 	// RFC 3339 timestamp (e.g. `2026-04-10T12:00:00Z`). Required when `seek_type = "timestamp"`; must be omitted otherwise.
 	SeekTimestamp *string `json:"seekTimestamp,omitempty" tf:"seek_timestamp,omitempty"`
 
-	// (String) The starting position for consuming the subscription. (latest, earliest, timestamp)
 	// The starting position for consuming the subscription. (`latest`, `earliest`, `timestamp`)
 	SeekType *string `json:"seekType,omitempty" tf:"seek_type,omitempty"`
 
-	// encoded GCP service account JSON key for GCS authentication. Required when authentication is SERVICE_ACCOUNT.
+	// Base64-encoded GCP service account JSON key for GCS authentication. Required when authentication is SERVICE_ACCOUNT.
 	ServiceAccountKey *ServiceAccountKeyParameters `json:"serviceAccountKey,omitempty" tf:"service_account_key,omitempty"`
 
-	// qualified path).
 	// The Pub/Sub topic name (not the fully-qualified path).
 	Topic *string `json:"topic,omitempty" tf:"topic,omitempty"`
 }
 
 type PubsubParameters struct {
 
-	// (Number) Acknowledgement deadline in seconds (10–600).
 	// Acknowledgement deadline in seconds (10–600).
 	// +kubebuilder:validation:Optional
 	AckDeadline *float64 `json:"ackDeadline,omitempty" tf:"ack_deadline,omitempty"`
 
-	// (String) Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
+	// Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
 	// The authentication method for the Pub/Sub source. (`SERVICE_ACCOUNT`, `SERVICE_ACCOUNT_WORKLOAD_IDENTITY`). `SERVICE_ACCOUNT_WORKLOAD_IDENTITY` is in Private Preview.
 	// +kubebuilder:validation:Optional
 	Authentication *string `json:"authentication" tf:"authentication,omitempty"`
 
-	// (Boolean) Whether to enable ordered message delivery. Immutable — changing it requires destroy+create because ordered delivery is a property of the subscription at creation time.
 	// Whether to enable ordered message delivery. Immutable — changing it requires destroy+create because ordered delivery is a property of the subscription at creation time.
 	// +kubebuilder:validation:Optional
 	EnableOrdering *bool `json:"enableOrdering,omitempty" tf:"enable_ordering,omitempty"`
 
-	// (String) Optional Pub/Sub subscription filter expression (CEL). Max 256 characters. Immutable — changing it requires destroy+create because the underlying subscription filter cannot be edited in place.
 	// Optional Pub/Sub subscription filter expression (CEL). Max 256 characters. Immutable — changing it requires destroy+create because the underlying subscription filter cannot be edited in place.
 	// +kubebuilder:validation:Optional
 	Filter *string `json:"filter,omitempty" tf:"filter,omitempty"`
 
-	// (String) The format of the Kafka source. (JSONEachRow, Avro, AvroConfluent, Protobuf)
+	// The format of the Kafka source. (JSONEachRow, Avro, AvroConfluent, Protobuf)
 	// The message format of the Pub/Sub topic. (`JSONEachRow`, `Avro`, `Protobuf`)
 	// +kubebuilder:validation:Optional
 	Format *string `json:"format" tf:"format,omitempty"`
 
-	// (String) GCP project ID that owns the BigQuery resources. Required with SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication.
+	// GCP project ID that owns the BigQuery resources. Required with SERVICE_ACCOUNT_WORKLOAD_IDENTITY authentication.
 	// The GCP project ID that owns the Pub/Sub topic.
 	// +kubebuilder:validation:Optional
 	ProjectID *string `json:"projectId" tf:"project_id,omitempty"`
 
-	// 04-10T12:00:00Z). Required when seek_type = "timestamp"; must be omitted otherwise.
 	// RFC 3339 timestamp (e.g. `2026-04-10T12:00:00Z`). Required when `seek_type = "timestamp"`; must be omitted otherwise.
 	// +kubebuilder:validation:Optional
 	SeekTimestamp *string `json:"seekTimestamp,omitempty" tf:"seek_timestamp,omitempty"`
 
-	// (String) The starting position for consuming the subscription. (latest, earliest, timestamp)
 	// The starting position for consuming the subscription. (`latest`, `earliest`, `timestamp`)
 	// +kubebuilder:validation:Optional
 	SeekType *string `json:"seekType" tf:"seek_type,omitempty"`
 
-	// encoded GCP service account JSON key for GCS authentication. Required when authentication is SERVICE_ACCOUNT.
+	// Base64-encoded GCP service account JSON key for GCS authentication. Required when authentication is SERVICE_ACCOUNT.
 	// +kubebuilder:validation:Optional
 	ServiceAccountKey *ServiceAccountKeyParameters `json:"serviceAccountKey,omitempty" tf:"service_account_key,omitempty"`
 
-	// qualified path).
 	// The Pub/Sub topic name (not the fully-qualified path).
 	// +kubebuilder:validation:Optional
 	Topic *string `json:"topic" tf:"topic,omitempty"`
@@ -2915,47 +2604,38 @@ type PubsubParameters struct {
 
 type ScalingInitParameters struct {
 
-	// (Number) The CPU allocation per replica in millicores. Must be between 125 and 2000.
 	// The CPU allocation per replica in millicores. Must be between 125 and 2000.
 	ReplicaCPUMillicores *float64 `json:"replicaCpuMillicores,omitempty" tf:"replica_cpu_millicores,omitempty"`
 
-	// (Number) The memory allocation per replica in GB. Must be between 0.5 and 8.0.
 	// The memory allocation per replica in GB. Must be between 0.5 and 8.0.
 	ReplicaMemoryGb *float64 `json:"replicaMemoryGb,omitempty" tf:"replica_memory_gb,omitempty"`
 
-	// (Number) The number of desired replicas for the ClickPipe. Default is 1. The maximum value is 10.
 	// The number of desired replicas for the ClickPipe. Default is 1. The maximum value is 10.
 	Replicas *float64 `json:"replicas,omitempty" tf:"replicas,omitempty"`
 }
 
 type ScalingObservation struct {
 
-	// (Number) The CPU allocation per replica in millicores. Must be between 125 and 2000.
 	// The CPU allocation per replica in millicores. Must be between 125 and 2000.
 	ReplicaCPUMillicores *float64 `json:"replicaCpuMillicores,omitempty" tf:"replica_cpu_millicores,omitempty"`
 
-	// (Number) The memory allocation per replica in GB. Must be between 0.5 and 8.0.
 	// The memory allocation per replica in GB. Must be between 0.5 and 8.0.
 	ReplicaMemoryGb *float64 `json:"replicaMemoryGb,omitempty" tf:"replica_memory_gb,omitempty"`
 
-	// (Number) The number of desired replicas for the ClickPipe. Default is 1. The maximum value is 10.
 	// The number of desired replicas for the ClickPipe. Default is 1. The maximum value is 10.
 	Replicas *float64 `json:"replicas,omitempty" tf:"replicas,omitempty"`
 }
 
 type ScalingParameters struct {
 
-	// (Number) The CPU allocation per replica in millicores. Must be between 125 and 2000.
 	// The CPU allocation per replica in millicores. Must be between 125 and 2000.
 	// +kubebuilder:validation:Optional
 	ReplicaCPUMillicores *float64 `json:"replicaCpuMillicores,omitempty" tf:"replica_cpu_millicores,omitempty"`
 
-	// (Number) The memory allocation per replica in GB. Must be between 0.5 and 8.0.
 	// The memory allocation per replica in GB. Must be between 0.5 and 8.0.
 	// +kubebuilder:validation:Optional
 	ReplicaMemoryGb *float64 `json:"replicaMemoryGb,omitempty" tf:"replica_memory_gb,omitempty"`
 
-	// (Number) The number of desired replicas for the ClickPipe. Default is 1. The maximum value is 10.
 	// The number of desired replicas for the ClickPipe. Default is 1. The maximum value is 10.
 	// +kubebuilder:validation:Optional
 	Replicas *float64 `json:"replicas,omitempty" tf:"replicas,omitempty"`
@@ -2963,48 +2643,48 @@ type ScalingParameters struct {
 
 type SchemaRegistryCredentialsInitParameters struct {
 
-	// (String, Sensitive) The password for the Kafka source. Use password_wo instead to keep the value out of state.
+	// The password for the Kafka source. Use password_wo instead to keep the value out of state.
 	// The password for the Schema Registry. Either `password` or `password_wo` must be provided.
 	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
-	// only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
+	// Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
 	// Write-only password for the Schema Registry. Not persisted to state. Pair with `password_wo_version`; changing schema registry credentials forces pipe replacement.
 	PasswordWoSecretRef *v2.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
 
-	// (Number) Version trigger for password_wo. Increment to push a new password to the API.
+	// Version trigger for password_wo. Increment to push a new password to the API.
 	// Version trigger for `password_wo`. Incrementing signals a new password, which forces pipe replacement - schema registry credentials cannot be updated in place.
 	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
 
-	// (String, Sensitive) The username for the Kafka source.
+	// The username for the Kafka source.
 	// The username for the Schema Registry.
 	UsernameSecretRef v2.SecretKeySelector `json:"usernameSecretRef" tf:"-"`
 }
 
 type SchemaRegistryCredentialsObservation struct {
 
-	// (Number) Version trigger for password_wo. Increment to push a new password to the API.
+	// Version trigger for password_wo. Increment to push a new password to the API.
 	// Version trigger for `password_wo`. Incrementing signals a new password, which forces pipe replacement - schema registry credentials cannot be updated in place.
 	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
 }
 
 type SchemaRegistryCredentialsParameters struct {
 
-	// (String, Sensitive) The password for the Kafka source. Use password_wo instead to keep the value out of state.
+	// The password for the Kafka source. Use password_wo instead to keep the value out of state.
 	// The password for the Schema Registry. Either `password` or `password_wo` must be provided.
 	// +kubebuilder:validation:Optional
 	PasswordSecretRef *v2.SecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
-	// only) Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
+	// Write-only password for the Kafka source. Not persisted to state. Pair with password_wo_version to trigger updates.
 	// Write-only password for the Schema Registry. Not persisted to state. Pair with `password_wo_version`; changing schema registry credentials forces pipe replacement.
 	// +kubebuilder:validation:Optional
 	PasswordWoSecretRef *v2.SecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
 
-	// (Number) Version trigger for password_wo. Increment to push a new password to the API.
+	// Version trigger for password_wo. Increment to push a new password to the API.
 	// Version trigger for `password_wo`. Incrementing signals a new password, which forces pipe replacement - schema registry credentials cannot be updated in place.
 	// +kubebuilder:validation:Optional
 	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
 
-	// (String, Sensitive) The username for the Kafka source.
+	// The username for the Kafka source.
 	// The username for the Schema Registry.
 	// +kubebuilder:validation:Optional
 	UsernameSecretRef v2.SecretKeySelector `json:"usernameSecretRef" tf:"-"`
@@ -3012,67 +2692,64 @@ type SchemaRegistryCredentialsParameters struct {
 
 type SchemaRegistryInitParameters struct {
 
-	// (String) Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
+	// Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
 	// The authentication method for the Schema Registry. Only supported is `PLAIN`. Required for `confluent` registries.
 	Authentication *string `json:"authentication,omitempty" tf:"authentication,omitempty"`
 
-	// (Attributes, Sensitive) The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY. (see below for nested schema)
+	// The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY.
 	Credentials *SchemaRegistryCredentialsInitParameters `json:"credentials,omitempty" tf:"credentials,omitempty"`
 
-	// (Attributes) The AWS Glue schema registry. Required for glue registries. (see below for nested schema)
+	// The AWS Glue schema registry. Required for glue registries.
 	Glue *GlueInitParameters `json:"glue,omitempty" tf:"glue,omitempty"`
 
-	// (String) The type of the column.
+	// The type of the column.
 	// The type of the schema registry. (`confluent`, `glue`). Default is `confluent`. The AWS Glue schema registry must be enabled for the organization.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
-	// (String) The URL of the schema registry. Required for confluent registries.
 	// The URL of the schema registry. Required for `confluent` registries.
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 }
 
 type SchemaRegistryObservation struct {
 
-	// (String) Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
+	// Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
 	// The authentication method for the Schema Registry. Only supported is `PLAIN`. Required for `confluent` registries.
 	Authentication *string `json:"authentication,omitempty" tf:"authentication,omitempty"`
 
-	// (Attributes, Sensitive) The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY. (see below for nested schema)
+	// The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY.
 	Credentials *SchemaRegistryCredentialsObservation `json:"credentials,omitempty" tf:"credentials,omitempty"`
 
-	// (Attributes) The AWS Glue schema registry. Required for glue registries. (see below for nested schema)
+	// The AWS Glue schema registry. Required for glue registries.
 	Glue *GlueObservation `json:"glue,omitempty" tf:"glue,omitempty"`
 
-	// (String) The type of the column.
+	// The type of the column.
 	// The type of the schema registry. (`confluent`, `glue`). Default is `confluent`. The AWS Glue schema registry must be enabled for the organization.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
-	// (String) The URL of the schema registry. Required for confluent registries.
 	// The URL of the schema registry. Required for `confluent` registries.
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 }
 
 type SchemaRegistryParameters struct {
 
-	// (String) Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
+	// Authentication method for the BigQuery source. (SERVICE_ACCOUNT, SERVICE_ACCOUNT_WORKLOAD_IDENTITY). SERVICE_ACCOUNT_WORKLOAD_IDENTITY is in Private Preview.
 	// The authentication method for the Schema Registry. Only supported is `PLAIN`. Required for `confluent` registries.
 	// +kubebuilder:validation:Optional
 	Authentication *string `json:"authentication,omitempty" tf:"authentication,omitempty"`
 
-	// (Attributes, Sensitive) The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY. (see below for nested schema)
+	// The credentials for BigQuery access. Required with SERVICE_ACCOUNT authentication and must be omitted with SERVICE_ACCOUNT_WORKLOAD_IDENTITY.
 	// +kubebuilder:validation:Optional
 	Credentials *SchemaRegistryCredentialsParameters `json:"credentials,omitempty" tf:"credentials,omitempty"`
 
-	// (Attributes) The AWS Glue schema registry. Required for glue registries. (see below for nested schema)
+	// The AWS Glue schema registry. Required for glue registries.
 	// +kubebuilder:validation:Optional
 	Glue *GlueParameters `json:"glue,omitempty" tf:"glue,omitempty"`
 
-	// (String) The type of the column.
+	// The type of the column.
 	// The type of the schema registry. (`confluent`, `glue`). Default is `confluent`. The AWS Glue schema registry must be enabled for the organization.
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
-	// (String) The URL of the schema registry. Required for confluent registries.
 	// The URL of the schema registry. Required for `confluent` registries.
 	// +kubebuilder:validation:Optional
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
@@ -3080,7 +2757,7 @@ type SchemaRegistryParameters struct {
 
 type ServiceAccountKeyInitParameters struct {
 
-	// (String, Sensitive) Google Cloud service account JSON key file content, base64 encoded.
+	// Google Cloud service account JSON key file content, base64 encoded.
 	// Base64-encoded GCP service account JSON key file contents.
 	ServiceAccountFileSecretRef v2.SecretKeySelector `json:"serviceAccountFileSecretRef" tf:"-"`
 }
@@ -3090,7 +2767,7 @@ type ServiceAccountKeyObservation struct {
 
 type ServiceAccountKeyParameters struct {
 
-	// (String, Sensitive) Google Cloud service account JSON key file content, base64 encoded.
+	// Google Cloud service account JSON key file content, base64 encoded.
 	// Base64-encoded GCP service account JSON key file contents.
 	// +kubebuilder:validation:Optional
 	ServiceAccountFileSecretRef v2.SecretKeySelector `json:"serviceAccountFileSecretRef" tf:"-"`
@@ -3098,138 +2775,108 @@ type ServiceAccountKeyParameters struct {
 
 type SettingsInitParameters struct {
 
-	// (Boolean) Allow nullable columns in the destination table.
 	// Allow nullable columns in the destination table.
 	AllowNullableColumns *bool `json:"allowNullableColumns,omitempty" tf:"allow_nullable_columns,omitempty"`
 
-	// (Number) Number of parallel workers during initial load.
 	// Number of parallel workers during initial load.
 	InitialLoadParallelism *float64 `json:"initialLoadParallelism,omitempty" tf:"initial_load_parallelism,omitempty"`
 
-	// (Number) Maximum amount of time one pull (query) can cover. Applies when the pipe has fallen behind, e.g. on the first CDC sync or when resuming after a pause: with a 6 hour limit, a pipe that is 3 days behind catches up in 12 smaller pulls instead of one large query. If a pull fails, only that pull is retried. Must be omitted when replication_mode is snapshot. Defaults to 86400 (24 hours) for CDC modes.
 	// Maximum amount of time one pull (query) can cover. Applies when the pipe has fallen behind, e.g. on the first CDC sync or when resuming after a pause: with a 6 hour limit, a pipe that is 3 days behind catches up in 12 smaller pulls instead of one large query. If a pull fails, only that pull is retried. Must be omitted when replication_mode is `snapshot`. Defaults to 86400 (24 hours) for CDC modes.
 	PullWindowSizeSeconds *float64 `json:"pullWindowSizeSeconds,omitempty" tf:"pull_window_size_seconds,omitempty"`
 
-	// (Number) Number of tables pulled in parallel during a CDC sync. Must be omitted when replication_mode is snapshot. Defaults to 4 for CDC modes.
 	// Number of tables pulled in parallel during a CDC sync. Must be omitted when replication_mode is `snapshot`. Defaults to 4 for CDC modes.
 	QueryCdcPullSyncParallelism *float64 `json:"queryCdcPullSyncParallelism,omitempty" tf:"query_cdc_pull_sync_parallelism,omitempty"`
 
-	// (String) How changes are captured from BigQuery. (query_based, events_based). query_based polls each table using a watermark timestamp column (see query_cdc_watermark_column in table_mappings), events_based reads the BigQuery change history using the APPENDS or CHANGES table function (see events_function in table_mappings). Required when replication_mode is cdc or cdc_only, and must be omitted for snapshot.
 	// How changes are captured from BigQuery. (`query_based`, `events_based`). `query_based` polls each table using a watermark timestamp column (see `query_cdc_watermark_column` in `table_mappings`), `events_based` reads the BigQuery change history using the `APPENDS` or `CHANGES` table function (see `events_function` in `table_mappings`). Required when `replication_mode` is `cdc` or `cdc_only`, and must be omitted for `snapshot`.
 	ReplicationMethod *string `json:"replicationMethod,omitempty" tf:"replication_method,omitempty"`
 
-	// (String) Replication mode for the BigQuery pipe. (cdc, snapshot, cdc_only)
 	// Replication mode for the BigQuery pipe. (`cdc`, `snapshot`, `cdc_only`)
 	ReplicationMode *string `json:"replicationMode,omitempty" tf:"replication_mode,omitempty"`
 
-	// (Number) Number of rows to snapshot per partition.
 	// Number of rows to snapshot per partition.
 	SnapshotNumRowsPerPartition *float64 `json:"snapshotNumRowsPerPartition,omitempty" tf:"snapshot_num_rows_per_partition,omitempty"`
 
-	// (Number) Number of parallel tables to snapshot.
 	// Number of parallel tables to snapshot.
 	SnapshotNumberOfParallelTables *float64 `json:"snapshotNumberOfParallelTables,omitempty" tf:"snapshot_number_of_parallel_tables,omitempty"`
 
-	// visible rows may be skipped. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
 	// Each CDC sync reads data only up to now minus this delay, giving recently written rows time to become visible in BigQuery. Increase it if your tables are loaded via batch jobs or Google Cloud Dataflow; if set too low, late-visible rows may be skipped. Must be omitted when replication_mode is `snapshot`. Defaults to 60 for CDC modes.
 	SyncDelaySeconds *float64 `json:"syncDelaySeconds,omitempty" tf:"sync_delay_seconds,omitempty"`
 
-	// (Number) Interval in seconds between CDC syncs. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
 	// Interval in seconds between CDC syncs. Must be omitted when replication_mode is `snapshot`. Defaults to 60 for CDC modes.
 	SyncIntervalSeconds *float64 `json:"syncIntervalSeconds,omitempty" tf:"sync_interval_seconds,omitempty"`
 }
 
 type SettingsObservation struct {
 
-	// (Boolean) Allow nullable columns in the destination table.
 	// Allow nullable columns in the destination table.
 	AllowNullableColumns *bool `json:"allowNullableColumns,omitempty" tf:"allow_nullable_columns,omitempty"`
 
-	// (Number) Number of parallel workers during initial load.
 	// Number of parallel workers during initial load.
 	InitialLoadParallelism *float64 `json:"initialLoadParallelism,omitempty" tf:"initial_load_parallelism,omitempty"`
 
-	// (Number) Maximum amount of time one pull (query) can cover. Applies when the pipe has fallen behind, e.g. on the first CDC sync or when resuming after a pause: with a 6 hour limit, a pipe that is 3 days behind catches up in 12 smaller pulls instead of one large query. If a pull fails, only that pull is retried. Must be omitted when replication_mode is snapshot. Defaults to 86400 (24 hours) for CDC modes.
 	// Maximum amount of time one pull (query) can cover. Applies when the pipe has fallen behind, e.g. on the first CDC sync or when resuming after a pause: with a 6 hour limit, a pipe that is 3 days behind catches up in 12 smaller pulls instead of one large query. If a pull fails, only that pull is retried. Must be omitted when replication_mode is `snapshot`. Defaults to 86400 (24 hours) for CDC modes.
 	PullWindowSizeSeconds *float64 `json:"pullWindowSizeSeconds,omitempty" tf:"pull_window_size_seconds,omitempty"`
 
-	// (Number) Number of tables pulled in parallel during a CDC sync. Must be omitted when replication_mode is snapshot. Defaults to 4 for CDC modes.
 	// Number of tables pulled in parallel during a CDC sync. Must be omitted when replication_mode is `snapshot`. Defaults to 4 for CDC modes.
 	QueryCdcPullSyncParallelism *float64 `json:"queryCdcPullSyncParallelism,omitempty" tf:"query_cdc_pull_sync_parallelism,omitempty"`
 
-	// (String) How changes are captured from BigQuery. (query_based, events_based). query_based polls each table using a watermark timestamp column (see query_cdc_watermark_column in table_mappings), events_based reads the BigQuery change history using the APPENDS or CHANGES table function (see events_function in table_mappings). Required when replication_mode is cdc or cdc_only, and must be omitted for snapshot.
 	// How changes are captured from BigQuery. (`query_based`, `events_based`). `query_based` polls each table using a watermark timestamp column (see `query_cdc_watermark_column` in `table_mappings`), `events_based` reads the BigQuery change history using the `APPENDS` or `CHANGES` table function (see `events_function` in `table_mappings`). Required when `replication_mode` is `cdc` or `cdc_only`, and must be omitted for `snapshot`.
 	ReplicationMethod *string `json:"replicationMethod,omitempty" tf:"replication_method,omitempty"`
 
-	// (String) Replication mode for the BigQuery pipe. (cdc, snapshot, cdc_only)
 	// Replication mode for the BigQuery pipe. (`cdc`, `snapshot`, `cdc_only`)
 	ReplicationMode *string `json:"replicationMode,omitempty" tf:"replication_mode,omitempty"`
 
-	// (Number) Number of rows to snapshot per partition.
 	// Number of rows to snapshot per partition.
 	SnapshotNumRowsPerPartition *float64 `json:"snapshotNumRowsPerPartition,omitempty" tf:"snapshot_num_rows_per_partition,omitempty"`
 
-	// (Number) Number of parallel tables to snapshot.
 	// Number of parallel tables to snapshot.
 	SnapshotNumberOfParallelTables *float64 `json:"snapshotNumberOfParallelTables,omitempty" tf:"snapshot_number_of_parallel_tables,omitempty"`
 
-	// visible rows may be skipped. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
 	// Each CDC sync reads data only up to now minus this delay, giving recently written rows time to become visible in BigQuery. Increase it if your tables are loaded via batch jobs or Google Cloud Dataflow; if set too low, late-visible rows may be skipped. Must be omitted when replication_mode is `snapshot`. Defaults to 60 for CDC modes.
 	SyncDelaySeconds *float64 `json:"syncDelaySeconds,omitempty" tf:"sync_delay_seconds,omitempty"`
 
-	// (Number) Interval in seconds between CDC syncs. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
 	// Interval in seconds between CDC syncs. Must be omitted when replication_mode is `snapshot`. Defaults to 60 for CDC modes.
 	SyncIntervalSeconds *float64 `json:"syncIntervalSeconds,omitempty" tf:"sync_interval_seconds,omitempty"`
 }
 
 type SettingsParameters struct {
 
-	// (Boolean) Allow nullable columns in the destination table.
 	// Allow nullable columns in the destination table.
 	// +kubebuilder:validation:Optional
 	AllowNullableColumns *bool `json:"allowNullableColumns,omitempty" tf:"allow_nullable_columns,omitempty"`
 
-	// (Number) Number of parallel workers during initial load.
 	// Number of parallel workers during initial load.
 	// +kubebuilder:validation:Optional
 	InitialLoadParallelism *float64 `json:"initialLoadParallelism,omitempty" tf:"initial_load_parallelism,omitempty"`
 
-	// (Number) Maximum amount of time one pull (query) can cover. Applies when the pipe has fallen behind, e.g. on the first CDC sync or when resuming after a pause: with a 6 hour limit, a pipe that is 3 days behind catches up in 12 smaller pulls instead of one large query. If a pull fails, only that pull is retried. Must be omitted when replication_mode is snapshot. Defaults to 86400 (24 hours) for CDC modes.
 	// Maximum amount of time one pull (query) can cover. Applies when the pipe has fallen behind, e.g. on the first CDC sync or when resuming after a pause: with a 6 hour limit, a pipe that is 3 days behind catches up in 12 smaller pulls instead of one large query. If a pull fails, only that pull is retried. Must be omitted when replication_mode is `snapshot`. Defaults to 86400 (24 hours) for CDC modes.
 	// +kubebuilder:validation:Optional
 	PullWindowSizeSeconds *float64 `json:"pullWindowSizeSeconds,omitempty" tf:"pull_window_size_seconds,omitempty"`
 
-	// (Number) Number of tables pulled in parallel during a CDC sync. Must be omitted when replication_mode is snapshot. Defaults to 4 for CDC modes.
 	// Number of tables pulled in parallel during a CDC sync. Must be omitted when replication_mode is `snapshot`. Defaults to 4 for CDC modes.
 	// +kubebuilder:validation:Optional
 	QueryCdcPullSyncParallelism *float64 `json:"queryCdcPullSyncParallelism,omitempty" tf:"query_cdc_pull_sync_parallelism,omitempty"`
 
-	// (String) How changes are captured from BigQuery. (query_based, events_based). query_based polls each table using a watermark timestamp column (see query_cdc_watermark_column in table_mappings), events_based reads the BigQuery change history using the APPENDS or CHANGES table function (see events_function in table_mappings). Required when replication_mode is cdc or cdc_only, and must be omitted for snapshot.
 	// How changes are captured from BigQuery. (`query_based`, `events_based`). `query_based` polls each table using a watermark timestamp column (see `query_cdc_watermark_column` in `table_mappings`), `events_based` reads the BigQuery change history using the `APPENDS` or `CHANGES` table function (see `events_function` in `table_mappings`). Required when `replication_mode` is `cdc` or `cdc_only`, and must be omitted for `snapshot`.
 	// +kubebuilder:validation:Optional
 	ReplicationMethod *string `json:"replicationMethod,omitempty" tf:"replication_method,omitempty"`
 
-	// (String) Replication mode for the BigQuery pipe. (cdc, snapshot, cdc_only)
 	// Replication mode for the BigQuery pipe. (`cdc`, `snapshot`, `cdc_only`)
 	// +kubebuilder:validation:Optional
 	ReplicationMode *string `json:"replicationMode" tf:"replication_mode,omitempty"`
 
-	// (Number) Number of rows to snapshot per partition.
 	// Number of rows to snapshot per partition.
 	// +kubebuilder:validation:Optional
 	SnapshotNumRowsPerPartition *float64 `json:"snapshotNumRowsPerPartition,omitempty" tf:"snapshot_num_rows_per_partition,omitempty"`
 
-	// (Number) Number of parallel tables to snapshot.
 	// Number of parallel tables to snapshot.
 	// +kubebuilder:validation:Optional
 	SnapshotNumberOfParallelTables *float64 `json:"snapshotNumberOfParallelTables,omitempty" tf:"snapshot_number_of_parallel_tables,omitempty"`
 
-	// visible rows may be skipped. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
 	// Each CDC sync reads data only up to now minus this delay, giving recently written rows time to become visible in BigQuery. Increase it if your tables are loaded via batch jobs or Google Cloud Dataflow; if set too low, late-visible rows may be skipped. Must be omitted when replication_mode is `snapshot`. Defaults to 60 for CDC modes.
 	// +kubebuilder:validation:Optional
 	SyncDelaySeconds *float64 `json:"syncDelaySeconds,omitempty" tf:"sync_delay_seconds,omitempty"`
 
-	// (Number) Interval in seconds between CDC syncs. Must be omitted when replication_mode is snapshot. Defaults to 60 for CDC modes.
 	// Interval in seconds between CDC syncs. Must be omitted when replication_mode is `snapshot`. Defaults to 60 for CDC modes.
 	// +kubebuilder:validation:Optional
 	SyncIntervalSeconds *float64 `json:"syncIntervalSeconds,omitempty" tf:"sync_interval_seconds,omitempty"`
@@ -3237,123 +2884,123 @@ type SettingsParameters struct {
 
 type SourceInitParameters struct {
 
-	// (Attributes) The BigQuery source configuration for the ClickPipe. (see below for nested schema)
+	// The BigQuery source configuration for the ClickPipe.
 	Bigquery *BigqueryInitParameters `json:"bigquery,omitempty" tf:"bigquery,omitempty"`
 
-	// (Attributes) The Kafka source configuration for the ClickPipe. (see below for nested schema)
+	// The Kafka source configuration for the ClickPipe.
 	Kafka *KafkaInitParameters `json:"kafka,omitempty" tf:"kafka,omitempty"`
 
-	// (Attributes) The Kinesis source configuration for the ClickPipe. Only authentication, iam_role and access_key can be updated in place; changing any other field, including schema_registry, forces resource replacement (destroy and recreate). (see below for nested schema)
+	// The Kinesis source configuration for the ClickPipe. Only authentication, iam_role and access_key can be updated in place; changing any other field, including schema_registry, forces resource replacement (destroy and recreate).
 	Kinesis *KinesisInitParameters `json:"kinesis,omitempty" tf:"kinesis,omitempty"`
 
-	// (Attributes) The MongoDB CDC source configuration for the ClickPipe. (see below for nested schema)
+	// The MongoDB CDC source configuration for the ClickPipe.
 	Mongodb *MongodbInitParameters `json:"mongodb,omitempty" tf:"mongodb,omitempty"`
 
-	// (Attributes) The MySQL CDC source configuration for the ClickPipe. (see below for nested schema)
+	// The MySQL CDC source configuration for the ClickPipe.
 	MySQL *MySQLInitParameters `json:"mysql,omitempty" tf:"mysql,omitempty"`
 
-	// (Attributes) The compatible object storage source configuration for the ClickPipe. (see below for nested schema)
+	// The compatible object storage source configuration for the ClickPipe.
 	ObjectStorage *ObjectStorageInitParameters `json:"objectStorage,omitempty" tf:"object_storage,omitempty"`
 
-	// (Attributes) The Postgres CDC source configuration for the ClickPipe. (see below for nested schema)
+	// The Postgres CDC source configuration for the ClickPipe.
 	Postgres *PostgresInitParameters `json:"postgres,omitempty" tf:"postgres,omitempty"`
 
-	// (Attributes) The GCP Pub/Sub source configuration for the ClickPipe. (see below for nested schema)
+	// The GCP Pub/Sub source configuration for the ClickPipe.
 	Pubsub *PubsubInitParameters `json:"pubsub,omitempty" tf:"pubsub,omitempty"`
 }
 
 type SourceObservation struct {
 
-	// (Attributes) The BigQuery source configuration for the ClickPipe. (see below for nested schema)
+	// The BigQuery source configuration for the ClickPipe.
 	Bigquery *BigqueryObservation `json:"bigquery,omitempty" tf:"bigquery,omitempty"`
 
-	// (Attributes) The Kafka source configuration for the ClickPipe. (see below for nested schema)
+	// The Kafka source configuration for the ClickPipe.
 	Kafka *KafkaObservation `json:"kafka,omitempty" tf:"kafka,omitempty"`
 
-	// (Attributes) The Kinesis source configuration for the ClickPipe. Only authentication, iam_role and access_key can be updated in place; changing any other field, including schema_registry, forces resource replacement (destroy and recreate). (see below for nested schema)
+	// The Kinesis source configuration for the ClickPipe. Only authentication, iam_role and access_key can be updated in place; changing any other field, including schema_registry, forces resource replacement (destroy and recreate).
 	Kinesis *KinesisObservation `json:"kinesis,omitempty" tf:"kinesis,omitempty"`
 
-	// (Attributes) The MongoDB CDC source configuration for the ClickPipe. (see below for nested schema)
+	// The MongoDB CDC source configuration for the ClickPipe.
 	Mongodb *MongodbObservation `json:"mongodb,omitempty" tf:"mongodb,omitempty"`
 
-	// (Attributes) The MySQL CDC source configuration for the ClickPipe. (see below for nested schema)
+	// The MySQL CDC source configuration for the ClickPipe.
 	MySQL *MySQLObservation `json:"mysql,omitempty" tf:"mysql,omitempty"`
 
-	// (Attributes) The compatible object storage source configuration for the ClickPipe. (see below for nested schema)
+	// The compatible object storage source configuration for the ClickPipe.
 	ObjectStorage *ObjectStorageObservation `json:"objectStorage,omitempty" tf:"object_storage,omitempty"`
 
-	// (Attributes) The Postgres CDC source configuration for the ClickPipe. (see below for nested schema)
+	// The Postgres CDC source configuration for the ClickPipe.
 	Postgres *PostgresObservation `json:"postgres,omitempty" tf:"postgres,omitempty"`
 
-	// (Attributes) The GCP Pub/Sub source configuration for the ClickPipe. (see below for nested schema)
+	// The GCP Pub/Sub source configuration for the ClickPipe.
 	Pubsub *PubsubObservation `json:"pubsub,omitempty" tf:"pubsub,omitempty"`
 }
 
 type SourceParameters struct {
 
-	// (Attributes) The BigQuery source configuration for the ClickPipe. (see below for nested schema)
+	// The BigQuery source configuration for the ClickPipe.
 	// +kubebuilder:validation:Optional
 	Bigquery *BigqueryParameters `json:"bigquery,omitempty" tf:"bigquery,omitempty"`
 
-	// (Attributes) The Kafka source configuration for the ClickPipe. (see below for nested schema)
+	// The Kafka source configuration for the ClickPipe.
 	// +kubebuilder:validation:Optional
 	Kafka *KafkaParameters `json:"kafka,omitempty" tf:"kafka,omitempty"`
 
-	// (Attributes) The Kinesis source configuration for the ClickPipe. Only authentication, iam_role and access_key can be updated in place; changing any other field, including schema_registry, forces resource replacement (destroy and recreate). (see below for nested schema)
+	// The Kinesis source configuration for the ClickPipe. Only authentication, iam_role and access_key can be updated in place; changing any other field, including schema_registry, forces resource replacement (destroy and recreate).
 	// +kubebuilder:validation:Optional
 	Kinesis *KinesisParameters `json:"kinesis,omitempty" tf:"kinesis,omitempty"`
 
-	// (Attributes) The MongoDB CDC source configuration for the ClickPipe. (see below for nested schema)
+	// The MongoDB CDC source configuration for the ClickPipe.
 	// +kubebuilder:validation:Optional
 	Mongodb *MongodbParameters `json:"mongodb,omitempty" tf:"mongodb,omitempty"`
 
-	// (Attributes) The MySQL CDC source configuration for the ClickPipe. (see below for nested schema)
+	// The MySQL CDC source configuration for the ClickPipe.
 	// +kubebuilder:validation:Optional
 	MySQL *MySQLParameters `json:"mysql,omitempty" tf:"mysql,omitempty"`
 
-	// (Attributes) The compatible object storage source configuration for the ClickPipe. (see below for nested schema)
+	// The compatible object storage source configuration for the ClickPipe.
 	// +kubebuilder:validation:Optional
 	ObjectStorage *ObjectStorageParameters `json:"objectStorage,omitempty" tf:"object_storage,omitempty"`
 
-	// (Attributes) The Postgres CDC source configuration for the ClickPipe. (see below for nested schema)
+	// The Postgres CDC source configuration for the ClickPipe.
 	// +kubebuilder:validation:Optional
 	Postgres *PostgresParameters `json:"postgres,omitempty" tf:"postgres,omitempty"`
 
-	// (Attributes) The GCP Pub/Sub source configuration for the ClickPipe. (see below for nested schema)
+	// The GCP Pub/Sub source configuration for the ClickPipe.
 	// +kubebuilder:validation:Optional
 	Pubsub *PubsubParameters `json:"pubsub,omitempty" tf:"pubsub,omitempty"`
 }
 
 type StructuredIngestionColumnsInitParameters struct {
 
-	// (String) The name of the ClickPipe.
+	// The name of the ClickPipe.
 	// Top-level document field name.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) The type of the column.
+	// The type of the column.
 	// ClickHouse type the field is replicated as, e.g. `Float64` or `DateTime64(9)`. Must be a ClickHouse column type supported by structured ingestion.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
 type StructuredIngestionColumnsObservation struct {
 
-	// (String) The name of the ClickPipe.
+	// The name of the ClickPipe.
 	// Top-level document field name.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) The type of the column.
+	// The type of the column.
 	// ClickHouse type the field is replicated as, e.g. `Float64` or `DateTime64(9)`. Must be a ClickHouse column type supported by structured ingestion.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
 type StructuredIngestionColumnsParameters struct {
 
-	// (String) The name of the ClickPipe.
+	// The name of the ClickPipe.
 	// Top-level document field name.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name" tf:"name,omitempty"`
 
-	// (String) The type of the column.
+	// The type of the column.
 	// ClickHouse type the field is replicated as, e.g. `Float64` or `DateTime64(9)`. Must be a ClickHouse column type supported by structured ingestion.
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
@@ -3361,73 +3008,67 @@ type StructuredIngestionColumnsParameters struct {
 
 type StructuredIngestionInitParameters struct {
 
-	// (Attributes List) The list of columns for the ClickHouse table. Required for all sources except Postgres CDC (where columns are determined from source tables). (see below for nested schema)
+	// The list of columns for the ClickHouse table. Required for all sources except Postgres CDC (where columns are determined from source tables).
 	Columns []StructuredIngestionColumnsInitParameters `json:"columns,omitempty" tf:"columns,omitempty"`
 
-	// (Boolean) When true, values that don't fit their inferred schema column are reported with only the field name and reason, without the value. Defaults to false.
 	// When `true`, values that don't fit their inferred schema column are reported with only the field name and reason, without the value. Defaults to `false`.
 	DropUnexpectedValues *bool `json:"dropUnexpectedValues,omitempty" tf:"drop_unexpected_values,omitempty"`
 
-	// (Set of String) Columns to exclude from replication.
+	// Columns to exclude from replication.
 	// Names of inferred columns to leave out of replication. Names that match no column are ignored. Must not overlap with `columns`. `_id` cannot be excluded.
 	// +listType=set
 	ExcludedColumns []*string `json:"excludedColumns,omitempty" tf:"excluded_columns,omitempty"`
 
-	// (String) ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it, e.g. toYYYYMM(created_at).
 	// ClickHouse `PARTITION BY` expression applied to the destination table when ClickPipes creates it, e.g. `toYYYYMM(created_at)`.
 	PartitionByExpr *string `json:"partitionByExpr,omitempty" tf:"partition_by_expr,omitempty"`
 
-	// (List of String) Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
+	// Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	// Ordered list of column names to use as the sorting (`ORDER BY`) key. Each must be `_id` or one of the collection columns, and not excluded. Defaults to the `_id` document key.
 	SortingKeys []*string `json:"sortingKeys,omitempty" tf:"sorting_keys,omitempty"`
 }
 
 type StructuredIngestionObservation struct {
 
-	// (Attributes List) The list of columns for the ClickHouse table. Required for all sources except Postgres CDC (where columns are determined from source tables). (see below for nested schema)
+	// The list of columns for the ClickHouse table. Required for all sources except Postgres CDC (where columns are determined from source tables).
 	Columns []StructuredIngestionColumnsObservation `json:"columns,omitempty" tf:"columns,omitempty"`
 
-	// (Boolean) When true, values that don't fit their inferred schema column are reported with only the field name and reason, without the value. Defaults to false.
 	// When `true`, values that don't fit their inferred schema column are reported with only the field name and reason, without the value. Defaults to `false`.
 	DropUnexpectedValues *bool `json:"dropUnexpectedValues,omitempty" tf:"drop_unexpected_values,omitempty"`
 
-	// (Set of String) Columns to exclude from replication.
+	// Columns to exclude from replication.
 	// Names of inferred columns to leave out of replication. Names that match no column are ignored. Must not overlap with `columns`. `_id` cannot be excluded.
 	// +listType=set
 	ExcludedColumns []*string `json:"excludedColumns,omitempty" tf:"excluded_columns,omitempty"`
 
-	// (String) ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it, e.g. toYYYYMM(created_at).
 	// ClickHouse `PARTITION BY` expression applied to the destination table when ClickPipes creates it, e.g. `toYYYYMM(created_at)`.
 	PartitionByExpr *string `json:"partitionByExpr,omitempty" tf:"partition_by_expr,omitempty"`
 
-	// (List of String) Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
+	// Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	// Ordered list of column names to use as the sorting (`ORDER BY`) key. Each must be `_id` or one of the collection columns, and not excluded. Defaults to the `_id` document key.
 	SortingKeys []*string `json:"sortingKeys,omitempty" tf:"sorting_keys,omitempty"`
 }
 
 type StructuredIngestionParameters struct {
 
-	// (Attributes List) The list of columns for the ClickHouse table. Required for all sources except Postgres CDC (where columns are determined from source tables). (see below for nested schema)
+	// The list of columns for the ClickHouse table. Required for all sources except Postgres CDC (where columns are determined from source tables).
 	// +kubebuilder:validation:Optional
 	Columns []StructuredIngestionColumnsParameters `json:"columns,omitempty" tf:"columns,omitempty"`
 
-	// (Boolean) When true, values that don't fit their inferred schema column are reported with only the field name and reason, without the value. Defaults to false.
 	// When `true`, values that don't fit their inferred schema column are reported with only the field name and reason, without the value. Defaults to `false`.
 	// +kubebuilder:validation:Optional
 	DropUnexpectedValues *bool `json:"dropUnexpectedValues,omitempty" tf:"drop_unexpected_values,omitempty"`
 
-	// (Set of String) Columns to exclude from replication.
+	// Columns to exclude from replication.
 	// Names of inferred columns to leave out of replication. Names that match no column are ignored. Must not overlap with `columns`. `_id` cannot be excluded.
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	ExcludedColumns []*string `json:"excludedColumns,omitempty" tf:"excluded_columns,omitempty"`
 
-	// (String) ClickHouse PARTITION BY expression applied to the destination table when ClickPipes creates it, e.g. toYYYYMM(created_at).
 	// ClickHouse `PARTITION BY` expression applied to the destination table when ClickPipes creates it, e.g. `toYYYYMM(created_at)`.
 	// +kubebuilder:validation:Optional
 	PartitionByExpr *string `json:"partitionByExpr,omitempty" tf:"partition_by_expr,omitempty"`
 
-	// (List of String) Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
+	// Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	// Ordered list of column names to use as the sorting (`ORDER BY`) key. Each must be `_id` or one of the collection columns, and not excluded. Defaults to the `_id` document key.
 	// +kubebuilder:validation:Optional
 	SortingKeys []*string `json:"sortingKeys,omitempty" tf:"sorting_keys,omitempty"`
@@ -3435,70 +3076,58 @@ type StructuredIngestionParameters struct {
 
 type TableDefinitionInitParameters struct {
 
-	// (Attributes) The engine of the ClickHouse table. (see below for nested schema)
+	// The engine of the ClickHouse table.
 	Engine *EngineInitParameters `json:"engine,omitempty" tf:"engine,omitempty"`
 
-	// (String) The column to partition the table by.
 	// The column to partition the table by.
 	PartitionBy *string `json:"partitionBy,omitempty" tf:"partition_by,omitempty"`
 
-	// (String) The primary key of the table.
 	// The primary key of the table.
 	PrimaryKey *string `json:"primaryKey,omitempty" tf:"primary_key,omitempty"`
 
-	// (List of String) The list of columns for the sorting key. Required when engine type is ReplacingMergeTree and the pipe is being created.
 	// The list of columns for the sorting key. Required when engine type is `ReplacingMergeTree` and the pipe is being created.
 	SortingKey []*string `json:"sortingKey,omitempty" tf:"sorting_key,omitempty"`
 
-	// (String) ClickHouse TTL expression applied to the destination table when ClickPipes creates it.
 	// ClickHouse `TTL` expression applied to the destination table when ClickPipes creates it.
 	TTL *string `json:"ttl,omitempty" tf:"ttl,omitempty"`
 }
 
 type TableDefinitionObservation struct {
 
-	// (Attributes) The engine of the ClickHouse table. (see below for nested schema)
+	// The engine of the ClickHouse table.
 	Engine *EngineObservation `json:"engine,omitempty" tf:"engine,omitempty"`
 
-	// (String) The column to partition the table by.
 	// The column to partition the table by.
 	PartitionBy *string `json:"partitionBy,omitempty" tf:"partition_by,omitempty"`
 
-	// (String) The primary key of the table.
 	// The primary key of the table.
 	PrimaryKey *string `json:"primaryKey,omitempty" tf:"primary_key,omitempty"`
 
-	// (List of String) The list of columns for the sorting key. Required when engine type is ReplacingMergeTree and the pipe is being created.
 	// The list of columns for the sorting key. Required when engine type is `ReplacingMergeTree` and the pipe is being created.
 	SortingKey []*string `json:"sortingKey,omitempty" tf:"sorting_key,omitempty"`
 
-	// (String) ClickHouse TTL expression applied to the destination table when ClickPipes creates it.
 	// ClickHouse `TTL` expression applied to the destination table when ClickPipes creates it.
 	TTL *string `json:"ttl,omitempty" tf:"ttl,omitempty"`
 }
 
 type TableDefinitionParameters struct {
 
-	// (Attributes) The engine of the ClickHouse table. (see below for nested schema)
+	// The engine of the ClickHouse table.
 	// +kubebuilder:validation:Optional
 	Engine *EngineParameters `json:"engine" tf:"engine,omitempty"`
 
-	// (String) The column to partition the table by.
 	// The column to partition the table by.
 	// +kubebuilder:validation:Optional
 	PartitionBy *string `json:"partitionBy,omitempty" tf:"partition_by,omitempty"`
 
-	// (String) The primary key of the table.
 	// The primary key of the table.
 	// +kubebuilder:validation:Optional
 	PrimaryKey *string `json:"primaryKey,omitempty" tf:"primary_key,omitempty"`
 
-	// (List of String) The list of columns for the sorting key. Required when engine type is ReplacingMergeTree and the pipe is being created.
 	// The list of columns for the sorting key. Required when engine type is `ReplacingMergeTree` and the pipe is being created.
 	// +kubebuilder:validation:Optional
 	SortingKey []*string `json:"sortingKey,omitempty" tf:"sorting_key,omitempty"`
 
-	// (String) ClickHouse TTL expression applied to the destination table when ClickPipes creates it.
 	// ClickHouse `TTL` expression applied to the destination table when ClickPipes creates it.
 	// +kubebuilder:validation:Optional
 	TTL *string `json:"ttl,omitempty" tf:"ttl,omitempty"`
@@ -3506,128 +3135,101 @@ type TableDefinitionParameters struct {
 
 type TableMappingsInitParameters struct {
 
-	// (String) BigQuery table function used to read changes. (appends, changes). Required for every table when replication_method is events_based; must be omitted otherwise.
 	// BigQuery table function used to read changes. (`appends`, `changes`). Required for every table when `replication_method` is `events_based`; must be omitted otherwise.
 	EventsFunction *string `json:"eventsFunction,omitempty" tf:"events_function,omitempty"`
 
-	// (Set of String) Columns to exclude from replication.
 	// Columns to exclude from replication.
 	// +listType=set
 	ExcludedColumns []*string `json:"excludedColumns,omitempty" tf:"excluded_columns,omitempty"`
 
-	// (String) Source column of type TIMESTAMP used as the CDC watermark. Required for every table when replication_method is query_based; must be omitted otherwise.
 	// Source column of type `TIMESTAMP` used as the CDC watermark. Required for every table when `replication_method` is `query_based`; must be omitted otherwise.
 	QueryCdcWatermarkColumn *string `json:"queryCdcWatermarkColumn,omitempty" tf:"query_cdc_watermark_column,omitempty"`
 
-	// (List of String) Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	// Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	SortingKeys []*string `json:"sortingKeys,omitempty" tf:"sorting_keys,omitempty"`
 
-	// (String) Source BigQuery dataset name.
 	// Source BigQuery dataset name.
 	SourceDatasetName *string `json:"sourceDatasetName,omitempty" tf:"source_dataset_name,omitempty"`
 
-	// (String) Source table name in BigQuery.
 	// Source table name in BigQuery.
 	SourceTable *string `json:"sourceTable,omitempty" tf:"source_table,omitempty"`
 
-	// (String) Table engine to use for the target table. (MergeTree, ReplacingMergeTree, Null)
 	// Table engine to use for the target table. (`MergeTree`, `ReplacingMergeTree`, `Null`)
 	TableEngine *string `json:"tableEngine,omitempty" tf:"table_engine,omitempty"`
 
-	// (String) Target table name in ClickHouse.
 	// Target table name in ClickHouse.
 	TargetTable *string `json:"targetTable,omitempty" tf:"target_table,omitempty"`
 
-	// (Boolean) Whether to use a custom sorting key for the target table.
 	// Whether to use a custom sorting key for the target table.
 	UseCustomSortingKey *bool `json:"useCustomSortingKey,omitempty" tf:"use_custom_sorting_key,omitempty"`
 }
 
 type TableMappingsObservation struct {
 
-	// (String) BigQuery table function used to read changes. (appends, changes). Required for every table when replication_method is events_based; must be omitted otherwise.
 	// BigQuery table function used to read changes. (`appends`, `changes`). Required for every table when `replication_method` is `events_based`; must be omitted otherwise.
 	EventsFunction *string `json:"eventsFunction,omitempty" tf:"events_function,omitempty"`
 
-	// (Set of String) Columns to exclude from replication.
 	// Columns to exclude from replication.
 	// +listType=set
 	ExcludedColumns []*string `json:"excludedColumns,omitempty" tf:"excluded_columns,omitempty"`
 
-	// (String) Source column of type TIMESTAMP used as the CDC watermark. Required for every table when replication_method is query_based; must be omitted otherwise.
 	// Source column of type `TIMESTAMP` used as the CDC watermark. Required for every table when `replication_method` is `query_based`; must be omitted otherwise.
 	QueryCdcWatermarkColumn *string `json:"queryCdcWatermarkColumn,omitempty" tf:"query_cdc_watermark_column,omitempty"`
 
-	// (List of String) Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	// Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	SortingKeys []*string `json:"sortingKeys,omitempty" tf:"sorting_keys,omitempty"`
 
-	// (String) Source BigQuery dataset name.
 	// Source BigQuery dataset name.
 	SourceDatasetName *string `json:"sourceDatasetName,omitempty" tf:"source_dataset_name,omitempty"`
 
-	// (String) Source table name in BigQuery.
 	// Source table name in BigQuery.
 	SourceTable *string `json:"sourceTable,omitempty" tf:"source_table,omitempty"`
 
-	// (String) Table engine to use for the target table. (MergeTree, ReplacingMergeTree, Null)
 	// Table engine to use for the target table. (`MergeTree`, `ReplacingMergeTree`, `Null`)
 	TableEngine *string `json:"tableEngine,omitempty" tf:"table_engine,omitempty"`
 
-	// (String) Target table name in ClickHouse.
 	// Target table name in ClickHouse.
 	TargetTable *string `json:"targetTable,omitempty" tf:"target_table,omitempty"`
 
-	// (Boolean) Whether to use a custom sorting key for the target table.
 	// Whether to use a custom sorting key for the target table.
 	UseCustomSortingKey *bool `json:"useCustomSortingKey,omitempty" tf:"use_custom_sorting_key,omitempty"`
 }
 
 type TableMappingsParameters struct {
 
-	// (String) BigQuery table function used to read changes. (appends, changes). Required for every table when replication_method is events_based; must be omitted otherwise.
 	// BigQuery table function used to read changes. (`appends`, `changes`). Required for every table when `replication_method` is `events_based`; must be omitted otherwise.
 	// +kubebuilder:validation:Optional
 	EventsFunction *string `json:"eventsFunction,omitempty" tf:"events_function,omitempty"`
 
-	// (Set of String) Columns to exclude from replication.
 	// Columns to exclude from replication.
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	ExcludedColumns []*string `json:"excludedColumns,omitempty" tf:"excluded_columns,omitempty"`
 
-	// (String) Source column of type TIMESTAMP used as the CDC watermark. Required for every table when replication_method is query_based; must be omitted otherwise.
 	// Source column of type `TIMESTAMP` used as the CDC watermark. Required for every table when `replication_method` is `query_based`; must be omitted otherwise.
 	// +kubebuilder:validation:Optional
 	QueryCdcWatermarkColumn *string `json:"queryCdcWatermarkColumn,omitempty" tf:"query_cdc_watermark_column,omitempty"`
 
-	// (List of String) Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	// Ordered list of columns to use as sorting key for the target table. Required when use_custom_sorting_key is true.
 	// +kubebuilder:validation:Optional
 	SortingKeys []*string `json:"sortingKeys,omitempty" tf:"sorting_keys,omitempty"`
 
-	// (String) Source BigQuery dataset name.
 	// Source BigQuery dataset name.
 	// +kubebuilder:validation:Optional
 	SourceDatasetName *string `json:"sourceDatasetName" tf:"source_dataset_name,omitempty"`
 
-	// (String) Source table name in BigQuery.
 	// Source table name in BigQuery.
 	// +kubebuilder:validation:Optional
 	SourceTable *string `json:"sourceTable" tf:"source_table,omitempty"`
 
-	// (String) Table engine to use for the target table. (MergeTree, ReplacingMergeTree, Null)
 	// Table engine to use for the target table. (`MergeTree`, `ReplacingMergeTree`, `Null`)
 	// +kubebuilder:validation:Optional
 	TableEngine *string `json:"tableEngine,omitempty" tf:"table_engine,omitempty"`
 
-	// (String) Target table name in ClickHouse.
 	// Target table name in ClickHouse.
 	// +kubebuilder:validation:Optional
 	TargetTable *string `json:"targetTable" tf:"target_table,omitempty"`
 
-	// (Boolean) Whether to use a custom sorting key for the target table.
 	// Whether to use a custom sorting key for the target table.
 	// +kubebuilder:validation:Optional
 	UseCustomSortingKey *bool `json:"useCustomSortingKey,omitempty" tf:"use_custom_sorting_key,omitempty"`

@@ -15,24 +15,19 @@ import (
 
 type SavedQueryInitParameters struct {
 
-	// (String) Database used by the saved query.
 	// Database used by the saved query.
 	Database *string `json:"database,omitempty" tf:"database,omitempty"`
 
-	// (String) Name of the saved query.
 	// Name of the saved query.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Map of String) Default query parameters.
 	// Default query parameters.
 	// +mapType=granular
 	Parameters map[string]*string `json:"parameters,omitempty" tf:"parameters,omitempty"`
 
-	// (String) Saved SQL query.
 	// Saved SQL query.
 	SQL *string `json:"sql,omitempty" tf:"sql,omitempty"`
 
-	// (String) ID of the ClickHouse Cloud service for the saved query.
 	// ID of the ClickHouse Cloud service for the saved query.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickhouse/v1alpha1.Service
 	ServiceID *string `json:"serviceId,omitempty" tf:"service_id,omitempty"`
@@ -48,55 +43,45 @@ type SavedQueryInitParameters struct {
 
 type SavedQueryObservation struct {
 
-	// (String) Database used by the saved query.
 	// Database used by the saved query.
 	Database *string `json:"database,omitempty" tf:"database,omitempty"`
 
-	// (String) Unique ID of the saved query.
+	// Unique ID of the saved query.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (String) Name of the saved query.
 	// Name of the saved query.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Map of String) Default query parameters.
 	// Default query parameters.
 	// +mapType=granular
 	Parameters map[string]*string `json:"parameters,omitempty" tf:"parameters,omitempty"`
 
-	// (String) Saved SQL query.
 	// Saved SQL query.
 	SQL *string `json:"sql,omitempty" tf:"sql,omitempty"`
 
-	// (String) ID of the ClickHouse Cloud service for the saved query.
 	// ID of the ClickHouse Cloud service for the saved query.
 	ServiceID *string `json:"serviceId,omitempty" tf:"service_id,omitempty"`
 }
 
 type SavedQueryParameters struct {
 
-	// (String) Database used by the saved query.
 	// Database used by the saved query.
 	// +kubebuilder:validation:Optional
 	Database *string `json:"database,omitempty" tf:"database,omitempty"`
 
-	// (String) Name of the saved query.
 	// Name of the saved query.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (Map of String) Default query parameters.
 	// Default query parameters.
 	// +kubebuilder:validation:Optional
 	// +mapType=granular
 	Parameters map[string]*string `json:"parameters,omitempty" tf:"parameters,omitempty"`
 
-	// (String) Saved SQL query.
 	// Saved SQL query.
 	// +kubebuilder:validation:Optional
 	SQL *string `json:"sql,omitempty" tf:"sql,omitempty"`
 
-	// (String) ID of the ClickHouse Cloud service for the saved query.
 	// ID of the ClickHouse Cloud service for the saved query.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickhouse/v1alpha1.Service
 	// +kubebuilder:validation:Optional

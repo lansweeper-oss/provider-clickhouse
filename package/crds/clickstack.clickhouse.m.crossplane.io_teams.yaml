@@ -65,8 +65,8 @@ spec:
               forProvider:
                 properties:
                   defaultUserRoleId:
-                    description: |-
-                      ID of the role assigned to new users who join the team.
+                    description: ID of the role assigned to new users who join the
+                      team.
                     type: string
                   defaultUserRoleIdRef:
                     description: Reference to a Role in clickstack to populate defaultUserRoleId.
@@ -149,8 +149,9 @@ spec:
                         type: object
                     type: object
                   team:
-                    description: |-
-                      Team ID to manage, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the resource to be replaced.
+                    description: Team ID to manage, sent as the `x-hdx-team` header.
+                      Defaults to the API key's team. Changing this forces the resource
+                      to be replaced.
                     type: string
                 type: object
               initProvider:
@@ -167,8 +168,8 @@ spec:
                   autoscaler.
                 properties:
                   defaultUserRoleId:
-                    description: |-
-                      ID of the role assigned to new users who join the team.
+                    description: ID of the role assigned to new users who join the
+                      team.
                     type: string
                   defaultUserRoleIdRef:
                     description: Reference to a Role in clickstack to populate defaultUserRoleId.
@@ -251,8 +252,9 @@ spec:
                         type: object
                     type: object
                   team:
-                    description: |-
-                      Team ID to manage, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the resource to be replaced.
+                    description: Team ID to manage, sent as the `x-hdx-team` header.
+                      Defaults to the API key's team. Changing this forces the resource
+                      to be replaced.
                     type: string
                 type: object
               managementPolicies:
@@ -319,15 +321,16 @@ spec:
               atProvider:
                 properties:
                   defaultUserRoleId:
-                    description: |-
-                      ID of the role assigned to new users who join the team.
+                    description: ID of the role assigned to new users who join the
+                      team.
                     type: string
                   id:
                     description: Identifier of the team.
                     type: string
                   team:
-                    description: |-
-                      Team ID to manage, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the resource to be replaced.
+                    description: Team ID to manage, sent as the `x-hdx-team` header.
+                      Defaults to the API key's team. Changing this forces the resource
+                      to be replaced.
                     type: string
                 type: object
               conditions:

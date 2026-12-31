@@ -1,0 +1,11 @@
+package provider
+
+import (
+	internalprovider "github.com/ClickHouse/terraform-provider-clickhouse/internal/provider"
+	"github.com/ClickHouse/terraform-provider-clickhouse/internal/service"
+	"github.com/hashicorp/terraform-plugin-framework/provider"
+)
+
+func NewBuilder(packages []service.ServicePackage) func() provider.Provider {
+	return internalprovider.NewBuilder(packages)
+}

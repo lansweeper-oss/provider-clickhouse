@@ -70,12 +70,12 @@ spec:
               forProvider:
                 properties:
                   bodyExpression:
-                    description: |-
-                      Expression to extract the log message body (log).
+                    description: Expression to extract the log message body (log).
                     type: string
                   connectionId:
-                    description: |-
-                      ID of the ClickHouse connection used by this source. For `promql`, this can also be a Prometheus-endpoint connection (`is_prometheus_endpoint = true`).
+                    description: ID of the ClickHouse connection used by this source.
+                      For `promql`, this can also be a Prometheus-endpoint connection
+                      (`is_prometheus_endpoint = true`).
                     type: string
                   connectionIdRef:
                     description: Reference to a Connection in clickstack to populate
@@ -160,134 +160,131 @@ spec:
                         type: object
                     type: object
                   defaultTableSelectExpression:
-                    description: |-
-                      Default columns selected in search results. Required for `log` and `trace`.
+                    description: Default columns selected in search results. Required
+                      for `log` and `trace`.
                     type: string
                   disabled:
-                    description: |-
-                      When true, the source is hidden from source selectors in the UI. Defaults to false.
+                    description: When true, the source is hidden from source selectors
+                      in the UI. Defaults to false.
                     type: boolean
                   displayedTimestampValueExpression:
-                    description: |-
-                      DateTime column used to display and order search results.
+                    description: DateTime column used to display and order search
+                      results.
                     type: string
                   durationExpression:
-                    description: |-
-                      Expression to extract span duration. Required for `trace`.
+                    description: Expression to extract span duration. Required for
+                      `trace`.
                     type: string
                   durationPrecision:
-                    description: |-
-                      Number of decimal digits in the duration value (3=ms, 6=us, 9=ns). Defaults to 3. Applies to `trace`.
+                    description: Number of decimal digits in the duration value (3=ms,
+                      6=us, 9=ns). Defaults to 3. Applies to `trace`.
                     type: number
                   eventAttributesExpression:
-                    description: |-
-                      Expression to extract event-level attributes.
+                    description: Expression to extract event-level attributes.
                     type: string
                   filterSettings:
-                    description: '(Attributes) Required source filters: values for
-                      the listed columns must be supplied on every query against this
-                      source, with candidate values sourced from a dictionary table.
-                      (see below for nested schema)'
+                    description: 'Required source filters: values for the listed columns
+                      must be supplied on every query against this source, with candidate
+                      values sourced from a dictionary table.'
                     properties:
                       columns:
-                        description: Columns that must be filtered
-                          on every query against this source. (see below for nested
-                          schema)
+                        description: Columns that must be filtered on every query
+                          against this source.
                         items:
                           properties:
                             allowAll:
-                              description: |-
-                                Whether an "all values" selection is offered for this column instead of requiring explicit values. Defaults to false.
+                              description: Whether an "all values" selection is offered
+                                for this column instead of requiring explicit values.
+                                Defaults to false.
                               type: boolean
                             label:
-                              description: |-
-                                Optional display label for the filter in the UI.
+                              description: Optional display label for the filter in
+                                the UI.
                               type: string
                             name:
                               description: |-
+                                Display name for the source.
                                 Column of the source table that selected filter values are matched against.
                               type: string
                             valueExpression:
-                              description: |-
-                                SQL expression evaluated against the filter-values table (`database_name`.`table_name`) to produce this filter's options. Defaults to reading `name` from that table as a plain column.
+                              description: SQL expression evaluated against the filter-values
+                                table (`database_name`.`table_name`) to produce this
+                                filter's options. Defaults to reading `name` from
+                                that table as a plain column.
                               type: string
                           type: object
                         type: array
                       databaseName:
                         description: |-
+                          ClickHouse database name. Unused for promql on a Prometheus-endpoint connection, but must still be non-empty.
                           Database of the dictionary table backing the filter values.
                         type: string
                       tableName:
                         description: |-
+                          ClickHouse table name. Required for all kinds except metric (which locates tables via metric_tables). For promql, the TimeSeries table; unused on a Prometheus-endpoint connection, but must still be non-empty (e.g. default).
                           Dictionary table backing the filter values.
                         type: string
                     type: object
                   from:
-                    description: Database and table location of the source
-                      data. (see below for nested schema)
+                    description: Database and table location of the source data.
                     properties:
                       databaseName:
-                        description: |-
-                          ClickHouse database name. Unused for `promql` on a Prometheus-endpoint connection, but must still be non-empty.
+                        description: ClickHouse database name. Unused for `promql`
+                          on a Prometheus-endpoint connection, but must still be non-empty.
                         type: string
                       tableName:
-                        description: |-
-                          ClickHouse table name. Required for all kinds except `metric` (which locates tables via `metric_tables`). For `promql`, the TimeSeries table; unused on a Prometheus-endpoint connection, but must still be non-empty (e.g. `default`).
+                        description: ClickHouse table name. Required for all kinds
+                          except `metric` (which locates tables via `metric_tables`).
+                          For `promql`, the TimeSeries table; unused on a Prometheus-endpoint
+                          connection, but must still be non-empty (e.g. `default`).
                         type: string
                     type: object
                   highlightedRowAttributeExpressions:
-                    description: Attributes displayed in the row
-                      side panel for the selected row. (see below for nested schema)
+                    description: Attributes displayed in the row side panel for the
+                      selected row.
                     items:
                       properties:
                         alias:
-                          description: |-
-                            Optional alias for the attribute.
+                          description: Optional alias for the attribute.
                           type: string
                         luceneExpression:
-                          description: |-
-                            Optional Lucene version of the SQL expression.
+                          description: Optional Lucene version of the SQL expression.
                           type: string
                         sqlExpression:
-                          description: |-
-                            SQL expression for the attribute.
+                          description: SQL expression for the attribute.
                           type: string
                       type: object
                     type: array
                   highlightedTraceAttributeExpressions:
-                    description: Attributes displayed in the trace
-                      view for the selected trace. (see below for nested schema)
+                    description: Attributes displayed in the trace view for the selected
+                      trace.
                     items:
                       properties:
                         alias:
-                          description: |-
-                            Optional alias for the attribute.
+                          description: Optional alias for the attribute.
                           type: string
                         luceneExpression:
-                          description: |-
-                            Optional Lucene version of the SQL expression.
+                          description: Optional Lucene version of the SQL expression.
                           type: string
                         sqlExpression:
-                          description: |-
-                            SQL expression for the attribute.
+                          description: SQL expression for the attribute.
                           type: string
                       type: object
                     type: array
                   implicitColumnExpression:
-                    description: |-
-                      Column used for full-text search when no property is specified in a Lucene search.
+                    description: Column used for full-text search when no property
+                      is specified in a Lucene search.
                     type: string
                   kind:
-                    description: |-
-                      Source kind: one of `log`, `trace`, `metric`, `session`, `promql`.
+                    description: 'Source kind: one of `log`, `trace`, `metric`, `session`,
+                      `promql`.'
                     type: string
                   knownColumnsListExpression:
-                    description: |-
-                      For distributed tables with non-matching column sets: columns supported across all target tables.
+                    description: 'For distributed tables with non-matching column
+                      sets: columns supported across all target tables.'
                     type: string
                   logSourceId:
-                    description: |-
-                      Correlated log source ID.
+                    description: Correlated log source ID.
                     type: string
                   logSourceIdRef:
                     description: Reference to a Source in clickstack to populate logSourceId.
@@ -370,75 +367,72 @@ spec:
                         type: object
                     type: object
                   materializedViews:
-                    description: Materialized views for query optimization
-                      (log, trace). (see below for nested schema)
+                    description: Materialized views for query optimization (log, trace).
                     items:
                       properties:
                         aggregatedColumns:
-                          description: aggregated by the materialized view. (see below
-                            for nested schema)
+                          description: Columns pre-aggregated by the materialized
+                            view.
                           items:
                             properties:
                               aggFn:
-                                description: |-
-                                  Aggregation function (e.g. count, sum, avg).
+                                description: Aggregation function (e.g. count, sum,
+                                  avg).
                                 type: string
                               mvColumn:
-                                description: |-
-                                  Materialized view column name.
+                                description: Materialized view column name.
                                 type: string
                               sourceColumn:
                                 description: |-
+                                  Source column name .
                                   Source column name (required unless agg_fn is `count`).
                                 type: string
                             type: object
                           type: array
                         databaseName:
                           description: |-
+                            ClickHouse database name. Unused for promql on a Prometheus-endpoint connection, but must still be non-empty.
                             Materialized view database name.
                           type: string
                         dimensionColumns:
-                          description: |-
-                            Non-aggregated columns usable for filtering and grouping.
+                          description: Non-aggregated columns usable for filtering
+                            and grouping.
                           type: string
                         minDate:
-                          description: |-
-                            Earliest date/time (RFC3339) for which the view contains data.
+                          description: Earliest date/time (RFC3339) for which the
+                            view contains data.
                           type: string
                         minGranularity:
-                          description: |-
-                            Timestamp granularity in short form (e.g. `5m`, `15s`, `1h`, `1d`).
+                          description: Timestamp granularity in short form (e.g. `5m`,
+                            `15s`, `1h`, `1d`).
                           type: string
                         tableName:
                           description: |-
+                            ClickHouse table name. Required for all kinds except metric (which locates tables via metric_tables). For promql, the TimeSeries table; unused on a Prometheus-endpoint connection, but must still be non-empty (e.g. default).
                             Materialized view table name.
                           type: string
                         timestampColumn:
-                          description: |-
-                            Timestamp column name.
+                          description: Timestamp column name.
                           type: string
                       type: object
                     type: array
                   metadataMaterializedViews:
-                    description: Materialized views for fast field discovery
-                      and value autocomplete (log, trace). (see below for nested schema)
+                    description: Materialized views for fast field discovery and value
+                      autocomplete (log, trace).
                     properties:
                       granularity:
-                        description: |-
-                          Granularity of the rollup tables in short form (e.g. `15m`).
+                        description: Granularity of the rollup tables in short form
+                          (e.g. `15m`).
                         type: string
                       keyRollupTable:
-                        description: |-
-                          Table name for the key rollup (field discovery).
+                        description: Table name for the key rollup (field discovery).
                         type: string
                       kvRollupTable:
-                        description: |-
-                          Table name for the key-value rollup (value autocomplete).
+                        description: Table name for the key-value rollup (value autocomplete).
                         type: string
                     type: object
                   metricSourceId:
-                    description: |-
-                      Correlated metric source ID.
+                    description: Correlated metric source ID.
                     type: string
                   metricSourceIdRef:
                     description: Reference to a Source in clickstack to populate metricSourceId.
@@ -521,81 +515,74 @@ spec:
                         type: object
                     type: object
                   metricTables:
-                    description: Mapping of metric data types to table
-                      names (metric). At least one must be set. (see below for nested
-                      schema)
+                    description: Mapping of metric data types to table names (metric).
+                      At least one must be set.
                     properties:
                       exponentialHistogram:
-                        description: |-
-                          Table containing exponential histogram metrics data.
+                        description: Table containing exponential histogram metrics
+                          data.
                         type: string
                       gauge:
-                        description: |-
-                          Table containing gauge metrics data.
+                        description: Table containing gauge metrics data.
                         type: string
                       histogram:
-                        description: |-
-                          Table containing histogram metrics data.
+                        description: Table containing histogram metrics data.
                         type: string
                       sum:
-                        description: |-
-                          Table containing sum metrics data.
+                        description: Table containing sum metrics data.
                         type: string
                       summary:
-                        description: |-
-                          Table containing summary metrics data.
+                        description: Table containing summary metrics data.
                         type: string
                     type: object
                   minAutoGranularity:
-                    description: |-
-                      Floor for "auto" chart granularity, so short time ranges don't pick buckets smaller than the scrape interval. Long form such as `1 minute` or `30 second`, not `1m` (unlike `materialized_views.min_granularity`). Granularities set explicitly on a tile are never overridden. PromQL sources also use it as the scrape interval for `$__rate_interval`. Applies to `metric` and `promql` only.
+                    description: Floor for "auto" chart granularity, so short time
+                      ranges don't pick buckets smaller than the scrape interval.
+                      Long form such as `1 minute` or `30 second`, not `1m` (unlike
+                      `materialized_views.min_granularity`). Granularities set explicitly
+                      on a tile are never overridden. PromQL sources also use it as
+                      the scrape interval for `$__rate_interval`. Applies to `metric`
+                      and `promql` only.
                     type: string
                   name:
-                    description: |-
-                      Display name for the source.
+                    description: Display name for the source.
                     type: string
                   orderByExpression:
-                    description: |-
-                      Expression used to order rows.
+                    description: Expression used to order rows.
                     type: string
                   parentSpanIdExpression:
-                    description: |-
-                      Expression to extract the parent span ID. Required for `trace`.
+                    description: Expression to extract the parent span ID. Required
+                      for `trace`.
                     type: string
                   querySettings:
-                    description: Optional ClickHouse query settings
-                      applied when querying this source. (see below for nested schema)
+                    description: Optional ClickHouse query settings applied when querying
+                      this source.
                     items:
                       properties:
                         setting:
-                          description: |-
-                            ClickHouse setting name.
+                          description: ClickHouse setting name.
                           type: string
                         value:
-                          description: |-
-                            Setting value.
+                          description: Setting value.
                           type: string
                       type: object
                     type: array
                   resourceAttributesExpression:
-                    description: |-
-                      Expression to extract resource-level attributes. Required for `metric`.
+                    description: Expression to extract resource-level attributes.
+                      Required for `metric`.
                     type: string
                   sampleRateExpression:
-                    description: |-
-                      Expression to extract the trace sample rate.
+                    description: Expression to extract the trace sample rate.
                     type: string
                   section:
-                    description: |-
-                      Optional grouping label used to organize sources in the source selector.
+                    description: Optional grouping label used to organize sources
+                      in the source selector.
                     type: string
                   serviceNameExpression:
-                    description: |-
-                      Expression to extract the service name.
+                    description: Expression to extract the service name.
                     type: string
                   sessionSourceId:
-                    description: |-
-                      Correlated session source ID (trace).
+                    description: Correlated session source ID (trace).
                     type: string
                   sessionSourceIdRef:
                     description: Reference to a Source in clickstack to populate sessionSourceId.
@@ -678,36 +665,34 @@ spec:
                         type: object
                     type: object
                   severityTextExpression:
-                    description: |-
-                      Expression to extract the severity/log level text (log).
+                    description: Expression to extract the severity/log level text
+                      (log).
                     type: string
                   spanEventsValueExpression:
-                    description: |-
-                      Expression to extract span events.
+                    description: Expression to extract span events.
                     type: string
                   spanIdExpression:
-                    description: |-
-                      Expression to extract the span ID.
+                    description: Expression to extract the span ID.
                     type: string
                   spanKindExpression:
-                    description: |-
-                      Expression to extract the span kind. Required for `trace`.
+                    description: Expression to extract the span kind. Required for
+                      `trace`.
                     type: string
                   spanNameExpression:
-                    description: |-
-                      Expression to extract the span name. Required for `trace`.
+                    description: Expression to extract the span name. Required for
+                      `trace`.
                     type: string
                   statusCodeExpression:
-                    description: |-
-                      Expression to extract the span status code.
+                    description: Expression to extract the span status code.
                     type: string
                   statusMessageExpression:
-                    description: |-
-                      Expression to extract the span status message.
+                    description: Expression to extract the span status message.
                     type: string
                   team:
-                    description: |-
-                      Team ID to manage this source under, sent as the `x-hdx-team` header. Defaults to the API key's team. Only honored by multi-team (EE) deployments. Changing this forces the source to be replaced.
+                    description: Team ID to manage this source under, sent as the
+                      `x-hdx-team` header. Defaults to the API key's team. Only honored
+                      by multi-team (EE) deployments. Changing this forces the source
+                      to be replaced.
                     type: string
                   teamRef:
                     description: Reference to a Team in clickstack to populate team.
@@ -790,16 +775,15 @@ spec:
                         type: object
                     type: object
                   timestampValueExpression:
-                    description: |-
-                      DateTime column or expression that is part of the table's primary key. Required by the API but unused for `promql`, where any value works (e.g. `timestamp`).
+                    description: DateTime column or expression that is part of the
+                      table's primary key. Required by the API but unused for `promql`,
+                      where any value works (e.g. `timestamp`).
                     type: string
                   traceIdExpression:
-                    description: |-
-                      Expression to extract the trace ID.
+                    description: Expression to extract the trace ID.
                     type: string
                   traceSourceId:
-                    description: |-
-                      Correlated trace source ID. Required for `session`.
+                    description: Correlated trace source ID. Required for `session`.
                     type: string
                   traceSourceIdRef:
                     description: Reference to a Source in clickstack to populate traceSourceId.
@@ -882,8 +866,8 @@ spec:
                         type: object
                     type: object
                   useTextIndexForImplicitColumn:
-                    description: |-
-                      Whether to use ClickHouse text indices for the implicit column: `auto`, `enabled`, or `disabled`.
+                    description: 'Whether to use ClickHouse text indices for the implicit
+                      column: `auto`, `enabled`, or `disabled`.'
                     type: string
                 type: object
               initProvider:
@@ -900,12 +884,12 @@ spec:
                   autoscaler.
                 properties:
                   bodyExpression:
-                    description: |-
-                      Expression to extract the log message body (log).
+                    description: Expression to extract the log message body (log).
                     type: string
                   connectionId:
-                    description: |-
-                      ID of the ClickHouse connection used by this source. For `promql`, this can also be a Prometheus-endpoint connection (`is_prometheus_endpoint = true`).
+                    description: ID of the ClickHouse connection used by this source.
+                      For `promql`, this can also be a Prometheus-endpoint connection
+                      (`is_prometheus_endpoint = true`).
                     type: string
                   connectionIdRef:
                     description: Reference to a Connection in clickstack to populate
@@ -990,134 +974,131 @@ spec:
                         type: object
                     type: object
                   defaultTableSelectExpression:
-                    description: |-
-                      Default columns selected in search results. Required for `log` and `trace`.
+                    description: Default columns selected in search results. Required
+                      for `log` and `trace`.
                     type: string
                   disabled:
-                    description: |-
-                      When true, the source is hidden from source selectors in the UI. Defaults to false.
+                    description: When true, the source is hidden from source selectors
+                      in the UI. Defaults to false.
                     type: boolean
                   displayedTimestampValueExpression:
-                    description: |-
-                      DateTime column used to display and order search results.
+                    description: DateTime column used to display and order search
+                      results.
                     type: string
                   durationExpression:
-                    description: |-
-                      Expression to extract span duration. Required for `trace`.
+                    description: Expression to extract span duration. Required for
+                      `trace`.
                     type: string
                   durationPrecision:
-                    description: |-
-                      Number of decimal digits in the duration value (3=ms, 6=us, 9=ns). Defaults to 3. Applies to `trace`.
+                    description: Number of decimal digits in the duration value (3=ms,
+                      6=us, 9=ns). Defaults to 3. Applies to `trace`.
                     type: number
                   eventAttributesExpression:
-                    description: |-
-                      Expression to extract event-level attributes.
+                    description: Expression to extract event-level attributes.
                     type: string
                   filterSettings:
-                    description: '(Attributes) Required source filters: values for
-                      the listed columns must be supplied on every query against this
-                      source, with candidate values sourced from a dictionary table.
-                      (see below for nested schema)'
+                    description: 'Required source filters: values for the listed columns
+                      must be supplied on every query against this source, with candidate
+                      values sourced from a dictionary table.'
                     properties:
                       columns:
-                        description: Columns that must be filtered
-                          on every query against this source. (see below for nested
-                          schema)
+                        description: Columns that must be filtered on every query
+                          against this source.
                         items:
                           properties:
                             allowAll:
-                              description: |-
-                                Whether an "all values" selection is offered for this column instead of requiring explicit values. Defaults to false.
+                              description: Whether an "all values" selection is offered
+                                for this column instead of requiring explicit values.
+                                Defaults to false.
                               type: boolean
                             label:
-                              description: |-
-                                Optional display label for the filter in the UI.
+                              description: Optional display label for the filter in
+                                the UI.
                               type: string
                             name:
                               description: |-
+                                Display name for the source.
                                 Column of the source table that selected filter values are matched against.
                               type: string
                             valueExpression:
-                              description: |-
-                                SQL expression evaluated against the filter-values table (`database_name`.`table_name`) to produce this filter's options. Defaults to reading `name` from that table as a plain column.
+                              description: SQL expression evaluated against the filter-values
+                                table (`database_name`.`table_name`) to produce this
+                                filter's options. Defaults to reading `name` from
+                                that table as a plain column.
                               type: string
                           type: object
                         type: array
                       databaseName:
                         description: |-
+                          ClickHouse database name. Unused for promql on a Prometheus-endpoint connection, but must still be non-empty.
                           Database of the dictionary table backing the filter values.
                         type: string
                       tableName:
                         description: |-
+                          ClickHouse table name. Required for all kinds except metric (which locates tables via metric_tables). For promql, the TimeSeries table; unused on a Prometheus-endpoint connection, but must still be non-empty (e.g. default).
                           Dictionary table backing the filter values.
                         type: string
                     type: object
                   from:
-                    description: Database and table location of the source
-                      data. (see below for nested schema)
+                    description: Database and table location of the source data.
                     properties:
                       databaseName:
-                        description: |-
-                          ClickHouse database name. Unused for `promql` on a Prometheus-endpoint connection, but must still be non-empty.
+                        description: ClickHouse database name. Unused for `promql`
+                          on a Prometheus-endpoint connection, but must still be non-empty.
                         type: string
                       tableName:
-                        description: |-
-                          ClickHouse table name. Required for all kinds except `metric` (which locates tables via `metric_tables`). For `promql`, the TimeSeries table; unused on a Prometheus-endpoint connection, but must still be non-empty (e.g. `default`).
+                        description: ClickHouse table name. Required for all kinds
+                          except `metric` (which locates tables via `metric_tables`).
+                          For `promql`, the TimeSeries table; unused on a Prometheus-endpoint
+                          connection, but must still be non-empty (e.g. `default`).
                         type: string
                     type: object
                   highlightedRowAttributeExpressions:
-                    description: Attributes displayed in the row
-                      side panel for the selected row. (see below for nested schema)
+                    description: Attributes displayed in the row side panel for the
+                      selected row.
                     items:
                       properties:
                         alias:
-                          description: |-
-                            Optional alias for the attribute.
+                          description: Optional alias for the attribute.
                           type: string
                         luceneExpression:
-                          description: |-
-                            Optional Lucene version of the SQL expression.
+                          description: Optional Lucene version of the SQL expression.
                           type: string
                         sqlExpression:
-                          description: |-
-                            SQL expression for the attribute.
+                          description: SQL expression for the attribute.
                           type: string
                       type: object
                     type: array
                   highlightedTraceAttributeExpressions:
-                    description: Attributes displayed in the trace
-                      view for the selected trace. (see below for nested schema)
+                    description: Attributes displayed in the trace view for the selected
+                      trace.
                     items:
                       properties:
                         alias:
-                          description: |-
-                            Optional alias for the attribute.
+                          description: Optional alias for the attribute.
                           type: string
                         luceneExpression:
-                          description: |-
-                            Optional Lucene version of the SQL expression.
+                          description: Optional Lucene version of the SQL expression.
                           type: string
                         sqlExpression:
-                          description: |-
-                            SQL expression for the attribute.
+                          description: SQL expression for the attribute.
                           type: string
                       type: object
                     type: array
                   implicitColumnExpression:
-                    description: |-
-                      Column used for full-text search when no property is specified in a Lucene search.
+                    description: Column used for full-text search when no property
+                      is specified in a Lucene search.
                     type: string
                   kind:
-                    description: |-
-                      Source kind: one of `log`, `trace`, `metric`, `session`, `promql`.
+                    description: 'Source kind: one of `log`, `trace`, `metric`, `session`,
+                      `promql`.'
                     type: string
                   knownColumnsListExpression:
-                    description: |-
-                      For distributed tables with non-matching column sets: columns supported across all target tables.
+                    description: 'For distributed tables with non-matching column
+                      sets: columns supported across all target tables.'
                     type: string
                   logSourceId:
-                    description: |-
-                      Correlated log source ID.
+                    description: Correlated log source ID.
                     type: string
                   logSourceIdRef:
                     description: Reference to a Source in clickstack to populate logSourceId.
@@ -1200,75 +1181,72 @@ spec:
                         type: object
                     type: object
                   materializedViews:
-                    description: Materialized views for query optimization
-                      (log, trace). (see below for nested schema)
+                    description: Materialized views for query optimization (log, trace).
                     items:
                       properties:
                         aggregatedColumns:
-                          description: aggregated by the materialized view. (see below
-                            for nested schema)
+                          description: Columns pre-aggregated by the materialized
+                            view.
                           items:
                             properties:
                               aggFn:
-                                description: |-
-                                  Aggregation function (e.g. count, sum, avg).
+                                description: Aggregation function (e.g. count, sum,
+                                  avg).
                                 type: string
                               mvColumn:
-                                description: |-
-                                  Materialized view column name.
+                                description: Materialized view column name.
                                 type: string
                               sourceColumn:
                                 description: |-
+                                  Source column name .
                                   Source column name (required unless agg_fn is `count`).
                                 type: string
                             type: object
                           type: array
                         databaseName:
                           description: |-
+                            ClickHouse database name. Unused for promql on a Prometheus-endpoint connection, but must still be non-empty.
                             Materialized view database name.
                           type: string
                         dimensionColumns:
-                          description: |-
-                            Non-aggregated columns usable for filtering and grouping.
+                          description: Non-aggregated columns usable for filtering
+                            and grouping.
                           type: string
                         minDate:
-                          description: |-
-                            Earliest date/time (RFC3339) for which the view contains data.
+                          description: Earliest date/time (RFC3339) for which the
+                            view contains data.
                           type: string
                         minGranularity:
-                          description: |-
-                            Timestamp granularity in short form (e.g. `5m`, `15s`, `1h`, `1d`).
+                          description: Timestamp granularity in short form (e.g. `5m`,
+                            `15s`, `1h`, `1d`).
                           type: string
                         tableName:
                           description: |-
+                            ClickHouse table name. Required for all kinds except metric (which locates tables via metric_tables). For promql, the TimeSeries table; unused on a Prometheus-endpoint connection, but must still be non-empty (e.g. default).
                             Materialized view table name.
                           type: string
                         timestampColumn:
-                          description: |-
-                            Timestamp column name.
+                          description: Timestamp column name.
                           type: string
                       type: object
                     type: array
                   metadataMaterializedViews:
-                    description: Materialized views for fast field discovery
-                      and value autocomplete (log, trace). (see below for nested schema)
+                    description: Materialized views for fast field discovery and value
+                      autocomplete (log, trace).
                     properties:
                       granularity:
-                        description: |-
-                          Granularity of the rollup tables in short form (e.g. `15m`).
+                        description: Granularity of the rollup tables in short form
+                          (e.g. `15m`).
                         type: string
                       keyRollupTable:
-                        description: |-
-                          Table name for the key rollup (field discovery).
+                        description: Table name for the key rollup (field discovery).
                         type: string
                       kvRollupTable:
-                        description: |-
-                          Table name for the key-value rollup (value autocomplete).
+                        description: Table name for the key-value rollup (value autocomplete).
                         type: string
                     type: object
                   metricSourceId:
-                    description: |-
-                      Correlated metric source ID.
+                    description: Correlated metric source ID.
                     type: string
                   metricSourceIdRef:
                     description: Reference to a Source in clickstack to populate metricSourceId.
@@ -1351,81 +1329,74 @@ spec:
                         type: object
                     type: object
                   metricTables:
-                    description: Mapping of metric data types to table
-                      names (metric). At least one must be set. (see below for nested
-                      schema)
+                    description: Mapping of metric data types to table names (metric).
+                      At least one must be set.
                     properties:
                       exponentialHistogram:
-                        description: |-
-                          Table containing exponential histogram metrics data.
+                        description: Table containing exponential histogram metrics
+                          data.
                         type: string
                       gauge:
-                        description: |-
-                          Table containing gauge metrics data.
+                        description: Table containing gauge metrics data.
                         type: string
                       histogram:
-                        description: |-
-                          Table containing histogram metrics data.
+                        description: Table containing histogram metrics data.
                         type: string
                       sum:
-                        description: |-
-                          Table containing sum metrics data.
+                        description: Table containing sum metrics data.
                         type: string
                       summary:
-                        description: |-
-                          Table containing summary metrics data.
+                        description: Table containing summary metrics data.
                         type: string
                     type: object
                   minAutoGranularity:
-                    description: |-
-                      Floor for "auto" chart granularity, so short time ranges don't pick buckets smaller than the scrape interval. Long form such as `1 minute` or `30 second`, not `1m` (unlike `materialized_views.min_granularity`). Granularities set explicitly on a tile are never overridden. PromQL sources also use it as the scrape interval for `$__rate_interval`. Applies to `metric` and `promql` only.
+                    description: Floor for "auto" chart granularity, so short time
+                      ranges don't pick buckets smaller than the scrape interval.
+                      Long form such as `1 minute` or `30 second`, not `1m` (unlike
+                      `materialized_views.min_granularity`). Granularities set explicitly
+                      on a tile are never overridden. PromQL sources also use it as
+                      the scrape interval for `$__rate_interval`. Applies to `metric`
+                      and `promql` only.
                     type: string
                   name:
-                    description: |-
-                      Display name for the source.
+                    description: Display name for the source.
                     type: string
                   orderByExpression:
-                    description: |-
-                      Expression used to order rows.
+                    description: Expression used to order rows.
                     type: string
                   parentSpanIdExpression:
-                    description: |-
-                      Expression to extract the parent span ID. Required for `trace`.
+                    description: Expression to extract the parent span ID. Required
+                      for `trace`.
                     type: string
                   querySettings:
-                    description: Optional ClickHouse query settings
-                      applied when querying this source. (see below for nested schema)
+                    description: Optional ClickHouse query settings applied when querying
+                      this source.
                     items:
                       properties:
                         setting:
-                          description: |-
-                            ClickHouse setting name.
+                          description: ClickHouse setting name.
                           type: string
                         value:
-                          description: |-
-                            Setting value.
+                          description: Setting value.
                           type: string
                       type: object
                     type: array
                   resourceAttributesExpression:
-                    description: |-
-                      Expression to extract resource-level attributes. Required for `metric`.
+                    description: Expression to extract resource-level attributes.
+                      Required for `metric`.
                     type: string
                   sampleRateExpression:
-                    description: |-
-                      Expression to extract the trace sample rate.
+                    description: Expression to extract the trace sample rate.
                     type: string
                   section:
-                    description: |-
-                      Optional grouping label used to organize sources in the source selector.
+                    description: Optional grouping label used to organize sources
+                      in the source selector.
                     type: string
                   serviceNameExpression:
-                    description: |-
-                      Expression to extract the service name.
+                    description: Expression to extract the service name.
                     type: string
                   sessionSourceId:
-                    description: |-
-                      Correlated session source ID (trace).
+                    description: Correlated session source ID (trace).
                     type: string
                   sessionSourceIdRef:
                     description: Reference to a Source in clickstack to populate sessionSourceId.
@@ -1508,36 +1479,34 @@ spec:
                         type: object
                     type: object
                   severityTextExpression:
-                    description: |-
-                      Expression to extract the severity/log level text (log).
+                    description: Expression to extract the severity/log level text
+                      (log).
                     type: string
                   spanEventsValueExpression:
-                    description: |-
-                      Expression to extract span events.
+                    description: Expression to extract span events.
                     type: string
                   spanIdExpression:
-                    description: |-
-                      Expression to extract the span ID.
+                    description: Expression to extract the span ID.
                     type: string
                   spanKindExpression:
-                    description: |-
-                      Expression to extract the span kind. Required for `trace`.
+                    description: Expression to extract the span kind. Required for
+                      `trace`.
                     type: string
                   spanNameExpression:
-                    description: |-
-                      Expression to extract the span name. Required for `trace`.
+                    description: Expression to extract the span name. Required for
+                      `trace`.
                     type: string
                   statusCodeExpression:
-                    description: |-
-                      Expression to extract the span status code.
+                    description: Expression to extract the span status code.
                     type: string
                   statusMessageExpression:
-                    description: |-
-                      Expression to extract the span status message.
+                    description: Expression to extract the span status message.
                     type: string
                   team:
-                    description: |-
-                      Team ID to manage this source under, sent as the `x-hdx-team` header. Defaults to the API key's team. Only honored by multi-team (EE) deployments. Changing this forces the source to be replaced.
+                    description: Team ID to manage this source under, sent as the
+                      `x-hdx-team` header. Defaults to the API key's team. Only honored
+                      by multi-team (EE) deployments. Changing this forces the source
+                      to be replaced.
                     type: string
                   teamRef:
                     description: Reference to a Team in clickstack to populate team.
@@ -1620,16 +1589,15 @@ spec:
                         type: object
                     type: object
                   timestampValueExpression:
-                    description: |-
-                      DateTime column or expression that is part of the table's primary key. Required by the API but unused for `promql`, where any value works (e.g. `timestamp`).
+                    description: DateTime column or expression that is part of the
+                      table's primary key. Required by the API but unused for `promql`,
+                      where any value works (e.g. `timestamp`).
                     type: string
                   traceIdExpression:
-                    description: |-
-                      Expression to extract the trace ID.
+                    description: Expression to extract the trace ID.
                     type: string
                   traceSourceId:
-                    description: |-
-                      Correlated trace source ID. Required for `session`.
+                    description: Correlated trace source ID. Required for `session`.
                     type: string
                   traceSourceIdRef:
                     description: Reference to a Source in clickstack to populate traceSourceId.
@@ -1712,8 +1680,8 @@ spec:
                         type: object
                     type: object
                   useTextIndexForImplicitColumn:
-                    description: |-
-                      Whether to use ClickHouse text indices for the implicit column: `auto`, `enabled`, or `disabled`.
+                    description: 'Whether to use ClickHouse text indices for the implicit
+                      column: `auto`, `enabled`, or `disabled`.'
                     type: string
                 type: object
               managementPolicies:
@@ -1797,124 +1765,122 @@ spec:
               atProvider:
                 properties:
                   bodyExpression:
-                    description: |-
-                      Expression to extract the log message body (log).
+                    description: Expression to extract the log message body (log).
                     type: string
                   connectionId:
-                    description: |-
-                      ID of the ClickHouse connection used by this source. For `promql`, this can also be a Prometheus-endpoint connection (`is_prometheus_endpoint = true`).
+                    description: ID of the ClickHouse connection used by this source.
+                      For `promql`, this can also be a Prometheus-endpoint connection
+                      (`is_prometheus_endpoint = true`).
                     type: string
                   defaultTableSelectExpression:
-                    description: |-
-                      Default columns selected in search results. Required for `log` and `trace`.
+                    description: Default columns selected in search results. Required
+                      for `log` and `trace`.
                     type: string
                   disabled:
-                    description: |-
-                      When true, the source is hidden from source selectors in the UI. Defaults to false.
+                    description: When true, the source is hidden from source selectors
+                      in the UI. Defaults to false.
                     type: boolean
                   displayedTimestampValueExpression:
-                    description: |-
-                      DateTime column used to display and order search results.
+                    description: DateTime column used to display and order search
+                      results.
                     type: string
                   durationExpression:
-                    description: |-
-                      Expression to extract span duration. Required for `trace`.
+                    description: Expression to extract span duration. Required for
+                      `trace`.
                     type: string
                   durationPrecision:
-                    description: |-
-                      Number of decimal digits in the duration value (3=ms, 6=us, 9=ns). Defaults to 3. Applies to `trace`.
+                    description: Number of decimal digits in the duration value (3=ms,
+                      6=us, 9=ns). Defaults to 3. Applies to `trace`.
                     type: number
                   eventAttributesExpression:
-                    description: |-
-                      Expression to extract event-level attributes.
+                    description: Expression to extract event-level attributes.
                     type: string
                   filterSettings:
-                    description: '(Attributes) Required source filters: values for
-                      the listed columns must be supplied on every query against this
-                      source, with candidate values sourced from a dictionary table.
-                      (see below for nested schema)'
+                    description: 'Required source filters: values for the listed columns
+                      must be supplied on every query against this source, with candidate
+                      values sourced from a dictionary table.'
                     properties:
                       columns:
-                        description: Columns that must be filtered
-                          on every query against this source. (see below for nested
-                          schema)
+                        description: Columns that must be filtered on every query
+                          against this source.
                         items:
                           properties:
                             allowAll:
-                              description: |-
-                                Whether an "all values" selection is offered for this column instead of requiring explicit values. Defaults to false.
+                              description: Whether an "all values" selection is offered
+                                for this column instead of requiring explicit values.
+                                Defaults to false.
                               type: boolean
                             label:
-                              description: |-
-                                Optional display label for the filter in the UI.
+                              description: Optional display label for the filter in
+                                the UI.
                               type: string
                             name:
                               description: |-
+                                Display name for the source.
                                 Column of the source table that selected filter values are matched against.
                               type: string
                             valueExpression:
-                              description: |-
-                                SQL expression evaluated against the filter-values table (`database_name`.`table_name`) to produce this filter's options. Defaults to reading `name` from that table as a plain column.
+                              description: SQL expression evaluated against the filter-values
+                                table (`database_name`.`table_name`) to produce this
+                                filter's options. Defaults to reading `name` from
+                                that table as a plain column.
                               type: string
                           type: object
                         type: array
                       databaseName:
                         description: |-
+                          ClickHouse database name. Unused for promql on a Prometheus-endpoint connection, but must still be non-empty.
                           Database of the dictionary table backing the filter values.
                         type: string
                       tableName:
                         description: |-
+                          ClickHouse table name. Required for all kinds except metric (which locates tables via metric_tables). For promql, the TimeSeries table; unused on a Prometheus-endpoint connection, but must still be non-empty (e.g. default).
                           Dictionary table backing the filter values.
                         type: string
                     type: object
                   from:
-                    description: Database and table location of the source
-                      data. (see below for nested schema)
+                    description: Database and table location of the source data.
                     properties:
                       databaseName:
-                        description: |-
-                          ClickHouse database name. Unused for `promql` on a Prometheus-endpoint connection, but must still be non-empty.
+                        description: ClickHouse database name. Unused for `promql`
+                          on a Prometheus-endpoint connection, but must still be non-empty.
                         type: string
                       tableName:
-                        description: |-
-                          ClickHouse table name. Required for all kinds except `metric` (which locates tables via `metric_tables`). For `promql`, the TimeSeries table; unused on a Prometheus-endpoint connection, but must still be non-empty (e.g. `default`).
+                        description: ClickHouse table name. Required for all kinds
+                          except `metric` (which locates tables via `metric_tables`).
+                          For `promql`, the TimeSeries table; unused on a Prometheus-endpoint
+                          connection, but must still be non-empty (e.g. `default`).
                         type: string
                     type: object
                   highlightedRowAttributeExpressions:
-                    description: Attributes displayed in the row
-                      side panel for the selected row. (see below for nested schema)
+                    description: Attributes displayed in the row side panel for the
+                      selected row.
                     items:
                       properties:
                         alias:
-                          description: |-
-                            Optional alias for the attribute.
+                          description: Optional alias for the attribute.
                           type: string
                         luceneExpression:
-                          description: |-
-                            Optional Lucene version of the SQL expression.
+                          description: Optional Lucene version of the SQL expression.
                           type: string
                         sqlExpression:
-                          description: |-
-                            SQL expression for the attribute.
+                          description: SQL expression for the attribute.
                           type: string
                       type: object
                     type: array
                   highlightedTraceAttributeExpressions:
-                    description: Attributes displayed in the trace
-                      view for the selected trace. (see below for nested schema)
+                    description: Attributes displayed in the trace view for the selected
+                      trace.
                     items:
                       properties:
                         alias:
-                          description: |-
-                            Optional alias for the attribute.
+                          description: Optional alias for the attribute.
                           type: string
                         luceneExpression:
-                          description: |-
-                            Optional Lucene version of the SQL expression.
+                          description: Optional Lucene version of the SQL expression.
                           type: string
                         sqlExpression:
-                          description: |-
-                            SQL expression for the attribute.
+                          description: SQL expression for the attribute.
                           type: string
                       type: object
                     type: array
@@ -1922,216 +1888,202 @@ spec:
                     description: Identifier of the source.
                     type: string
                   implicitColumnExpression:
-                    description: |-
-                      Column used for full-text search when no property is specified in a Lucene search.
+                    description: Column used for full-text search when no property
+                      is specified in a Lucene search.
                     type: string
                   kind:
-                    description: |-
-                      Source kind: one of `log`, `trace`, `metric`, `session`, `promql`.
+                    description: 'Source kind: one of `log`, `trace`, `metric`, `session`,
+                      `promql`.'
                     type: string
                   knownColumnsListExpression:
-                    description: |-
-                      For distributed tables with non-matching column sets: columns supported across all target tables.
+                    description: 'For distributed tables with non-matching column
+                      sets: columns supported across all target tables.'
                     type: string
                   logSourceId:
-                    description: |-
-                      Correlated log source ID.
+                    description: Correlated log source ID.
                     type: string
                   materializedViews:
-                    description: Materialized views for query optimization
-                      (log, trace). (see below for nested schema)
+                    description: Materialized views for query optimization (log, trace).
                     items:
                       properties:
                         aggregatedColumns:
-                          description: aggregated by the materialized view. (see below
-                            for nested schema)
+                          description: Columns pre-aggregated by the materialized
+                            view.
                           items:
                             properties:
                               aggFn:
-                                description: |-
-                                  Aggregation function (e.g. count, sum, avg).
+                                description: Aggregation function (e.g. count, sum,
+                                  avg).
                                 type: string
                               mvColumn:
-                                description: |-
-                                  Materialized view column name.
+                                description: Materialized view column name.
                                 type: string
                               sourceColumn:
                                 description: |-
+                                  Source column name .
                                   Source column name (required unless agg_fn is `count`).
                                 type: string
                             type: object
                           type: array
                         databaseName:
                           description: |-
+                            ClickHouse database name. Unused for promql on a Prometheus-endpoint connection, but must still be non-empty.
                             Materialized view database name.
                           type: string
                         dimensionColumns:
-                          description: |-
-                            Non-aggregated columns usable for filtering and grouping.
+                          description: Non-aggregated columns usable for filtering
+                            and grouping.
                           type: string
                         minDate:
-                          description: |-
-                            Earliest date/time (RFC3339) for which the view contains data.
+                          description: Earliest date/time (RFC3339) for which the
+                            view contains data.
                           type: string
                         minGranularity:
-                          description: |-
-                            Timestamp granularity in short form (e.g. `5m`, `15s`, `1h`, `1d`).
+                          description: Timestamp granularity in short form (e.g. `5m`,
+                            `15s`, `1h`, `1d`).
                           type: string
                         tableName:
                           description: |-
+                            ClickHouse table name. Required for all kinds except metric (which locates tables via metric_tables). For promql, the TimeSeries table; unused on a Prometheus-endpoint connection, but must still be non-empty (e.g. default).
                             Materialized view table name.
                           type: string
                         timestampColumn:
-                          description: |-
-                            Timestamp column name.
+                          description: Timestamp column name.
                           type: string
                       type: object
                     type: array
                   metadataMaterializedViews:
-                    description: Materialized views for fast field discovery
-                      and value autocomplete (log, trace). (see below for nested schema)
+                    description: Materialized views for fast field discovery and value
+                      autocomplete (log, trace).
                     properties:
                       granularity:
-                        description: |-
-                          Granularity of the rollup tables in short form (e.g. `15m`).
+                        description: Granularity of the rollup tables in short form
+                          (e.g. `15m`).
                         type: string
                       keyRollupTable:
-                        description: |-
-                          Table name for the key rollup (field discovery).
+                        description: Table name for the key rollup (field discovery).
                         type: string
                       kvRollupTable:
-                        description: |-
-                          Table name for the key-value rollup (value autocomplete).
+                        description: Table name for the key-value rollup (value autocomplete).
                         type: string
                     type: object
                   metricSourceId:
-                    description: |-
-                      Correlated metric source ID.
+                    description: Correlated metric source ID.
                     type: string
                   metricTables:
-                    description: Mapping of metric data types to table
-                      names (metric). At least one must be set. (see below for nested
-                      schema)
+                    description: Mapping of metric data types to table names (metric).
+                      At least one must be set.
                     properties:
                       exponentialHistogram:
-                        description: |-
-                          Table containing exponential histogram metrics data.
+                        description: Table containing exponential histogram metrics
+                          data.
                         type: string
                       gauge:
-                        description: |-
-                          Table containing gauge metrics data.
+                        description: Table containing gauge metrics data.
                         type: string
                       histogram:
-                        description: |-
-                          Table containing histogram metrics data.
+                        description: Table containing histogram metrics data.
                         type: string
                       sum:
-                        description: |-
-                          Table containing sum metrics data.
+                        description: Table containing sum metrics data.
                         type: string
                       summary:
-                        description: |-
-                          Table containing summary metrics data.
+                        description: Table containing summary metrics data.
                         type: string
                     type: object
                   minAutoGranularity:
-                    description: |-
-                      Floor for "auto" chart granularity, so short time ranges don't pick buckets smaller than the scrape interval. Long form such as `1 minute` or `30 second`, not `1m` (unlike `materialized_views.min_granularity`). Granularities set explicitly on a tile are never overridden. PromQL sources also use it as the scrape interval for `$__rate_interval`. Applies to `metric` and `promql` only.
+                    description: Floor for "auto" chart granularity, so short time
+                      ranges don't pick buckets smaller than the scrape interval.
+                      Long form such as `1 minute` or `30 second`, not `1m` (unlike
+                      `materialized_views.min_granularity`). Granularities set explicitly
+                      on a tile are never overridden. PromQL sources also use it as
+                      the scrape interval for `$__rate_interval`. Applies to `metric`
+                      and `promql` only.
                     type: string
                   name:
-                    description: |-
-                      Display name for the source.
+                    description: Display name for the source.
                     type: string
                   orderByExpression:
-                    description: |-
-                      Expression used to order rows.
+                    description: Expression used to order rows.
                     type: string
                   parentSpanIdExpression:
-                    description: |-
-                      Expression to extract the parent span ID. Required for `trace`.
+                    description: Expression to extract the parent span ID. Required
+                      for `trace`.
                     type: string
                   querySettings:
-                    description: Optional ClickHouse query settings
-                      applied when querying this source. (see below for nested schema)
+                    description: Optional ClickHouse query settings applied when querying
+                      this source.
                     items:
                       properties:
                         setting:
-                          description: |-
-                            ClickHouse setting name.
+                          description: ClickHouse setting name.
                           type: string
                         value:
-                          description: |-
-                            Setting value.
+                          description: Setting value.
                           type: string
                       type: object
                     type: array
                   resourceAttributesExpression:
-                    description: |-
-                      Expression to extract resource-level attributes. Required for `metric`.
+                    description: Expression to extract resource-level attributes.
+                      Required for `metric`.
                     type: string
                   sampleRateExpression:
-                    description: |-
-                      Expression to extract the trace sample rate.
+                    description: Expression to extract the trace sample rate.
                     type: string
                   section:
-                    description: |-
-                      Optional grouping label used to organize sources in the source selector.
+                    description: Optional grouping label used to organize sources
+                      in the source selector.
                     type: string
                   serviceNameExpression:
-                    description: |-
-                      Expression to extract the service name.
+                    description: Expression to extract the service name.
                     type: string
                   sessionSourceId:
-                    description: |-
-                      Correlated session source ID (trace).
+                    description: Correlated session source ID (trace).
                     type: string
                   severityTextExpression:
-                    description: |-
-                      Expression to extract the severity/log level text (log).
+                    description: Expression to extract the severity/log level text
+                      (log).
                     type: string
                   spanEventsValueExpression:
-                    description: |-
-                      Expression to extract span events.
+                    description: Expression to extract span events.
                     type: string
                   spanIdExpression:
-                    description: |-
-                      Expression to extract the span ID.
+                    description: Expression to extract the span ID.
                     type: string
                   spanKindExpression:
-                    description: |-
-                      Expression to extract the span kind. Required for `trace`.
+                    description: Expression to extract the span kind. Required for
+                      `trace`.
                     type: string
                   spanNameExpression:
-                    description: |-
-                      Expression to extract the span name. Required for `trace`.
+                    description: Expression to extract the span name. Required for
+                      `trace`.
                     type: string
                   statusCodeExpression:
-                    description: |-
-                      Expression to extract the span status code.
+                    description: Expression to extract the span status code.
                     type: string
                   statusMessageExpression:
-                    description: |-
-                      Expression to extract the span status message.
+                    description: Expression to extract the span status message.
                     type: string
                   team:
-                    description: |-
-                      Team ID to manage this source under, sent as the `x-hdx-team` header. Defaults to the API key's team. Only honored by multi-team (EE) deployments. Changing this forces the source to be replaced.
+                    description: Team ID to manage this source under, sent as the
+                      `x-hdx-team` header. Defaults to the API key's team. Only honored
+                      by multi-team (EE) deployments. Changing this forces the source
+                      to be replaced.
                     type: string
                   timestampValueExpression:
-                    description: |-
-                      DateTime column or expression that is part of the table's primary key. Required by the API but unused for `promql`, where any value works (e.g. `timestamp`).
+                    description: DateTime column or expression that is part of the
+                      table's primary key. Required by the API but unused for `promql`,
+                      where any value works (e.g. `timestamp`).
                     type: string
                   traceIdExpression:
-                    description: |-
-                      Expression to extract the trace ID.
+                    description: Expression to extract the trace ID.
                     type: string
                   traceSourceId:
-                    description: |-
-                      Correlated trace source ID. Required for `session`.
+                    description: Correlated trace source ID. Required for `session`.
                     type: string
                   useTextIndexForImplicitColumn:
-                    description: |-
-                      Whether to use ClickHouse text indices for the implicit column: `auto`, `enabled`, or `disabled`.
+                    description: 'Whether to use ClickHouse text indices for the implicit
+                      column: `auto`, `enabled`, or `disabled`.'
                     type: string
                 type: object
               conditions:

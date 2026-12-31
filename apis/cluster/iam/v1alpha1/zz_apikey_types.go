@@ -15,64 +15,54 @@ import (
 
 type APIKeyInitParameters struct {
 
-	// (String) Timestamp (RFC3339) when the key expires. Omit for a key that never expires.
 	// Timestamp (RFC3339) when the key expires. Omit for a key that never expires.
 	ExpireAt *string `json:"expireAt,omitempty" tf:"expire_at,omitempty"`
 
-	// (Attributes List) List of IP addresses/CIDRs allowed to use this key. (see below for nested schema)
+	// List of IP addresses/CIDRs allowed to use this key.
 	IPAccess []IPAccessInitParameters `json:"ipAccess,omitempty" tf:"ip_access,omitempty"`
 
-	// (String) Name of the API key.
 	// Name of the API key.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) State of the key: 'enabled' or 'disabled'.
 	// State of the key: 'enabled' or 'disabled'.
 	State *string `json:"state,omitempty" tf:"state,omitempty"`
 }
 
 type APIKeyObservation struct {
 
-	// (String) Timestamp (RFC3339) when the key expires. Omit for a key that never expires.
 	// Timestamp (RFC3339) when the key expires. Omit for a key that never expires.
 	ExpireAt *string `json:"expireAt,omitempty" tf:"expire_at,omitempty"`
 
-	// (String) Unique identifier (UUID) of the API key.
+	// Unique identifier (UUID) of the API key.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (Attributes List) List of IP addresses/CIDRs allowed to use this key. (see below for nested schema)
+	// List of IP addresses/CIDRs allowed to use this key.
 	IPAccess []IPAccessObservation `json:"ipAccess,omitempty" tf:"ip_access,omitempty"`
 
-	// (String) Last characters of the key, for identification.
 	// Last characters of the key, for identification.
 	KeySuffix *string `json:"keySuffix,omitempty" tf:"key_suffix,omitempty"`
 
-	// (String) Name of the API key.
 	// Name of the API key.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) State of the key: 'enabled' or 'disabled'.
 	// State of the key: 'enabled' or 'disabled'.
 	State *string `json:"state,omitempty" tf:"state,omitempty"`
 }
 
 type APIKeyParameters struct {
 
-	// (String) Timestamp (RFC3339) when the key expires. Omit for a key that never expires.
 	// Timestamp (RFC3339) when the key expires. Omit for a key that never expires.
 	// +kubebuilder:validation:Optional
 	ExpireAt *string `json:"expireAt,omitempty" tf:"expire_at,omitempty"`
 
-	// (Attributes List) List of IP addresses/CIDRs allowed to use this key. (see below for nested schema)
+	// List of IP addresses/CIDRs allowed to use this key.
 	// +kubebuilder:validation:Optional
 	IPAccess []IPAccessParameters `json:"ipAccess,omitempty" tf:"ip_access,omitempty"`
 
-	// (String) Name of the API key.
 	// Name of the API key.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) State of the key: 'enabled' or 'disabled'.
 	// State of the key: 'enabled' or 'disabled'.
 	// +kubebuilder:validation:Optional
 	State *string `json:"state,omitempty" tf:"state,omitempty"`
@@ -80,34 +70,28 @@ type APIKeyParameters struct {
 
 type IPAccessInitParameters struct {
 
-	// (String) Optional description of the entry.
 	// Optional description of the entry.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (String) IP address or CIDR.
 	// IP address or CIDR.
 	Source *string `json:"source,omitempty" tf:"source,omitempty"`
 }
 
 type IPAccessObservation struct {
 
-	// (String) Optional description of the entry.
 	// Optional description of the entry.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (String) IP address or CIDR.
 	// IP address or CIDR.
 	Source *string `json:"source,omitempty" tf:"source,omitempty"`
 }
 
 type IPAccessParameters struct {
 
-	// (String) Optional description of the entry.
 	// Optional description of the entry.
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// (String) IP address or CIDR.
 	// IP address or CIDR.
 	// +kubebuilder:validation:Optional
 	Source *string `json:"source" tf:"source,omitempty"`

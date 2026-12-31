@@ -91,24 +91,24 @@ spec:
               forProvider:
                 properties:
                   mapping:
-                    description: Full replacement list of custom
-                      private DNS mappings. Use an empty list to clear mappings. (see
-                      below for nested schema)
+                    description: Full replacement list of custom private DNS mappings.
+                      Use an empty list to clear mappings.
                     items:
                       properties:
                         privateDnsName:
-                          description: |-
-                            Custom private DNS name managed by ClickHouse Cloud.
+                          description: Custom private DNS name managed by ClickHouse
+                            Cloud.
                           type: string
                         targetId:
                           description: |-
+                            to a resource configuration ID. For a GROUP resource configuration, use the CHILD resource configuration ID, for example to give each database node its own hostname.
                             ID of the DNS target this private DNS name resolves to, from the reverse private endpoint's `dns_targets`. For VPC_RESOURCE endpoints, use the resource configuration ID (`rcfg-...`); for a GROUP, use the CHILD resource configuration ID. For same-region VPC_ENDPOINT_SERVICE endpoints, use an AWS availability zone ID that the endpoint service offers, for example `use1-az1`; ClickHouse Cloud adds that zone to the endpoint if needed. Cross-region VPC_ENDPOINT_SERVICE endpoints and other endpoint types do not support `target_id`. If unset, the endpoint's default target is used.
                           type: string
                       type: object
                     type: array
                   reversePrivateEndpointId:
-                    description: |-
-                      The ID of the ClickPipes reverse private endpoint to manage custom private DNS mappings for.
+                    description: The ID of the ClickPipes reverse private endpoint
+                      to manage custom private DNS mappings for.
                     type: string
                   reversePrivateEndpointIdRef:
                     description: Reference to a ReversePrivateEndpoint in clickpipes
@@ -187,8 +187,8 @@ spec:
                         type: object
                     type: object
                   serviceId:
-                    description: |-
-                      The ID of the ClickHouse service that owns the reverse private endpoint.
+                    description: The ID of the ClickHouse service that owns the reverse
+                      private endpoint.
                     type: string
                   serviceIdRef:
                     description: Reference to a Service in clickhouse to populate
@@ -281,24 +281,24 @@ spec:
                   autoscaler.
                 properties:
                   mapping:
-                    description: Full replacement list of custom
-                      private DNS mappings. Use an empty list to clear mappings. (see
-                      below for nested schema)
+                    description: Full replacement list of custom private DNS mappings.
+                      Use an empty list to clear mappings.
                     items:
                       properties:
                         privateDnsName:
-                          description: |-
-                            Custom private DNS name managed by ClickHouse Cloud.
+                          description: Custom private DNS name managed by ClickHouse
+                            Cloud.
                           type: string
                         targetId:
                           description: |-
+                            to a resource configuration ID. For a GROUP resource configuration, use the CHILD resource configuration ID, for example to give each database node its own hostname.
                             ID of the DNS target this private DNS name resolves to, from the reverse private endpoint's `dns_targets`. For VPC_RESOURCE endpoints, use the resource configuration ID (`rcfg-...`); for a GROUP, use the CHILD resource configuration ID. For same-region VPC_ENDPOINT_SERVICE endpoints, use an AWS availability zone ID that the endpoint service offers, for example `use1-az1`; ClickHouse Cloud adds that zone to the endpoint if needed. Cross-region VPC_ENDPOINT_SERVICE endpoints and other endpoint types do not support `target_id`. If unset, the endpoint's default target is used.
                           type: string
                       type: object
                     type: array
                   reversePrivateEndpointId:
-                    description: |-
-                      The ID of the ClickPipes reverse private endpoint to manage custom private DNS mappings for.
+                    description: The ID of the ClickPipes reverse private endpoint
+                      to manage custom private DNS mappings for.
                     type: string
                   reversePrivateEndpointIdRef:
                     description: Reference to a ReversePrivateEndpoint in clickpipes
@@ -377,8 +377,8 @@ spec:
                         type: object
                     type: object
                   serviceId:
-                    description: |-
-                      The ID of the ClickHouse service that owns the reverse private endpoint.
+                    description: The ID of the ClickHouse service that owns the reverse
+                      private endpoint.
                     type: string
                   serviceIdRef:
                     description: Reference to a Service in clickhouse to populate
@@ -559,28 +559,28 @@ spec:
                       format.
                     type: string
                   mapping:
-                    description: Full replacement list of custom
-                      private DNS mappings. Use an empty list to clear mappings. (see
-                      below for nested schema)
+                    description: Full replacement list of custom private DNS mappings.
+                      Use an empty list to clear mappings.
                     items:
                       properties:
                         privateDnsName:
-                          description: |-
-                            Custom private DNS name managed by ClickHouse Cloud.
+                          description: Custom private DNS name managed by ClickHouse
+                            Cloud.
                           type: string
                         targetId:
                           description: |-
+                            to a resource configuration ID. For a GROUP resource configuration, use the CHILD resource configuration ID, for example to give each database node its own hostname.
                             ID of the DNS target this private DNS name resolves to, from the reverse private endpoint's `dns_targets`. For VPC_RESOURCE endpoints, use the resource configuration ID (`rcfg-...`); for a GROUP, use the CHILD resource configuration ID. For same-region VPC_ENDPOINT_SERVICE endpoints, use an AWS availability zone ID that the endpoint service offers, for example `use1-az1`; ClickHouse Cloud adds that zone to the endpoint if needed. Cross-region VPC_ENDPOINT_SERVICE endpoints and other endpoint types do not support `target_id`. If unset, the endpoint's default target is used.
                           type: string
                       type: object
                     type: array
                   reversePrivateEndpointId:
-                    description: |-
-                      The ID of the ClickPipes reverse private endpoint to manage custom private DNS mappings for.
+                    description: The ID of the ClickPipes reverse private endpoint
+                      to manage custom private DNS mappings for.
                     type: string
                   serviceId:
-                    description: |-
-                      The ID of the ClickHouse service that owns the reverse private endpoint.
+                    description: The ID of the ClickHouse service that owns the reverse
+                      private endpoint.
                     type: string
                 type: object
               conditions:

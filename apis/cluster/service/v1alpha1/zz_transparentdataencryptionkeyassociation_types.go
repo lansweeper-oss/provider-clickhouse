@@ -15,7 +15,6 @@ import (
 
 type TransparentDataEncryptionKeyAssociationInitParameters struct {
 
-	// (String) ID of the Encryption key to use for data encryption. Must be an ARN for AWS services or a Key Resource Path for GCP services.
 	// ID of the Encryption key to use for data encryption. Must be an ARN for AWS services or a Key Resource Path for GCP services.
 	KeyID *string `json:"keyId,omitempty" tf:"key_id,omitempty"`
 }
@@ -23,14 +22,12 @@ type TransparentDataEncryptionKeyAssociationInitParameters struct {
 type TransparentDataEncryptionKeyAssociationObservation struct {
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (String) ID of the Encryption key to use for data encryption. Must be an ARN for AWS services or a Key Resource Path for GCP services.
 	// ID of the Encryption key to use for data encryption. Must be an ARN for AWS services or a Key Resource Path for GCP services.
 	KeyID *string `json:"keyId,omitempty" tf:"key_id,omitempty"`
 }
 
 type TransparentDataEncryptionKeyAssociationParameters struct {
 
-	// (String) ID of the Encryption key to use for data encryption. Must be an ARN for AWS services or a Key Resource Path for GCP services.
 	// ID of the Encryption key to use for data encryption. Must be an ARN for AWS services or a Key Resource Path for GCP services.
 	// +kubebuilder:validation:Optional
 	KeyID *string `json:"keyId,omitempty" tf:"key_id,omitempty"`

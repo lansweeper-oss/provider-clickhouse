@@ -19,11 +19,10 @@ type ArgumentsInitParameters struct {
 	// +kubebuilder:default:="0"
 	Index *string `json:"index,omitempty" tf:"-"`
 
-	// (String) Name of the argument. Required for Native and JSONEachRow formats.
 	// Name of the argument. Required for Native and JSONEachRow formats.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) Executable UDF type.
+	// Executable UDF type.
 	// ClickHouse data type of the argument.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -33,11 +32,10 @@ type ArgumentsObservation struct {
 	// This is an injected field with a default value for being able to merge items of the parent object list.
 	Index *string `json:"index,omitempty" tf:"-"`
 
-	// (String) Name of the argument. Required for Native and JSONEachRow formats.
 	// Name of the argument. Required for Native and JSONEachRow formats.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// (String) Executable UDF type.
+	// Executable UDF type.
 	// ClickHouse data type of the argument.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
@@ -49,12 +47,11 @@ type ArgumentsParameters struct {
 	// +kubebuilder:default:="0"
 	Index *string `json:"index" tf:"-"`
 
-	// (String) Name of the argument. Required for Native and JSONEachRow formats.
 	// Name of the argument. Required for Native and JSONEachRow formats.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name" tf:"name,omitempty"`
 
-	// (String) Executable UDF type.
+	// Executable UDF type.
 	// ClickHouse data type of the argument.
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type" tf:"type,omitempty"`
@@ -62,239 +59,189 @@ type ArgumentsParameters struct {
 
 type UdfInitParameters struct {
 
-	// (Attributes List) Arguments passed to the UDF command. (see below for nested schema)
+	// Arguments passed to the UDF command.
 	// +listType=map
 	// +listMapKey=index
 	Arguments []ArgumentsInitParameters `json:"arguments,omitempty" tf:"arguments,omitempty"`
 
-	// (Number) Command stdout read timeout in milliseconds.
 	// Command stdout read timeout in milliseconds.
 	CommandReadTimeout *float64 `json:"commandReadTimeout,omitempty" tf:"command_read_timeout,omitempty"`
 
-	// (Number) Command stdin write timeout in milliseconds.
 	// Command stdin write timeout in milliseconds.
 	CommandWriteTimeout *float64 `json:"commandWriteTimeout,omitempty" tf:"command_write_timeout,omitempty"`
 
-	// (Boolean) When true (the default), a failed build fails the apply. The failed version stays in state. Changing this setting does not create a new UDF version.
 	// When true (the default), a failed build fails the apply. The failed version stays in state. Changing this setting does not create a new UDF version.
 	FailOnBuildError *bool `json:"failOnBuildError,omitempty" tf:"fail_on_build_error,omitempty"`
 
-	// (String) Input and output format used by the UDF command.
 	// Input and output format used by the UDF command.
 	Format *string `json:"format,omitempty" tf:"format,omitempty"`
 
-	// (String) Name of the UDF. Unique within the organization.
 	// Name of the UDF. Unique within the organization.
 	FunctionName *string `json:"functionName,omitempty" tf:"function_name,omitempty"`
 
-	// (Number) Maximum command execution time in seconds for executable_pool UDFs.
 	// Maximum command execution time in seconds for executable_pool UDFs.
 	MaxCommandExecutionTime *float64 `json:"maxCommandExecutionTime,omitempty" tf:"max_command_execution_time,omitempty"`
 
-	// (Number) Command pool size for executable_pool UDFs.
 	// Command pool size for executable_pool UDFs.
 	PoolSize *float64 `json:"poolSize,omitempty" tf:"pool_size,omitempty"`
 
-	// (String) Name of the returned value, or null when unnamed.
 	// Name of the returned value, or null when unnamed.
 	ReturnName *string `json:"returnName,omitempty" tf:"return_name,omitempty"`
 
-	// (String) ClickHouse data type of the returned value.
 	// ClickHouse data type of the returned value.
 	ReturnType *string `json:"returnType,omitempty" tf:"return_type,omitempty"`
 
-	// (String) Runtime used to execute the UDF command.
 	// Runtime used to execute the UDF command.
 	Runtime *string `json:"runtime,omitempty" tf:"runtime,omitempty"`
 
-	// (String) Sandbox isolation level.
 	// Sandbox isolation level.
 	SandboxType *string `json:"sandboxType,omitempty" tf:"sandbox_type,omitempty"`
 
-	// count chunk header.
 	// Whether ClickHouse sends a row-count chunk header.
 	SendChunkHeader *bool `json:"sendChunkHeader,omitempty" tf:"send_chunk_header,omitempty"`
 
-	// encoded SHA-256 of the ZIP archive. A change publishes a new UDF version.
 	// Base64-encoded SHA-256 of the ZIP archive. A change publishes a new UDF version.
 	SourceArchiveHash *string `json:"sourceArchiveHash,omitempty" tf:"source_archive_hash,omitempty"`
 
-	// (String) Local path to the ZIP archive uploaded by the provider.
 	// Local path to the ZIP archive uploaded by the provider.
 	SourceArchivePath *string `json:"sourceArchivePath,omitempty" tf:"source_archive_path,omitempty"`
 
-	// (String) Executable UDF type.
 	// Executable UDF type.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 }
 
 type UdfObservation struct {
 
-	// (Attributes List) Arguments passed to the UDF command. (see below for nested schema)
+	// Arguments passed to the UDF command.
 	Arguments []ArgumentsObservation `json:"arguments,omitempty" tf:"arguments,omitempty"`
 
-	// (Number) Command stdout read timeout in milliseconds.
 	// Command stdout read timeout in milliseconds.
 	CommandReadTimeout *float64 `json:"commandReadTimeout,omitempty" tf:"command_read_timeout,omitempty"`
 
-	// (Number) Command stdin write timeout in milliseconds.
 	// Command stdin write timeout in milliseconds.
 	CommandWriteTimeout *float64 `json:"commandWriteTimeout,omitempty" tf:"command_write_timeout,omitempty"`
 
-	// (String) Creation timestamp.
 	// Creation timestamp.
 	CreatedAt *string `json:"createdAt,omitempty" tf:"created_at,omitempty"`
 
-	// (String) Build error, or null when no build error is present.
 	// Build error, or null when no build error is present.
 	Error *string `json:"error,omitempty" tf:"error,omitempty"`
 
-	// (Boolean) When true (the default), a failed build fails the apply. The failed version stays in state. Changing this setting does not create a new UDF version.
 	// When true (the default), a failed build fails the apply. The failed version stays in state. Changing this setting does not create a new UDF version.
 	FailOnBuildError *bool `json:"failOnBuildError,omitempty" tf:"fail_on_build_error,omitempty"`
 
-	// (String) Input and output format used by the UDF command.
 	// Input and output format used by the UDF command.
 	Format *string `json:"format,omitempty" tf:"format,omitempty"`
 
-	// (String) Name of the UDF. Unique within the organization.
 	// Name of the UDF. Unique within the organization.
 	FunctionName *string `json:"functionName,omitempty" tf:"function_name,omitempty"`
 
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (Number) Maximum command execution time in seconds for executable_pool UDFs.
 	// Maximum command execution time in seconds for executable_pool UDFs.
 	MaxCommandExecutionTime *float64 `json:"maxCommandExecutionTime,omitempty" tf:"max_command_execution_time,omitempty"`
 
-	// (Number) Command pool size for executable_pool UDFs.
 	// Command pool size for executable_pool UDFs.
 	PoolSize *float64 `json:"poolSize,omitempty" tf:"pool_size,omitempty"`
 
-	// (String) Name of the returned value, or null when unnamed.
 	// Name of the returned value, or null when unnamed.
 	ReturnName *string `json:"returnName,omitempty" tf:"return_name,omitempty"`
 
-	// (String) ClickHouse data type of the returned value.
 	// ClickHouse data type of the returned value.
 	ReturnType *string `json:"returnType,omitempty" tf:"return_type,omitempty"`
 
-	// (String) Runtime used to execute the UDF command.
 	// Runtime used to execute the UDF command.
 	Runtime *string `json:"runtime,omitempty" tf:"runtime,omitempty"`
 
-	// (String) Sandbox isolation level.
 	// Sandbox isolation level.
 	SandboxType *string `json:"sandboxType,omitempty" tf:"sandbox_type,omitempty"`
 
-	// count chunk header.
 	// Whether ClickHouse sends a row-count chunk header.
 	SendChunkHeader *bool `json:"sendChunkHeader,omitempty" tf:"send_chunk_header,omitempty"`
 
-	// encoded SHA-256 of the ZIP archive. A change publishes a new UDF version.
 	// Base64-encoded SHA-256 of the ZIP archive. A change publishes a new UDF version.
 	SourceArchiveHash *string `json:"sourceArchiveHash,omitempty" tf:"source_archive_hash,omitempty"`
 
-	// (String) Local path to the ZIP archive uploaded by the provider.
 	// Local path to the ZIP archive uploaded by the provider.
 	SourceArchivePath *string `json:"sourceArchivePath,omitempty" tf:"source_archive_path,omitempty"`
 
-	// (String) Build state of this UDF version.
 	// Build state of this UDF version.
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
-	// (String) Executable UDF type.
 	// Executable UDF type.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
-	// update timestamp.
 	// Last-update timestamp.
 	UpdatedAt *string `json:"updatedAt,omitempty" tf:"updated_at,omitempty"`
 
-	// (Number) Version number of the UDF.
 	// Version number of the UDF.
 	Version *float64 `json:"version,omitempty" tf:"version,omitempty"`
 }
 
 type UdfParameters struct {
 
-	// (Attributes List) Arguments passed to the UDF command. (see below for nested schema)
+	// Arguments passed to the UDF command.
 	// +kubebuilder:validation:Optional
 	// +listType=map
 	// +listMapKey=index
 	Arguments []ArgumentsParameters `json:"arguments,omitempty" tf:"arguments,omitempty"`
 
-	// (Number) Command stdout read timeout in milliseconds.
 	// Command stdout read timeout in milliseconds.
 	// +kubebuilder:validation:Optional
 	CommandReadTimeout *float64 `json:"commandReadTimeout,omitempty" tf:"command_read_timeout,omitempty"`
 
-	// (Number) Command stdin write timeout in milliseconds.
 	// Command stdin write timeout in milliseconds.
 	// +kubebuilder:validation:Optional
 	CommandWriteTimeout *float64 `json:"commandWriteTimeout,omitempty" tf:"command_write_timeout,omitempty"`
 
-	// (Boolean) When true (the default), a failed build fails the apply. The failed version stays in state. Changing this setting does not create a new UDF version.
 	// When true (the default), a failed build fails the apply. The failed version stays in state. Changing this setting does not create a new UDF version.
 	// +kubebuilder:validation:Optional
 	FailOnBuildError *bool `json:"failOnBuildError,omitempty" tf:"fail_on_build_error,omitempty"`
 
-	// (String) Input and output format used by the UDF command.
 	// Input and output format used by the UDF command.
 	// +kubebuilder:validation:Optional
 	Format *string `json:"format,omitempty" tf:"format,omitempty"`
 
-	// (String) Name of the UDF. Unique within the organization.
 	// Name of the UDF. Unique within the organization.
 	// +kubebuilder:validation:Optional
 	FunctionName *string `json:"functionName,omitempty" tf:"function_name,omitempty"`
 
-	// (Number) Maximum command execution time in seconds for executable_pool UDFs.
 	// Maximum command execution time in seconds for executable_pool UDFs.
 	// +kubebuilder:validation:Optional
 	MaxCommandExecutionTime *float64 `json:"maxCommandExecutionTime,omitempty" tf:"max_command_execution_time,omitempty"`
 
-	// (Number) Command pool size for executable_pool UDFs.
 	// Command pool size for executable_pool UDFs.
 	// +kubebuilder:validation:Optional
 	PoolSize *float64 `json:"poolSize,omitempty" tf:"pool_size,omitempty"`
 
-	// (String) Name of the returned value, or null when unnamed.
 	// Name of the returned value, or null when unnamed.
 	// +kubebuilder:validation:Optional
 	ReturnName *string `json:"returnName,omitempty" tf:"return_name,omitempty"`
 
-	// (String) ClickHouse data type of the returned value.
 	// ClickHouse data type of the returned value.
 	// +kubebuilder:validation:Optional
 	ReturnType *string `json:"returnType,omitempty" tf:"return_type,omitempty"`
 
-	// (String) Runtime used to execute the UDF command.
 	// Runtime used to execute the UDF command.
 	// +kubebuilder:validation:Optional
 	Runtime *string `json:"runtime,omitempty" tf:"runtime,omitempty"`
 
-	// (String) Sandbox isolation level.
 	// Sandbox isolation level.
 	// +kubebuilder:validation:Optional
 	SandboxType *string `json:"sandboxType,omitempty" tf:"sandbox_type,omitempty"`
 
-	// count chunk header.
 	// Whether ClickHouse sends a row-count chunk header.
 	// +kubebuilder:validation:Optional
 	SendChunkHeader *bool `json:"sendChunkHeader,omitempty" tf:"send_chunk_header,omitempty"`
 
-	// encoded SHA-256 of the ZIP archive. A change publishes a new UDF version.
 	// Base64-encoded SHA-256 of the ZIP archive. A change publishes a new UDF version.
 	// +kubebuilder:validation:Optional
 	SourceArchiveHash *string `json:"sourceArchiveHash,omitempty" tf:"source_archive_hash,omitempty"`
 
-	// (String) Local path to the ZIP archive uploaded by the provider.
 	// Local path to the ZIP archive uploaded by the provider.
 	// +kubebuilder:validation:Optional
 	SourceArchivePath *string `json:"sourceArchivePath,omitempty" tf:"source_archive_path,omitempty"`
 
-	// (String) Executable UDF type.
 	// Executable UDF type.
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`

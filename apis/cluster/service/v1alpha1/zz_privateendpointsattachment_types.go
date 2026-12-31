@@ -15,7 +15,6 @@ import (
 
 type PrivateEndpointsAttachmentInitParameters struct {
 
-	// (List of String) List of private endpoint IDs
 	// List of private endpoint IDs
 	PrivateEndpointIds []*string `json:"privateEndpointIds,omitempty" tf:"private_endpoint_ids,omitempty"`
 }
@@ -23,14 +22,12 @@ type PrivateEndpointsAttachmentInitParameters struct {
 type PrivateEndpointsAttachmentObservation struct {
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (List of String) List of private endpoint IDs
 	// List of private endpoint IDs
 	PrivateEndpointIds []*string `json:"privateEndpointIds,omitempty" tf:"private_endpoint_ids,omitempty"`
 }
 
 type PrivateEndpointsAttachmentParameters struct {
 
-	// (List of String) List of private endpoint IDs
 	// List of private endpoint IDs
 	// +kubebuilder:validation:Optional
 	PrivateEndpointIds []*string `json:"privateEndpointIds,omitempty" tf:"private_endpoint_ids,omitempty"`

@@ -15,23 +15,18 @@ import (
 
 type SavedSearchInitParameters struct {
 
-	// is (removing the attribute resets it to []). Each filter object should include its type (sql, lucene, or sql_ast) and only the keys the API recognizes.
 	// Pinned sidebar filters as a JSON array string. Defaults to `[]`; the authored value is kept as-is (removing the attribute resets it to `[]`). Each filter object should include its `type` (`sql`, `lucene`, or `sql_ast`) and only the keys the API recognizes.
 	Filters *string `json:"filters,omitempty" tf:"filters,omitempty"`
 
-	// (String) Display name for the saved search.
 	// Display name for the saved search.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// by expression. Defaults to empty.
 	// Order-by expression. Defaults to empty.
 	OrderBy *string `json:"orderBy,omitempty" tf:"order_by,omitempty"`
 
-	// separated column expressions to select. Defaults to empty.
 	// Comma-separated column expressions to select. Defaults to empty.
 	Select *string `json:"select,omitempty" tf:"select,omitempty"`
 
-	// (String) ID of the ClickStack source this saved search queries.
 	// ID of the ClickStack source this saved search queries.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickstack/v1alpha1.Source
 	SourceID *string `json:"sourceId,omitempty" tf:"source_id,omitempty"`
@@ -44,11 +39,9 @@ type SavedSearchInitParameters struct {
 	// +kubebuilder:validation:Optional
 	SourceIDSelector *v2.Selector `json:"sourceIdSelector,omitempty" tf:"-"`
 
-	// (List of String) Tags applied to the saved search.
 	// Tags applied to the saved search.
 	Tags []*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// hdx-team). Changing this forces the saved search to be replaced.
 	// Team ID to manage this saved search under (`x-hdx-team`). Changing this forces the saved search to be replaced.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickstack/v1alpha1.Team
 	Team *string `json:"team,omitempty" tf:"team,omitempty"`
@@ -61,85 +54,68 @@ type SavedSearchInitParameters struct {
 	// +kubebuilder:validation:Optional
 	TeamSelector *v2.Selector `json:"teamSelector,omitempty" tf:"-"`
 
-	// (String) Row filter expression. Defaults to empty.
 	// Row filter expression. Defaults to empty.
 	Where *string `json:"where,omitempty" tf:"where,omitempty"`
 
-	// (String) Language of where: lucene (default) or sql.
 	// Language of `where`: `lucene` (default) or `sql`.
 	WhereLanguage *string `json:"whereLanguage,omitempty" tf:"where_language,omitempty"`
 }
 
 type SavedSearchObservation struct {
 
-	// is (removing the attribute resets it to []). Each filter object should include its type (sql, lucene, or sql_ast) and only the keys the API recognizes.
 	// Pinned sidebar filters as a JSON array string. Defaults to `[]`; the authored value is kept as-is (removing the attribute resets it to `[]`). Each filter object should include its `type` (`sql`, `lucene`, or `sql_ast`) and only the keys the API recognizes.
 	Filters *string `json:"filters,omitempty" tf:"filters,omitempty"`
 
-	// (String) Identifier of the saved search.
+	// Identifier of the saved search.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// (String) Display name for the saved search.
 	// Display name for the saved search.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// by expression. Defaults to empty.
 	// Order-by expression. Defaults to empty.
 	OrderBy *string `json:"orderBy,omitempty" tf:"order_by,omitempty"`
 
-	// separated column expressions to select. Defaults to empty.
 	// Comma-separated column expressions to select. Defaults to empty.
 	Select *string `json:"select,omitempty" tf:"select,omitempty"`
 
-	// (String) ID of the ClickStack source this saved search queries.
 	// ID of the ClickStack source this saved search queries.
 	SourceID *string `json:"sourceId,omitempty" tf:"source_id,omitempty"`
 
-	// (List of String) Tags applied to the saved search.
 	// Tags applied to the saved search.
 	Tags []*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// (Set of String) All tags on the resource: its own tags plus the provider's clickstack_default_tags.
 	// All tags on the resource: its own tags plus the provider's `clickstack_default_tags`.
 	// +listType=set
 	TagsAll []*string `json:"tagsAll,omitempty" tf:"tags_all,omitempty"`
 
-	// hdx-team). Changing this forces the saved search to be replaced.
 	// Team ID to manage this saved search under (`x-hdx-team`). Changing this forces the saved search to be replaced.
 	Team *string `json:"team,omitempty" tf:"team,omitempty"`
 
-	// (String) Row filter expression. Defaults to empty.
 	// Row filter expression. Defaults to empty.
 	Where *string `json:"where,omitempty" tf:"where,omitempty"`
 
-	// (String) Language of where: lucene (default) or sql.
 	// Language of `where`: `lucene` (default) or `sql`.
 	WhereLanguage *string `json:"whereLanguage,omitempty" tf:"where_language,omitempty"`
 }
 
 type SavedSearchParameters struct {
 
-	// is (removing the attribute resets it to []). Each filter object should include its type (sql, lucene, or sql_ast) and only the keys the API recognizes.
 	// Pinned sidebar filters as a JSON array string. Defaults to `[]`; the authored value is kept as-is (removing the attribute resets it to `[]`). Each filter object should include its `type` (`sql`, `lucene`, or `sql_ast`) and only the keys the API recognizes.
 	// +kubebuilder:validation:Optional
 	Filters *string `json:"filters,omitempty" tf:"filters,omitempty"`
 
-	// (String) Display name for the saved search.
 	// Display name for the saved search.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// by expression. Defaults to empty.
 	// Order-by expression. Defaults to empty.
 	// +kubebuilder:validation:Optional
 	OrderBy *string `json:"orderBy,omitempty" tf:"order_by,omitempty"`
 
-	// separated column expressions to select. Defaults to empty.
 	// Comma-separated column expressions to select. Defaults to empty.
 	// +kubebuilder:validation:Optional
 	Select *string `json:"select,omitempty" tf:"select,omitempty"`
 
-	// (String) ID of the ClickStack source this saved search queries.
 	// ID of the ClickStack source this saved search queries.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickstack/v1alpha1.Source
 	// +kubebuilder:validation:Optional
@@ -153,12 +129,10 @@ type SavedSearchParameters struct {
 	// +kubebuilder:validation:Optional
 	SourceIDSelector *v2.Selector `json:"sourceIdSelector,omitempty" tf:"-"`
 
-	// (List of String) Tags applied to the saved search.
 	// Tags applied to the saved search.
 	// +kubebuilder:validation:Optional
 	Tags []*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// hdx-team). Changing this forces the saved search to be replaced.
 	// Team ID to manage this saved search under (`x-hdx-team`). Changing this forces the saved search to be replaced.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickstack/v1alpha1.Team
 	// +kubebuilder:validation:Optional
@@ -172,12 +146,10 @@ type SavedSearchParameters struct {
 	// +kubebuilder:validation:Optional
 	TeamSelector *v2.Selector `json:"teamSelector,omitempty" tf:"-"`
 
-	// (String) Row filter expression. Defaults to empty.
 	// Row filter expression. Defaults to empty.
 	// +kubebuilder:validation:Optional
 	Where *string `json:"where,omitempty" tf:"where,omitempty"`
 
-	// (String) Language of where: lucene (default) or sql.
 	// Language of `where`: `lucene` (default) or `sql`.
 	// +kubebuilder:validation:Optional
 	WhereLanguage *string `json:"whereLanguage,omitempty" tf:"where_language,omitempty"`

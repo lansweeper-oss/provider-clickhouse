@@ -78,23 +78,20 @@ spec:
               forProvider:
                 properties:
                   database:
-                    description: |-
-                      Database used by the saved query.
+                    description: Database used by the saved query.
                     type: string
                   name:
-                    description: |-
-                      Name of the saved query.
+                    description: Name of the saved query.
                     type: string
                   parameters:
                     additionalProperties:
                       type: string
-                    description: |-
-                      Default query parameters.
+                    description: Default query parameters.
                     type: object
                     x-kubernetes-map-type: granular
                   serviceId:
-                    description: |-
-                      ID of the ClickHouse Cloud service for the saved query.
+                    description: ID of the ClickHouse Cloud service for the saved
+                      query.
                     type: string
                   serviceIdRef:
                     description: Reference to a Service in clickhouse to populate
@@ -173,8 +170,7 @@ spec:
                         type: object
                     type: object
                   sql:
-                    description: |-
-                      Saved SQL query.
+                    description: Saved SQL query.
                     type: string
                 type: object
               initProvider:
@@ -191,23 +187,20 @@ spec:
                   autoscaler.
                 properties:
                   database:
-                    description: |-
-                      Database used by the saved query.
+                    description: Database used by the saved query.
                     type: string
                   name:
-                    description: |-
-                      Name of the saved query.
+                    description: Name of the saved query.
                     type: string
                   parameters:
                     additionalProperties:
                       type: string
-                    description: |-
-                      Default query parameters.
+                    description: Default query parameters.
                     type: object
                     x-kubernetes-map-type: granular
                   serviceId:
-                    description: |-
-                      ID of the ClickHouse Cloud service for the saved query.
+                    description: ID of the ClickHouse Cloud service for the saved
+                      query.
                     type: string
                   serviceIdRef:
                     description: Reference to a Service in clickhouse to populate
@@ -286,8 +279,7 @@ spec:
                         type: object
                     type: object
                   sql:
-                    description: |-
-                      Saved SQL query.
+                    description: Saved SQL query.
                     type: string
                 type: object
               managementPolicies:
@@ -395,30 +387,26 @@ spec:
               atProvider:
                 properties:
                   database:
-                    description: |-
-                      Database used by the saved query.
+                    description: Database used by the saved query.
                     type: string
                   id:
                     description: Unique ID of the saved query.
                     type: string
                   name:
-                    description: |-
-                      Name of the saved query.
+                    description: Name of the saved query.
                     type: string
                   parameters:
                     additionalProperties:
                       type: string
-                    description: |-
-                      Default query parameters.
+                    description: Default query parameters.
                     type: object
                     x-kubernetes-map-type: granular
                   serviceId:
-                    description: |-
-                      ID of the ClickHouse Cloud service for the saved query.
+                    description: ID of the ClickHouse Cloud service for the saved
+                      query.
                     type: string
                   sql:
-                    description: |-
-                      Saved SQL query.
+                    description: Saved SQL query.
                     type: string
                 type: object
               conditions:

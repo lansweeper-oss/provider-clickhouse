@@ -81,27 +81,26 @@ spec:
               forProvider:
                 properties:
                   name:
-                    description: |-
-                      Name of the custom role.
+                    description: Name of the custom role.
                     type: string
                   policies:
-                    description: List of policies attached to this
-                      role. (see below for nested schema)
+                    description: List of policies attached to this role.
                     items:
                       properties:
                         effect:
-                          description: |-
-                            Whether this policy allows or denies the specified permissions.
+                          description: Whether this policy allows or denies the specified
+                            permissions.
                           type: string
                         permissions:
-                          description: |-
-                            List of permission strings granted or denied by this policy.
+                          description: List of permission strings granted or denied
+                            by this policy.
                           items:
                             type: string
                           type: array
                           x-kubernetes-list-type: set
                         resources:
                           description: |-
+                            List of resources this policy applies to. Format: 'instance/' or 'instance/*'.
                             List of resources this policy applies to. Format: 'instance/<uuid>' or 'instance/*'.
                           items:
                             type: string
@@ -109,18 +108,18 @@ spec:
                           x-kubernetes-list-type: set
                         tags:
                           description: Optional SQL console access configuration.
-                            Set exactly one of role or grants. (see below for nested
-                            schema)
+                            Set exactly one of role or grants.
                           properties:
                             grants:
-                              description: |-
-                                Ordered SQL GRANT and REVOKE statements for custom SQL console access.
+                              description: Ordered SQL GRANT and REVOKE statements
+                                for custom SQL console access.
                               items:
                                 type: string
                               type: array
                             role:
-                              description: |-
-                                SQL console role level for passwordless DB access. One of: sql-console-admin (full access), sql-console-readonly (read-only).
+                              description: 'SQL console role level for passwordless
+                                DB access. One of: sql-console-admin (full access),
+                                sql-console-readonly (read-only).'
                               type: string
                           type: object
                       type: object
@@ -140,27 +139,26 @@ spec:
                   autoscaler.
                 properties:
                   name:
-                    description: |-
-                      Name of the custom role.
+                    description: Name of the custom role.
                     type: string
                   policies:
-                    description: List of policies attached to this
-                      role. (see below for nested schema)
+                    description: List of policies attached to this role.
                     items:
                       properties:
                         effect:
-                          description: |-
-                            Whether this policy allows or denies the specified permissions.
+                          description: Whether this policy allows or denies the specified
+                            permissions.
                           type: string
                         permissions:
-                          description: |-
-                            List of permission strings granted or denied by this policy.
+                          description: List of permission strings granted or denied
+                            by this policy.
                           items:
                             type: string
                           type: array
                           x-kubernetes-list-type: set
                         resources:
                           description: |-
+                            List of resources this policy applies to. Format: 'instance/' or 'instance/*'.
                             List of resources this policy applies to. Format: 'instance/<uuid>' or 'instance/*'.
                           items:
                             type: string
@@ -168,18 +166,18 @@ spec:
                           x-kubernetes-list-type: set
                         tags:
                           description: Optional SQL console access configuration.
-                            Set exactly one of role or grants. (see below for nested
-                            schema)
+                            Set exactly one of role or grants.
                           properties:
                             grants:
-                              description: |-
-                                Ordered SQL GRANT and REVOKE statements for custom SQL console access.
+                              description: Ordered SQL GRANT and REVOKE statements
+                                for custom SQL console access.
                               items:
                                 type: string
                               type: array
                             role:
-                              description: |-
-                                SQL console role level for passwordless DB access. One of: sql-console-admin (full access), sql-console-readonly (read-only).
+                              description: 'SQL console role level for passwordless
+                                DB access. One of: sql-console-admin (full access),
+                                sql-console-readonly (read-only).'
                               type: string
                           type: object
                       type: object
@@ -282,84 +280,79 @@ spec:
               atProvider:
                 properties:
                   createdAt:
-                    description: |-
-                      Timestamp when the role was created.
+                    description: Timestamp when the role was created.
                     type: string
                   id:
                     description: Unique identifier for the role.
                     type: string
                   name:
-                    description: |-
-                      Name of the custom role.
+                    description: Name of the custom role.
                     type: string
                   ownerId:
-                    description: |-
-                      Owner ID of this role.
+                    description: Owner ID of this role.
                     type: string
                   policies:
-                    description: List of policies attached to this
-                      role. (see below for nested schema)
+                    description: List of policies attached to this role.
                     items:
                       properties:
                         effect:
-                          description: |-
-                            Whether this policy allows or denies the specified permissions.
+                          description: Whether this policy allows or denies the specified
+                            permissions.
                           type: string
                         id:
                           description: |-
+                            Unique identifier for the role.
                             Server-assigned policy ID. Changes on every update since the server replaces all policies on PATCH.
                           type: string
                         permissions:
-                          description: |-
-                            List of permission strings granted or denied by this policy.
+                          description: List of permission strings granted or denied
+                            by this policy.
                           items:
                             type: string
                           type: array
                           x-kubernetes-list-type: set
                         resources:
                           description: |-
+                            List of resources this policy applies to. Format: 'instance/' or 'instance/*'.
                             List of resources this policy applies to. Format: 'instance/<uuid>' or 'instance/*'.
                           items:
                             type: string
                           type: array
                           x-kubernetes-list-type: set
                         roleId:
-                          description: |-
-                            ID of the role this policy belongs to.
+                          description: ID of the role this policy belongs to.
                           type: string
                         tags:
                           description: Optional SQL console access configuration.
-                            Set exactly one of role or grants. (see below for nested
-                            schema)
+                            Set exactly one of role or grants.
                           properties:
                             grants:
-                              description: |-
-                                Ordered SQL GRANT and REVOKE statements for custom SQL console access.
+                              description: Ordered SQL GRANT and REVOKE statements
+                                for custom SQL console access.
                               items:
                                 type: string
                               type: array
                             role:
-                              description: |-
-                                SQL console role level for passwordless DB access. One of: sql-console-admin (full access), sql-console-readonly (read-only).
+                              description: 'SQL console role level for passwordless
+                                DB access. One of: sql-console-admin (full access),
+                                sql-console-readonly (read-only).'
                               type: string
                           type: object
                         tenantId:
                           description: |-
+                            Tenant ID that owns this role.
                             Tenant ID that owns this policy.
                           type: string
                       type: object
                     type: array
                   tenantId:
-                    description: |-
-                      Tenant ID that owns this role.
+                    description: Tenant ID that owns this role.
                     type: string
                   type:
-                    description: |-
-                      Type of the role. Always 'custom' for managed roles.
+                    description: Type of the role. Always 'custom' for managed roles.
                     type: string
                   updatedAt:
-                    description: |-
-                      Timestamp when the role was last updated.
+                    description: Timestamp when the role was last updated.
                     type: string
                 type: object
               conditions:

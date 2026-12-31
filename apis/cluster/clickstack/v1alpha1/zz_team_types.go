@@ -28,7 +28,7 @@ type TeamInitParameters struct {
 	// +kubebuilder:validation:Optional
 	DefaultUserRoleIDSelector *v2.Selector `json:"defaultUserRoleIdSelector,omitempty" tf:"-"`
 
-	// hdx-team header. Defaults to the API key's team. Changing this forces the resource to be replaced.
+	// (String) Team ID to manage, sent as the x-hdx-team header. Defaults to the API key's team. Changing this forces the resource to be replaced.
 	// Team ID to manage, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the resource to be replaced.
 	Team *string `json:"team,omitempty" tf:"team,omitempty"`
 }
@@ -42,7 +42,7 @@ type TeamObservation struct {
 	// (String) Identifier of the team.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// hdx-team header. Defaults to the API key's team. Changing this forces the resource to be replaced.
+	// (String) Team ID to manage, sent as the x-hdx-team header. Defaults to the API key's team. Changing this forces the resource to be replaced.
 	// Team ID to manage, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the resource to be replaced.
 	Team *string `json:"team,omitempty" tf:"team,omitempty"`
 }
@@ -63,7 +63,7 @@ type TeamParameters struct {
 	// +kubebuilder:validation:Optional
 	DefaultUserRoleIDSelector *v2.Selector `json:"defaultUserRoleIdSelector,omitempty" tf:"-"`
 
-	// hdx-team header. Defaults to the API key's team. Changing this forces the resource to be replaced.
+	// (String) Team ID to manage, sent as the x-hdx-team header. Defaults to the API key's team. Changing this forces the resource to be replaced.
 	// Team ID to manage, sent as the `x-hdx-team` header. Defaults to the API key's team. Changing this forces the resource to be replaced.
 	// +kubebuilder:validation:Optional
 	Team *string `json:"team,omitempty" tf:"team,omitempty"`

@@ -101,7 +101,7 @@ spec:
                           type: string
                         inverted:
                           description: |-
-                            When true, the rule denies rather than allows the action. Defaults to false.
+                            When true, the rule denies rather than allows the action. Deny rules are sent after allow rules, so they win, except against the `read Connection` allow the API adds to roles that have none. Defaults to false.
                           type: boolean
                         subject:
                           description: |-
@@ -240,7 +240,7 @@ spec:
                           type: string
                         inverted:
                           description: |-
-                            When true, the rule denies rather than allows the action. Defaults to false.
+                            When true, the rule denies rather than allows the action. Deny rules are sent after allow rules, so they win, except against the `read Connection` allow the API adds to roles that have none. Defaults to false.
                           type: boolean
                         subject:
                           description: |-
@@ -441,7 +441,7 @@ spec:
                           type: string
                         inverted:
                           description: |-
-                            When true, the rule denies rather than allows the action. Defaults to false.
+                            When true, the rule denies rather than allows the action. Deny rules are sent after allow rules, so they win, except against the `read Connection` allow the API adds to roles that have none. Defaults to false.
                           type: boolean
                         subject:
                           description: |-

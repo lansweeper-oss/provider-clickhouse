@@ -16,6 +16,7 @@ import (
 	v1alpha1clickpipes "github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickpipes/v1alpha1"
 	v1alpha1clickstack "github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickstack/v1alpha1"
 	v1alpha1iam "github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/iam/v1alpha1"
+	v1alpha1notification "github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/notification/v1alpha1"
 	v1alpha1organization "github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/organization/v1alpha1"
 	v1alpha1postgres "github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/postgres/v1alpha1"
 	v1alpha1query "github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/query/v1alpha1"
@@ -35,6 +36,7 @@ func init() {
 		v1alpha1clickpipes.SchemeBuilder.AddToScheme,
 		v1alpha1clickstack.SchemeBuilder.AddToScheme,
 		v1alpha1iam.SchemeBuilder.AddToScheme,
+		v1alpha1notification.SchemeBuilder.AddToScheme,
 		v1alpha1organization.SchemeBuilder.AddToScheme,
 		v1alpha1postgres.SchemeBuilder.AddToScheme,
 		v1alpha1query.SchemeBuilder.AddToScheme,

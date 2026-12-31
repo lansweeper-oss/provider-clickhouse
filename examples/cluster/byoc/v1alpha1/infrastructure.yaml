@@ -9,6 +9,10 @@ metadata:
 spec:
   forProvider:
     accountId: ${var.aws_account_id}
+    customerAuthorizedAccess:
+      durationSeconds: 14400
+      enabled: true
+      startTimestamp: "2026-06-01T12:00:00Z"
     displayName: Production BYOC
     externalId: ${var.external_id}
     regionId: us-east-1

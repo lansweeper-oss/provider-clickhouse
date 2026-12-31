@@ -1,8 +1,13 @@
 package config
 
 import (
+	"context"
+
 	"github.com/crossplane/upjet/v2/pkg/config"
+	rschema "github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-go/tftypes"
 	sdkschema "github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
+	"github.com/pkg/errors"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 
 	"github.com/lansweeper-oss/provider-clickhouse/config/common"
@@ -48,6 +53,26 @@ func addExternalTags() config.ResourceOption {
 }
 
 func Configure(p *config.Provider) {
+	p.AddResourceConfigurator("clickhouse_byoc_enrollment_token", func(r *config.Resource) {
+		r.References = config.References{
+			"byoc_id": {
+				TerraformName: "clickhouse_byoc_infrastructure",
+			},
+		}
+		// The token is minted on create and never read back.
+		r.TerraformPluginFrameworkIsStateEmptyFn = emptyWhenNull("expires_at")
+	})
+
+	p.AddResourceConfigurator("clickhouse_byoc_infrastructure_ready", func(r *config.Resource) {
+		r.References = config.References{
+			"byoc_id": {
+				TerraformName: "clickhouse_byoc_infrastructure",
+			},
+		}
+		// Create is what waits for the infrastructure, and it sets state once ready.
+		r.TerraformPluginFrameworkIsStateEmptyFn = emptyWhenNull("state")
+	})
+
 	p.AddResourceConfigurator("clickhouse_clickpipe", func(r *config.Resource) {
 		// Upjet only supports primitive types (string, *string, …) as sensitive.
 		// The upstream TF provider marks several nested credential blocks as
@@ -142,6 +167,30 @@ func Configure(p *config.Provider) {
 		}
 	})
 
+	p.AddResourceConfigurator("clickhouse_postgres_jwt_provider", func(r *config.Resource) {
+		r.References = config.References{
+			"postgres_id": {
+				TerraformName: "clickhouse_postgres_service",
+			},
+		}
+	})
+
+	p.AddResourceConfigurator("clickhouse_postgres_private_endpoint", func(r *config.Resource) {
+		r.References = config.References{
+			"postgres_id": {
+				TerraformName: "clickhouse_postgres_service",
+			},
+		}
+	})
+
+	p.AddResourceConfigurator("clickhouse_postgres_private_endpoint_attachment", func(r *config.Resource) {
+		r.References = config.References{
+			"postgres_id": {
+				TerraformName: "clickhouse_postgres_service",
+			},
+		}
+	})
+
 	p.AddResourceConfigurator("clickhouse_postgres_service", func(r *config.Resource) {
 		r.References = config.References{
 			"read_replica_of": {
@@ -150,6 +199,10 @@ func Configure(p *config.Provider) {
 			"restore_to_point_in_time.source_id": {
 				TerraformName: "clickhouse_postgres_service",
 			},
+		}
+		r.LateInitializer = config.LateInitializer{
+			// The valid counts depend on ha_type: a copied count would block a later ha_type change.
+			IgnoredFields: []string{"standby_count"},
 		}
 	})
 
@@ -264,7 +317,24 @@ func Configure(p *config.Provider) {
 		r.ExternalName.GetExternalNameFn = getExternalNameFromServiceID()
 	})
 
+	p.AddResourceConfigurator("clickhouse_warehouse", func(r *config.Resource) {
+		r.References = config.References{
+			"warehouse_id": {
+				TerraformName: "clickhouse_service",
+				Extractor:     `github.com/crossplane/upjet/v2/pkg/resource.ExtractParamPath("warehouse_id",true)`,
+			},
+		}
+	})
+
 	// ClickStack resources
+
+	p.AddResourceConfigurator("clickhouse_clickstack_app", func(r *config.Resource) {
+		r.References = config.References{
+			"team": {
+				TerraformName: "clickhouse_clickstack_team",
+			},
+		}
+	})
 
 	p.AddResourceConfigurator("clickhouse_clickstack_alert", func(r *config.Resource) {
 		r.References = config.References{
@@ -370,6 +440,23 @@ func Configure(p *config.Provider) {
 			},
 		}
 	})
+}
+
+// emptyWhenNull treats a resource as not created yet while the computed attribute attr is null.
+// Needed when the upstream Read returns its input unchanged: upjet seeds the first Read with the spec,
+// takes the answer as an existing resource and never calls Create.
+func emptyWhenNull(attr string) config.TerraformPluginFrameworkIsStateEmptyFn {
+	return func(_ context.Context, state tftypes.Value, _ rschema.Schema) (bool, error) {
+		var attrs map[string]tftypes.Value
+		if err := state.As(&attrs); err != nil {
+			return false, errors.Wrap(err, "cannot read the Terraform state")
+		}
+		v, ok := attrs[attr]
+		if !ok {
+			return false, errors.Errorf("cannot find %s in the Terraform state", attr)
+		}
+		return v.IsNull(), nil
+	}
 }
 
 // clearSensitiveOnNestedBlocks recursively walks an SDKv2 schema map and

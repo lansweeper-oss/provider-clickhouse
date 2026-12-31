@@ -9,14 +9,18 @@ import (
 
 	"github.com/crossplane/upjet/v2/pkg/controller"
 
+	enrollmenttoken "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/byoc/enrollmenttoken"
 	infrastructure "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/byoc/infrastructure"
+	infrastructureready "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/byoc/infrastructureready"
 	service "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/clickhouse/service"
+	warehouse "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/clickhouse/warehouse"
 	cdcinfrastructure "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/clickpipe/cdcinfrastructure"
 	clickpipe "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/clickpipe/clickpipe"
 	reverseprivateendpoint "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/clickpipes/reverseprivateendpoint"
 	reverseprivateendpointcustomprivatedns "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/clickpipes/reverseprivateendpointcustomprivatedns"
 	sshkey "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/clickpipes/sshkey"
 	alert "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/clickstack/alert"
+	app "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/clickstack/app"
 	connection "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/clickstack/connection"
 	dashboard "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/clickstack/dashboard"
 	role "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/clickstack/role"
@@ -27,14 +31,18 @@ import (
 	webhook "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/clickstack/webhook"
 	apikey "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/iam/apikey"
 	roleiam "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/iam/role"
-	settings "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/organization/settings"
+	settings "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/notification/settings"
+	settingsorganization "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/organization/settings"
+	jwtprovider "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/postgres/jwtprovider"
+	privateendpoint "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/postgres/privateendpoint"
+	privateendpointattachment "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/postgres/privateendpointattachment"
 	servicepostgres "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/postgres/service"
 	providerconfig "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/providerconfig"
 	apiendpoint "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/query/apiendpoint"
 	savedquery "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/query/savedquery"
 	assignment "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/role/assignment"
 	clickhousesettings "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/service/clickhousesettings"
-	jwtprovider "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/service/jwtprovider"
+	jwtproviderservice "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/service/jwtprovider"
 	privateendpointsattachment "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/service/privateendpointsattachment"
 	scheduledscaling "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/service/scheduledscaling"
 	transparentdataencryptionkeyassociation "github.com/lansweeper-oss/provider-clickhouse/internal/controller/cluster/service/transparentdataencryptionkeyassociation"
@@ -47,14 +55,18 @@ import (
 // the supplied manager.
 func Setup(mgr ctrl.Manager, o controller.Options) error {
 	for _, setup := range []func(ctrl.Manager, controller.Options) error{
+		enrollmenttoken.Setup,
 		infrastructure.Setup,
+		infrastructureready.Setup,
 		service.Setup,
+		warehouse.Setup,
 		cdcinfrastructure.Setup,
 		clickpipe.Setup,
 		reverseprivateendpoint.Setup,
 		reverseprivateendpointcustomprivatedns.Setup,
 		sshkey.Setup,
 		alert.Setup,
+		app.Setup,
 		connection.Setup,
 		dashboard.Setup,
 		role.Setup,
@@ -66,13 +78,17 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 		apikey.Setup,
 		roleiam.Setup,
 		settings.Setup,
+		settingsorganization.Setup,
+		jwtprovider.Setup,
+		privateendpoint.Setup,
+		privateendpointattachment.Setup,
 		servicepostgres.Setup,
 		providerconfig.Setup,
 		apiendpoint.Setup,
 		savedquery.Setup,
 		assignment.Setup,
 		clickhousesettings.Setup,
-		jwtprovider.Setup,
+		jwtproviderservice.Setup,
 		privateendpointsattachment.Setup,
 		scheduledscaling.Setup,
 		transparentdataencryptionkeyassociation.Setup,
@@ -91,14 +107,18 @@ func Setup(mgr ctrl.Manager, o controller.Options) error {
 // the supplied manager gated.
 func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 	for _, setup := range []func(ctrl.Manager, controller.Options) error{
+		enrollmenttoken.SetupGated,
 		infrastructure.SetupGated,
+		infrastructureready.SetupGated,
 		service.SetupGated,
+		warehouse.SetupGated,
 		cdcinfrastructure.SetupGated,
 		clickpipe.SetupGated,
 		reverseprivateendpoint.SetupGated,
 		reverseprivateendpointcustomprivatedns.SetupGated,
 		sshkey.SetupGated,
 		alert.SetupGated,
+		app.SetupGated,
 		connection.SetupGated,
 		dashboard.SetupGated,
 		role.SetupGated,
@@ -110,13 +130,17 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 		apikey.SetupGated,
 		roleiam.SetupGated,
 		settings.SetupGated,
+		settingsorganization.SetupGated,
+		jwtprovider.SetupGated,
+		privateendpoint.SetupGated,
+		privateendpointattachment.SetupGated,
 		servicepostgres.SetupGated,
 		providerconfig.SetupGated,
 		apiendpoint.SetupGated,
 		savedquery.SetupGated,
 		assignment.SetupGated,
 		clickhousesettings.SetupGated,
-		jwtprovider.SetupGated,
+		jwtproviderservice.SetupGated,
 		privateendpointsattachment.SetupGated,
 		scheduledscaling.SetupGated,
 		transparentdataencryptionkeyassociation.SetupGated,
@@ -134,14 +158,18 @@ func SetupGated(mgr ctrl.Manager, o controller.Options) error {
 // SetupWebhookWithManager registers conversion webhooks for all resource kinds in the group.
 func SetupWebhookWithManager(mgr ctrl.Manager) error {
 	for _, setup := range []func(ctrl.Manager) error{
+		enrollmenttoken.SetupWebhookWithManager,
 		infrastructure.SetupWebhookWithManager,
+		infrastructureready.SetupWebhookWithManager,
 		service.SetupWebhookWithManager,
+		warehouse.SetupWebhookWithManager,
 		cdcinfrastructure.SetupWebhookWithManager,
 		clickpipe.SetupWebhookWithManager,
 		reverseprivateendpoint.SetupWebhookWithManager,
 		reverseprivateendpointcustomprivatedns.SetupWebhookWithManager,
 		sshkey.SetupWebhookWithManager,
 		alert.SetupWebhookWithManager,
+		app.SetupWebhookWithManager,
 		connection.SetupWebhookWithManager,
 		dashboard.SetupWebhookWithManager,
 		role.SetupWebhookWithManager,
@@ -153,13 +181,17 @@ func SetupWebhookWithManager(mgr ctrl.Manager) error {
 		apikey.SetupWebhookWithManager,
 		roleiam.SetupWebhookWithManager,
 		settings.SetupWebhookWithManager,
+		settingsorganization.SetupWebhookWithManager,
+		jwtprovider.SetupWebhookWithManager,
+		privateendpoint.SetupWebhookWithManager,
+		privateendpointattachment.SetupWebhookWithManager,
 		servicepostgres.SetupWebhookWithManager,
 		providerconfig.SetupWebhookWithManager,
 		apiendpoint.SetupWebhookWithManager,
 		savedquery.SetupWebhookWithManager,
 		assignment.SetupWebhookWithManager,
 		clickhousesettings.SetupWebhookWithManager,
-		jwtprovider.SetupWebhookWithManager,
+		jwtproviderservice.SetupWebhookWithManager,
 		privateendpointsattachment.SetupWebhookWithManager,
 		scheduledscaling.SetupWebhookWithManager,
 		transparentdataencryptionkeyassociation.SetupWebhookWithManager,

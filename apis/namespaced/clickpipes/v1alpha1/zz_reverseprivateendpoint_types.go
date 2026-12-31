@@ -105,7 +105,7 @@ type ReversePrivateEndpointObservation struct {
 	// Reverse private endpoint internal DNS names
 	DNSNames []*string `json:"dnsNames,omitempty" tf:"dns_names,omitempty"`
 
-	// region VPC_ENDPOINT_SERVICE endpoints report one AVAILABILITY_ZONE target per zonal endpoint DNS name. Other endpoint types, including cross-region VPC_ENDPOINT_SERVICE endpoints, report no targets. (see below for nested schema)
+	// (Attributes List) DNS targets reported by the reverse private endpoint. Custom private DNS mappings can reference a target by id using target_id. VPC_RESOURCE endpoints report one RESOURCE_CONFIGURATION target per VPC resource configuration association. Same-region VPC_ENDPOINT_SERVICE endpoints report one AVAILABILITY_ZONE target per zonal endpoint DNS name. Other endpoint types, including cross-region VPC_ENDPOINT_SERVICE endpoints, report no targets. (see below for nested schema)
 	DNSTargets []DNSTargetsObservation `json:"dnsTargets,omitempty" tf:"dns_targets,omitempty"`
 
 	// (String) Description of the reverse private endpoint

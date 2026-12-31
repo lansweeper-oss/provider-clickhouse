@@ -23,11 +23,11 @@ type JwtProviderInitParameters struct {
 	// Expected `iss` claim of the tokens.
 	Issuer *string `json:"issuer,omitempty" tf:"issuer,omitempty"`
 
-	// must be a public https:// URL. The JWKS must contain at least one RS256 (RSA) key. ClickHouse Cloud fetches and validates it when the provider is created or updated, so the apply fails if the URL is unreachable.
+	// (String) Public https:// URL of the JSON Web Key Set used to verify token signatures. It must contain at least one RS256 (RSA) key and is fetched and validated on every create and update.
 	// Public `https://` URL of the JSON Web Key Set used to verify token signatures. It must contain at least one RS256 (RSA) key and is fetched and validated on every create and update.
 	JwksURL *string `json:"jwksUrl,omitempty" tf:"jwks_url,omitempty"`
 
-	// must be unique within the service. It can only contain lowercase letters, digits and hyphens, with at most 59 characters. It cannot be cloud, clickhouse, ch, internal, system or default, or start with one of these followed by a hyphen.
+	// (String) Name of the JWT provider, unique within the service. Lowercase letters, digits and hyphens, at most 59 characters. Cannot be cloud, clickhouse, ch, internal, system or default, or start with one of these followed by a hyphen.
 	// Name of the JWT provider, unique within the service. Lowercase letters, digits and hyphens, at most 59 characters. Cannot be `cloud`, `clickhouse`, `ch`, `internal`, `system` or `default`, or start with one of these followed by a hyphen.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
@@ -61,11 +61,11 @@ type JwtProviderObservation struct {
 	// Expected `iss` claim of the tokens.
 	Issuer *string `json:"issuer,omitempty" tf:"issuer,omitempty"`
 
-	// must be a public https:// URL. The JWKS must contain at least one RS256 (RSA) key. ClickHouse Cloud fetches and validates it when the provider is created or updated, so the apply fails if the URL is unreachable.
+	// (String) Public https:// URL of the JSON Web Key Set used to verify token signatures. It must contain at least one RS256 (RSA) key and is fetched and validated on every create and update.
 	// Public `https://` URL of the JSON Web Key Set used to verify token signatures. It must contain at least one RS256 (RSA) key and is fetched and validated on every create and update.
 	JwksURL *string `json:"jwksUrl,omitempty" tf:"jwks_url,omitempty"`
 
-	// must be unique within the service. It can only contain lowercase letters, digits and hyphens, with at most 59 characters. It cannot be cloud, clickhouse, ch, internal, system or default, or start with one of these followed by a hyphen.
+	// (String) Name of the JWT provider, unique within the service. Lowercase letters, digits and hyphens, at most 59 characters. Cannot be cloud, clickhouse, ch, internal, system or default, or start with one of these followed by a hyphen.
 	// Name of the JWT provider, unique within the service. Lowercase letters, digits and hyphens, at most 59 characters. Cannot be `cloud`, `clickhouse`, `ch`, `internal`, `system` or `default`, or start with one of these followed by a hyphen.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
@@ -90,12 +90,12 @@ type JwtProviderParameters struct {
 	// +kubebuilder:validation:Optional
 	Issuer *string `json:"issuer,omitempty" tf:"issuer,omitempty"`
 
-	// must be a public https:// URL. The JWKS must contain at least one RS256 (RSA) key. ClickHouse Cloud fetches and validates it when the provider is created or updated, so the apply fails if the URL is unreachable.
+	// (String) Public https:// URL of the JSON Web Key Set used to verify token signatures. It must contain at least one RS256 (RSA) key and is fetched and validated on every create and update.
 	// Public `https://` URL of the JSON Web Key Set used to verify token signatures. It must contain at least one RS256 (RSA) key and is fetched and validated on every create and update.
 	// +kubebuilder:validation:Optional
 	JwksURL *string `json:"jwksUrl,omitempty" tf:"jwks_url,omitempty"`
 
-	// must be unique within the service. It can only contain lowercase letters, digits and hyphens, with at most 59 characters. It cannot be cloud, clickhouse, ch, internal, system or default, or start with one of these followed by a hyphen.
+	// (String) Name of the JWT provider, unique within the service. Lowercase letters, digits and hyphens, at most 59 characters. Cannot be cloud, clickhouse, ch, internal, system or default, or start with one of these followed by a hyphen.
 	// Name of the JWT provider, unique within the service. Lowercase letters, digits and hyphens, at most 59 characters. Cannot be `cloud`, `clickhouse`, `ch`, `internal`, `system` or `default`, or start with one of these followed by a hyphen.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`

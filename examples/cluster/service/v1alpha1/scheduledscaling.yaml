@@ -48,6 +48,20 @@ metadata:
   annotations:
     meta.upbound.io/example-id: service/v1alpha1/scheduledscaling
   labels:
+    testing.upbound.io/example-name: gen2_svc
+  name: gen2-svc
+spec:
+  forProvider:
+    profile: v2-default
+
+---
+
+apiVersion: clickhouse.clickhouse.crossplane.io/v1alpha1
+kind: Service
+metadata:
+  annotations:
+    meta.upbound.io/example-id: service/v1alpha1/scheduledscaling
+  labels:
     testing.upbound.io/example-name: svc
   name: svc
 spec:

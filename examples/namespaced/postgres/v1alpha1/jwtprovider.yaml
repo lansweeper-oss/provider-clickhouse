@@ -1,0 +1,19 @@
+apiVersion: postgres.clickhouse.m.crossplane.io/v1alpha1
+kind: JwtProvider
+metadata:
+  annotations:
+    meta.upbound.io/example-id: postgres/v1alpha1/jwtprovider
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    audience: ${var.postgres_id}
+    issuer: https://auth.example.com
+    jwksUrl: https://auth.example.com/.well-known/jwks.json
+    postgresIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    subjects:
+      service-account-1: app_role

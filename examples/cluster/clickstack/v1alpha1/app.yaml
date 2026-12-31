@@ -1,0 +1,21 @@
+apiVersion: clickstack.clickhouse.crossplane.io/v1alpha1
+kind: App
+metadata:
+  annotations:
+    meta.upbound.io/example-id: clickstack/v1alpha1/app
+  labels:
+    testing.upbound.io/example-name: checkout_errors
+  name: checkout-errors
+spec:
+  forProvider:
+    code: |-
+      ${replace(file("${path.module}/App.tsx"), "'__CONFIG__'", jsonencode({
+          sourceId = clickhouse_clickstack_source.logs.id
+          heading  = "Bob's checkout errors"
+        }))}
+    isShared: true
+    name: Checkout errors
+    purpose: Shows checkout errors by service for on-call engineers.
+    tags:
+    - checkout
+    - on-call

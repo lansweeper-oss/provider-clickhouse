@@ -15,41 +15,41 @@ import (
 
 type UpgradeWindowInitParameters struct {
 
-	// : one of 0, 6, 12, 18
+	// (Number) UTC hour when the upgrade window starts. Must be one of 0, 6, 12, or 18.
 	// UTC hour when the upgrade window starts. Must be one of 0, 6, 12, or 18.
 	StartHourUtc *float64 `json:"startHourUtc,omitempty" tf:"start_hour_utc,omitempty"`
 
-	// : 0 (Sunday) – 6 (Saturday)
+	// (Number) Day of the week the upgrade window starts. 0 = Sunday, 1 = Monday, …, 6 = Saturday.
 	// Day of the week the upgrade window starts. 0 = Sunday, 1 = Monday, …, 6 = Saturday.
 	Weekday *float64 `json:"weekday,omitempty" tf:"weekday,omitempty"`
 }
 
 type UpgradeWindowObservation struct {
 
-	// controlled; currently always 6.
+	// (Number) Length of the upgrade window in hours. Server-controlled; currently always 6.
 	// Length of the upgrade window in hours. Server-controlled; currently always 6.
 	Duration *float64 `json:"duration,omitempty" tf:"duration,omitempty"`
 
 	// (String) Resource identifier. Equal to service_id (one window per service).
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// : one of 0, 6, 12, 18
+	// (Number) UTC hour when the upgrade window starts. Must be one of 0, 6, 12, or 18.
 	// UTC hour when the upgrade window starts. Must be one of 0, 6, 12, or 18.
 	StartHourUtc *float64 `json:"startHourUtc,omitempty" tf:"start_hour_utc,omitempty"`
 
-	// : 0 (Sunday) – 6 (Saturday)
+	// (Number) Day of the week the upgrade window starts. 0 = Sunday, 1 = Monday, …, 6 = Saturday.
 	// Day of the week the upgrade window starts. 0 = Sunday, 1 = Monday, …, 6 = Saturday.
 	Weekday *float64 `json:"weekday,omitempty" tf:"weekday,omitempty"`
 }
 
 type UpgradeWindowParameters struct {
 
-	// : one of 0, 6, 12, 18
+	// (Number) UTC hour when the upgrade window starts. Must be one of 0, 6, 12, or 18.
 	// UTC hour when the upgrade window starts. Must be one of 0, 6, 12, or 18.
 	// +kubebuilder:validation:Optional
 	StartHourUtc *float64 `json:"startHourUtc,omitempty" tf:"start_hour_utc,omitempty"`
 
-	// : 0 (Sunday) – 6 (Saturday)
+	// (Number) Day of the week the upgrade window starts. 0 = Sunday, 1 = Monday, …, 6 = Saturday.
 	// Day of the week the upgrade window starts. 0 = Sunday, 1 = Monday, …, 6 = Saturday.
 	// +kubebuilder:validation:Optional
 	Weekday *float64 `json:"weekday,omitempty" tf:"weekday,omitempty"`

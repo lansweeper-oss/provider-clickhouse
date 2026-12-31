@@ -15,15 +15,23 @@ import (
 
 type ConnectionInitParameters struct {
 
-	// compatible API URL instead, e.g. http://prometheus:9090; put any Basic auth credentials in the URL (https://user:pass@prometheus.example.com). This attribute is not sensitive, so credentials in it appear in plan output unless host comes from a sensitive variable.
+	// (String) ClickHouse role applied to every query an AI agent runs on its own on this connection, across all of ClickStack's AI features, so column and row access policies attached to the role are enforced by ClickHouse itself. The role must already exist and be granted to the connection's username; if it is not, the API still saves it and the provider surfaces the API's warning. Must only contain alphanumeric characters and underscores. Removing it from the configuration clears the role. Enterprise (EE) only: OSS deployments ignore it, so it never takes effect there and plans a change on every apply. Does not apply when is_prometheus_endpoint is true. Not currently applied on connections with ClickHouse RBAC enforcement enabled, where AI queries run under each user's own ClickHouse role.
+	// ClickHouse role applied to every query an AI agent runs on its own on this connection, across all of ClickStack's AI features, so column and row access policies attached to the role are enforced by ClickHouse itself. The role must already exist and be granted to the connection's `username`; if it is not, the API still saves it and the provider surfaces the API's warning. Must only contain alphanumeric characters and underscores. Removing it from the configuration clears the role. Enterprise (EE) only: OSS deployments ignore it, so it never takes effect there and plans a change on every apply. Does not apply when `is_prometheus_endpoint` is true. Not currently applied on connections with ClickHouse RBAC enforcement enabled, where AI queries run under each user's own ClickHouse role.
+	AgentClickhouseRoleName *string `json:"agentClickhouseRoleName,omitempty" tf:"agent_clickhouse_role_name,omitempty"`
+
+	// (String) ClickHouse HTTP endpoint URL, e.g. https://clickhouse.example.com:8443. When is_prometheus_endpoint is true, the Prometheus-compatible API URL instead, e.g. http://prometheus:9090; put any Basic auth credentials in the URL (https://user:pass@prometheus.example.com). This attribute is not sensitive, so credentials in it appear in plan output unless host comes from a sensitive variable.
 	// ClickHouse HTTP endpoint URL, e.g. `https://clickhouse.example.com:8443`. When `is_prometheus_endpoint` is true, the Prometheus-compatible API URL instead, e.g. `http://prometheus:9090`; put any Basic auth credentials in the URL (`https://user:pass@prometheus.example.com`). This attribute is not sensitive, so credentials in it appear in plan output unless `host` comes from a sensitive variable.
 	Host *string `json:"host,omitempty" tf:"host,omitempty"`
 
-	// specific ClickHouse settings. Must only contain alphanumeric characters and underscores.
-	// Prefix for HyperDX-specific ClickHouse settings. Must only contain alphanumeric characters and underscores.
+	// (String) Prefix for ClickStack-specific ClickHouse settings. Must only contain alphanumeric characters and underscores.
+	// Prefix for ClickStack-specific ClickHouse settings. Must only contain alphanumeric characters and underscores.
 	HyperdxSettingPrefix *string `json:"hyperdxSettingPrefix,omitempty" tf:"hyperdx_setting_prefix,omitempty"`
 
-	// compatible API endpoint (e.g. Prometheus or Thanos) and PromQL sources on this connection proxy their queries to it. Such a connection serves only promql sources. Defaults to false, where host is a ClickHouse HTTP endpoint.
+	// (Boolean) When true, agents (MCP, Notebooks, and other AI tools) cannot list or query this connection or its sources. Only takes effect when the deployment enables connection agent access control. When not set, the server picks the value for a new connection (false, unless the deployment hides new connections from agents) and an update keeps the stored value, so removing the attribute does not reset it.
+	// When true, agents (MCP, Notebooks, and other AI tools) cannot list or query this connection or its sources. Only takes effect when the deployment enables connection agent access control. When not set, the server picks the value for a new connection (false, unless the deployment hides new connections from agents) and an update keeps the stored value, so removing the attribute does not reset it.
+	IsAgentAccessDisabled *bool `json:"isAgentAccessDisabled,omitempty" tf:"is_agent_access_disabled,omitempty"`
+
+	// (Boolean) When true, host is a Prometheus-compatible API endpoint (e.g. Prometheus or Thanos) and PromQL sources on this connection proxy their queries to it. Such a connection serves only promql sources. Defaults to false, where host is a ClickHouse HTTP endpoint.
 	// When true, `host` is a Prometheus-compatible API endpoint (e.g. Prometheus or Thanos) and PromQL sources on this connection proxy their queries to it. Such a connection serves only `promql` sources. Defaults to false, where `host` is a ClickHouse HTTP endpoint.
 	IsPrometheusEndpoint *bool `json:"isPrometheusEndpoint,omitempty" tf:"is_prometheus_endpoint,omitempty"`
 
@@ -31,11 +39,11 @@ type ConnectionInitParameters struct {
 	// Display name for the connection.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// sends the configured password. Ignored when is_prometheus_endpoint is true.
+	// (String, Sensitive) ClickHouse password. The API never returns the password, so drift in this attribute cannot be detected. After import, the next apply re-sends the configured password. Ignored when is_prometheus_endpoint is true.
 	// ClickHouse password. The API never returns the password, so drift in this attribute cannot be detected. After import, the next apply re-sends the configured password. Ignored when `is_prometheus_endpoint` is true.
 	PasswordSecretRef *v2.LocalSecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
-	// hdx-team header. Defaults to the API key's team. Only honored by multi-team (EE) deployments, which validate the API key's membership in the team; single-team (OSS) deployments ignore it. Changing this forces the connection to be replaced, since a connection ID is scoped to a single team.
+	// (String) Team ID to manage this connection under, sent as the x-hdx-team header. Defaults to the API key's team. Only honored by multi-team (EE) deployments, which validate the API key's membership in the team; single-team (OSS) deployments ignore it. Changing this forces the connection to be replaced, since a connection ID is scoped to a single team.
 	// Team ID to manage this connection under, sent as the `x-hdx-team` header. Defaults to the API key's team. Only honored by multi-team (EE) deployments, which validate the API key's membership in the team; single-team (OSS) deployments ignore it. Changing this forces the connection to be replaced, since a connection ID is scoped to a single team.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickstack/v1alpha1.Team
 	Team *string `json:"team,omitempty" tf:"team,omitempty"`
@@ -55,18 +63,26 @@ type ConnectionInitParameters struct {
 
 type ConnectionObservation struct {
 
-	// compatible API URL instead, e.g. http://prometheus:9090; put any Basic auth credentials in the URL (https://user:pass@prometheus.example.com). This attribute is not sensitive, so credentials in it appear in plan output unless host comes from a sensitive variable.
+	// (String) ClickHouse role applied to every query an AI agent runs on its own on this connection, across all of ClickStack's AI features, so column and row access policies attached to the role are enforced by ClickHouse itself. The role must already exist and be granted to the connection's username; if it is not, the API still saves it and the provider surfaces the API's warning. Must only contain alphanumeric characters and underscores. Removing it from the configuration clears the role. Enterprise (EE) only: OSS deployments ignore it, so it never takes effect there and plans a change on every apply. Does not apply when is_prometheus_endpoint is true. Not currently applied on connections with ClickHouse RBAC enforcement enabled, where AI queries run under each user's own ClickHouse role.
+	// ClickHouse role applied to every query an AI agent runs on its own on this connection, across all of ClickStack's AI features, so column and row access policies attached to the role are enforced by ClickHouse itself. The role must already exist and be granted to the connection's `username`; if it is not, the API still saves it and the provider surfaces the API's warning. Must only contain alphanumeric characters and underscores. Removing it from the configuration clears the role. Enterprise (EE) only: OSS deployments ignore it, so it never takes effect there and plans a change on every apply. Does not apply when `is_prometheus_endpoint` is true. Not currently applied on connections with ClickHouse RBAC enforcement enabled, where AI queries run under each user's own ClickHouse role.
+	AgentClickhouseRoleName *string `json:"agentClickhouseRoleName,omitempty" tf:"agent_clickhouse_role_name,omitempty"`
+
+	// (String) ClickHouse HTTP endpoint URL, e.g. https://clickhouse.example.com:8443. When is_prometheus_endpoint is true, the Prometheus-compatible API URL instead, e.g. http://prometheus:9090; put any Basic auth credentials in the URL (https://user:pass@prometheus.example.com). This attribute is not sensitive, so credentials in it appear in plan output unless host comes from a sensitive variable.
 	// ClickHouse HTTP endpoint URL, e.g. `https://clickhouse.example.com:8443`. When `is_prometheus_endpoint` is true, the Prometheus-compatible API URL instead, e.g. `http://prometheus:9090`; put any Basic auth credentials in the URL (`https://user:pass@prometheus.example.com`). This attribute is not sensitive, so credentials in it appear in plan output unless `host` comes from a sensitive variable.
 	Host *string `json:"host,omitempty" tf:"host,omitempty"`
 
-	// specific ClickHouse settings. Must only contain alphanumeric characters and underscores.
-	// Prefix for HyperDX-specific ClickHouse settings. Must only contain alphanumeric characters and underscores.
+	// (String) Prefix for ClickStack-specific ClickHouse settings. Must only contain alphanumeric characters and underscores.
+	// Prefix for ClickStack-specific ClickHouse settings. Must only contain alphanumeric characters and underscores.
 	HyperdxSettingPrefix *string `json:"hyperdxSettingPrefix,omitempty" tf:"hyperdx_setting_prefix,omitempty"`
 
 	// (String) Identifier of the connection.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// compatible API endpoint (e.g. Prometheus or Thanos) and PromQL sources on this connection proxy their queries to it. Such a connection serves only promql sources. Defaults to false, where host is a ClickHouse HTTP endpoint.
+	// (Boolean) When true, agents (MCP, Notebooks, and other AI tools) cannot list or query this connection or its sources. Only takes effect when the deployment enables connection agent access control. When not set, the server picks the value for a new connection (false, unless the deployment hides new connections from agents) and an update keeps the stored value, so removing the attribute does not reset it.
+	// When true, agents (MCP, Notebooks, and other AI tools) cannot list or query this connection or its sources. Only takes effect when the deployment enables connection agent access control. When not set, the server picks the value for a new connection (false, unless the deployment hides new connections from agents) and an update keeps the stored value, so removing the attribute does not reset it.
+	IsAgentAccessDisabled *bool `json:"isAgentAccessDisabled,omitempty" tf:"is_agent_access_disabled,omitempty"`
+
+	// (Boolean) When true, host is a Prometheus-compatible API endpoint (e.g. Prometheus or Thanos) and PromQL sources on this connection proxy their queries to it. Such a connection serves only promql sources. Defaults to false, where host is a ClickHouse HTTP endpoint.
 	// When true, `host` is a Prometheus-compatible API endpoint (e.g. Prometheus or Thanos) and PromQL sources on this connection proxy their queries to it. Such a connection serves only `promql` sources. Defaults to false, where `host` is a ClickHouse HTTP endpoint.
 	IsPrometheusEndpoint *bool `json:"isPrometheusEndpoint,omitempty" tf:"is_prometheus_endpoint,omitempty"`
 
@@ -74,7 +90,7 @@ type ConnectionObservation struct {
 	// Display name for the connection.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// hdx-team header. Defaults to the API key's team. Only honored by multi-team (EE) deployments, which validate the API key's membership in the team; single-team (OSS) deployments ignore it. Changing this forces the connection to be replaced, since a connection ID is scoped to a single team.
+	// (String) Team ID to manage this connection under, sent as the x-hdx-team header. Defaults to the API key's team. Only honored by multi-team (EE) deployments, which validate the API key's membership in the team; single-team (OSS) deployments ignore it. Changing this forces the connection to be replaced, since a connection ID is scoped to a single team.
 	// Team ID to manage this connection under, sent as the `x-hdx-team` header. Defaults to the API key's team. Only honored by multi-team (EE) deployments, which validate the API key's membership in the team; single-team (OSS) deployments ignore it. Changing this forces the connection to be replaced, since a connection ID is scoped to a single team.
 	Team *string `json:"team,omitempty" tf:"team,omitempty"`
 
@@ -85,17 +101,27 @@ type ConnectionObservation struct {
 
 type ConnectionParameters struct {
 
-	// compatible API URL instead, e.g. http://prometheus:9090; put any Basic auth credentials in the URL (https://user:pass@prometheus.example.com). This attribute is not sensitive, so credentials in it appear in plan output unless host comes from a sensitive variable.
+	// (String) ClickHouse role applied to every query an AI agent runs on its own on this connection, across all of ClickStack's AI features, so column and row access policies attached to the role are enforced by ClickHouse itself. The role must already exist and be granted to the connection's username; if it is not, the API still saves it and the provider surfaces the API's warning. Must only contain alphanumeric characters and underscores. Removing it from the configuration clears the role. Enterprise (EE) only: OSS deployments ignore it, so it never takes effect there and plans a change on every apply. Does not apply when is_prometheus_endpoint is true. Not currently applied on connections with ClickHouse RBAC enforcement enabled, where AI queries run under each user's own ClickHouse role.
+	// ClickHouse role applied to every query an AI agent runs on its own on this connection, across all of ClickStack's AI features, so column and row access policies attached to the role are enforced by ClickHouse itself. The role must already exist and be granted to the connection's `username`; if it is not, the API still saves it and the provider surfaces the API's warning. Must only contain alphanumeric characters and underscores. Removing it from the configuration clears the role. Enterprise (EE) only: OSS deployments ignore it, so it never takes effect there and plans a change on every apply. Does not apply when `is_prometheus_endpoint` is true. Not currently applied on connections with ClickHouse RBAC enforcement enabled, where AI queries run under each user's own ClickHouse role.
+	// +kubebuilder:validation:Optional
+	AgentClickhouseRoleName *string `json:"agentClickhouseRoleName,omitempty" tf:"agent_clickhouse_role_name,omitempty"`
+
+	// (String) ClickHouse HTTP endpoint URL, e.g. https://clickhouse.example.com:8443. When is_prometheus_endpoint is true, the Prometheus-compatible API URL instead, e.g. http://prometheus:9090; put any Basic auth credentials in the URL (https://user:pass@prometheus.example.com). This attribute is not sensitive, so credentials in it appear in plan output unless host comes from a sensitive variable.
 	// ClickHouse HTTP endpoint URL, e.g. `https://clickhouse.example.com:8443`. When `is_prometheus_endpoint` is true, the Prometheus-compatible API URL instead, e.g. `http://prometheus:9090`; put any Basic auth credentials in the URL (`https://user:pass@prometheus.example.com`). This attribute is not sensitive, so credentials in it appear in plan output unless `host` comes from a sensitive variable.
 	// +kubebuilder:validation:Optional
 	Host *string `json:"host,omitempty" tf:"host,omitempty"`
 
-	// specific ClickHouse settings. Must only contain alphanumeric characters and underscores.
-	// Prefix for HyperDX-specific ClickHouse settings. Must only contain alphanumeric characters and underscores.
+	// (String) Prefix for ClickStack-specific ClickHouse settings. Must only contain alphanumeric characters and underscores.
+	// Prefix for ClickStack-specific ClickHouse settings. Must only contain alphanumeric characters and underscores.
 	// +kubebuilder:validation:Optional
 	HyperdxSettingPrefix *string `json:"hyperdxSettingPrefix,omitempty" tf:"hyperdx_setting_prefix,omitempty"`
 
-	// compatible API endpoint (e.g. Prometheus or Thanos) and PromQL sources on this connection proxy their queries to it. Such a connection serves only promql sources. Defaults to false, where host is a ClickHouse HTTP endpoint.
+	// (Boolean) When true, agents (MCP, Notebooks, and other AI tools) cannot list or query this connection or its sources. Only takes effect when the deployment enables connection agent access control. When not set, the server picks the value for a new connection (false, unless the deployment hides new connections from agents) and an update keeps the stored value, so removing the attribute does not reset it.
+	// When true, agents (MCP, Notebooks, and other AI tools) cannot list or query this connection or its sources. Only takes effect when the deployment enables connection agent access control. When not set, the server picks the value for a new connection (false, unless the deployment hides new connections from agents) and an update keeps the stored value, so removing the attribute does not reset it.
+	// +kubebuilder:validation:Optional
+	IsAgentAccessDisabled *bool `json:"isAgentAccessDisabled,omitempty" tf:"is_agent_access_disabled,omitempty"`
+
+	// (Boolean) When true, host is a Prometheus-compatible API endpoint (e.g. Prometheus or Thanos) and PromQL sources on this connection proxy their queries to it. Such a connection serves only promql sources. Defaults to false, where host is a ClickHouse HTTP endpoint.
 	// When true, `host` is a Prometheus-compatible API endpoint (e.g. Prometheus or Thanos) and PromQL sources on this connection proxy their queries to it. Such a connection serves only `promql` sources. Defaults to false, where `host` is a ClickHouse HTTP endpoint.
 	// +kubebuilder:validation:Optional
 	IsPrometheusEndpoint *bool `json:"isPrometheusEndpoint,omitempty" tf:"is_prometheus_endpoint,omitempty"`
@@ -105,12 +131,12 @@ type ConnectionParameters struct {
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// sends the configured password. Ignored when is_prometheus_endpoint is true.
+	// (String, Sensitive) ClickHouse password. The API never returns the password, so drift in this attribute cannot be detected. After import, the next apply re-sends the configured password. Ignored when is_prometheus_endpoint is true.
 	// ClickHouse password. The API never returns the password, so drift in this attribute cannot be detected. After import, the next apply re-sends the configured password. Ignored when `is_prometheus_endpoint` is true.
 	// +kubebuilder:validation:Optional
 	PasswordSecretRef *v2.LocalSecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
 
-	// hdx-team header. Defaults to the API key's team. Only honored by multi-team (EE) deployments, which validate the API key's membership in the team; single-team (OSS) deployments ignore it. Changing this forces the connection to be replaced, since a connection ID is scoped to a single team.
+	// (String) Team ID to manage this connection under, sent as the x-hdx-team header. Defaults to the API key's team. Only honored by multi-team (EE) deployments, which validate the API key's membership in the team; single-team (OSS) deployments ignore it. Changing this forces the connection to be replaced, since a connection ID is scoped to a single team.
 	// Team ID to manage this connection under, sent as the `x-hdx-team` header. Defaults to the API key's team. Only honored by multi-team (EE) deployments, which validate the API key's membership in the team; single-team (OSS) deployments ignore it. Changing this forces the connection to be replaced, since a connection ID is scoped to a single team.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/namespaced/clickstack/v1alpha1.Team
 	// +kubebuilder:validation:Optional

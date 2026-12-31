@@ -21,7 +21,7 @@ type AlertInitParameters struct {
 	// (Attributes List) Notification channels for the alert, in order. Between 1 and 10 entries, no duplicates. Exactly one of channel or channels must be set. (see below for nested schema)
 	Channels []ChannelsInitParameters `json:"channels,omitempty" tf:"channels,omitempty"`
 
-	// level name, where and whereLanguage, which a tile config does not. Like dashboard_json, this value is the sole source of truth: edits made to the alert's chart in the UI are not reported as drift. Self-hosted ClickStack only for now: the ClickHouse Cloud gateway's alert API does not list inline among its sources and has no chart config field, so it rejects the request. saved_search and tile alerts work on both.
+	// (String) Chart config for a standalone alert, as a JSON string in the same v2 API dialect as a tile's config in dashboard_json. Use jsonencode(...) or file(...). Required when source is inline and rejected for the other sources. Only line, stacked_bar and number display types can be alerted on, as builder configs or raw SQL (configType = "sql"); PromQL charts (configType = "promql") cannot. A builder config also takes a chart-level name, where and whereLanguage, which a tile config does not. Like dashboard_json, this value is the sole source of truth: edits made to the alert's chart in the UI are not reported as drift. Self-hosted ClickStack only for now: the ClickHouse Cloud gateway's alert API does not list inline among its sources and has no chart config field, so it rejects the request. saved_search and tile alerts work on both.
 	// Chart config for a standalone alert, as a JSON string in the same v2 API dialect as a tile's `config` in `dashboard_json`. Use `jsonencode(...)` or `file(...)`. Required when `source` is `inline` and rejected for the other sources. Only `line`, `stacked_bar` and `number` display types can be alerted on, as builder configs or raw SQL (`configType = "sql"`); PromQL charts (`configType = "promql"`) cannot. A builder config also takes a chart-level `name`, `where` and `whereLanguage`, which a tile config does not. Like `dashboard_json`, this value is the sole source of truth: edits made to the alert's chart in the UI are not reported as drift. Self-hosted ClickStack only for now: the ClickHouse Cloud gateway's alert API does not list `inline` among its sources and has no chart config field, so it rejects the request. `saved_search` and `tile` alerts work on both.
 	ChartConfig *string `json:"chartConfig,omitempty" tf:"chart_config,omitempty"`
 
@@ -38,7 +38,7 @@ type AlertInitParameters struct {
 	// +kubebuilder:validation:Optional
 	DashboardIDSelector *v2.Selector `json:"dashboardIdSelector,omitempty" tf:"-"`
 
-	// search alerts only). Sticky once set: the API keeps the previous value when the field is omitted and cannot clear it, so removing it from config is a no-op (recreate the alert to fully reset it).
+	// (String) Optional expression to evaluate the alert per group (saved-search alerts only). Sticky once set: the API keeps the previous value when the field is omitted and cannot clear it, so removing it from config is a no-op (recreate the alert to fully reset it).
 	// Optional expression to evaluate the alert per group (saved-search alerts only). Sticky once set: the API keeps the previous value when the field is omitted and cannot clear it, so removing it from config is a no-op (recreate the alert to fully reset it).
 	GroupBy *string `json:"groupBy,omitempty" tf:"group_by,omitempty"`
 
@@ -46,15 +46,15 @@ type AlertInitParameters struct {
 	// Evaluation window: one of `1m`, `5m`, `15m`, `30m`, `1h`, `6h`, `12h`, `1d`.
 	Interval *string `json:"interval,omitempty" tf:"interval,omitempty"`
 
-	// 4096 characters).
+	// (String) Optional notification message template (1-4096 characters).
 	// Optional notification message template (1-4096 characters).
 	Message *string `json:"message,omitempty" tf:"message,omitempty"`
 
-	// 512 characters).
+	// (String) Optional alert name (1-512 characters).
 	// Optional alert name (1-512 characters).
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// 4096 characters).
+	// (String) Optional markdown note (1-4096 characters).
 	// Optional markdown note (1-4096 characters).
 	Note *string `json:"note,omitempty" tf:"note,omitempty"`
 
@@ -75,11 +75,11 @@ type AlertInitParameters struct {
 	// +kubebuilder:validation:Optional
 	SavedSearchIDSelector *v2.Selector `json:"savedSearchIdSelector,omitempty" tf:"-"`
 
-	// 1439, and less than the interval). Mutually exclusive with schedule_start_at; setting one clears the other.
+	// (Number) Offset window boundaries by this many minutes (0-1439, and less than the interval). Mutually exclusive with schedule_start_at; setting one clears the other.
 	// Offset window boundaries by this many minutes (0-1439, and less than the interval). Mutually exclusive with `schedule_start_at`; setting one clears the other.
 	ScheduleOffsetMinutes *float64 `json:"scheduleOffsetMinutes,omitempty" tf:"schedule_offset_minutes,omitempty"`
 
-	// zero schedule_offset_minutes; setting one clears the other.
+	// (String) Absolute UTC anchor (RFC3339) for window alignment. Mutually exclusive with a non-zero schedule_offset_minutes; setting one clears the other.
 	// Absolute UTC anchor (RFC3339) for window alignment. Mutually exclusive with a non-zero `schedule_offset_minutes`; setting one clears the other.
 	ScheduleStartAt *string `json:"scheduleStartAt,omitempty" tf:"schedule_start_at,omitempty"`
 
@@ -91,7 +91,7 @@ type AlertInitParameters struct {
 	// Tags for the alert (up to 50, each at most 32 characters). Requires ClickStack API 2.38.0 or later. Set `[]` for no tags of its own; provider default tags still apply.
 	Tags []*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// hdx-team). Changing this forces the alert to be replaced.
+	// (String) Team ID to manage this alert under (x-hdx-team). Changing this forces the alert to be replaced.
 	// Team ID to manage this alert under (`x-hdx-team`). Changing this forces the alert to be replaced.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickstack/v1alpha1.Team
 	Team *string `json:"team,omitempty" tf:"team,omitempty"`
@@ -116,7 +116,7 @@ type AlertInitParameters struct {
 	// Comparison type: one of `above`, `below`, `above_exclusive`, `below_or_equal`, `equal`, `not_equal`, `between`, `not_between`.
 	ThresholdType *string `json:"thresholdType,omitempty" tf:"threshold_type,omitempty"`
 
-	// assigned ID of the tile to alert on. Take it from the dashboard's tile_ids map by tile name; ids cannot be chosen in dashboard_json. Required together with dashboard_id when source is tile. The alert has no query of its own: the server reads the tile's chart config from the dashboard on every evaluation. The tile must be a line, stacked bar, or number tile, and not a PromQL tile: the API rejects an alert on a PromQL tile at apply time (the tile's config lives on the dashboard, so it cannot be checked at plan time). Changing this to a different known value forces replacement.
+	// (String) Server-assigned ID of the tile to alert on. Take it from the dashboard's tile_ids map by tile name; ids cannot be chosen in dashboard_json. Required together with dashboard_id when source is tile. The alert has no query of its own: the server reads the tile's chart config from the dashboard on every evaluation. The tile must be a line, stacked bar, or number tile, and not a PromQL tile: the API rejects an alert on a PromQL tile at apply time (the tile's config lives on the dashboard, so it cannot be checked at plan time). Changing this to a different known value forces replacement.
 	// Server-assigned ID of the tile to alert on. Take it from the dashboard's `tile_ids` map by tile name; ids cannot be chosen in `dashboard_json`. Required together with `dashboard_id` when `source` is `tile`. The alert has no query of its own: the server reads the tile's chart config from the dashboard on every evaluation. The tile must be a line, stacked bar, or number tile, and not a PromQL tile: the API rejects an alert on a PromQL tile at apply time (the tile's config lives on the dashboard, so it cannot be checked at plan time). Changing this to a different known value forces replacement.
 	TileID *string `json:"tileId,omitempty" tf:"tile_id,omitempty"`
 }
@@ -129,7 +129,7 @@ type AlertObservation struct {
 	// (Attributes List) Notification channels for the alert, in order. Between 1 and 10 entries, no duplicates. Exactly one of channel or channels must be set. (see below for nested schema)
 	Channels []ChannelsObservation `json:"channels,omitempty" tf:"channels,omitempty"`
 
-	// level name, where and whereLanguage, which a tile config does not. Like dashboard_json, this value is the sole source of truth: edits made to the alert's chart in the UI are not reported as drift. Self-hosted ClickStack only for now: the ClickHouse Cloud gateway's alert API does not list inline among its sources and has no chart config field, so it rejects the request. saved_search and tile alerts work on both.
+	// (String) Chart config for a standalone alert, as a JSON string in the same v2 API dialect as a tile's config in dashboard_json. Use jsonencode(...) or file(...). Required when source is inline and rejected for the other sources. Only line, stacked_bar and number display types can be alerted on, as builder configs or raw SQL (configType = "sql"); PromQL charts (configType = "promql") cannot. A builder config also takes a chart-level name, where and whereLanguage, which a tile config does not. Like dashboard_json, this value is the sole source of truth: edits made to the alert's chart in the UI are not reported as drift. Self-hosted ClickStack only for now: the ClickHouse Cloud gateway's alert API does not list inline among its sources and has no chart config field, so it rejects the request. saved_search and tile alerts work on both.
 	// Chart config for a standalone alert, as a JSON string in the same v2 API dialect as a tile's `config` in `dashboard_json`. Use `jsonencode(...)` or `file(...)`. Required when `source` is `inline` and rejected for the other sources. Only `line`, `stacked_bar` and `number` display types can be alerted on, as builder configs or raw SQL (`configType = "sql"`); PromQL charts (`configType = "promql"`) cannot. A builder config also takes a chart-level `name`, `where` and `whereLanguage`, which a tile config does not. Like `dashboard_json`, this value is the sole source of truth: edits made to the alert's chart in the UI are not reported as drift. Self-hosted ClickStack only for now: the ClickHouse Cloud gateway's alert API does not list `inline` among its sources and has no chart config field, so it rejects the request. `saved_search` and `tile` alerts work on both.
 	ChartConfig *string `json:"chartConfig,omitempty" tf:"chart_config,omitempty"`
 
@@ -137,7 +137,7 @@ type AlertObservation struct {
 	// ID of the dashboard that owns the tile. Required together with `tile_id` when `source` is `tile`: a tile lives inside its dashboard document, so it can only be looked up through the dashboard. Changing this forces replacement, including when the dashboard itself is replaced: the server deletes a dashboard's tile alerts along with it, so the alert cannot outlive the dashboard it points at.
 	DashboardID *string `json:"dashboardId,omitempty" tf:"dashboard_id,omitempty"`
 
-	// search alerts only). Sticky once set: the API keeps the previous value when the field is omitted and cannot clear it, so removing it from config is a no-op (recreate the alert to fully reset it).
+	// (String) Optional expression to evaluate the alert per group (saved-search alerts only). Sticky once set: the API keeps the previous value when the field is omitted and cannot clear it, so removing it from config is a no-op (recreate the alert to fully reset it).
 	// Optional expression to evaluate the alert per group (saved-search alerts only). Sticky once set: the API keeps the previous value when the field is omitted and cannot clear it, so removing it from config is a no-op (recreate the alert to fully reset it).
 	GroupBy *string `json:"groupBy,omitempty" tf:"group_by,omitempty"`
 
@@ -148,15 +148,15 @@ type AlertObservation struct {
 	// Evaluation window: one of `1m`, `5m`, `15m`, `30m`, `1h`, `6h`, `12h`, `1d`.
 	Interval *string `json:"interval,omitempty" tf:"interval,omitempty"`
 
-	// 4096 characters).
+	// (String) Optional notification message template (1-4096 characters).
 	// Optional notification message template (1-4096 characters).
 	Message *string `json:"message,omitempty" tf:"message,omitempty"`
 
-	// 512 characters).
+	// (String) Optional alert name (1-512 characters).
 	// Optional alert name (1-512 characters).
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// 4096 characters).
+	// (String) Optional markdown note (1-4096 characters).
 	// Optional markdown note (1-4096 characters).
 	Note *string `json:"note,omitempty" tf:"note,omitempty"`
 
@@ -168,11 +168,11 @@ type AlertObservation struct {
 	// ID of the saved search this alert evaluates. Required when `source` is `saved_search`.
 	SavedSearchID *string `json:"savedSearchId,omitempty" tf:"saved_search_id,omitempty"`
 
-	// 1439, and less than the interval). Mutually exclusive with schedule_start_at; setting one clears the other.
+	// (Number) Offset window boundaries by this many minutes (0-1439, and less than the interval). Mutually exclusive with schedule_start_at; setting one clears the other.
 	// Offset window boundaries by this many minutes (0-1439, and less than the interval). Mutually exclusive with `schedule_start_at`; setting one clears the other.
 	ScheduleOffsetMinutes *float64 `json:"scheduleOffsetMinutes,omitempty" tf:"schedule_offset_minutes,omitempty"`
 
-	// zero schedule_offset_minutes; setting one clears the other.
+	// (String) Absolute UTC anchor (RFC3339) for window alignment. Mutually exclusive with a non-zero schedule_offset_minutes; setting one clears the other.
 	// Absolute UTC anchor (RFC3339) for window alignment. Mutually exclusive with a non-zero `schedule_offset_minutes`; setting one clears the other.
 	ScheduleStartAt *string `json:"scheduleStartAt,omitempty" tf:"schedule_start_at,omitempty"`
 
@@ -189,7 +189,7 @@ type AlertObservation struct {
 	// +listType=set
 	TagsAll []*string `json:"tagsAll,omitempty" tf:"tags_all,omitempty"`
 
-	// hdx-team). Changing this forces the alert to be replaced.
+	// (String) Team ID to manage this alert under (x-hdx-team). Changing this forces the alert to be replaced.
 	// Team ID to manage this alert under (`x-hdx-team`). Changing this forces the alert to be replaced.
 	Team *string `json:"team,omitempty" tf:"team,omitempty"`
 
@@ -205,7 +205,7 @@ type AlertObservation struct {
 	// Comparison type: one of `above`, `below`, `above_exclusive`, `below_or_equal`, `equal`, `not_equal`, `between`, `not_between`.
 	ThresholdType *string `json:"thresholdType,omitempty" tf:"threshold_type,omitempty"`
 
-	// assigned ID of the tile to alert on. Take it from the dashboard's tile_ids map by tile name; ids cannot be chosen in dashboard_json. Required together with dashboard_id when source is tile. The alert has no query of its own: the server reads the tile's chart config from the dashboard on every evaluation. The tile must be a line, stacked bar, or number tile, and not a PromQL tile: the API rejects an alert on a PromQL tile at apply time (the tile's config lives on the dashboard, so it cannot be checked at plan time). Changing this to a different known value forces replacement.
+	// (String) Server-assigned ID of the tile to alert on. Take it from the dashboard's tile_ids map by tile name; ids cannot be chosen in dashboard_json. Required together with dashboard_id when source is tile. The alert has no query of its own: the server reads the tile's chart config from the dashboard on every evaluation. The tile must be a line, stacked bar, or number tile, and not a PromQL tile: the API rejects an alert on a PromQL tile at apply time (the tile's config lives on the dashboard, so it cannot be checked at plan time). Changing this to a different known value forces replacement.
 	// Server-assigned ID of the tile to alert on. Take it from the dashboard's `tile_ids` map by tile name; ids cannot be chosen in `dashboard_json`. Required together with `dashboard_id` when `source` is `tile`. The alert has no query of its own: the server reads the tile's chart config from the dashboard on every evaluation. The tile must be a line, stacked bar, or number tile, and not a PromQL tile: the API rejects an alert on a PromQL tile at apply time (the tile's config lives on the dashboard, so it cannot be checked at plan time). Changing this to a different known value forces replacement.
 	TileID *string `json:"tileId,omitempty" tf:"tile_id,omitempty"`
 }
@@ -220,7 +220,7 @@ type AlertParameters struct {
 	// +kubebuilder:validation:Optional
 	Channels []ChannelsParameters `json:"channels,omitempty" tf:"channels,omitempty"`
 
-	// level name, where and whereLanguage, which a tile config does not. Like dashboard_json, this value is the sole source of truth: edits made to the alert's chart in the UI are not reported as drift. Self-hosted ClickStack only for now: the ClickHouse Cloud gateway's alert API does not list inline among its sources and has no chart config field, so it rejects the request. saved_search and tile alerts work on both.
+	// (String) Chart config for a standalone alert, as a JSON string in the same v2 API dialect as a tile's config in dashboard_json. Use jsonencode(...) or file(...). Required when source is inline and rejected for the other sources. Only line, stacked_bar and number display types can be alerted on, as builder configs or raw SQL (configType = "sql"); PromQL charts (configType = "promql") cannot. A builder config also takes a chart-level name, where and whereLanguage, which a tile config does not. Like dashboard_json, this value is the sole source of truth: edits made to the alert's chart in the UI are not reported as drift. Self-hosted ClickStack only for now: the ClickHouse Cloud gateway's alert API does not list inline among its sources and has no chart config field, so it rejects the request. saved_search and tile alerts work on both.
 	// Chart config for a standalone alert, as a JSON string in the same v2 API dialect as a tile's `config` in `dashboard_json`. Use `jsonencode(...)` or `file(...)`. Required when `source` is `inline` and rejected for the other sources. Only `line`, `stacked_bar` and `number` display types can be alerted on, as builder configs or raw SQL (`configType = "sql"`); PromQL charts (`configType = "promql"`) cannot. A builder config also takes a chart-level `name`, `where` and `whereLanguage`, which a tile config does not. Like `dashboard_json`, this value is the sole source of truth: edits made to the alert's chart in the UI are not reported as drift. Self-hosted ClickStack only for now: the ClickHouse Cloud gateway's alert API does not list `inline` among its sources and has no chart config field, so it rejects the request. `saved_search` and `tile` alerts work on both.
 	// +kubebuilder:validation:Optional
 	ChartConfig *string `json:"chartConfig,omitempty" tf:"chart_config,omitempty"`
@@ -239,7 +239,7 @@ type AlertParameters struct {
 	// +kubebuilder:validation:Optional
 	DashboardIDSelector *v2.Selector `json:"dashboardIdSelector,omitempty" tf:"-"`
 
-	// search alerts only). Sticky once set: the API keeps the previous value when the field is omitted and cannot clear it, so removing it from config is a no-op (recreate the alert to fully reset it).
+	// (String) Optional expression to evaluate the alert per group (saved-search alerts only). Sticky once set: the API keeps the previous value when the field is omitted and cannot clear it, so removing it from config is a no-op (recreate the alert to fully reset it).
 	// Optional expression to evaluate the alert per group (saved-search alerts only). Sticky once set: the API keeps the previous value when the field is omitted and cannot clear it, so removing it from config is a no-op (recreate the alert to fully reset it).
 	// +kubebuilder:validation:Optional
 	GroupBy *string `json:"groupBy,omitempty" tf:"group_by,omitempty"`
@@ -249,17 +249,17 @@ type AlertParameters struct {
 	// +kubebuilder:validation:Optional
 	Interval *string `json:"interval,omitempty" tf:"interval,omitempty"`
 
-	// 4096 characters).
+	// (String) Optional notification message template (1-4096 characters).
 	// Optional notification message template (1-4096 characters).
 	// +kubebuilder:validation:Optional
 	Message *string `json:"message,omitempty" tf:"message,omitempty"`
 
-	// 512 characters).
+	// (String) Optional alert name (1-512 characters).
 	// Optional alert name (1-512 characters).
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// 4096 characters).
+	// (String) Optional markdown note (1-4096 characters).
 	// Optional markdown note (1-4096 characters).
 	// +kubebuilder:validation:Optional
 	Note *string `json:"note,omitempty" tf:"note,omitempty"`
@@ -283,12 +283,12 @@ type AlertParameters struct {
 	// +kubebuilder:validation:Optional
 	SavedSearchIDSelector *v2.Selector `json:"savedSearchIdSelector,omitempty" tf:"-"`
 
-	// 1439, and less than the interval). Mutually exclusive with schedule_start_at; setting one clears the other.
+	// (Number) Offset window boundaries by this many minutes (0-1439, and less than the interval). Mutually exclusive with schedule_start_at; setting one clears the other.
 	// Offset window boundaries by this many minutes (0-1439, and less than the interval). Mutually exclusive with `schedule_start_at`; setting one clears the other.
 	// +kubebuilder:validation:Optional
 	ScheduleOffsetMinutes *float64 `json:"scheduleOffsetMinutes,omitempty" tf:"schedule_offset_minutes,omitempty"`
 
-	// zero schedule_offset_minutes; setting one clears the other.
+	// (String) Absolute UTC anchor (RFC3339) for window alignment. Mutually exclusive with a non-zero schedule_offset_minutes; setting one clears the other.
 	// Absolute UTC anchor (RFC3339) for window alignment. Mutually exclusive with a non-zero `schedule_offset_minutes`; setting one clears the other.
 	// +kubebuilder:validation:Optional
 	ScheduleStartAt *string `json:"scheduleStartAt,omitempty" tf:"schedule_start_at,omitempty"`
@@ -303,7 +303,7 @@ type AlertParameters struct {
 	// +kubebuilder:validation:Optional
 	Tags []*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// hdx-team). Changing this forces the alert to be replaced.
+	// (String) Team ID to manage this alert under (x-hdx-team). Changing this forces the alert to be replaced.
 	// Team ID to manage this alert under (`x-hdx-team`). Changing this forces the alert to be replaced.
 	// +crossplane:generate:reference:type=github.com/lansweeper-oss/provider-clickhouse/apis/cluster/clickstack/v1alpha1.Team
 	// +kubebuilder:validation:Optional
@@ -332,7 +332,7 @@ type AlertParameters struct {
 	// +kubebuilder:validation:Optional
 	ThresholdType *string `json:"thresholdType,omitempty" tf:"threshold_type,omitempty"`
 
-	// assigned ID of the tile to alert on. Take it from the dashboard's tile_ids map by tile name; ids cannot be chosen in dashboard_json. Required together with dashboard_id when source is tile. The alert has no query of its own: the server reads the tile's chart config from the dashboard on every evaluation. The tile must be a line, stacked bar, or number tile, and not a PromQL tile: the API rejects an alert on a PromQL tile at apply time (the tile's config lives on the dashboard, so it cannot be checked at plan time). Changing this to a different known value forces replacement.
+	// (String) Server-assigned ID of the tile to alert on. Take it from the dashboard's tile_ids map by tile name; ids cannot be chosen in dashboard_json. Required together with dashboard_id when source is tile. The alert has no query of its own: the server reads the tile's chart config from the dashboard on every evaluation. The tile must be a line, stacked bar, or number tile, and not a PromQL tile: the API rejects an alert on a PromQL tile at apply time (the tile's config lives on the dashboard, so it cannot be checked at plan time). Changing this to a different known value forces replacement.
 	// Server-assigned ID of the tile to alert on. Take it from the dashboard's `tile_ids` map by tile name; ids cannot be chosen in `dashboard_json`. Required together with `dashboard_id` when `source` is `tile`. The alert has no query of its own: the server reads the tile's chart config from the dashboard on every evaluation. The tile must be a line, stacked bar, or number tile, and not a PromQL tile: the API rejects an alert on a PromQL tile at apply time (the tile's config lives on the dashboard, so it cannot be checked at plan time). Changing this to a different known value forces replacement.
 	// +kubebuilder:validation:Optional
 	TileID *string `json:"tileId,omitempty" tf:"tile_id,omitempty"`

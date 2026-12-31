@@ -13,17 +13,72 @@ import (
 	v2 "github.com/crossplane/crossplane/apis/v2/core/v2"
 )
 
+type CustomerAuthorizedAccessInitParameters struct {
+
+	// (Number) Length of the access window in seconds, counted from 'start_timestamp' (max 172800, 48 hours). Defaults to 0, which allows access without a deadline while 'enabled' is true.
+	// Length of the access window in seconds, counted from 'start_timestamp' (max 172800, 48 hours). Defaults to 0, which allows access without a deadline while 'enabled' is true.
+	DurationSeconds *float64 `json:"durationSeconds,omitempty" tf:"duration_seconds,omitempty"`
+
+	// (Boolean) Whether ClickHouse personnel may access the infrastructure. 'false' denies access regardless of the other fields.
+	// Whether ClickHouse personnel may access the infrastructure. 'false' denies access regardless of the other fields.
+	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// (String) Start of the access window as an RFC3339 timestamp (e.g. '2026-06-01T12:00:00Z'). Required when 'duration_seconds' is greater than 0.
+	// Start of the access window as an RFC3339 timestamp (e.g. '2026-06-01T12:00:00Z'). Required when 'duration_seconds' is greater than 0.
+	StartTimestamp *string `json:"startTimestamp,omitempty" tf:"start_timestamp,omitempty"`
+}
+
+type CustomerAuthorizedAccessObservation struct {
+
+	// (Number) Length of the access window in seconds, counted from 'start_timestamp' (max 172800, 48 hours). Defaults to 0, which allows access without a deadline while 'enabled' is true.
+	// Length of the access window in seconds, counted from 'start_timestamp' (max 172800, 48 hours). Defaults to 0, which allows access without a deadline while 'enabled' is true.
+	DurationSeconds *float64 `json:"durationSeconds,omitempty" tf:"duration_seconds,omitempty"`
+
+	// (Boolean) Whether ClickHouse personnel may access the infrastructure. 'false' denies access regardless of the other fields.
+	// Whether ClickHouse personnel may access the infrastructure. 'false' denies access regardless of the other fields.
+	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
+
+	// (String) Start of the access window as an RFC3339 timestamp (e.g. '2026-06-01T12:00:00Z'). Required when 'duration_seconds' is greater than 0.
+	// Start of the access window as an RFC3339 timestamp (e.g. '2026-06-01T12:00:00Z'). Required when 'duration_seconds' is greater than 0.
+	StartTimestamp *string `json:"startTimestamp,omitempty" tf:"start_timestamp,omitempty"`
+}
+
+type CustomerAuthorizedAccessParameters struct {
+
+	// (Number) Length of the access window in seconds, counted from 'start_timestamp' (max 172800, 48 hours). Defaults to 0, which allows access without a deadline while 'enabled' is true.
+	// Length of the access window in seconds, counted from 'start_timestamp' (max 172800, 48 hours). Defaults to 0, which allows access without a deadline while 'enabled' is true.
+	// +kubebuilder:validation:Optional
+	DurationSeconds *float64 `json:"durationSeconds,omitempty" tf:"duration_seconds,omitempty"`
+
+	// (Boolean) Whether ClickHouse personnel may access the infrastructure. 'false' denies access regardless of the other fields.
+	// Whether ClickHouse personnel may access the infrastructure. 'false' denies access regardless of the other fields.
+	// +kubebuilder:validation:Optional
+	Enabled *bool `json:"enabled" tf:"enabled,omitempty"`
+
+	// (String) Start of the access window as an RFC3339 timestamp (e.g. '2026-06-01T12:00:00Z'). Required when 'duration_seconds' is greater than 0.
+	// Start of the access window as an RFC3339 timestamp (e.g. '2026-06-01T12:00:00Z'). Required when 'duration_seconds' is greater than 0.
+	// +kubebuilder:validation:Optional
+	StartTimestamp *string `json:"startTimestamp,omitempty" tf:"start_timestamp,omitempty"`
+}
+
 type InfrastructureInitParameters struct {
+
+	// (String) Access model of the infrastructure: 'standard' (ClickHouse provisions and operates the data plane through the onboarding role) or 'restricted' (the customer provisions the Kubernetes cluster, IAM and storage; ClickHouse operates it only through the connector the customer installs). Defaults to 'standard'. Changing it requires replacement.
+	// Access model of the infrastructure: 'standard' (ClickHouse provisions and operates the data plane through the onboarding role) or 'restricted' (the customer provisions the Kubernetes cluster, IAM and storage; ClickHouse operates it only through the connector the customer installs). Defaults to 'standard'. Changing it requires replacement.
+	AccessModel *string `json:"accessModel,omitempty" tf:"access_model,omitempty"`
 
 	// (String) Customer cloud account to deploy into: AWS account ID, GCP project ID or Azure subscription ID.
 	// Customer cloud account to deploy into: AWS account ID, GCP project ID or Azure subscription ID.
 	AccountID *string `json:"accountId,omitempty" tf:"account_id,omitempty"`
 
-	// managed VPC. Write-only; the resolved zones are returned by the data source as 'vpc_availability_zone_list'.
+	// (List of String) Availability zone suffixes (e.g. ['a', 'b', 'c']) for the ClickHouse-managed VPC. Write-only; the resolved zones are returned by the data source as 'vpc_availability_zone_list'.
 	// Availability zone suffixes (e.g. ['a', 'b', 'c']) for the ClickHouse-managed VPC. Write-only; the resolved zones are returned by the data source as 'vpc_availability_zone_list'.
 	AvailabilityZoneSuffixes []*string `json:"availabilityZoneSuffixes,omitempty" tf:"availability_zone_suffixes,omitempty"`
 
-	// generated name.
+	// (Attributes) Controls when ClickHouse personnel may access the infrastructure. Omit the block to leave the setting unmanaged (the ClickHouse Cloud default allows access). Removing the block leaves the last applied setting in place. (see below for nested schema)
+	CustomerAuthorizedAccess *CustomerAuthorizedAccessInitParameters `json:"customerAuthorizedAccess,omitempty" tf:"customer_authorized_access,omitempty"`
+
+	// (String) Human readable name of the infrastructure. Defaults to a server-generated name.
 	// Human readable name of the infrastructure. Defaults to a server-generated name.
 	DisplayName *string `json:"displayName,omitempty" tf:"display_name,omitempty"`
 
@@ -31,19 +86,19 @@ type InfrastructureInitParameters struct {
 	// Enable private link connectivity (AWS PrivateLink, GCP Private Service Connect or Azure Private Link).
 	EnablePrivateLink *bool `json:"enablePrivateLink,omitempty" tf:"enable_private_link,omitempty"`
 
-	// private) load balancer.
+	// (Boolean) Enable the internal (VPC-private) load balancer.
 	// Enable the internal (VPC-private) load balancer.
 	EnablePrivateLoadBalancer *bool `json:"enablePrivateLoadBalancer,omitempty" tf:"enable_private_load_balancer,omitempty"`
 
-	// facing load balancer.
+	// (Boolean) Enable the internet-facing load balancer.
 	// Enable the internet-facing load balancer.
 	EnablePublicLoadBalancer *bool `json:"enablePublicLoadBalancer,omitempty" tf:"enable_public_load_balancer,omitempty"`
 
-	// VPC attributes (vpc_id, private_subnet_ids, gcp_pod_cidr_range_names, gcp_shared_vpc_host_project_id) are returned by the API and restored during import; configuring a different value plans a replacement.
+	// (String) AWS only: ExternalID of the onboarding IAM role trust policy. Write-only; not returned by the API.
 	// AWS only: ExternalID of the onboarding IAM role trust policy. Write-only; not returned by the API.
 	ExternalID *string `json:"externalId,omitempty" tf:"external_id,omitempty"`
 
-	// VPC: names of the secondary ranges used for pod IPs.
+	// (List of String) GCP BYO-VPC: names of the secondary ranges used for pod IPs.
 	// GCP BYO-VPC: names of the secondary ranges used for pod IPs.
 	GCPPodCidrRangeNames []*string `json:"gcpPodCidrRangeNames,omitempty" tf:"gcp_pod_cidr_range_names,omitempty"`
 
@@ -51,23 +106,26 @@ type InfrastructureInitParameters struct {
 	// GCP only: subnet for the Private Service Connect NAT. Only accepted together with 'enable_private_link = true'.
 	GCPPscSubnetID *string `json:"gcpPscSubnetId,omitempty" tf:"gcp_psc_subnet_id,omitempty"`
 
-	// VPC: host project ID when the customer-managed VPC is a shared VPC.
+	// (String) GCP BYO-VPC: host project ID when the customer-managed VPC is a shared VPC.
 	// GCP BYO-VPC: host project ID when the customer-managed VPC is a shared VPC.
 	GCPSharedVPCHostProjectID *string `json:"gcpSharedVpcHostProjectId,omitempty" tf:"gcp_shared_vpc_host_project_id,omitempty"`
 
-	// VPC: private subnet IDs to deploy into.
+	// (List of String) BYO-VPC: private subnet IDs to deploy into.
 	// BYO-VPC: private subnet IDs to deploy into.
 	PrivateSubnetIds []*string `json:"privateSubnetIds,omitempty" tf:"private_subnet_ids,omitempty"`
 
-	// VPC: public subnet IDs for internet-facing load balancers. Write-only; not returned by the API.
+	// (List of String) BYO-VPC: public subnet IDs for internet-facing load balancers. Write-only; not returned by the API.
 	// BYO-VPC: public subnet IDs for internet-facing load balancers. Write-only; not returned by the API.
 	PublicSubnetIds []*string `json:"publicSubnetIds,omitempty" tf:"public_subnet_ids,omitempty"`
 
-	// east-1').
+	// (String) BYOC region to deploy into (e.g. 'us-east-1').
 	// BYOC region to deploy into (e.g. 'us-east-1').
 	RegionID *string `json:"regionId,omitempty" tf:"region_id,omitempty"`
 
-	// only; not returned by the API.
+	// (Attributes) Restricted access only (AWS only), and required then: registration of the customer-provisioned cluster. The API accepts no change after registration, so changing an attribute, or adding or removing the block, fails the plan. (see below for nested schema)
+	RestrictedFacts *RestrictedFactsInitParameters `json:"restrictedFacts,omitempty" tf:"restricted_facts,omitempty"`
+
+	// (String) Azure only: client ID of the onboarding service principal. Write-only; not returned by the API.
 	// Azure only: client ID of the onboarding service principal. Write-only; not returned by the API.
 	ServicePrincipalClientID *string `json:"servicePrincipalClientId,omitempty" tf:"service_principal_client_id,omitempty"`
 
@@ -80,26 +138,30 @@ type InfrastructureInitParameters struct {
 	// +mapType=granular
 	Tags map[string]*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// only; not returned by the API.
+	// (String) Azure only: Entra tenant ID of the subscription. Write-only; not returned by the API.
 	// Azure only: Entra tenant ID of the subscription. Write-only; not returned by the API.
 	TenantID *string `json:"tenantId,omitempty" tf:"tenant_id,omitempty"`
 
-	// managed VPC. Mutually exclusive with the BYO-VPC attributes.
+	// (String) CIDR range for the ClickHouse-managed VPC. Mutually exclusive with the BYO-VPC attributes.
 	// CIDR range for the ClickHouse-managed VPC. Mutually exclusive with the BYO-VPC attributes.
 	VPCCidrRange *string `json:"vpcCidrRange,omitempty" tf:"vpc_cidr_range,omitempty"`
 
-	// VPC: ID of the customer-managed VPC to deploy into instead of a ClickHouse-managed one.
+	// (String) BYO-VPC: ID of the customer-managed VPC to deploy into instead of a ClickHouse-managed one.
 	// BYO-VPC: ID of the customer-managed VPC to deploy into instead of a ClickHouse-managed one.
 	VPCID *string `json:"vpcId,omitempty" tf:"vpc_id,omitempty"`
 }
 
 type InfrastructureObservation struct {
 
+	// (String) Access model of the infrastructure: 'standard' (ClickHouse provisions and operates the data plane through the onboarding role) or 'restricted' (the customer provisions the Kubernetes cluster, IAM and storage; ClickHouse operates it only through the connector the customer installs). Defaults to 'standard'. Changing it requires replacement.
+	// Access model of the infrastructure: 'standard' (ClickHouse provisions and operates the data plane through the onboarding role) or 'restricted' (the customer provisions the Kubernetes cluster, IAM and storage; ClickHouse operates it only through the connector the customer installs). Defaults to 'standard'. Changing it requires replacement.
+	AccessModel *string `json:"accessModel,omitempty" tf:"access_model,omitempty"`
+
 	// (String) Customer cloud account to deploy into: AWS account ID, GCP project ID or Azure subscription ID.
 	// Customer cloud account to deploy into: AWS account ID, GCP project ID or Azure subscription ID.
 	AccountID *string `json:"accountId,omitempty" tf:"account_id,omitempty"`
 
-	// managed VPC. Write-only; the resolved zones are returned by the data source as 'vpc_availability_zone_list'.
+	// (List of String) Availability zone suffixes (e.g. ['a', 'b', 'c']) for the ClickHouse-managed VPC. Write-only; the resolved zones are returned by the data source as 'vpc_availability_zone_list'.
 	// Availability zone suffixes (e.g. ['a', 'b', 'c']) for the ClickHouse-managed VPC. Write-only; the resolved zones are returned by the data source as 'vpc_availability_zone_list'.
 	AvailabilityZoneSuffixes []*string `json:"availabilityZoneSuffixes,omitempty" tf:"availability_zone_suffixes,omitempty"`
 
@@ -107,7 +169,10 @@ type InfrastructureObservation struct {
 	// Cloud provider the infrastructure runs in ('aws', 'gcp' or 'azure'), derived from 'region_id'.
 	CloudProvider *string `json:"cloudProvider,omitempty" tf:"cloud_provider,omitempty"`
 
-	// generated name.
+	// (Attributes) Controls when ClickHouse personnel may access the infrastructure. Omit the block to leave the setting unmanaged (the ClickHouse Cloud default allows access). Removing the block leaves the last applied setting in place. (see below for nested schema)
+	CustomerAuthorizedAccess *CustomerAuthorizedAccessObservation `json:"customerAuthorizedAccess,omitempty" tf:"customer_authorized_access,omitempty"`
+
+	// (String) Human readable name of the infrastructure. Defaults to a server-generated name.
 	// Human readable name of the infrastructure. Defaults to a server-generated name.
 	DisplayName *string `json:"displayName,omitempty" tf:"display_name,omitempty"`
 
@@ -115,19 +180,19 @@ type InfrastructureObservation struct {
 	// Enable private link connectivity (AWS PrivateLink, GCP Private Service Connect or Azure Private Link).
 	EnablePrivateLink *bool `json:"enablePrivateLink,omitempty" tf:"enable_private_link,omitempty"`
 
-	// private) load balancer.
+	// (Boolean) Enable the internal (VPC-private) load balancer.
 	// Enable the internal (VPC-private) load balancer.
 	EnablePrivateLoadBalancer *bool `json:"enablePrivateLoadBalancer,omitempty" tf:"enable_private_load_balancer,omitempty"`
 
-	// facing load balancer.
+	// (Boolean) Enable the internet-facing load balancer.
 	// Enable the internet-facing load balancer.
 	EnablePublicLoadBalancer *bool `json:"enablePublicLoadBalancer,omitempty" tf:"enable_public_load_balancer,omitempty"`
 
-	// VPC attributes (vpc_id, private_subnet_ids, gcp_pod_cidr_range_names, gcp_shared_vpc_host_project_id) are returned by the API and restored during import; configuring a different value plans a replacement.
+	// (String) AWS only: ExternalID of the onboarding IAM role trust policy. Write-only; not returned by the API.
 	// AWS only: ExternalID of the onboarding IAM role trust policy. Write-only; not returned by the API.
 	ExternalID *string `json:"externalId,omitempty" tf:"external_id,omitempty"`
 
-	// VPC: names of the secondary ranges used for pod IPs.
+	// (List of String) GCP BYO-VPC: names of the secondary ranges used for pod IPs.
 	// GCP BYO-VPC: names of the secondary ranges used for pod IPs.
 	GCPPodCidrRangeNames []*string `json:"gcpPodCidrRangeNames,omitempty" tf:"gcp_pod_cidr_range_names,omitempty"`
 
@@ -135,30 +200,33 @@ type InfrastructureObservation struct {
 	// GCP only: subnet for the Private Service Connect NAT. Only accepted together with 'enable_private_link = true'.
 	GCPPscSubnetID *string `json:"gcpPscSubnetId,omitempty" tf:"gcp_psc_subnet_id,omitempty"`
 
-	// VPC: host project ID when the customer-managed VPC is a shared VPC.
+	// (String) GCP BYO-VPC: host project ID when the customer-managed VPC is a shared VPC.
 	// GCP BYO-VPC: host project ID when the customer-managed VPC is a shared VPC.
 	GCPSharedVPCHostProjectID *string `json:"gcpSharedVpcHostProjectId,omitempty" tf:"gcp_shared_vpc_host_project_id,omitempty"`
 
 	// (String) Unique ID of the BYOC infrastructure.
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// managed VPC.
+	// (Boolean) Whether the infrastructure runs inside a customer-managed VPC.
 	// Whether the infrastructure runs inside a customer-managed VPC.
 	IsByoVPC *bool `json:"isByoVpc,omitempty" tf:"is_byo_vpc,omitempty"`
 
-	// VPC: private subnet IDs to deploy into.
+	// (List of String) BYO-VPC: private subnet IDs to deploy into.
 	// BYO-VPC: private subnet IDs to deploy into.
 	PrivateSubnetIds []*string `json:"privateSubnetIds,omitempty" tf:"private_subnet_ids,omitempty"`
 
-	// VPC: public subnet IDs for internet-facing load balancers. Write-only; not returned by the API.
+	// (List of String) BYO-VPC: public subnet IDs for internet-facing load balancers. Write-only; not returned by the API.
 	// BYO-VPC: public subnet IDs for internet-facing load balancers. Write-only; not returned by the API.
 	PublicSubnetIds []*string `json:"publicSubnetIds,omitempty" tf:"public_subnet_ids,omitempty"`
 
-	// east-1').
+	// (String) BYOC region to deploy into (e.g. 'us-east-1').
 	// BYOC region to deploy into (e.g. 'us-east-1').
 	RegionID *string `json:"regionId,omitempty" tf:"region_id,omitempty"`
 
-	// only; not returned by the API.
+	// (Attributes) Restricted access only (AWS only), and required then: registration of the customer-provisioned cluster. The API accepts no change after registration, so changing an attribute, or adding or removing the block, fails the plan. (see below for nested schema)
+	RestrictedFacts *RestrictedFactsObservation `json:"restrictedFacts,omitempty" tf:"restricted_facts,omitempty"`
+
+	// (String) Azure only: client ID of the onboarding service principal. Write-only; not returned by the API.
 	// Azure only: client ID of the onboarding service principal. Write-only; not returned by the API.
 	ServicePrincipalClientID *string `json:"servicePrincipalClientId,omitempty" tf:"service_principal_client_id,omitempty"`
 
@@ -166,7 +234,7 @@ type InfrastructureObservation struct {
 	// Skip the preflight cloud permission validation before creating. Defaults to false.
 	SkipPreflightValidation *bool `json:"skipPreflightValidation,omitempty" tf:"skip_preflight_validation,omitempty"`
 
-	// provisioning', 'infra-ready').
+	// (String) Provisioning state of the infrastructure (e.g. 'infra-provisioning', 'infra-ready').
 	// Provisioning state of the infrastructure (e.g. 'infra-provisioning', 'infra-ready').
 	State *string `json:"state,omitempty" tf:"state,omitempty"`
 
@@ -175,32 +243,41 @@ type InfrastructureObservation struct {
 	// +mapType=granular
 	Tags map[string]*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// only; not returned by the API.
+	// (String) Azure only: Entra tenant ID of the subscription. Write-only; not returned by the API.
 	// Azure only: Entra tenant ID of the subscription. Write-only; not returned by the API.
 	TenantID *string `json:"tenantId,omitempty" tf:"tenant_id,omitempty"`
 
-	// managed VPC. Mutually exclusive with the BYO-VPC attributes.
+	// (String) CIDR range for the ClickHouse-managed VPC. Mutually exclusive with the BYO-VPC attributes.
 	// CIDR range for the ClickHouse-managed VPC. Mutually exclusive with the BYO-VPC attributes.
 	VPCCidrRange *string `json:"vpcCidrRange,omitempty" tf:"vpc_cidr_range,omitempty"`
 
-	// VPC: ID of the customer-managed VPC to deploy into instead of a ClickHouse-managed one.
+	// (String) BYO-VPC: ID of the customer-managed VPC to deploy into instead of a ClickHouse-managed one.
 	// BYO-VPC: ID of the customer-managed VPC to deploy into instead of a ClickHouse-managed one.
 	VPCID *string `json:"vpcId,omitempty" tf:"vpc_id,omitempty"`
 }
 
 type InfrastructureParameters struct {
 
+	// (String) Access model of the infrastructure: 'standard' (ClickHouse provisions and operates the data plane through the onboarding role) or 'restricted' (the customer provisions the Kubernetes cluster, IAM and storage; ClickHouse operates it only through the connector the customer installs). Defaults to 'standard'. Changing it requires replacement.
+	// Access model of the infrastructure: 'standard' (ClickHouse provisions and operates the data plane through the onboarding role) or 'restricted' (the customer provisions the Kubernetes cluster, IAM and storage; ClickHouse operates it only through the connector the customer installs). Defaults to 'standard'. Changing it requires replacement.
+	// +kubebuilder:validation:Optional
+	AccessModel *string `json:"accessModel,omitempty" tf:"access_model,omitempty"`
+
 	// (String) Customer cloud account to deploy into: AWS account ID, GCP project ID or Azure subscription ID.
 	// Customer cloud account to deploy into: AWS account ID, GCP project ID or Azure subscription ID.
 	// +kubebuilder:validation:Optional
 	AccountID *string `json:"accountId,omitempty" tf:"account_id,omitempty"`
 
-	// managed VPC. Write-only; the resolved zones are returned by the data source as 'vpc_availability_zone_list'.
+	// (List of String) Availability zone suffixes (e.g. ['a', 'b', 'c']) for the ClickHouse-managed VPC. Write-only; the resolved zones are returned by the data source as 'vpc_availability_zone_list'.
 	// Availability zone suffixes (e.g. ['a', 'b', 'c']) for the ClickHouse-managed VPC. Write-only; the resolved zones are returned by the data source as 'vpc_availability_zone_list'.
 	// +kubebuilder:validation:Optional
 	AvailabilityZoneSuffixes []*string `json:"availabilityZoneSuffixes,omitempty" tf:"availability_zone_suffixes,omitempty"`
 
-	// generated name.
+	// (Attributes) Controls when ClickHouse personnel may access the infrastructure. Omit the block to leave the setting unmanaged (the ClickHouse Cloud default allows access). Removing the block leaves the last applied setting in place. (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	CustomerAuthorizedAccess *CustomerAuthorizedAccessParameters `json:"customerAuthorizedAccess,omitempty" tf:"customer_authorized_access,omitempty"`
+
+	// (String) Human readable name of the infrastructure. Defaults to a server-generated name.
 	// Human readable name of the infrastructure. Defaults to a server-generated name.
 	// +kubebuilder:validation:Optional
 	DisplayName *string `json:"displayName,omitempty" tf:"display_name,omitempty"`
@@ -210,22 +287,22 @@ type InfrastructureParameters struct {
 	// +kubebuilder:validation:Optional
 	EnablePrivateLink *bool `json:"enablePrivateLink,omitempty" tf:"enable_private_link,omitempty"`
 
-	// private) load balancer.
+	// (Boolean) Enable the internal (VPC-private) load balancer.
 	// Enable the internal (VPC-private) load balancer.
 	// +kubebuilder:validation:Optional
 	EnablePrivateLoadBalancer *bool `json:"enablePrivateLoadBalancer,omitempty" tf:"enable_private_load_balancer,omitempty"`
 
-	// facing load balancer.
+	// (Boolean) Enable the internet-facing load balancer.
 	// Enable the internet-facing load balancer.
 	// +kubebuilder:validation:Optional
 	EnablePublicLoadBalancer *bool `json:"enablePublicLoadBalancer,omitempty" tf:"enable_public_load_balancer,omitempty"`
 
-	// VPC attributes (vpc_id, private_subnet_ids, gcp_pod_cidr_range_names, gcp_shared_vpc_host_project_id) are returned by the API and restored during import; configuring a different value plans a replacement.
+	// (String) AWS only: ExternalID of the onboarding IAM role trust policy. Write-only; not returned by the API.
 	// AWS only: ExternalID of the onboarding IAM role trust policy. Write-only; not returned by the API.
 	// +kubebuilder:validation:Optional
 	ExternalID *string `json:"externalId,omitempty" tf:"external_id,omitempty"`
 
-	// VPC: names of the secondary ranges used for pod IPs.
+	// (List of String) GCP BYO-VPC: names of the secondary ranges used for pod IPs.
 	// GCP BYO-VPC: names of the secondary ranges used for pod IPs.
 	// +kubebuilder:validation:Optional
 	GCPPodCidrRangeNames []*string `json:"gcpPodCidrRangeNames,omitempty" tf:"gcp_pod_cidr_range_names,omitempty"`
@@ -235,27 +312,31 @@ type InfrastructureParameters struct {
 	// +kubebuilder:validation:Optional
 	GCPPscSubnetID *string `json:"gcpPscSubnetId,omitempty" tf:"gcp_psc_subnet_id,omitempty"`
 
-	// VPC: host project ID when the customer-managed VPC is a shared VPC.
+	// (String) GCP BYO-VPC: host project ID when the customer-managed VPC is a shared VPC.
 	// GCP BYO-VPC: host project ID when the customer-managed VPC is a shared VPC.
 	// +kubebuilder:validation:Optional
 	GCPSharedVPCHostProjectID *string `json:"gcpSharedVpcHostProjectId,omitempty" tf:"gcp_shared_vpc_host_project_id,omitempty"`
 
-	// VPC: private subnet IDs to deploy into.
+	// (List of String) BYO-VPC: private subnet IDs to deploy into.
 	// BYO-VPC: private subnet IDs to deploy into.
 	// +kubebuilder:validation:Optional
 	PrivateSubnetIds []*string `json:"privateSubnetIds,omitempty" tf:"private_subnet_ids,omitempty"`
 
-	// VPC: public subnet IDs for internet-facing load balancers. Write-only; not returned by the API.
+	// (List of String) BYO-VPC: public subnet IDs for internet-facing load balancers. Write-only; not returned by the API.
 	// BYO-VPC: public subnet IDs for internet-facing load balancers. Write-only; not returned by the API.
 	// +kubebuilder:validation:Optional
 	PublicSubnetIds []*string `json:"publicSubnetIds,omitempty" tf:"public_subnet_ids,omitempty"`
 
-	// east-1').
+	// (String) BYOC region to deploy into (e.g. 'us-east-1').
 	// BYOC region to deploy into (e.g. 'us-east-1').
 	// +kubebuilder:validation:Optional
 	RegionID *string `json:"regionId,omitempty" tf:"region_id,omitempty"`
 
-	// only; not returned by the API.
+	// (Attributes) Restricted access only (AWS only), and required then: registration of the customer-provisioned cluster. The API accepts no change after registration, so changing an attribute, or adding or removing the block, fails the plan. (see below for nested schema)
+	// +kubebuilder:validation:Optional
+	RestrictedFacts *RestrictedFactsParameters `json:"restrictedFacts,omitempty" tf:"restricted_facts,omitempty"`
+
+	// (String) Azure only: client ID of the onboarding service principal. Write-only; not returned by the API.
 	// Azure only: client ID of the onboarding service principal. Write-only; not returned by the API.
 	// +kubebuilder:validation:Optional
 	ServicePrincipalClientID *string `json:"servicePrincipalClientId,omitempty" tf:"service_principal_client_id,omitempty"`
@@ -271,20 +352,211 @@ type InfrastructureParameters struct {
 	// +mapType=granular
 	Tags map[string]*string `json:"tags,omitempty" tf:"tags,omitempty"`
 
-	// only; not returned by the API.
+	// (String) Azure only: Entra tenant ID of the subscription. Write-only; not returned by the API.
 	// Azure only: Entra tenant ID of the subscription. Write-only; not returned by the API.
 	// +kubebuilder:validation:Optional
 	TenantID *string `json:"tenantId,omitempty" tf:"tenant_id,omitempty"`
 
-	// managed VPC. Mutually exclusive with the BYO-VPC attributes.
+	// (String) CIDR range for the ClickHouse-managed VPC. Mutually exclusive with the BYO-VPC attributes.
 	// CIDR range for the ClickHouse-managed VPC. Mutually exclusive with the BYO-VPC attributes.
 	// +kubebuilder:validation:Optional
 	VPCCidrRange *string `json:"vpcCidrRange,omitempty" tf:"vpc_cidr_range,omitempty"`
 
-	// VPC: ID of the customer-managed VPC to deploy into instead of a ClickHouse-managed one.
+	// (String) BYO-VPC: ID of the customer-managed VPC to deploy into instead of a ClickHouse-managed one.
 	// BYO-VPC: ID of the customer-managed VPC to deploy into instead of a ClickHouse-managed one.
 	// +kubebuilder:validation:Optional
 	VPCID *string `json:"vpcId,omitempty" tf:"vpc_id,omitempty"`
+}
+
+type RestrictedFactsInitParameters struct {
+
+	// (List of String) At least three distinct availability zones of the region (e.g. ['us-east-1a', 'us-east-1b', 'us-east-1c']). If omitted, the connector uses the zones of the cluster's private subnets, which it reads when installed. Omitting it keeps the registered value (the API default on create).
+	// At least three distinct availability zones of the region (e.g. ['us-east-1a', 'us-east-1b', 'us-east-1c']). If omitted, the connector uses the zones of the cluster's private subnets, which it reads when installed. Omitting it keeps the registered value (the API default on create).
+	AvailabilityZones []*string `json:"availabilityZones,omitempty" tf:"availability_zones,omitempty"`
+
+	// (String) S3 bucket services store backups in.
+	// S3 bucket services store backups in.
+	BackupBucket *string `json:"backupBucket,omitempty" tf:"backup_bucket,omitempty"`
+
+	// (String) Name of the customer-provisioned EKS cluster.
+	// Name of the customer-provisioned EKS cluster.
+	ClusterName *string `json:"clusterName,omitempty" tf:"cluster_name,omitempty"`
+
+	// (String) S3 bucket services store data in.
+	// S3 bucket services store data in.
+	DataBucket *string `json:"dataBucket,omitempty" tf:"data_bucket,omitempty"`
+
+	// (Boolean) Install the ClickHouse autoscaler. The API defaults to false. Omitting it keeps the registered value (the API default on create).
+	// Install the ClickHouse autoscaler. The API defaults to false. Omitting it keeps the registered value (the API default on create).
+	EnableAutoscaler *bool `json:"enableAutoscaler,omitempty" tf:"enable_autoscaler,omitempty"`
+
+	// (Boolean) Install the monitoring components. The API defaults to true. Omitting it keeps the registered value (the API default on create).
+	// Install the monitoring components. The API defaults to true. Omitting it keeps the registered value (the API default on create).
+	EnableMonitoring *bool `json:"enableMonitoring,omitempty" tf:"enable_monitoring,omitempty"`
+
+	// (String) Direct image mode only, and required then: IAM role ARN of the connector executor, in 'account_id'. Omitting it keeps the registered value (the API default on create).
+	// Direct image mode only, and required then: IAM role ARN of the connector executor, in 'account_id'. Omitting it keeps the registered value (the API default on create).
+	ExecutorRoleArn *string `json:"executorRoleArn,omitempty" tf:"executor_role_arn,omitempty"`
+
+	// (String) Where the cluster pulls platform images from: 'direct' (the ClickHouse registry) or 'bundle' (a customer registry mirrored from the ClickHouse image bundle).
+	// Where the cluster pulls platform images from: 'direct' (the ClickHouse registry) or 'bundle' (a customer registry mirrored from the ClickHouse image bundle).
+	ImageMode *string `json:"imageMode,omitempty" tf:"image_mode,omitempty"`
+
+	// (String) Bundle image mode only, and required then: OCI repository root holding the platform images. Omitting it keeps the registered value (the API default on create).
+	// Bundle image mode only, and required then: OCI repository root holding the platform images. Omitting it keeps the registered value (the API default on create).
+	ImageRegistry *string `json:"imageRegistry,omitempty" tf:"image_registry,omitempty"`
+
+	// (String) Prefix of the namespace each service runs in; must match the connector executor configuration. The API defaults to 'ns-'. Omitting it keeps the registered value (the API default on create).
+	// Prefix of the namespace each service runs in; must match the connector executor configuration. The API defaults to 'ns-'. Omitting it keeps the registered value (the API default on create).
+	NamespacePrefix *string `json:"namespacePrefix,omitempty" tf:"namespace_prefix,omitempty"`
+
+	// (List of String) Direct image mode only, and required then: IAM role ARNs of the cluster nodes, in 'account_id'. Omitting it keeps the registered value (the API default on create).
+	// Direct image mode only, and required then: IAM role ARNs of the cluster nodes, in 'account_id'. Omitting it keeps the registered value (the API default on create).
+	NodeRoleArns []*string `json:"nodeRoleArns,omitempty" tf:"node_role_arns,omitempty"`
+
+	// (String) Node group the platform components run on. The API defaults to 'system'. Omitting it keeps the registered value (the API default on create).
+	// Node group the platform components run on. The API defaults to 'system'. Omitting it keeps the registered value (the API default on create).
+	PlatformNodeGroup *string `json:"platformNodeGroup,omitempty" tf:"platform_node_group,omitempty"`
+
+	// (String) Remote-write URL of the connector scraper. Required unless 'enable_monitoring' is false. Omitting it keeps the registered value (the API default on create).
+	// Remote-write URL of the connector scraper. Required unless 'enable_monitoring' is false. Omitting it keeps the registered value (the API default on create).
+	ScraperEndpoint *string `json:"scraperEndpoint,omitempty" tf:"scraper_endpoint,omitempty"`
+
+	// (String) IAM role ARN, in 'account_id', services assume to reach the buckets.
+	// IAM role ARN, in 'account_id', services assume to reach the buckets.
+	StorageRoleArn *string `json:"storageRoleArn,omitempty" tf:"storage_role_arn,omitempty"`
+}
+
+type RestrictedFactsObservation struct {
+
+	// (List of String) At least three distinct availability zones of the region (e.g. ['us-east-1a', 'us-east-1b', 'us-east-1c']). If omitted, the connector uses the zones of the cluster's private subnets, which it reads when installed. Omitting it keeps the registered value (the API default on create).
+	// At least three distinct availability zones of the region (e.g. ['us-east-1a', 'us-east-1b', 'us-east-1c']). If omitted, the connector uses the zones of the cluster's private subnets, which it reads when installed. Omitting it keeps the registered value (the API default on create).
+	AvailabilityZones []*string `json:"availabilityZones,omitempty" tf:"availability_zones,omitempty"`
+
+	// (String) S3 bucket services store backups in.
+	// S3 bucket services store backups in.
+	BackupBucket *string `json:"backupBucket,omitempty" tf:"backup_bucket,omitempty"`
+
+	// (String) Name of the customer-provisioned EKS cluster.
+	// Name of the customer-provisioned EKS cluster.
+	ClusterName *string `json:"clusterName,omitempty" tf:"cluster_name,omitempty"`
+
+	// (String) S3 bucket services store data in.
+	// S3 bucket services store data in.
+	DataBucket *string `json:"dataBucket,omitempty" tf:"data_bucket,omitempty"`
+
+	// (Boolean) Install the ClickHouse autoscaler. The API defaults to false. Omitting it keeps the registered value (the API default on create).
+	// Install the ClickHouse autoscaler. The API defaults to false. Omitting it keeps the registered value (the API default on create).
+	EnableAutoscaler *bool `json:"enableAutoscaler,omitempty" tf:"enable_autoscaler,omitempty"`
+
+	// (Boolean) Install the monitoring components. The API defaults to true. Omitting it keeps the registered value (the API default on create).
+	// Install the monitoring components. The API defaults to true. Omitting it keeps the registered value (the API default on create).
+	EnableMonitoring *bool `json:"enableMonitoring,omitempty" tf:"enable_monitoring,omitempty"`
+
+	// (String) Direct image mode only, and required then: IAM role ARN of the connector executor, in 'account_id'. Omitting it keeps the registered value (the API default on create).
+	// Direct image mode only, and required then: IAM role ARN of the connector executor, in 'account_id'. Omitting it keeps the registered value (the API default on create).
+	ExecutorRoleArn *string `json:"executorRoleArn,omitempty" tf:"executor_role_arn,omitempty"`
+
+	// (String) Where the cluster pulls platform images from: 'direct' (the ClickHouse registry) or 'bundle' (a customer registry mirrored from the ClickHouse image bundle).
+	// Where the cluster pulls platform images from: 'direct' (the ClickHouse registry) or 'bundle' (a customer registry mirrored from the ClickHouse image bundle).
+	ImageMode *string `json:"imageMode,omitempty" tf:"image_mode,omitempty"`
+
+	// (String) Bundle image mode only, and required then: OCI repository root holding the platform images. Omitting it keeps the registered value (the API default on create).
+	// Bundle image mode only, and required then: OCI repository root holding the platform images. Omitting it keeps the registered value (the API default on create).
+	ImageRegistry *string `json:"imageRegistry,omitempty" tf:"image_registry,omitempty"`
+
+	// (String) Prefix of the namespace each service runs in; must match the connector executor configuration. The API defaults to 'ns-'. Omitting it keeps the registered value (the API default on create).
+	// Prefix of the namespace each service runs in; must match the connector executor configuration. The API defaults to 'ns-'. Omitting it keeps the registered value (the API default on create).
+	NamespacePrefix *string `json:"namespacePrefix,omitempty" tf:"namespace_prefix,omitempty"`
+
+	// (List of String) Direct image mode only, and required then: IAM role ARNs of the cluster nodes, in 'account_id'. Omitting it keeps the registered value (the API default on create).
+	// Direct image mode only, and required then: IAM role ARNs of the cluster nodes, in 'account_id'. Omitting it keeps the registered value (the API default on create).
+	NodeRoleArns []*string `json:"nodeRoleArns,omitempty" tf:"node_role_arns,omitempty"`
+
+	// (String) Node group the platform components run on. The API defaults to 'system'. Omitting it keeps the registered value (the API default on create).
+	// Node group the platform components run on. The API defaults to 'system'. Omitting it keeps the registered value (the API default on create).
+	PlatformNodeGroup *string `json:"platformNodeGroup,omitempty" tf:"platform_node_group,omitempty"`
+
+	// (String) Remote-write URL of the connector scraper. Required unless 'enable_monitoring' is false. Omitting it keeps the registered value (the API default on create).
+	// Remote-write URL of the connector scraper. Required unless 'enable_monitoring' is false. Omitting it keeps the registered value (the API default on create).
+	ScraperEndpoint *string `json:"scraperEndpoint,omitempty" tf:"scraper_endpoint,omitempty"`
+
+	// (String) IAM role ARN, in 'account_id', services assume to reach the buckets.
+	// IAM role ARN, in 'account_id', services assume to reach the buckets.
+	StorageRoleArn *string `json:"storageRoleArn,omitempty" tf:"storage_role_arn,omitempty"`
+}
+
+type RestrictedFactsParameters struct {
+
+	// (List of String) At least three distinct availability zones of the region (e.g. ['us-east-1a', 'us-east-1b', 'us-east-1c']). If omitted, the connector uses the zones of the cluster's private subnets, which it reads when installed. Omitting it keeps the registered value (the API default on create).
+	// At least three distinct availability zones of the region (e.g. ['us-east-1a', 'us-east-1b', 'us-east-1c']). If omitted, the connector uses the zones of the cluster's private subnets, which it reads when installed. Omitting it keeps the registered value (the API default on create).
+	// +kubebuilder:validation:Optional
+	AvailabilityZones []*string `json:"availabilityZones,omitempty" tf:"availability_zones,omitempty"`
+
+	// (String) S3 bucket services store backups in.
+	// S3 bucket services store backups in.
+	// +kubebuilder:validation:Optional
+	BackupBucket *string `json:"backupBucket" tf:"backup_bucket,omitempty"`
+
+	// (String) Name of the customer-provisioned EKS cluster.
+	// Name of the customer-provisioned EKS cluster.
+	// +kubebuilder:validation:Optional
+	ClusterName *string `json:"clusterName" tf:"cluster_name,omitempty"`
+
+	// (String) S3 bucket services store data in.
+	// S3 bucket services store data in.
+	// +kubebuilder:validation:Optional
+	DataBucket *string `json:"dataBucket" tf:"data_bucket,omitempty"`
+
+	// (Boolean) Install the ClickHouse autoscaler. The API defaults to false. Omitting it keeps the registered value (the API default on create).
+	// Install the ClickHouse autoscaler. The API defaults to false. Omitting it keeps the registered value (the API default on create).
+	// +kubebuilder:validation:Optional
+	EnableAutoscaler *bool `json:"enableAutoscaler,omitempty" tf:"enable_autoscaler,omitempty"`
+
+	// (Boolean) Install the monitoring components. The API defaults to true. Omitting it keeps the registered value (the API default on create).
+	// Install the monitoring components. The API defaults to true. Omitting it keeps the registered value (the API default on create).
+	// +kubebuilder:validation:Optional
+	EnableMonitoring *bool `json:"enableMonitoring,omitempty" tf:"enable_monitoring,omitempty"`
+
+	// (String) Direct image mode only, and required then: IAM role ARN of the connector executor, in 'account_id'. Omitting it keeps the registered value (the API default on create).
+	// Direct image mode only, and required then: IAM role ARN of the connector executor, in 'account_id'. Omitting it keeps the registered value (the API default on create).
+	// +kubebuilder:validation:Optional
+	ExecutorRoleArn *string `json:"executorRoleArn,omitempty" tf:"executor_role_arn,omitempty"`
+
+	// (String) Where the cluster pulls platform images from: 'direct' (the ClickHouse registry) or 'bundle' (a customer registry mirrored from the ClickHouse image bundle).
+	// Where the cluster pulls platform images from: 'direct' (the ClickHouse registry) or 'bundle' (a customer registry mirrored from the ClickHouse image bundle).
+	// +kubebuilder:validation:Optional
+	ImageMode *string `json:"imageMode" tf:"image_mode,omitempty"`
+
+	// (String) Bundle image mode only, and required then: OCI repository root holding the platform images. Omitting it keeps the registered value (the API default on create).
+	// Bundle image mode only, and required then: OCI repository root holding the platform images. Omitting it keeps the registered value (the API default on create).
+	// +kubebuilder:validation:Optional
+	ImageRegistry *string `json:"imageRegistry,omitempty" tf:"image_registry,omitempty"`
+
+	// (String) Prefix of the namespace each service runs in; must match the connector executor configuration. The API defaults to 'ns-'. Omitting it keeps the registered value (the API default on create).
+	// Prefix of the namespace each service runs in; must match the connector executor configuration. The API defaults to 'ns-'. Omitting it keeps the registered value (the API default on create).
+	// +kubebuilder:validation:Optional
+	NamespacePrefix *string `json:"namespacePrefix,omitempty" tf:"namespace_prefix,omitempty"`
+
+	// (List of String) Direct image mode only, and required then: IAM role ARNs of the cluster nodes, in 'account_id'. Omitting it keeps the registered value (the API default on create).
+	// Direct image mode only, and required then: IAM role ARNs of the cluster nodes, in 'account_id'. Omitting it keeps the registered value (the API default on create).
+	// +kubebuilder:validation:Optional
+	NodeRoleArns []*string `json:"nodeRoleArns,omitempty" tf:"node_role_arns,omitempty"`
+
+	// (String) Node group the platform components run on. The API defaults to 'system'. Omitting it keeps the registered value (the API default on create).
+	// Node group the platform components run on. The API defaults to 'system'. Omitting it keeps the registered value (the API default on create).
+	// +kubebuilder:validation:Optional
+	PlatformNodeGroup *string `json:"platformNodeGroup,omitempty" tf:"platform_node_group,omitempty"`
+
+	// (String) Remote-write URL of the connector scraper. Required unless 'enable_monitoring' is false. Omitting it keeps the registered value (the API default on create).
+	// Remote-write URL of the connector scraper. Required unless 'enable_monitoring' is false. Omitting it keeps the registered value (the API default on create).
+	// +kubebuilder:validation:Optional
+	ScraperEndpoint *string `json:"scraperEndpoint,omitempty" tf:"scraper_endpoint,omitempty"`
+
+	// (String) IAM role ARN, in 'account_id', services assume to reach the buckets.
+	// IAM role ARN, in 'account_id', services assume to reach the buckets.
+	// +kubebuilder:validation:Optional
+	StorageRoleArn *string `json:"storageRoleArn" tf:"storage_role_arn,omitempty"`
 }
 
 // InfrastructureSpec defines the desired state of Infrastructure
@@ -314,7 +586,7 @@ type InfrastructureStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// Infrastructure is the Schema for the Infrastructures API. Provision a BYOC (Bring Your Own Cloud) infrastructure: a ClickHouse Cloud data plane deployed into your own AWS account, GCP project or Azure subscription. Once the infrastructure reaches the 'infra-ready' state, clickhouse_service resources can be deployed into it via their byoc_id attribute. Before creating, the provider runs the preflight validation endpoint to simulate the cloud permissions the deployment needs and fails the apply with the failing checks if any are denied. Set skip_preflight_validation = true to create without this gate (for example if validation is not yet supported for your cloud provider). Creation provisions cloud infrastructure in your account and typically takes 30-60 minutes. Deletion triggers an asynchronous termination that removes the provisioned cloud resources. The cloud-side onboarding (IAM role or service principal trusted by ClickHouse Cloud, and for BYO-VPC topologies the VPC and subnets) must exist before creating this resource. See the BYOC onboarding documentation https://clickhouse.com/docs/cloud/reference/byoc for details. ~> Note: This resource is in beta. Its behavior may change in future provider versions. Known limitations: Write-only creation parameters (external_id, tenant_id, service_principal_client_id, availability_zone_suffixes, public_subnet_ids) are not returned by the API. Changing a previously recorded value still requires replacement. The BYO-VPC attributes (vpc_id, private_subnet_ids, gcp_pod_cidr_range_names, gcp_shared_vpc_host_project_id) are returned by the API and restored during import; configuring a different value plans a replacement.
+// Infrastructure is the Schema for the Infrastructures API. Provision a BYOC (Bring Your Own Cloud) infrastructure: a ClickHouse Cloud data plane deployed into your own AWS account, GCP project or Azure subscription. Once the infrastructure reaches the 'infra-ready' state, clickhouse_service resources can be deployed into it via their byoc_id attribute. Before creating, the provider runs the preflight validation endpoint to simulate the cloud permissions the deployment needs and fails the apply with the failing checks if any are denied. Set skip_preflight_validation = true to create without this gate (for example if validation is not yet supported for your cloud provider). Creation provisions cloud infrastructure in your account and typically takes 30-60 minutes. Deletion triggers an asynchronous termination that removes the provisioned cloud resources. The cloud-side onboarding (IAM role or service principal trusted by ClickHouse Cloud, and for BYO-VPC topologies the VPC and subnets) must exist before creating this resource. See the BYOC onboarding documentation https://clickhouse.com/docs/cloud/reference/byoc for details. With access_model = "restricted", the infrastructure registers an EKS cluster, IAM roles and S3 buckets you provision yourself (restricted_facts) instead of having ClickHouse Cloud provision them through an onboarding role. ClickHouse Cloud reaches the cluster only through a connector you install. Creating a restricted-access infrastructure returns as soon as it is registered, in the infra-awaiting-connector state. Mint a token with clickhouse_byoc_enrollment_token, install the connector with it, and wait with clickhouse_byoc_infrastructure_ready before deploying services. The API accepts no changes to a restricted-access infrastructure after registration other than display_name, so the networking, connectivity, tag and customer-authorized access attributes are rejected, and a plan that changes restricted_facts fails. Restricted access is AWS only. ~> Note: This resource is in beta. Its behavior may change in future provider versions. Known limitations: Write-only creation parameters (external_id, tenant_id, service_principal_client_id, availability_zone_suffixes, public_subnet_ids) are not returned by the API. Changing a previously recorded value still requires replacement. The BYO-VPC attributes (vpc_id, private_subnet_ids, gcp_pod_cidr_range_names, gcp_shared_vpc_host_project_id) are returned by the API and restored during import; configuring a different value plans a replacement.
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

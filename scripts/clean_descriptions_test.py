@@ -29,9 +29,22 @@ class CleanDocTest(unittest.TestCase):
             'Permission reconciliation Only declared permissions are tracked.\n'
             '---\n')
 
+    def test_drops_prose_before_example(self):
+        head = '---\ndescription: |-\n  A thing.\n---\n\n# thing (Resource)\n'
+        example = '## Example Usage\n\n- kept\n'
+        self.assertEqual(
+            clean_doc(f'{head}\n- `name` must be unique.\n\n{example}'),
+            f'{head}\n{example}')
+
+    def test_puts_hyphen_before_attribute_type(self):
+        self.assertEqual(
+            clean_doc('- `vpc_id` (String) BYO-VPC only.\n- `vpc_id` is prose.\n'),
+            '- `vpc_id` - (String) BYO-VPC only.\n- `vpc_id` is prose.\n')
+
     def test_rerun_is_noop(self):
-        once = clean_doc(DOC)
-        self.assertEqual(clean_doc(once), once)
+        for doc in (DOC, '- `vpc_id` (String) BYO-VPC only.\n'):
+            once = clean_doc(doc)
+            self.assertEqual(clean_doc(once), once)
 
 
 if __name__ == '__main__':

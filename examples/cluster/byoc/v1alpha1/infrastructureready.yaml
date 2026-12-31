@@ -1,0 +1,43 @@
+apiVersion: byoc.clickhouse.crossplane.io/v1alpha1
+kind: InfrastructureReady
+metadata:
+  annotations:
+    meta.upbound.io/example-id: byoc/v1alpha1/infrastructureready
+  labels:
+    testing.upbound.io/example-name: restricted
+  name: restricted
+spec:
+  forProvider:
+    byocIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: restricted
+
+---
+
+apiVersion: clickhouse.clickhouse.crossplane.io/v1alpha1
+kind: Service
+metadata:
+  annotations:
+    meta.upbound.io/example-id: byoc/v1alpha1/infrastructureready
+  labels:
+    testing.upbound.io/example-name: byoc
+  name: byoc
+spec:
+  forProvider:
+    byocIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: restricted
+    cloudProvider: aws
+    idleScaling: false
+    ipAccess:
+    - description: Anywhere
+      source: 0.0.0.0/0
+    maxReplicaMemoryGb: 48
+    minReplicaMemoryGb: 48
+    name: restricted byoc service
+    numReplicas: 3
+    passwordHashSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    region: ${clickhouse_byoc_infrastructure.restricted.region_id}

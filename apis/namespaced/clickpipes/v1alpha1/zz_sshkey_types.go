@@ -23,6 +23,10 @@ type SSHKeyInitParameters struct {
 	// Hostname or IP address of the SSH bastion. Immutable; changing it forces resource replacement.
 	Host *string `json:"host,omitempty" tf:"host,omitempty"`
 
+	// (String) Algorithm of the generated keypair: ed25519 (the server default), ecdsa (ECDSA on NIST P-256) or ecdsa-p384 (ECDSA on NIST P-384). Use ecdsa or ecdsa-p384 for bastions running in FIPS mode, which reject Ed25519 keys. Read from public_key, so existing and imported keys report their type. Immutable; changing it forces resource replacement, which generates a new keypair.
+	// Algorithm of the generated keypair: `ed25519` (the server default), `ecdsa` (ECDSA on NIST P-256) or `ecdsa-p384` (ECDSA on NIST P-384). Use `ecdsa` or `ecdsa-p384` for bastions running in FIPS mode, which reject Ed25519 keys. Read from `public_key`, so existing and imported keys report their type. Immutable; changing it forces resource replacement, which generates a new keypair.
+	KeyType *string `json:"keyType,omitempty" tf:"key_type,omitempty"`
+
 	// (String) Name of the SSH key resource. Unique per service and immutable; changing it forces resource replacement.
 	// Name of the SSH key resource. Unique per service and immutable; changing it forces resource replacement.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
@@ -66,6 +70,10 @@ type SSHKeyObservation struct {
 	// (String) Unique identifier for the SSH key resource
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
+	// (String) Algorithm of the generated keypair: ed25519 (the server default), ecdsa (ECDSA on NIST P-256) or ecdsa-p384 (ECDSA on NIST P-384). Use ecdsa or ecdsa-p384 for bastions running in FIPS mode, which reject Ed25519 keys. Read from public_key, so existing and imported keys report their type. Immutable; changing it forces resource replacement, which generates a new keypair.
+	// Algorithm of the generated keypair: `ed25519` (the server default), `ecdsa` (ECDSA on NIST P-256) or `ecdsa-p384` (ECDSA on NIST P-384). Use `ecdsa` or `ecdsa-p384` for bastions running in FIPS mode, which reject Ed25519 keys. Read from `public_key`, so existing and imported keys report their type. Immutable; changing it forces resource replacement, which generates a new keypair.
+	KeyType *string `json:"keyType,omitempty" tf:"key_type,omitempty"`
+
 	// (String) Timestamp of the last connectivity validation, if any.
 	// Timestamp of the last connectivity validation, if any.
 	LastValidatedAt *string `json:"lastValidatedAt,omitempty" tf:"last_validated_at,omitempty"`
@@ -90,7 +98,7 @@ type SSHKeyObservation struct {
 	// Validation lifecycle status of the SSH key resource (pending, active, or failed).
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
-	// readable detail about the current status, e.g. the reason a validation failed.
+	// (String) Human-readable detail about the current status, e.g. the reason a validation failed.
 	// Human-readable detail about the current status, e.g. the reason a validation failed.
 	StatusMessage *string `json:"statusMessage,omitempty" tf:"status_message,omitempty"`
 
@@ -114,6 +122,11 @@ type SSHKeyParameters struct {
 	// Hostname or IP address of the SSH bastion. Immutable; changing it forces resource replacement.
 	// +kubebuilder:validation:Optional
 	Host *string `json:"host,omitempty" tf:"host,omitempty"`
+
+	// (String) Algorithm of the generated keypair: ed25519 (the server default), ecdsa (ECDSA on NIST P-256) or ecdsa-p384 (ECDSA on NIST P-384). Use ecdsa or ecdsa-p384 for bastions running in FIPS mode, which reject Ed25519 keys. Read from public_key, so existing and imported keys report their type. Immutable; changing it forces resource replacement, which generates a new keypair.
+	// Algorithm of the generated keypair: `ed25519` (the server default), `ecdsa` (ECDSA on NIST P-256) or `ecdsa-p384` (ECDSA on NIST P-384). Use `ecdsa` or `ecdsa-p384` for bastions running in FIPS mode, which reject Ed25519 keys. Read from `public_key`, so existing and imported keys report their type. Immutable; changing it forces resource replacement, which generates a new keypair.
+	// +kubebuilder:validation:Optional
+	KeyType *string `json:"keyType,omitempty" tf:"key_type,omitempty"`
 
 	// (String) Name of the SSH key resource. Unique per service and immutable; changing it forces resource replacement.
 	// Name of the SSH key resource. Unique per service and immutable; changing it forces resource replacement.
@@ -172,7 +185,7 @@ type SSHKeyStatus struct {
 // +kubebuilder:subresource:status
 // +kubebuilder:storageversion
 
-// SSHKey is the Schema for the SSHKeys API. You can use the clickhouse_clickpipes_ssh_key resource to create a standalone, service-scoped SSH key resource for ClickPipes. The server generates an Ed25519 keypair and returns the OpenSSH public_key. Install that public key in your bastion's authorized_keys so that ClickPipes can tunnel through it. The private key never leaves ClickHouse Cloud. Once created, reference the resource from a ClickPipe source via its ssh_key_resource_id attribute (supported on Kafka, Postgres, MySQL, and MongoDB sources) instead of providing inline SSH configuration. A reference is mutually exclusive with inline SSH config and is immutable on the pipe; changing it forces the pipe to be recreated. The resource lifecycle is: pending — created, connectivity not yet validated.active — the last connectivity validation succeeded.failed — the last connectivity validation failed. All attributes (name, description, host, port, username) are immutable; changing any of them forces resource replacement — the public API exposes no update operation for SSH key resources. ~> Note: Connectivity validation requires the public key to already be installed on the bastion, so it is a day-2 operation performed out of band and is not run automatically when the resource is created.
+// SSHKey is the Schema for the SSHKeys API. You can use the clickhouse_clickpipes_ssh_key resource to create a standalone, service-scoped SSH key resource for ClickPipes. The server generates a keypair and returns the OpenSSH public_key. Set key_type to choose the algorithm: ed25519 (the default), ecdsa (ECDSA on NIST P-256) or ecdsa-p384 (ECDSA on NIST P-384). Bastions running in FIPS mode reject Ed25519 keys, so use one of the ECDSA types for them. Install that public key in your bastion's authorized_keys so that ClickPipes can tunnel through it. The private key never leaves ClickHouse Cloud. Once created, reference the resource from a ClickPipe source via its ssh_key_resource_id attribute (supported on Kafka, Postgres, MySQL, and MongoDB sources) instead of providing inline SSH configuration. A reference is mutually exclusive with inline SSH config and is immutable on the pipe; changing it forces the pipe to be recreated. The resource lifecycle is: pending — created, connectivity not yet validated.active — the last connectivity validation succeeded.failed — the last connectivity validation failed. All attributes (name, description, host, port, username, key_type) are immutable; changing any of them forces resource replacement — the public API exposes no update operation for SSH key resources. A replacement generates a new keypair, so the new public_key must be installed on the bastion, and every ClickPipe that references the key through ssh_key_resource_id is replaced too. key_type is read from public_key, so keys created before the attribute existed, and imported keys, report their actual type. Setting key_type to that type on an existing key does not replace it. ~> Note: Connectivity validation requires the public key to already be installed on the bastion, so it is a day-2 operation performed out of band and is not run automatically when the resource is created.
 // +kubebuilder:printcolumn:name="SYNCED",type="string",JSONPath=".status.conditions[?(@.type=='Synced')].status"
 // +kubebuilder:printcolumn:name="READY",type="string",JSONPath=".status.conditions[?(@.type=='Ready')].status"
 // +kubebuilder:printcolumn:name="EXTERNAL-NAME",type="string",JSONPath=".metadata.annotations.crossplane\\.io/external-name"

@@ -119,6 +119,10 @@ spec:
                     description: |-
                       Command stdin write timeout in milliseconds.
                     type: number
+                  deterministic:
+                    description: |-
+                      Whether ClickHouse may reuse cached query results for this UDF. Set it only when the UDF always returns the same result for the same arguments.
+                    type: boolean
                   failOnBuildError:
                     description: |-
                       When true (the default), a failed build fails the apply. The failed version stays in state. Changing this setting does not create a new UDF version.
@@ -134,6 +138,10 @@ spec:
                   maxCommandExecutionTime:
                     description: |-
                       Maximum command execution time in seconds for executable_pool UDFs.
+                    type: number
+                  memoryLimitMib:
+                    description: |-
+                      Maximum memory in MiB for each UDF sandbox process, from 1 to 1048576. When unset, the sandbox default applies.
                     type: number
                   poolSize:
                     description: |-
@@ -216,6 +224,10 @@ spec:
                     description: |-
                       Command stdin write timeout in milliseconds.
                     type: number
+                  deterministic:
+                    description: |-
+                      Whether ClickHouse may reuse cached query results for this UDF. Set it only when the UDF always returns the same result for the same arguments.
+                    type: boolean
                   failOnBuildError:
                     description: |-
                       When true (the default), a failed build fails the apply. The failed version stays in state. Changing this setting does not create a new UDF version.
@@ -231,6 +243,10 @@ spec:
                   maxCommandExecutionTime:
                     description: |-
                       Maximum command execution time in seconds for executable_pool UDFs.
+                    type: number
+                  memoryLimitMib:
+                    description: |-
+                      Maximum memory in MiB for each UDF sandbox process, from 1 to 1048576. When unset, the sandbox default applies.
                     type: number
                   poolSize:
                     description: |-
@@ -420,6 +436,10 @@ spec:
                     description: |-
                       Creation timestamp.
                     type: string
+                  deterministic:
+                    description: |-
+                      Whether ClickHouse may reuse cached query results for this UDF. Set it only when the UDF always returns the same result for the same arguments.
+                    type: boolean
                   error:
                     description: |-
                       Build error, or null when no build error is present.
@@ -441,6 +461,10 @@ spec:
                   maxCommandExecutionTime:
                     description: |-
                       Maximum command execution time in seconds for executable_pool UDFs.
+                    type: number
+                  memoryLimitMib:
+                    description: |-
+                      Maximum memory in MiB for each UDF sandbox process, from 1 to 1048576. When unset, the sandbox default applies.
                     type: number
                   poolSize:
                     description: |-
